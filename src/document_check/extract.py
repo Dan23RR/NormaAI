@@ -279,71 +279,61 @@ _IT_IMPLEMENTING_RE = re.compile(
 # An abbreviation of two or three letters means a code only next to an article
 # ("art. 2043 c.c."), and never when more letters follow ("c.c.n.l.", "c.p.a.").
 _NOT_LONGER = r"(?!\s?[A-Za-z]\.)"
+# Not a code whose name goes on after the same words: of the armed forces ("Codice
+# penale militare di pace") or of Switzerland ("Codice civile svizzero"). Only after a
+# name in full: the full stop that ends "c.p." may also end the sentence, and the next
+# one may begin with "Militare".
+_NOT_ANOTHER_CODE = r"(?!\s+(?:militare|svizzero))"
+
+
+def _name(pattern: str) -> re.Pattern[str]:
+    """A name of an act, read with whatever capitals: "Codice Privacy", "CODICE CIVILE"."""
+    return re.compile(pattern, re.IGNORECASE)
+
+
+# The names of acts, in full or cut short ("Statuto dei Lavoratori", "Cod. Civ.", "C.C."),
+# are read with whatever capitals. "Costituzione", "Cost." and the initials CAD, TUIR, TUF,
+# TUB, TUEL only in these capitals: in small letters some of them are common words
+# ("la costituzione della società", "5 euro cad.").
 _IT_NAMES: tuple[tuple[re.Pattern[str], str, bool], ...] = (
     # (pattern, act key, needs an article next to it)
-    (
-        re.compile(rf"\b[Cc]\.\s?[Pp]\.\s?[Cc]\.{_NOT_LONGER}|\b[Cc]od\.\s?proc\.\s?civ\."),
-        "IT:cpc",
-        True,
-    ),
-    (
-        re.compile(rf"\b[Cc]\.\s?[Pp]\.\s?[Pp]\.{_NOT_LONGER}|\b[Cc]od\.\s?proc\.\s?pen\."),
-        "IT:cpp",
-        True,
-    ),
-    (re.compile(rf"\b[Cc]\.\s?[Cc]\.{_NOT_LONGER}|\b[Cc]od\.\s?civ\."), "IT:cc", True),
-    (re.compile(rf"\b[Cc]\.\s?[Pp]\.{_NOT_LONGER}|\b[Cc]od\.\s?pen\."), "IT:cp", True),
+    (_name(rf"\bc\.\s?p\.\s?c\.{_NOT_LONGER}|\bcod\.\s?proc\.\s?civ\."), "IT:cpc", True),
+    (_name(rf"\bc\.\s?p\.\s?p\.{_NOT_LONGER}|\bcod\.\s?proc\.\s?pen\."), "IT:cpp", True),
+    (_name(rf"\bc\.\s?c\.{_NOT_LONGER}|\bcod\.\s?civ\."), "IT:cc", True),
+    (_name(rf"\bc\.\s?p\.{_NOT_LONGER}|\bcod\.\s?pen\."), "IT:cp", True),
     (re.compile(r"\bCost\."), "IT:cost", True),
-    (re.compile(r"\b[Cc]odice\s+di\s+procedura\s+civile\b"), "IT:cpc", False),
-    (re.compile(r"\b[Cc]odice\s+di\s+procedura\s+penale\b"), "IT:cpp", False),
-    (re.compile(r"\b[Cc]odice\s+civile\b"), "IT:cc", False),
-    (re.compile(r"\b[Cc]odice\s+penale\b(?!\s+militare)"), "IT:cp", False),
+    (_name(rf"\bcodice\s+di\s+procedura\s+civile\b{_NOT_ANOTHER_CODE}"), "IT:cpc", False),
+    (_name(rf"\bcodice\s+di\s+procedura\s+penale\b{_NOT_ANOTHER_CODE}"), "IT:cpp", False),
+    (_name(rf"\bcodice\s+civile\b{_NOT_ANOTHER_CODE}"), "IT:cc", False),
+    (_name(rf"\bcodice\s+penale\b{_NOT_ANOTHER_CODE}"), "IT:cp", False),
     (re.compile(r"\bCostituzione\b"), "IT:cost", False),
     (
-        re.compile(
-            r"\b[Cc]odice\s+(?:della\s+)?privacy\b|\b[Cc]odice\s+in\s+materia\s+di\s+protezione"
+        _name(
+            r"\bcodice\s+(?:della\s+)?privacy\b|\bcodice\s+in\s+materia\s+di\s+protezione"
             r"\s+dei\s+dati\s+personali\b"
         ),
         "IT:dlgs:2003:196",
         False,
     ),
-    (re.compile(r"\b[Ss]tatuto\s+dei\s+lavoratori\b"), "IT:legge:1970:300", False),
-    (re.compile(r"\b[Cc]odice\s+del\s+consumo\b"), "IT:dlgs:2005:206", False),
-    (
-        re.compile(r"\b[Cc]odice\s+dell['’]\s?amministrazione\s+digitale\b"),
-        "IT:dlgs:2005:82",
-        False,
-    ),
+    (_name(r"\bstatuto\s+dei\s+lavoratori\b"), "IT:legge:1970:300", False),
+    (_name(r"\bcodice\s+del\s+consumo\b"), "IT:dlgs:2005:206", False),
+    (_name(r"\bcodice\s+dell['’]\s?amministrazione\s+digitale\b"), "IT:dlgs:2005:82", False),
     (re.compile(r"\bCAD\b"), "IT:dlgs:2005:82", True),
-    (
-        re.compile(r"\b[Tt]esto\s+unico\s+delle\s+imposte\s+sui\s+redditi\b"),
-        "IT:dpr:1986:917",
-        False,
-    ),
+    (_name(r"\btesto\s+unico\s+delle\s+imposte\s+sui\s+redditi\b"), "IT:dpr:1986:917", False),
     (re.compile(r"\bT\.?U\.?I\.?R\b\.?"), "IT:dpr:1986:917", True),
-    (re.compile(r"\b[Tt]esto\s+unico\s+della\s+finanza\b"), "IT:dlgs:1998:58", False),
+    (_name(r"\btesto\s+unico\s+della\s+finanza\b"), "IT:dlgs:1998:58", False),
     (re.compile(r"\bT\.?U\.?F\b\.?"), "IT:dlgs:1998:58", True),
-    (re.compile(r"\b[Tt]esto\s+unico\s+bancario\b"), "IT:dlgs:1993:385", False),
+    (_name(r"\btesto\s+unico\s+bancario\b"), "IT:dlgs:1993:385", False),
     (re.compile(r"\bT\.?U\.?B\b\.?"), "IT:dlgs:1993:385", True),
-    (
-        re.compile(r"\b[Tt]esto\s+unico\s+(?:degli|sugli)\s+enti\s+locali\b"),
-        "IT:dlgs:2000:267",
-        False,
-    ),
+    (_name(r"\btesto\s+unico\s+(?:degli|sugli)\s+enti\s+locali\b"), "IT:dlgs:2000:267", False),
     (re.compile(r"\bT\.?U\.?E\.?L\b\.?"), "IT:dlgs:2000:267", True),
     (
-        re.compile(
-            r"\b[Cc]odice\s+della\s+crisi(?:\s+d['’]\s?impresa(?:\s+e\s+dell['’]\s?insolvenza)?)?"
-        ),
+        _name(r"\bcodice\s+della\s+crisi(?:\s+d['’]\s?impresa(?:\s+e\s+dell['’]\s?insolvenza)?)?"),
         "IT:dlgs:2019:14",
         False,
     ),
-    (
-        re.compile(r"\b[Ss]tatuto\s+(?:dei\s+diritti\s+)?del\s+contribuente\b"),
-        "IT:legge:2000:212",
-        False,
-    ),
-    (re.compile(r"\b[Ll]egge\s+fallimentare\b"), "IT:rd:1942:267", False),
+    (_name(r"\bstatuto\s+(?:dei\s+diritti\s+)?del\s+contribuente\b"), "IT:legge:2000:212", False),
+    (_name(r"\blegge\s+fallimentare\b"), "IT:rd:1942:267", False),
 )
 # "(di seguito «Regolamento» o «GDPR»)" right after an act: names the document defines.
 _DEFINITION_RE = re.compile(r"\s*\((?P<body>[^()]{0,200})\)")

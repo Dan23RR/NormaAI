@@ -345,6 +345,87 @@ class TestItalianCitations:
         assert extract_references("c.c., art. 2043")[0].act.key == "IT:cc"
         assert extract_references("art. 5 del codice penale militare di pace")[0].act is None
 
+    @pytest.mark.parametrize(
+        ("article", "name", "key"),
+        [
+            # Each article is in force in its act: read on Normattiva on 29 November 2026.
+            ("art. 2043", "Codice Civile", "IT:cc"),
+            ("art. 640", "Codice Penale", "IT:cp"),
+            ("art. 163", "Codice di Procedura Civile", "IT:cpc"),
+            ("art. 335", "Codice di Procedura Penale", "IT:cpp"),
+            ("art. 2-ter", "Codice Privacy", "IT:dlgs:2003:196"),
+            ("art. 2-ter", "Codice della Privacy", "IT:dlgs:2003:196"),
+            (
+                "art. 2-ter",
+                "Codice in materia di Protezione dei Dati Personali",
+                "IT:dlgs:2003:196",
+            ),
+            ("art. 18", "Statuto dei Lavoratori", "IT:legge:1970:300"),
+            ("art. 33", "Codice del Consumo", "IT:dlgs:2005:206"),
+            ("art. 20", "Codice dell'Amministrazione Digitale", "IT:dlgs:2005:82"),
+            ("art. 51", "Testo Unico delle Imposte sui Redditi", "IT:dpr:1986:917"),
+            ("art. 21", "Testo Unico della Finanza", "IT:dlgs:1998:58"),
+            ("art. 10", "Testo Unico Bancario", "IT:dlgs:1993:385"),
+            ("art. 107", "Testo Unico degli Enti Locali", "IT:dlgs:2000:267"),
+            ("art. 2", "Codice della Crisi d'Impresa e dell'Insolvenza", "IT:dlgs:2019:14"),
+            ("art. 10", "Statuto del Contribuente", "IT:legge:2000:212"),
+            ("art. 67", "Legge Fallimentare", "IT:rd:1942:267"),
+            # The codes' names cut short, which count next to an article.
+            ("art. 2043", "Cod. Civ.", "IT:cc"),
+            ("art. 640", "Cod. Pen.", "IT:cp"),
+            ("art. 163", "Cod. Proc. Civ.", "IT:cpc"),
+            ("art. 335", "Cod. Proc. Pen.", "IT:cpp"),
+        ],
+    )
+    def test_a_name_is_the_same_act_whatever_its_capitals(self, article, name, key):
+        for written in (name, name.upper(), name.lower()):
+            [ref] = extract_references(f"Si veda l'{article} {written}")
+            assert ref.act is not None and ref.act.key == key, written
+            assert not ref.act_inferred, written
+
+    def test_an_article_of_a_name_with_capitals_does_not_go_to_the_only_other_act(self):
+        refs = extract_references(
+            "Si applica l'art. 13 del GDPR. Si veda anche l'art. 114 del Codice Privacy e "
+            "l'art. 4 dello Statuto dei Lavoratori."
+        )
+        assert [(r.provisions[0].key, r.act and r.act.key, r.act_inferred) for r in refs] == [
+            ("art:13", "32016R0679", False),
+            ("art:114", "IT:dlgs:2003:196", False),
+            ("art:4", "IT:legge:1970:300", False),
+        ]
+
+    def test_capitals_still_count_where_the_word_is_also_a_common_one(self):
+        # "costituzione" is also the setting up of a company, "cad." is "cadauno".
+        assert extract_references("art. 3 dell'atto di costituzione della società")[0].act is None
+        assert extract_references("Art. 20 del listino: 5 euro cad.")[0].act is None
+        assert extract_references("art. 3 della Costituzione")[0].act.key == "IT:cost"
+        assert extract_references("art. 20 del CAD")[0].act.key == "IT:dlgs:2005:82"
+        # The military codes are other acts, with capitals too.
+        assert extract_references("art. 5 del Codice Penale Militare di Pace")[0].act is None
+
+    def test_a_code_of_switzerland_is_not_the_italian_one(self):
+        # "Codice civile svizzero" (RS 210) and "Codice penale svizzero" (RS 311.0) are the
+        # Italian titles of two Swiss federal codes; "Codice di procedura civile" (RS 272)
+        # and "Codice di procedura penale" (RS 312.0) the other titles of two more. The
+        # titles and article 1 of each were read on Fedlex on 29 November 2026.
+        for name in (
+            "Codice civile svizzero",
+            "Codice Civile Svizzero",
+            "CODICE PENALE SVIZZERO",
+            "Codice di procedura civile svizzero",
+            "Codice di Procedura Penale svizzero",
+        ):
+            assert mentioned_acts(f"Il contratto è retto dal {name}.") == [], name
+            assert extract_references(f"Si veda l'art. 1 del {name}.")[0].act is None, name
+        assert [a.key for a in mentioned_acts("Si applica il Codice Civile italiano.")] == ["IT:cc"]
+        # Not after initials: their full stop may end the sentence, and the next may begin
+        # with "Militare" or "Svizzero".
+        for text, key in (
+            ("Si procede per l'art. 640 c.p. Militare in servizio, l'imputato era solo.", "IT:cp"),
+            ("L'attore agisce ex art. 2043 c.c. Svizzero è anche il convenuto.", "IT:cc"),
+        ):
+            assert extract_references(text)[0].act.key == key, text
+
     def test_an_article_alone_goes_to_the_only_act_named(self):
         only = extract_references("Si applica il d.lgs. 231/2001.\nSi veda l'art. 6.")
         assert only[0].act is not None and only[0].act_inferred
@@ -1010,6 +1091,30 @@ class TestItalianCheck:
         check = check_text(text, source, document="nota.txt", today=TODAY)
         assert [f.status for f in check.findings] == [VALID, VALID]
         assert [d["fonte"] for d in build_lock(check)["dipendenze"]] == ["eurlex", "normattiva"]
+
+    def test_names_with_capitals_are_read_on_normattiva_not_given_to_the_gdpr(self, tmp_path, api):
+        # "Codice Privacy" and "Statuto dei Lavoratori" were not read as acts: their
+        # articles went to the only act named, and a right reference was "da correggere".
+        source = OfficialSources(FakeSource(), NormattivaTextSource(tmp_path, api))
+        text = (
+            "L'informativa è resa ai sensi dell'art. 13 del GDPR e dell'art. 2-ter del "
+            "Codice Privacy.\n"
+            "Resta fermo l'art. 18 dello Statuto dei Lavoratori.\n"
+        )
+        plain = text.replace("Privacy", "privacy").replace("Lavoratori", "lavoratori")
+        # The same outcome and the same provisions under watch, with or without capitals.
+        for written in (text, plain):
+            check = check_text(written, source, document="informativa.txt", today=TODAY)
+            assert [(f.act and f.act.key, f.status) for f in check.findings] == [
+                ("32016R0679", VALID),
+                ("IT:dlgs:2003:196", VALID),
+                ("IT:legge:1970:300", RULING),
+            ]
+            assert [(d["atto"], d["articolo"]) for d in build_lock(check)["dipendenze"]] == [
+                ("32016R0679", "Art. 13"),
+                (PRIVACY, "Art. 2-ter"),
+                ("urn:nir:stato:legge:1970;300", "Art. 18"),
+            ]
 
 
 # ─── Lock file and re-check ──────────────────────────────────────────

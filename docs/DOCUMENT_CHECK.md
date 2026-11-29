@@ -110,9 +110,14 @@ is needed; the data are licensed CC BY 4.0. The whole act is never downloaded.
   "r.d.", "legge costituzionale", "Cost."; the codes and common names: Codice civile (c.c.,
   cod. civ.), Codice penale (c.p.), c.p.c., c.p.p., Codice privacy, Statuto dei lavoratori,
   Codice del consumo, CAD, TUIR, legge fallimentare, and acts cited by number (d.lgs.
-  231/2001, d.lgs. 81/2008, l. 241/1990). Commi: "comma 1-bis", "secondo comma", "commi primo
-  e secondo". A bare "decreto 81/2008", or an article that could belong to two acts, is not
-  guessed.
+  231/2001, d.lgs. 81/2008, l. 241/1990). The names are read with whatever capitals
+  ("Codice Privacy", "STATUTO DEI LAVORATORI", "Cod. Civ.", "C.C."); "Costituzione", "Cost."
+  and the initials CAD, TUIR, TUF, TUB, TUEL only in these capitals (the last four also with
+  full stops, "T.U.I.R."). The full name of a code followed by "militare" or "svizzero" is
+  another act, not the Italian code ("Codice penale militare di pace", "Codice civile
+  svizzero"); cut short or by its initials ("c.c. svizzero") it is still read as the Italian
+  code. Commi: "comma 1-bis", "secondo comma", "commi primo e secondo". A bare "decreto
+  81/2008", or an article that could belong to two acts, is not guessed.
 - **Checks.** The article and each cited comma must be in the text in force today. A quote
   is verified word for word with the production verifier on the article in force; failing
   that, on the wording in force on the document's date, the earlier wordings (up to five)

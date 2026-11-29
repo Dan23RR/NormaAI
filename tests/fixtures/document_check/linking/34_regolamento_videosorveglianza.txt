@@ -1,0 +1,41 @@
+REGOLAMENTO PER L'UTILIZZO DEL SISTEMA DI VIDEOSORVEGLIANZA
+Fonderie Alfa S.r.l. - Stabilimento di Erba (CO)
+Adottato dall'Amministratore unico il 5 maggio 2026, in esecuzione dell'accordo sindacale del 22 aprile 2026
+Articolo 1 - Oggetto e definizioni
+Il presente regolamento (di seguito, il «Regolamento») disciplina l'uso delle telecamere installate presso lo stabilimento di Erba di Fonderie Alfa S.r.l. (di seguito, la «Società»).
+Ai fini del Regolamento valgono le definizioni del Regolamento (UE) 2016/679 (di seguito, il «RGPD») e del d.lgs. 30 giugno 2003, n. 196 (di seguito, il «Codice»).
+Titolare del trattamento è la Società. Il Responsabile della protezione dei dati è raggiungibile all'indirizzo rpd@fonderiealfa.esempio.example.
+Articolo 2 - Finalità, base giuridica e accordo sindacale
+Le telecamere sono installate esclusivamente per esigenze organizzative e produttive, per la sicurezza del lavoro e per la tutela del patrimonio aziendale, come consente l'art. 4, comma 1, della legge 20 maggio 1970, n. 300. È escluso ogni uso diretto a controllare a distanza l'attività dei lavoratori.
+La base giuridica del trattamento è il legittimo interesse della Società (art. 6, par. 1, lett. f), e considerando 47 del RGPD), valutato con il test di bilanciamento conservato agli atti. Nei reparti con lavorazioni a caldo le riprese servono anche ad adempiere all'obbligo di tutela di cui all'art. 2087 del codice civile.
+L'impianto è stato installato a seguito dell'accordo stipulato con la rappresentanza sindacale unitaria il 22 aprile 2026, secondo la procedura del citato art. 4. Resta fermo quanto previsto dall'art. 114 del Codice.
+Articolo 3 - Collocazione e caratteristiche dell'impianto
+L'impianto è composto da 14 telecamere fisse, collocate nei punti indicati nella planimetria di cui all'Allegato 1. Non sono riprese le aree destinate alla pausa, gli spogliatoi, i servizi igienici e i locali sindacali.
+I monitor di visione sono collocati nel locale portineria, in posizione non visibile al pubblico. Il registratore è custodito in un armadio chiuso a chiave nel locale server.
+Le modifiche che aumentano il numero delle telecamere o ne cambiano l'orientamento richiedono un nuovo accordo sindacale; in mancanza, la Società chiede l'autorizzazione alla sede territoriale dell'Ispettorato nazionale del lavoro.
+Le telecamere non registrano l'audio e non hanno funzioni di riconoscimento facciale né di analisi del comportamento. L'eventuale adozione di sistemi di intelligenza artificiale è subordinata a una nuova valutazione, tenuto conto dei divieti dell'art. 5 del Regolamento (UE) 2024/1689.
+Articolo 4 - Informativa
+Gli interessati sono informati mediante cartelli collocati prima del raggio d'azione delle telecamere e mediante l'informativa completa disponibile in portineria e sulla intranet aziendale.
+I cartelli riportano l'identità del titolare, la finalità della ripresa, il tempo di conservazione e il modo per ottenere l'informativa completa.
+Ai lavoratori è inoltre data adeguata informazione sulle modalità d'uso degli strumenti e di effettuazione dei controlli, condizione alla quale l'art. 4, comma 3, dello Statuto dei lavoratori subordina l'utilizzabilità delle immagini ai fini connessi al rapporto di lavoro.
+Articolo 5 - Conservazione delle immagini
+Le immagini sono conservate per 72 ore dalla rilevazione, salvo festività o chiusura dello stabilimento e salvo specifica richiesta dell'autorità giudiziaria o della polizia giudiziaria. Decorso il termine, le immagini sono cancellate automaticamente mediante sovrascrittura, in applicazione del principio di limitazione della conservazione (art. 5, par. 1, lett. e)).
+La conservazione oltre il termine è disposta per iscritto dall'Amministratore unico, con indicazione del motivo e della durata, ed è annotata nel registro degli accessi.
+Articolo 6 - Soggetti autorizzati e responsabili esterni
+Possono vedere le immagini in tempo reale solo gli addetti alla portineria. Alle registrazioni accedono, congiuntamente, il Responsabile della sicurezza e un componente della rappresentanza sindacale, nei soli casi indicati all'art. 7 del Regolamento.
+Ciascun soggetto autorizzato riceve istruzioni scritte e credenziali personali; è vietato comunicare le credenziali ad altri.
+La società incaricata della manutenzione è designata responsabile del trattamento con contratto conforme all'art. 28 del RGPD e applica le misure di sicurezza adottate ai sensi dell'art. 32 dello stesso regolamento.
+Articolo 7 - Accesso alle registrazioni
+Le registrazioni possono essere visionate solo: a) su richiesta dell'autorità giudiziaria o della polizia giudiziaria; b) in caso di infortunio o di mancato infortunio, per ricostruirne la dinamica; c) in caso di furto, danneggiamento o intrusione; d) per dare riscontro alla richiesta di accesso di un interessato.
+Di ogni accesso è redatto verbale, sottoscritto dai soggetti di cui all'art. 6. Le immagini non possono essere usate per contestazioni disciplinari relative a fatti diversi da quelli delle lettere b) e c), nemmeno con le procedure dell'art. 71 del CCNL Metalmeccanica Industria.
+La copia delle registrazioni può essere consegnata solo all'autorità giudiziaria, alla polizia giudiziaria o, oscurate le immagini dei terzi, all'interessato che ne faccia richiesta.
+Articolo 8 - Diritti degli interessati
+Gli interessati possono esercitare i diritti di accesso, limitazione e opposizione previsti dal RGPD scrivendo a privacy@fonderiealfa.esempio.example. La Società risponde entro un mese dal ricevimento della richiesta.
+Il diritto di rettifica non è in concreto esercitabile, trattandosi di immagini raccolte in tempo reale; il diritto alla cancellazione di cui all'art. 17 si considera soddisfatto con la sovrascrittura prevista dall'art. 5.
+Resta fermo il diritto di proporre reclamo al Garante per la protezione dei dati personali.
+Articolo 9 - Violazioni dei dati e disposizioni finali
+Le violazioni dei dati personali che riguardano le immagini sono gestite secondo la Procedura data breach aziendale: l'art. 4 della Procedura fissa in 24 ore il termine per avvisare il Responsabile della protezione dei dati, così da rispettare il termine dell'art. 33.
+La valutazione d'impatto svolta prima dell'attivazione è aggiornata a ogni modifica dell'impianto ai sensi dell'articolo 3.
+L'uso delle immagini per finalità diverse da quelle dell'art. 2 del presente Regolamento è vietato e comporta responsabilità disciplinare, oltre al risarcimento del danno.
+Il Regolamento è affisso nelle bacheche aziendali, pubblicato sulla intranet e consegnato in copia alla rappresentanza sindacale. Entra in vigore il 1° giugno 2026.
+L'Amministratore unico - dott. Tizio

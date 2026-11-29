@@ -1,0 +1,44 @@
+STUDIO LEGALE VERDI
+Associazione professionale
+Via dell'Esempio 40 - Milano
+
+Milano, 12 novembre 2026
+
+Spett.le Zeta Trasporti S.p.A.
+Alla cortese attenzione della Direzione Affari Legali
+Inviato per posta elettronica a: legale@esempio.example
+
+PARERE
+Oggetto: trasferimento dei dati dei dipendenti alla capogruppo extra-UE e controlli a distanza mediante la piattaforma di gestione della flotta
+
+1. Il quesito
+Ci chiedete se Zeta Trasporti S.p.A. (di seguito «Società») possa (i) trasferire alla capogruppo, stabilita in un Paese terzo privo di decisione di adeguatezza, i dati dei dipendenti raccolti dalla nuova piattaforma di gestione della flotta e (ii) usare gli stessi dati per verificare il corretto adempimento della prestazione da parte degli autisti.
+
+2. Le fonti
+2.1 La protezione dei dati personali è un diritto fondamentale. Lo riconoscono l'art. 8 della Carta dei diritti fondamentali dell'Unione europea (di seguito «Carta») e l'art. 16 TFUE, che è anche la base giuridica del Regolamento (UE) 2016/679 (di seguito «GDPR»).
+2.2 Sul piano convenzionale rileva l'art. 8 CEDU, che tutela il rispetto della vita privata e della corrispondenza. La Corte europea dei diritti dell'uomo lo applica anche ai controlli sulle comunicazioni e sugli spostamenti dei lavoratori, e richiede che il controllo sia reso noto in anticipo, sorretto da ragioni legittime e proporzionato.
+2.3 A differenza dell'art. 8 CEDU, l'art. 8 della Carta non si limita a vietare le ingerenze: il suo par. 2 esige che i dati siano trattati secondo il principio di lealtà, per finalità determinate e in base al consenso dell'interessato o a un altro fondamento legittimo previsto dalla legge. Sono i requisiti che il GDPR sviluppa agli artt. 5 e 6.
+2.4 Nel diritto interno, per quanto qui interessa, il potere di controllo del datore di lavoro incontra i limiti che discendono dagli artt. 3 e 41 Cost.: la pari dignità sociale dei lavoratori e il divieto di svolgere l'iniziativa economica in modo da recare danno alla libertà e alla dignità umana (art. 41, comma 2).
+
+3. Il trasferimento alla capogruppo
+3.1 In mancanza di una decisione di adeguatezza, il trasferimento richiede le garanzie adeguate previste dal Capo V del GDPR, di regola le clausole contrattuali tipo adottate dalla Commissione, precedute da una valutazione dell'ordinamento del Paese di destinazione.
+3.2 Il trasferimento è esso stesso un trattamento e richiede una base giuridica. Non può essere il consenso dei dipendenti, che nel rapporto di lavoro difficilmente è libero (cfr. art. 7 GDPR). Può esserlo il legittimo interesse del gruppo alla gestione amministrativa accentrata, ai sensi dell'art. 6, par. 1, lett. f), purché nel bilanciamento, da documentare, si tenga conto delle ragionevoli aspettative dei dipendenti (considerando 47).
+3.3 La capogruppo, se tratta i dati per conto della Società, va designata responsabile del trattamento (GDPR, art. 28). I dipendenti vanno informati del trasferimento con l'informativa prevista dall'art. 13, par. 1, lett. f).
+3.4 Poiché si tratta di un monitoraggio sistematico di lavoratori, riteniamo necessaria una valutazione d'impatto ex art. 35 del GDPR, da completare prima dell'avvio del trasferimento.
+
+4. I controlli a distanza
+4.1 La piattaforma registra posizione, tempi di guida e soste: è uno strumento dal quale deriva la possibilità di controllo a distanza dell'attività dei lavoratori. Si applica quindi l'art. 4 della legge 20 maggio 1970, n. 300 (Statuto dei lavoratori), richiamato dall'art. 114 del d.lgs. n. 196/2003 (Codice privacy).
+4.2 A nostro avviso la piattaforma non è uno strumento utilizzato dal lavoratore per rendere la prestazione ai sensi del comma 2 dell'art. 4: occorre quindi l'accordo sindacale o, in mancanza, l'autorizzazione dell'Ispettorato del lavoro.
+4.3 I dati raccolti sono utilizzabili a fini disciplinari solo se ai lavoratori è stata data adeguata informazione sulle modalità d'uso dello strumento e di effettuazione dei controlli (art. 4, comma 3, St. lav.). L'informazione può essere inserita nel Regolamento aziendale, il cui art. 12 già disciplina l'uso dei veicoli.
+4.4 Resta ferma l'esigenza di proporzionalità. Un tracciamento continuo e indiscriminato sarebbe in contrasto con l'art. 5, par. 1, lett. c), del GDPR, con l'art. 8 CEDU e, sul piano contrattuale, con gli obblighi di buona fede e di protezione che gravano sul datore di lavoro (artt. 1375 e 2087 c.c.).
+
+5. I rischi
+5.1 La violazione delle regole sul trasferimento espone alle sanzioni amministrative dell'art. 83, par. 5, GDPR e alle azioni risarcitorie degli interessati (art. 82 GDPR; art. 2043 c.c.).
+5.2 I dati raccolti in violazione dell'art. 4 St. lav. non sono utilizzabili nel procedimento disciplinare. Un licenziamento fondato su quei dati sarebbe esposto, per i dipendenti ai quali tuttora si applica, alle tutele dell'art. 18 della stessa legge.
+
+6. Conclusioni
+Il trasferimento è possibile, a condizione di stipulare le clausole contrattuali tipo, documentare il bilanciamento degli interessi, aggiornare l'informativa e completare la valutazione d'impatto. L'uso dei dati per finalità di controllo richiede invece l'accordo sindacale e l'informazione preventiva agli autisti: fino ad allora suggeriamo di non attivare le funzioni di reportistica individuale.
+
+Restiamo a disposizione per ogni chiarimento.
+Studio Legale Verdi
+Avv. Tizio Verdi

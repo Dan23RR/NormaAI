@@ -1,0 +1,331 @@
+{
+  "document": "26_policy_whistleblowing.txt",
+  "type": "policy aziendale sulle segnalazioni di illeciti (whistleblowing)",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 4,
+      "written": "Articolo 1 (Scopo e riferimenti)",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un articolo della Policy"
+    },
+    {
+      "n": 2,
+      "line": 6,
+      "written": "art. 6 del d.lgs. 8 giugno 2001, n. 231",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "line": 7,
+      "written": "Articolo 2 (Chi può segnalare e che cosa)",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 4,
+      "line": 9,
+      "written": "art. 12 del Codice Etico",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "documento aziendale, fuori lista"
+    },
+    {
+      "n": 5,
+      "line": 10,
+      "written": "art. 31 del CCNL",
+      "articles": [
+        "31"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo, fuori lista"
+    },
+    {
+      "n": 6,
+      "line": 12,
+      "written": "Articolo 3 (Canali di segnalazione)",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 7,
+      "line": 13,
+      "written": "Allegato 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato della Policy"
+    },
+    {
+      "n": 8,
+      "line": 14,
+      "written": "art. 28 del Reg. (UE) 2016/679",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "«Reg.» abbreviato"
+    },
+    {
+      "n": 9,
+      "line": 16,
+      "written": "Articolo 4 (Gestore delle segnalazioni)",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 10,
+      "line": 17,
+      "written": "art. 6, comma 1, lett. b), del Decreto 231",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "written",
+      "note": "«Decreto 231» definito alla riga 6; non è il «Decreto Whistleblowing»"
+    },
+    {
+      "n": 11,
+      "line": 18,
+      "written": "art. 7 della Procedura sui flussi informativi verso l'Organismo di Vigilanza",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "procedura interna, fuori lista; la Policy ha un proprio Articolo 7"
+    },
+    {
+      "n": 12,
+      "line": 19,
+      "written": "Articolo 5 (Procedura)",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 13,
+      "line": 22,
+      "written": "art. 3, comma 1, lett. c)",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "sembra una citazione di legge (comma e lettera), ma è l'Articolo 3 della Policy: incontro diretto con il Gestore"
+    },
+    {
+      "n": 14,
+      "line": 25,
+      "written": "Articolo 6 (Riservatezza e protezione dei dati)",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo; stesso numero dell'art. 6 del Decreto 231 e dell'art. 6 GDPR citati nel documento"
+    },
+    {
+      "n": 15,
+      "line": 27,
+      "written": "art. 5 GDPR",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "sigla definita alla riga 14; la Policy ha un proprio Articolo 5"
+    },
+    {
+      "n": 16,
+      "line": 27,
+      "written": "art. 6, par. 1, lett. c)",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "base giuridica con paragrafo e lettera: GDPR citato nella stessa frase; non l'Articolo 6 della Policy in cui si trova, né l'art. 6 del Decreto 231"
+    },
+    {
+      "n": 17,
+      "line": 27,
+      "written": "Allegato 2 alla presente Policy",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "written",
+      "note": "allegato della Policy"
+    },
+    {
+      "n": 18,
+      "line": 27,
+      "written": "artt. 13 e 14",
+      "articles": [
+        "13",
+        "14"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "informativa agli interessati: GDPR, citato nello stesso comma"
+    },
+    {
+      "n": 19,
+      "line": 28,
+      "written": "art. 35",
+      "articles": [
+        "35"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "valutazione d'impatto: GDPR, citato al comma precedente"
+    },
+    {
+      "n": 20,
+      "line": 29,
+      "written": "art. 8",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "«successivo»: Articolo 8 della Policy (sistema disciplinare)"
+    },
+    {
+      "n": 21,
+      "line": 30,
+      "written": "Articolo 7 (Divieto di ritorsione)",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 22,
+      "line": 32,
+      "written": "art. 18 dello Statuto dei lavoratori",
+      "articles": [
+        "18"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": "nome d'uso della legge 300/1970, senza numero né anno"
+    },
+    {
+      "n": 23,
+      "line": 33,
+      "written": "art. 2043 c.c.",
+      "articles": [
+        "2043"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 24,
+      "line": 34,
+      "written": "Articolo 8 (Sistema disciplinare ex d.lgs. 231/2001)",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo che nomina una legge: resta un articolo della Policy"
+    },
+    {
+      "n": 25,
+      "line": 35,
+      "written": "articoli 6 e 7",
+      "articles": [
+        "6",
+        "7"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "riservatezza e divieto di ritorsione: articoli della Policy; il titolo dell'articolo nomina il d.lgs. 231/2001, che ha anch'esso un art. 6"
+    },
+    {
+      "n": 26,
+      "line": 35,
+      "written": "Allegato 4 del Modello",
+      "articles": [
+        "Allegato 4"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "allegato di un altro documento (il «Modello» definito alla riga 6), non della Policy"
+    },
+    {
+      "n": 27,
+      "line": 35,
+      "written": "artt. 8, 9 e 10 del CCNL",
+      "articles": [
+        "8",
+        "9",
+        "10"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo; stessi numeri di articoli della Policy"
+    },
+    {
+      "n": 28,
+      "line": 37,
+      "written": "Articolo 9 (Segnalazioni esterne e disposizioni finali)",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 29,
+      "line": 40,
+      "written": "Allegati 1 e 2",
+      "articles": [
+        "Allegato 1",
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegati della Policy"
+    }
+  ]
+}

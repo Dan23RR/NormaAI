@@ -1,0 +1,43 @@
+COMUNE DI IOTA
+Valutazione d'impatto sulla protezione dei dati - Estratto
+Trattamento: assistente virtuale «Chiedi al Comune» per lo sportello tributi
+Versione 1.2 del 16 novembre 2026, redatta dal Settore Entrate con il supporto del Responsabile della protezione dei dati (RPD)
+1. Premessa e riferimenti normativi
+La presente valutazione è svolta ai sensi dell'art. 35 del regolamento (UE) 2016/679 (di seguito, «RGPD») perché il trattamento impiega una tecnologia nuova e riguarda un numero elevato di contribuenti.
+Nel testo si richiamano inoltre il d.lgs. 30 giugno 2003, n. 196 (di seguito, il «Codice»), il Codice dell'amministrazione digitale (d.lgs. 82/2005, di seguito «CAD») e il regolamento (UE) 2024/1689 sull'intelligenza artificiale (di seguito, «Regolamento IA»).
+La metodologia segue le linee guida del Gruppo di lavoro Articolo 29 (WP 248 rev.01) e l'elenco dei trattamenti soggetti a valutazione d'impatto pubblicato dal Garante.
+2. Descrizione del trattamento
+Titolare del trattamento è il Comune. Il fornitore della piattaforma, Kappa Software S.r.l., agisce come responsabile del trattamento in base al contratto del 2 settembre 2026, stipulato ai sensi dell'art. 28 RGPD; le istruzioni al fornitore sono nell'Allegato 2.
+L'assistente risponde alle domande dei contribuenti su scadenze, aliquote e stato delle pratiche IMU e TARI. Per le domande sullo stato di una pratica l'utente si identifica con SPID o CIE.
+Sono trattati dati anagrafici, codice fiscale, dati catastali e dati sui pagamenti. Non sono richiesti dati appartenenti a categorie particolari; se l'utente li scrive spontaneamente nella conversazione, sono oscurati prima della conservazione, perché il trattamento non rientra in alcuna delle ipotesi dell'art. 9, par. 2.
+3. Base giuridica, necessità e proporzionalità
+La base giuridica è l'esecuzione di un compito di interesse pubblico (art. 6, par. 1, lett. e), RGPD), individuata, come richiede l'art. 2-ter del Codice, nelle norme sui tributi locali e nell'art. 5 del Regolamento comunale delle entrate.
+Il servizio attua i principi di economicità, efficacia e trasparenza dell'azione amministrativa (art. 1 della legge 7 agosto 1990, n. 241) e non modifica i termini di conclusione dei procedimenti, che restano quelli dell'art. 2 della stessa legge.
+L'assistente non adotta decisioni: fornisce informazioni e inoltra le richieste complesse a un operatore. Non vi è quindi un processo decisionale unicamente automatizzato nel senso dell'art. 22.
+I dati usati sono limitati a quelli necessari per rispondere e le conversazioni sono conservate per novanta giorni, in applicazione dei principi di minimizzazione e di limitazione della conservazione (art. 5, par. 1, lett. c) ed e)).
+4. Qualificazione ai sensi del Regolamento IA
+Il Comune usa il sistema sotto la propria autorità e ne è quindi «deployer». Il sistema non svolge alcuna delle pratiche vietate dall'art. 5.
+Il sistema non rientra tra quelli ad alto rischio: non è un componente di sicurezza di un prodotto e non corrisponde ad alcuno dei casi elencati nell'Allegato III, in particolare al punto 5, lettera a), perché non valuta l'ammissibilità delle persone a prestazioni e servizi pubblici essenziali (art. 6, par. 2, del Regolamento IA).
+Restano applicabili gli obblighi di trasparenza: l'utente è informato fin dal primo messaggio che sta dialogando con un sistema di intelligenza artificiale (art. 50, par. 1).
+Gli obblighi dei deployer previsti dall'art. 26 riguardano i sistemi ad alto rischio e quindi non si applicano; il Comune ne adotta comunque in via volontaria le misure di sorveglianza umana e di conservazione dei log.
+5. Rischi per i diritti e le libertà degli interessati
+I rischi individuati sono descritti nel registro dei rischi (Allegato 1). I principali sono:
+- risposte errate su importi e scadenze, con possibili versamenti sbagliati;
+- accesso non autorizzato alle conversazioni;
+- riutilizzo dei dati da parte del fornitore per finalità proprie;
+- svantaggio per gli utenti con minori competenze digitali.
+Quest'ultimo rischio è valutato anche alla luce del principio di uguaglianza (art. 3 Cost.) e del diritto alla protezione dei dati personali riconosciuto dall'art. 8 della Carta dei diritti fondamentali dell'Unione europea e dall'art. 16 TFUE; per questo lo sportello fisico e il canale telefonico restano attivi.
+6. Misure previste
+Le misure tecniche e organizzative sono elencate nell'Allegato 3 e comprendono: cifratura dei dati in transito e a riposo, autenticazione forte degli operatori, divieto contrattuale di usare le conversazioni per addestrare modelli, revisione mensile di un campione di risposte.
+Tali misure attuano gli obblighi di protezione dei dati fin dalla progettazione e di sicurezza del trattamento (artt. 25 e 32).
+In caso di violazione dei dati personali si applica la procedura comunale, che assicura la notifica al Garante entro 72 ore (art. 33 RGPD) e, quando necessario, la comunicazione agli interessati (art. 34); il fornitore deve avvisare il Comune entro 24 ore, come previsto dall'art. 11 del contratto.
+L'informativa agli utenti è pubblicata nella pagina di accesso all'assistente ed è resa ai sensi dell'art. 13; le ricevute delle istanze inoltrate tramite l'assistente sono documenti informatici con l'efficacia prevista dal CAD (art. 20).
+7. Parere del RPD
+Il RPD ha espresso parere favorevole con due raccomandazioni: ridurre a sessanta giorni la conservazione delle conversazioni e ripetere la valutazione in caso di cambio del modello linguistico.
+Il parere richiama anche l'art. 4 della legge regionale Toscana 26 gennaio 2004, n. 1, sulla promozione dell'amministrazione digitale nel territorio regionale.
+8. Esito
+Il rischio residuo è valutato basso. Non ricorrono quindi i presupposti per la consultazione preventiva dell'autorità di controllo.
+Il Comune, quale titolare, conserva la presente valutazione a dimostrazione della conformità del trattamento (art. 24 RGPD) e la riesamina almeno ogni dodici mesi.
+Allegati: registro dei rischi; istruzioni al responsabile del trattamento; elenco delle misure di sicurezza.
+Il Responsabile del Settore Entrate - dott.ssa Caia
+Il Responsabile della protezione dei dati - avv. Tizio (rpd.iota@esempio.example)

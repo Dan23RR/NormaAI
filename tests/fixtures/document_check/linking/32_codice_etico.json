@@ -1,0 +1,339 @@
+{
+  "document": "32_codice_etico.txt",
+  "type": "codice etico",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 4,
+      "written": "art. 41 della Costituzione",
+      "articles": [
+        "41"
+      ],
+      "belongs_to": "IT:cost",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "line": 6,
+      "written": "Art. 1",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 3,
+      "line": 9,
+      "written": "Art. 2",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 4,
+      "line": 12,
+      "written": "Art. 3",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 5,
+      "line": 13,
+      "written": "art. 2087 c.c.",
+      "articles": [
+        "2087"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "line": 13,
+      "written": "art. 18 del d.lgs. 9 aprile 2008, n. 81",
+      "articles": [
+        "18"
+      ],
+      "belongs_to": "IT:dlgs:2008:81",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "line": 15,
+      "written": "Art. 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico; il testo che segue cita poi l'art. 4 dello Statuto dei lavoratori"
+    },
+    {
+      "n": 8,
+      "line": 16,
+      "written": "art. 4 dello Statuto dei Lavoratori",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": "nome d'uso (legge 300/1970); stesso numero dell'art. 4 del Codice etico in cui si trova"
+    },
+    {
+      "n": 9,
+      "line": 17,
+      "written": "art. 12 del Regolamento",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "«Regolamento» qui è il Regolamento informatico aziendale nominato nella stessa frase, non il GDPR"
+    },
+    {
+      "n": 10,
+      "line": 18,
+      "written": "Art. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 11,
+      "line": 19,
+      "written": "art. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "trappola: siamo dentro l'art. 5 del Codice etico e l'atto più vicino è il d.lgs. 196/2003, ma liceità, correttezza, trasparenza e minimizzazione sono i principi dell'art. 5 GDPR"
+    },
+    {
+      "n": 12,
+      "line": 20,
+      "written": "art. 9, par. 2, del GDPR",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "«GDPR» è definito alla riga 19"
+    },
+    {
+      "n": 13,
+      "line": 22,
+      "written": "Art. 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: titolo di articolo proprio che nomina una legge; è l'art. 6 del Codice etico, non l'art. 6 del d.lgs. 231/2001"
+    },
+    {
+      "n": 14,
+      "line": 23,
+      "written": "art. 6, comma 1, lettera b), del Decreto",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "written",
+      "note": "«Decreto» è definito alla riga 5 (d.lgs. 231/2001)"
+    },
+    {
+      "n": 15,
+      "line": 24,
+      "written": "art. 7 della Procedura",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "«Procedura» è la Procedura segnalazioni nominata nella stessa frase (documento interno)"
+    },
+    {
+      "n": 16,
+      "line": 25,
+      "written": "Art. 7",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 17,
+      "line": 26,
+      "written": "art. 1 della legge 7 agosto 1990, n. 241",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "IT:legge:1990:241",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 18,
+      "line": 26,
+      "written": "art. 2 della medesima legge",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "IT:legge:1990:241",
+      "how": "context",
+      "note": "anafora: «medesima legge» è la legge 241/1990 citata subito prima"
+    },
+    {
+      "n": 19,
+      "line": 28,
+      "written": "Art. 8",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 20,
+      "line": 29,
+      "written": "art. 646 c.p.",
+      "articles": [
+        "646"
+      ],
+      "belongs_to": "IT:cp",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 21,
+      "line": 29,
+      "written": "art. 61, n. 11), dello stesso codice",
+      "articles": [
+        "61"
+      ],
+      "belongs_to": "IT:cp",
+      "how": "context",
+      "note": "anafora: «stesso codice» è il codice penale citato subito prima"
+    },
+    {
+      "n": 22,
+      "line": 31,
+      "written": "Art. 9",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 23,
+      "line": 34,
+      "written": "art. 13 della legge 23 settembre 2025, n. 132",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "IT:legge:2025:132",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 24,
+      "line": 35,
+      "written": "Art. 10",
+      "articles": [
+        "10"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 25,
+      "line": 36,
+      "written": "artt. 69 e 70 del CCNL Metalmeccanica Industria",
+      "articles": [
+        "69",
+        "70"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo"
+    },
+    {
+      "n": 26,
+      "line": 36,
+      "written": "art. 18 della legge n. 300 del 1970",
+      "articles": [
+        "18"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": "stesso numero 18 della riga 13 (d.lgs. 81/2008), atto diverso"
+    },
+    {
+      "n": 27,
+      "line": 37,
+      "written": "art. 24 dello statuto sociale",
+      "articles": [
+        "24"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "statuto della società"
+    },
+    {
+      "n": 28,
+      "line": 37,
+      "written": "art. 9",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "«il precedente art. 9»: è l'art. 9 del Codice etico (Fornitori), non l'art. 9 del GDPR citato alla riga 20"
+    },
+    {
+      "n": 29,
+      "line": 39,
+      "written": "Art. 11",
+      "articles": [
+        "11"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Codice etico"
+    },
+    {
+      "n": 30,
+      "line": 41,
+      "written": "artt. 4 e 5",
+      "articles": [
+        "4",
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "nessun atto accanto: sono gli artt. 4 e 5 del Codice etico (controlli e dati personali), non lo Statuto dei lavoratori né il GDPR"
+    }
+  ]
+}

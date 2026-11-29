@@ -1,0 +1,41 @@
+BANCA KAPPA S.P.A.
+Funzione Compliance - Nota n. 14/2026 del 18 novembre 2026
+Destinatari: Amministratore Delegato, Direzione Wealth Management, Direzione Crediti, Data Protection Officer
+Oggetto: avvio del servizio di consulenza digitale «Omega» e del nuovo motore di valutazione del merito creditizio - profili di conformità
+1. Premessa
+La Banca, che esercita l'attività bancaria di cui all'art. 10 del d.lgs. 1° settembre 1993, n. 385 (di seguito, il «TUB»), intende offrire alla clientela al dettaglio un servizio di consulenza in materia di investimenti prestato attraverso una piattaforma digitale e, in parallelo, adottare un sistema automatizzato di valutazione del merito creditizio per i prestiti personali.
+La presente nota riassume gli esiti della verifica svolta dalla Funzione ai sensi dell'art. 16 del Regolamento della Banca d'Italia del 5 dicembre 2019 e del Regolamento interno della Funzione Compliance.
+La verifica ha riguardato la documentazione di progetto aggiornata al 6 novembre 2026, lo schema di contratto con il fornitore del motore e le bozze dei testi destinati alla clientela.
+2. Servizio di consulenza digitale
+2.1 Nella prestazione dei servizi di investimento la Banca deve comportarsi con diligenza, correttezza e trasparenza, per servire al meglio l'interesse dei clienti e per l'integrità dei mercati (art. 21, comma 1, lett. a), TUF). L'uso di un algoritmo non attenua questo obbligo.
+2.2 La valutazione di adeguatezza resta dovuta per ogni raccomandazione. Il questionario di profilatura va quindi allineato agli artt. 40 e 41 del regolamento adottato dalla Consob con delibera n. 20307 del 15 febbraio 2018 (di seguito, il «Regolamento Intermediari»).
+2.3 Conflitti di interesse. La piattaforma propone anche prodotti del gruppo: la circostanza va gestita secondo l'art. 7 della Policy conflitti di interesse e resa nota al cliente prima dell'operazione. Si ricorda che l'art. 21, comma 1-bis, impone di adottare ogni misura idonea a identificare e a prevenire o gestire i conflitti che potrebbero insorgere con il cliente.
+2.4 Informativa precontrattuale. Prima della sottoscrizione il cliente riceve il documento sui costi e sugli oneri del servizio, redatto secondo l'art. 36 del Regolamento Intermediari.
+2.5 Contratti. Il contratto quadro per la consulenza è predisposto su modulo uniforme: le clausole che limitano la responsabilità della Banca o derogano alla competenza del giudice richiedono la specifica approvazione scritta (art. 1341, secondo comma, c.c.) e, nei confronti dei consumatori, sono comunque soggette al controllo di vessatorietà dell'art. 33 del codice del consumo.
+2.6 Per i contratti conclusi a distanza la sottoscrizione avviene con firma digitale (art. 24 CAD); la piattaforma conserva il documento informatico e ne consegna copia al cliente.
+3. Motore di valutazione del merito creditizio
+3.1 Qualificazione. Il sistema, fornito da una società terza, usa tecniche di apprendimento automatico per stimare la probabilità di insolvenza delle persone fisiche. Rientra quindi tra i sistemi ad alto rischio elencati nell'Allegato III, punto 5, lett. b), del Regolamento (UE) 2024/1689 (di seguito, l'«AI Act»), per effetto dell'art. 6, par. 2, dello stesso regolamento.
+3.2 Obblighi della Banca. In qualità di deployer la Banca deve usare il sistema secondo le istruzioni del fornitore, affidare la sorveglianza umana a personale competente, conservare i log e informare gli interessati (AI Act, art. 26).
+3.3 Decisioni automatizzate. Il rifiuto del prestito deciso senza intervento umano è una decisione basata unicamente sul trattamento automatizzato: è ammesso solo se necessario per la conclusione del contratto o con il consenso esplicito dell'interessato, e con le garanzie dell'art. 22, par. 3, del Regolamento (UE) 2016/679 (di seguito, il «GDPR»).
+3.4 Prima dell'avvio va completata la valutazione d'impatto sulla protezione dei dati (art. 35) e l'informativa alla clientela va integrata con le informazioni sulla logica utilizzata (artt. 13 e 14).
+3.5 La base giuridica del trattamento dei dati tratti dai sistemi di informazioni creditizie è il legittimo interesse (art. 6, par. 1, lett. f), GDPR).
+3.6 Il fornitore tratta i dati per conto della Banca: il contratto va integrato con le clausole dell'art. 28 GDPR e con i livelli di servizio richiesti dalla Policy esternalizzazioni (art. 9).
+3.7 Per le imprese clienti il motore segnala inoltre gli indicatori di «crisi», nel significato dell'art. 2, comma 1, lett. a), del Codice della crisi d'impresa e dell'insolvenza; la segnalazione non sostituisce l'istruttoria del gestore.
+4. Comunicazioni commerciali
+4.1 La campagna di lancio prevede l'invio di messaggi di posta elettronica e SMS ai clienti esistenti. In mancanza di consenso l'invio per posta elettronica è ammesso solo per servizi analoghi a quelli già acquistati e con possibilità di rifiuto a ogni messaggio (art. 130, comma 4, del Codice privacy).
+4.2 Il cliente può in ogni momento opporsi al trattamento dei suoi dati per finalità di marketing diretto, ai sensi dell'art. 21 del Regolamento.
+4.3 I testi dei messaggi vanno sottoposti alla Funzione prima dell'invio: devono essere corretti, chiari e non fuorvianti e non possono presentare la consulenza digitale come priva di rischi. Resta fermo, per ogni messaggio, il rispetto dell'art. 21.
+5. Presidi organizzativi
+5.1 Modello 231. Le nuove attività vanno mappate nel modello di organizzazione e gestione; l'Organismo di Vigilanza va informato perché possa esercitare i poteri di cui all'art. 6 del Decreto 231.
+5.2 Antiriciclaggio. L'apertura del rapporto di consulenza a distanza richiede l'adeguata verifica del cliente secondo il d.lgs. 21 novembre 2007, n. 231, e le disposizioni della Banca d'Italia; la procedura di riconoscimento a distanza è già in uso per i conti correnti.
+5.3 Reclami. I reclami relativi al servizio «Omega» sono trattati secondo la Procedura reclami; decorso senza risposta il termine dell'art. 5 della Procedura, il cliente può rivolgersi all'Arbitro per le Controversie Finanziarie. I reclami in materia di dati personali sono trasmessi al Data Protection Officer, fermo il diritto dell'interessato di rivolgersi al Garante (art. 77).
+5.4 Formazione. Il personale della rete e del contact center riceve una formazione specifica sul funzionamento della piattaforma e sui limiti dell'algoritmo, prima dell'avvio.
+6. Valutazione e azioni richieste
+La Funzione esprime parere favorevole all'avvio, a condizione che entro il 15 gennaio 2027 siano completate le seguenti azioni:
+a) aggiornamento del questionario di profilatura e del contratto quadro (Direzione Wealth Management);
+b) valutazione d'impatto e aggiornamento del registro dei trattamenti di cui all'art. 30 del GDPR (Data Protection Officer);
+c) nomina dei responsabili della sorveglianza umana sul motore creditizio e relativa formazione (Direzione Crediti);
+d) verifica, a cura della Direzione Legale, della data da cui si applicano gli obblighi per i sistemi ad alto rischio, alla luce dell'art. 113 e delle modifiche in discussione;
+e) aggiornamento del Codice interno di comportamento, il cui art. 10 vieta ai dipendenti di operare sugli strumenti finanziari raccomandati dalla piattaforma.
+La nota è trasmessa al Collegio Sindacale e all'Organismo di Vigilanza. Per chiarimenti: compliance@bancakappa.esempio.example.
+Il Responsabile della Funzione Compliance - dott.ssa Caia

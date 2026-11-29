@@ -1,0 +1,22 @@
+{
+  "document": "18_lettera_maiuscole.txt",
+  "type": "lettera di diffida",
+  "language": "IT",
+  "references": [
+    {"n": 1, "line": 13, "written": "ART. 1218 COD. CIV.", "articles": ["1218"], "belongs_to": "IT:cc", "how": "written", "note": "tutto maiuscolo, nell'oggetto"},
+    {"n": 2, "line": 24, "written": "art. 1218 Cod. Civ.", "articles": ["1218"], "belongs_to": "IT:cc", "how": "written", "note": ""},
+    {"n": 3, "line": 26, "written": "art. 1341, comma 2, Cod. Civ.", "articles": ["1341"], "belongs_to": "IT:cc", "how": "written", "note": ""},
+    {"n": 4, "line": 26, "written": "art. 1342, comma 2", "articles": ["1342"], "belongs_to": "IT:cc", "how": "context", "note": ""},
+    {"n": 5, "line": 26, "written": "citato art. 1341", "articles": ["1341"], "belongs_to": "IT:cc", "how": "context", "note": "«citato» rinvia all'art. 1341 Cod. Civ. scritto all'inizio dello stesso capoverso"},
+    {"n": 6, "line": 28, "written": "art. 1375 c.c.", "articles": ["1375"], "belongs_to": "IT:cc", "how": "written", "note": ""},
+    {"n": 7, "line": 28, "written": "art. 5 del Vostro Codice Etico", "articles": ["5"], "belongs_to": "other", "how": "written", "note": "codice etico della società destinataria, non una legge"},
+    {"n": 8, "line": 30, "written": "art. 646 c.p.", "articles": ["646"], "belongs_to": "IT:cp", "how": "written", "note": ""},
+    {"n": 9, "line": 30, "written": "art. 640 cod. pen.", "articles": ["640"], "belongs_to": "IT:cp", "how": "written", "note": ""},
+    {"n": 10, "line": 32, "written": "art. 41, comma 2, Cost.", "articles": ["41"], "belongs_to": "IT:cost", "how": "written", "note": ""},
+    {"n": 11, "line": 32, "written": "art. 41 della Costituzione", "articles": ["41"], "belongs_to": "IT:cost", "how": "written", "note": ""},
+    {"n": 12, "line": 36, "written": "ART. 1218 DEL CODICE CIVILE", "articles": ["1218"], "belongs_to": "IT:cc", "how": "written", "note": "tutto maiuscolo"},
+    {"n": 13, "line": 37, "written": "ART. 2043 C.C.", "articles": ["2043"], "belongs_to": "IT:cc", "how": "written", "note": "tutto maiuscolo"},
+    {"n": 14, "line": 37, "written": "ARTT. 640 E 646 C.P.", "articles": ["640", "646"], "belongs_to": "IT:cp", "how": "written", "note": "tutto maiuscolo"},
+    {"n": 15, "line": 39, "written": "artt. 1341 e 1342 del Codice Civile", "articles": ["1341", "1342"], "belongs_to": "IT:cc", "how": "written", "note": ""}
+  ]
+}

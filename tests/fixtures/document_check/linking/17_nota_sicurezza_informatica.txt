@@ -1,0 +1,42 @@
+ETA SERVIZI PUBBLICI S.p.A.
+NOTA INTERNA N. 14/2026
+
+Da: Responsabile della Sicurezza delle Informazioni
+A: Direttori di Area, Referenti privacy, Service Desk
+Per conoscenza: Responsabile della protezione dei dati (dpo@esempio.example)
+Data: 9 novembre 2026
+Oggetto: misure di sicurezza e gestione delle violazioni di dati personali - promemoria operativo
+Riferimenti: GDPR, artt. 32-34; Codice dell'amministrazione digitale (CAD), artt. 20 e 24; Procedura Incidenti, rev. 4
+
+1. Perché questa nota
+Negli ultimi tre mesi il Service Desk ha registrato undici segnalazioni di phishing e due smarrimenti di dispositivi aziendali. Nessun evento ha comportato una violazione accertata, ma in due casi la segnalazione è arrivata con oltre 48 ore di ritardo. Ricordo quindi le regole essenziali.
+
+2. Misure di sicurezza
+2.1 Il Regolamento (UE) 2016/679 (di seguito «Regolamento») impone al titolare misure tecniche e organizzative adeguate al rischio. L'art. 32 cita espressamente la cifratura, la capacità di ripristinare tempestivamente l'accesso ai dati e la verifica periodica dell'efficacia delle misure.
+2.2 Da lunedì 16 novembre l'autenticazione a due fattori è obbligatoria per tutti gli accessi da remoto. I portatili non cifrati saranno ritirati entro fine mese.
+2.3 Le misure sono descritte nel registro dei trattamenti (art. 30) e riesaminate ogni anno, come richiede il principio di responsabilizzazione (artt. 5, par. 2, e 24 del Regolamento).
+
+3. Che cosa fare in caso di incidente
+3.1 Chi sospetta un incidente lo segnala subito al Service Desk, e comunque entro due ore, secondo l'art. 6 della Procedura Incidenti. Non servono certezze: basta il sospetto.
+3.2 Il Responsabile della Sicurezza e il DPO valutano entro 24 ore se l'incidente è una violazione di dati personali e quale rischio comporta per gli interessati.
+3.3 Salvo che sia improbabile un rischio per gli interessati, la Società notifica la violazione al Garante entro 72 ore da quando ne è venuta a conoscenza (art. 33, par. 1). Il termine decorre dalla conoscenza, non dalla chiusura delle indagini: se mancano informazioni, la notifica si fa per fasi.
+3.4 Se il rischio è elevato, gli interessati vanno informati senza ingiustificato ritardo e con un linguaggio semplice e chiaro, ai sensi dell'art. 34. La comunicazione non è richiesta se i dati erano cifrati (art. 34, par. 3, lett. a).
+3.5 Ogni violazione, anche se non notificata, è annotata nel registro delle violazioni previsto dall'art. 33, par. 5, e dall'art. 9 della Procedura.
+3.6 I fornitori che trattano dati per nostro conto devono avvisarci senza ingiustificato ritardo (art. 33, par. 2). La clausola è presente in tutti i contratti stipulati ai sensi dell'art. 28 GDPR.
+
+4. Documenti informatici e firme
+4.1 I verbali di incidente e le notifiche al Garante sono formati come documenti informatici e sottoscritti con firma digitale dal legale rappresentante o da un suo delegato. Così formati, soddisfano il requisito della forma scritta, come stabilisce l'art. 20, comma 1-bis, del d.lgs. 7 marzo 2005, n. 82.
+4.2 Il certificato di firma deve essere valido al momento della sottoscrizione: la firma apposta con un certificato scaduto, revocato o sospeso equivale a mancata sottoscrizione (CAD, art. 24, comma 4-bis).
+4.3 La firma digitale si riferisce in maniera univoca a un solo soggetto (art. 24, comma 1, CAD). Il dispositivo di firma e le relative credenziali non si cedono a colleghi o assistenti, come ricorda l'art. 11 del Regolamento aziendale sull'uso degli strumenti informatici.
+
+5. Basi giuridiche e responsabilità
+5.1 I trattamenti necessari per erogare i servizi pubblici affidati alla Società si fondano sull'art. 6, par. 1, lett. e), del Regolamento e sull'art. 2-ter del Codice privacy. La sicurezza dei dati è parte integrante di questi compiti.
+5.2 L'omessa o tardiva notifica espone la Società alle sanzioni dell'art. 83, par. 4, e al risarcimento del danno (art. 82). Per il dipendente, la mancata segnalazione di un incidente rileva sul piano disciplinare (art. 15 della Procedura Incidenti; art. 48 del CCNL applicato).
+
+6. Prossimi passi
+- Entro il 30 novembre: esercitazione di simulazione di una violazione con le Aree Clienti e ICT.
+- Entro il 15 dicembre: aggiornamento dell'Allegato 2 alla Procedura Incidenti (modello di notifica al Garante).
+- Corso online obbligatorio per tutto il personale: iscrizioni dalla intranet.
+
+Per chiarimenti: sicurezza@esempio.example
+Il Responsabile della Sicurezza delle Informazioni

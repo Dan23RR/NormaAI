@@ -1,0 +1,338 @@
+{
+  "document": "25_dpia_estratto.txt",
+  "type": "estratto di una valutazione d'impatto sulla protezione dei dati (DPIA) di un Comune",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 6,
+      "written": "art. 35 del regolamento (UE) 2016/679",
+      "articles": [
+        "35"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "line": 8,
+      "written": "Articolo 29",
+      "articles": [
+        "29"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "non è una citazione di legge ma il nome di un organismo («Gruppo di lavoro Articolo 29»); l'articolo 29 è quello della direttiva 95/46/CE, fuori lista: non va attribuito al RGPD"
+    },
+    {
+      "n": 3,
+      "line": 10,
+      "written": "art. 28 RGPD",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "sigla definita alla riga 6"
+    },
+    {
+      "n": 4,
+      "line": 10,
+      "written": "Allegato 2",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato della DPIA: nell'elenco finale degli allegati (riga 41) le istruzioni al responsabile sono il secondo; non è un allegato del contratto nominato nella stessa frase"
+    },
+    {
+      "n": 5,
+      "line": 12,
+      "written": "art. 9, par. 2",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "categorie particolari di dati: RGPD, atto di riferimento di tutta la valutazione"
+    },
+    {
+      "n": 6,
+      "line": 14,
+      "written": "art. 6, par. 1, lett. e), RGPD",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "sigla definita alla riga 6"
+    },
+    {
+      "n": 7,
+      "line": 14,
+      "written": "art. 2-ter del Codice",
+      "articles": [
+        "2-ter"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": "«Codice» è definito alla riga 7 come d.lgs. 196/2003: non è il Codice dell'amministrazione digitale nominato nella stessa riga"
+    },
+    {
+      "n": 8,
+      "line": 14,
+      "written": "art. 5 del Regolamento comunale delle entrate",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "regolamento comunale, fuori lista"
+    },
+    {
+      "n": 9,
+      "line": 15,
+      "written": "art. 1 della legge 7 agosto 1990, n. 241",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "IT:legge:1990:241",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "line": 15,
+      "written": "art. 2 della stessa legge",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "IT:legge:1990:241",
+      "how": "context",
+      "note": "«la stessa legge» è la legge 241/1990 appena citata"
+    },
+    {
+      "n": 11,
+      "line": 16,
+      "written": "art. 22",
+      "articles": [
+        "22"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "decisioni automatizzate: RGPD; l'atto più vicino nel testo è la legge 241/1990"
+    },
+    {
+      "n": 12,
+      "line": 17,
+      "written": "art. 5, par. 1, lett. c) ed e)",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "principi del RGPD (paragrafi e lettere); non è l'art. 5 del Regolamento comunale delle entrate citato alla riga 14"
+    },
+    {
+      "n": 13,
+      "line": 19,
+      "written": "art. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "trappola: stesso numero dell'art. 5 RGPD citato due righe sopra; qui il paragrafo è intitolato al Regolamento IA e si parla di pratiche vietate"
+    },
+    {
+      "n": 14,
+      "line": 20,
+      "written": "Allegato III",
+      "articles": [
+        "Allegato III"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "allegato del Regolamento IA (sistemi ad alto rischio), non della DPIA, che ha un proprio Allegato 3"
+    },
+    {
+      "n": 15,
+      "line": 20,
+      "written": "art. 6, par. 2, del Regolamento IA",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "nome definito alla riga 7; stesso numero dell'art. 6 RGPD citato alla riga 14"
+    },
+    {
+      "n": 16,
+      "line": 21,
+      "written": "art. 50, par. 1",
+      "articles": [
+        "50"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "obblighi di trasparenza: Regolamento IA, come nel resto del paragrafo 4"
+    },
+    {
+      "n": 17,
+      "line": 22,
+      "written": "art. 26",
+      "articles": [
+        "26"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "obblighi dei deployer di sistemi ad alto rischio: Regolamento IA (paragrafo 4)"
+    },
+    {
+      "n": 18,
+      "line": 24,
+      "written": "Allegato 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato della DPIA"
+    },
+    {
+      "n": 19,
+      "line": 29,
+      "written": "art. 3 Cost.",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "IT:cost",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 20,
+      "line": 29,
+      "written": "art. 8 della Carta dei diritti fondamentali dell'Unione europea",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "Carta dei diritti fondamentali, fuori lista"
+    },
+    {
+      "n": 21,
+      "line": 29,
+      "written": "art. 16 TFUE",
+      "articles": [
+        "16"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "trattato UE (Trattato sul funzionamento dell'Unione europea), fuori lista; il numero 16 è anche un articolo del RGPD"
+    },
+    {
+      "n": 22,
+      "line": 31,
+      "written": "Allegato 3",
+      "articles": [
+        "Allegato 3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: è l'allegato 3 della DPIA (elenco delle misure), non l'Allegato III del Regolamento IA citato alla riga 20"
+    },
+    {
+      "n": 23,
+      "line": 32,
+      "written": "artt. 25 e 32",
+      "articles": [
+        "25",
+        "32"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "protezione dei dati fin dalla progettazione e sicurezza del trattamento: RGPD"
+    },
+    {
+      "n": 24,
+      "line": 33,
+      "written": "art. 33 RGPD",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "sigla definita alla riga 6"
+    },
+    {
+      "n": 25,
+      "line": 33,
+      "written": "art. 34",
+      "articles": [
+        "34"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "stessa frase: RGPD"
+    },
+    {
+      "n": 26,
+      "line": 33,
+      "written": "art. 11 del contratto",
+      "articles": [
+        "11"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collegato: è il contratto con il fornitore del 2 settembre 2026 (riga 10), non la DPIA"
+    },
+    {
+      "n": 27,
+      "line": 34,
+      "written": "art. 13",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "informativa agli interessati: RGPD; l'atto più vicino nel testo è il contratto con il fornitore"
+    },
+    {
+      "n": 28,
+      "line": 34,
+      "written": "CAD (art. 20)",
+      "articles": [
+        "20"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": "atto scritto prima dell'articolo; «CAD» definito alla riga 7"
+    },
+    {
+      "n": 29,
+      "line": 37,
+      "written": "art. 4 della legge regionale Toscana 26 gennaio 2004, n. 1",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "legge regionale, fuori lista"
+    },
+    {
+      "n": 30,
+      "line": 40,
+      "written": "art. 24 RGPD",
+      "articles": [
+        "24"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "sigla definita alla riga 6"
+    }
+  ]
+}

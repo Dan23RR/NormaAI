@@ -1,0 +1,338 @@
+{
+  "document": "38_capitolato_estratto.txt",
+  "type": "capitolato speciale per un affidamento pubblico (estratto)",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 4,
+      "written": "ART. 1",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Capitolato"
+    },
+    {
+      "n": 2,
+      "line": 7,
+      "written": "art. 1 della legge 7 agosto 1990, n. 241",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "IT:legge:1990:241",
+      "how": "written",
+      "note": "stesso numero dell'Art. 1 del Capitolato in cui si trova"
+    },
+    {
+      "n": 3,
+      "line": 7,
+      "written": "art. 2 della stessa legge",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "IT:legge:1990:241",
+      "how": "context",
+      "note": "anafora: «stessa legge» è la legge 241/1990 citata subito prima"
+    },
+    {
+      "n": 4,
+      "line": 8,
+      "written": "ART. 2",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Capitolato"
+    },
+    {
+      "n": 5,
+      "line": 9,
+      "written": "artt. 49 e 56 del Trattato sul funzionamento dell'Unione europea",
+      "articles": [
+        "49",
+        "56"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "trattato UE; l'atto nominato subito prima è il d.lgs. 36/2023"
+    },
+    {
+      "n": 6,
+      "line": 13,
+      "written": "ART. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Capitolato"
+    },
+    {
+      "n": 7,
+      "line": 15,
+      "written": "art. 4 del CCNL",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo («CCNL» è definito alla riga 14)"
+    },
+    {
+      "n": 8,
+      "line": 16,
+      "written": "art. 4 della L. n. 300/1970",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": "stesso numero 4 del capoverso prima (CCNL), atto diverso"
+    },
+    {
+      "n": 9,
+      "line": 18,
+      "written": "ART. 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: titolo di articolo proprio che nomina una legge; è l'Art. 6 del Capitolato, non un articolo del d.lgs. 81/2008"
+    },
+    {
+      "n": 10,
+      "line": 19,
+      "written": "art. 18 del decreto",
+      "articles": [
+        "18"
+      ],
+      "belongs_to": "IT:dlgs:2008:81",
+      "how": "context",
+      "note": "nome generico non definito: «decreto» è il d.lgs. 81/2008 nominato nel titolo dell'articolo (riga 18); nel documento ci sono anche altri decreti (36/2023, 82/2005, D.M. 37/2008)"
+    },
+    {
+      "n": 11,
+      "line": 20,
+      "written": "art. 7 del D.M. 22 gennaio 2008, n. 37",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "decreto ministeriale"
+    },
+    {
+      "n": 12,
+      "line": 22,
+      "written": "ART. 8",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Capitolato"
+    },
+    {
+      "n": 13,
+      "line": 23,
+      "written": "d.lgs. 196/2003, art. 2-ter",
+      "articles": [
+        "2-ter"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": "atto scritto prima dell'articolo; poco prima è nominato anche il Regolamento (UE) 2016/679, ma l'art. 2-ter è del d.lgs. 196/2003"
+    },
+    {
+      "n": 14,
+      "line": 24,
+      "written": "art. 28 del Regolamento",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nome generico non definito: è il Regolamento (UE) 2016/679 nominato nel capoverso prima (designazione del responsabile del trattamento)"
+    },
+    {
+      "n": 15,
+      "line": 24,
+      "written": "Allegato 4",
+      "articles": [
+        "Allegato 4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato del Capitolato"
+    },
+    {
+      "n": 16,
+      "line": 25,
+      "written": "art. 33 dello stesso Regolamento",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "anafora: «stesso Regolamento» è il Regolamento (UE) 2016/679 dei capoversi prima"
+    },
+    {
+      "n": 17,
+      "line": 26,
+      "written": "art. 50 del Regolamento (UE) 2024/1689",
+      "articles": [
+        "50"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "trappola: comincia come «art. 50 del Regolamento», ma è il Regolamento (UE) 2024/1689 e non quello delle righe 24 e 25"
+    },
+    {
+      "n": 18,
+      "line": 27,
+      "written": "art. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "unclear",
+      "how": "context",
+      "note": "davvero incerto: subito prima sono nominati sia il Regolamento (UE) 2016/679 (art. 5: principi) sia l'AI Act (art. 5: pratiche vietate) e la frase sta bene con entrambi; non è l'Art. 5 del Capitolato (personale)"
+    },
+    {
+      "n": 19,
+      "line": 28,
+      "written": "art. 9 della legge regionale Lombardia 1° febbraio 2012, n. 1",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "legge regionale"
+    },
+    {
+      "n": 20,
+      "line": 30,
+      "written": "ART. 12",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Capitolato"
+    },
+    {
+      "n": 21,
+      "line": 31,
+      "written": "art. 1218 del Codice Civile",
+      "articles": [
+        "1218"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 22,
+      "line": 32,
+      "written": "art. 3",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "elenco dopo la riga 31, che finisce con «art. 1218 del Codice Civile:»: l'atto più vicino è il codice civile, ma è l'art. 3 del Capitolato (livelli di servizio), omesso nell'estratto"
+    },
+    {
+      "n": 23,
+      "line": 33,
+      "written": "art. 8",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "è l'Art. 8 del Capitolato (comunicazione delle violazioni entro 24 ore, riga 25)"
+    },
+    {
+      "n": 24,
+      "line": 34,
+      "written": "art. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: alla riga 27 «art. 5» era incerto tra GDPR e AI Act; qui la clausola sociale è l'Art. 5 del Capitolato"
+    },
+    {
+      "n": 25,
+      "line": 36,
+      "written": "ART. 13",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Capitolato"
+    },
+    {
+      "n": 26,
+      "line": 37,
+      "written": "art. 12 del presente Capitolato",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "own",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 27,
+      "line": 37,
+      "written": "art. 6 del d.lgs. 231/2001",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "written",
+      "note": "stesso numero dell'Art. 6 del Capitolato (riga 18), atto diverso"
+    },
+    {
+      "n": 28,
+      "line": 39,
+      "written": "ART. 16",
+      "articles": [
+        "16"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Capitolato"
+    },
+    {
+      "n": 29,
+      "line": 40,
+      "written": "art. 24 del CAD",
+      "articles": [
+        "24"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": "«CAD» è definito alla riga 10 (d.lgs. 82/2005)"
+    },
+    {
+      "n": 30,
+      "line": 42,
+      "written": "art. 2",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: «la legge regionale richiamata all'art. 2» è quella elencata nell'Art. 2 del Capitolato (riga 10); non è l'art. 2 della legge regionale né l'art. 2 della legge 241/1990 (riga 7)"
+    }
+  ]
+}

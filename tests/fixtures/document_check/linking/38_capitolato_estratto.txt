@@ -1,0 +1,43 @@
+COMUNE DI DELTA (Provincia di Como)
+CAPITOLATO SPECIALE DESCRITTIVO E PRESTAZIONALE - ESTRATTO
+Procedura aperta per l'affidamento del servizio di gestione dello sportello digitale del cittadino, dell'assistente virtuale e della conservazione dei documenti informatici - durata 36 mesi
+ART. 1 - OGGETTO DELL'APPALTO
+L'appalto ha per oggetto la gestione dello sportello digitale attraverso il quale i cittadini presentano istanze al Comune (di seguito, la «Stazione appaltante»), l'assistente virtuale che li orienta nella compilazione e la conservazione dei documenti informatici ricevuti.
+Il valore stimato dell'appalto è di euro 1.240.000 oltre IVA, di cui euro 18.000 per costi della sicurezza non soggetti a ribasso.
+Il servizio concorre ad attuare i principi di economicità, efficacia, imparzialità, pubblicità e trasparenza dell'azione amministrativa (art. 1 della legge 7 agosto 1990, n. 241) e deve consentire al Comune di rispettare i termini di conclusione dei procedimenti di cui all'art. 2 della stessa legge.
+ART. 2 - NORMATIVA DI RIFERIMENTO E DOCUMENTI CONTRATTUALI
+La procedura è disciplinata dal d.lgs. 31 marzo 2023, n. 36 (di seguito, il «Codice dei contratti»), nel rispetto dei principi di libertà di stabilimento e di libera prestazione dei servizi di cui agli artt. 49 e 56 del Trattato sul funzionamento dell'Unione europea.
+L'appaltatore osserva inoltre: a) il d.lgs. 7 marzo 2005, n. 82 (di seguito, il «CAD»); b) il Regolamento (UE) 2016/679 e il d.lgs. 30 giugno 2003, n. 196; c) la legge regionale Lombardia 1° febbraio 2012, n. 1, in materia di procedimento amministrativo e semplificazione; d) il decreto del Ministro dello sviluppo economico 22 gennaio 2008, n. 37, per l'installazione delle postazioni assistite.
+Fanno parte del contratto il presente capitolato (di seguito, il «Capitolato»), l'offerta tecnica, l'offerta economica e il documento di valutazione dei rischi da interferenze.
+(omissis)
+ART. 5 - PERSONALE, CONTRATTO COLLETTIVO E CLAUSOLA SOCIALE
+L'appaltatore applica al personale impiegato nel servizio il contratto collettivo nazionale di lavoro per i dipendenti da aziende del terziario, della distribuzione e dei servizi (di seguito, il «CCNL»), o altro contratto che garantisca tutele equivalenti, come previsto dal Codice dei contratti.
+Per assicurare la stabilità occupazionale l'appaltatore assorbe prioritariamente il personale dell'operatore uscente, nei limiti compatibili con la propria organizzazione d'impresa. Agli addetti al contact center si applica la disciplina del cambio di appalto prevista dall'art. 4 del CCNL.
+Gli operatori possono essere dotati di strumenti che registrano le chiamate ai soli fini di qualità del servizio; resta a carico dell'appaltatore il rispetto dell'art. 4 della L. n. 300/1970.
+L'appaltatore comunica alla Stazione appaltante, prima dell'avvio, l'elenco del personale impiegato, con qualifica e livello di inquadramento, e lo aggiorna a ogni variazione.
+ART. 6 - SICUREZZA SUL LAVORO (D.LGS. 81/2008)
+L'appaltatore adempie, quale datore di lavoro, agli obblighi dell'art. 18 del decreto; il piano di formazione del personale è consegnato alla Stazione appaltante entro trenta giorni dall'avvio.
+Le postazioni assistite installate presso gli uffici comunali sono consegnate con la dichiarazione di conformità di cui all'art. 7 del D.M. 22 gennaio 2008, n. 37. Il personale che accede ai locali comunali rispetta le misure indicate nel documento di valutazione dei rischi da interferenze.
+(omissis)
+ART. 8 - TRATTAMENTO DEI DATI PERSONALI E INTELLIGENZA ARTIFICIALE
+La Stazione appaltante è titolare del trattamento dei dati degli utenti dello sportello, che tratta per l'esecuzione di compiti di interesse pubblico sulla base delle norme che disciplinano i singoli procedimenti, ai sensi del Regolamento (UE) 2016/679 e del d.lgs. 196/2003, art. 2-ter.
+Con la stipula del contratto l'appaltatore è designato responsabile del trattamento. L'atto di designazione, conforme all'art. 28 del Regolamento, è riportato nell'Allegato 4.
+L'appaltatore comunica alla Stazione appaltante ogni violazione dei dati entro 24 ore dalla scoperta, perché questa possa procedere alla notifica nei termini dell'art. 33 dello stesso Regolamento.
+L'assistente virtuale fornisce agli utenti informazioni sui procedimenti e li guida nella compilazione delle istanze; non adotta decisioni e non valuta le istanze. L'appaltatore garantisce che gli utenti siano informati, in modo chiaro e al più tardi al momento della prima interazione, del fatto che stanno interagendo con un sistema di intelligenza artificiale, come richiede l'art. 50 del Regolamento (UE) 2024/1689 (di seguito, l'«AI Act»).
+L'assistente virtuale tratta dati personali ed è soggetto sia al Regolamento (UE) 2016/679 sia all'AI Act. In nessun caso le sue funzionalità possono porsi in contrasto con l'art. 5.
+L'appaltatore assicura in ogni momento il passaggio a un operatore umano e la possibilità di presentare l'istanza senza usare l'assistente virtuale, anche in attuazione dell'art. 9 della legge regionale Lombardia 1° febbraio 2012, n. 1.
+(omissis)
+ART. 12 - PENALI
+In caso di inadempimento la Stazione appaltante applica le seguenti penali, previa contestazione scritta e salvo il risarcimento del maggior danno ai sensi dell'art. 1218 del Codice Civile:
+a) indisponibilità dello sportello oltre le soglie dell'art. 3: euro 400 per ogni ora;
+b) ritardo nella comunicazione delle violazioni dei dati di cui all'art. 8: euro 1.000 per ogni giorno;
+c) mancata applicazione del contratto collettivo o violazione della clausola sociale (art. 5): euro 2.000 per ogni lavoratore interessato.
+L'importo complessivo delle penali non può superare il dieci per cento dell'importo netto contrattuale.
+ART. 13 - RISOLUZIONE
+La Stazione appaltante può risolvere il contratto, oltre che nei casi previsti dal Codice dei contratti, quando l'importo delle penali raggiunge il limite dell'art. 12 del presente Capitolato, quando l'appaltatore perde i requisiti di partecipazione o quando è accertata una grave violazione del modello di organizzazione adottato ai sensi dell'art. 6 del d.lgs. 231/2001, se dichiarato in offerta.
+(omissis)
+ART. 16 - STIPULA E DISPOSIZIONI FINALI
+Il contratto è stipulato in modalità elettronica e sottoscritto con firma digitale (art. 24 del CAD).
+Tutte le spese di stipula sono a carico dell'appaltatore.
+Per quanto non previsto dal Capitolato si applicano il Codice dei contratti, il codice civile e la legge regionale richiamata all'art. 2.
+Il responsabile unico del progetto - arch. Caia - appalti@comune.delta.esempio.example

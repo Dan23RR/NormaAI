@@ -1,0 +1,28 @@
+{
+  "document": "04_lettera_assunzione.txt",
+  "type": "lettera di assunzione",
+  "language": "IT",
+  "references": [
+    {"n": 1, "line": 13, "written": "art. 10 del CCNL applicato", "articles": ["10"], "belongs_to": "other", "how": "written", "note": "CCNL applicato, non precisato"},
+    {"n": 2, "line": 15, "written": "art. 14 del CCNL applicato", "articles": ["14"], "belongs_to": "other", "how": "written", "note": "CCNL applicato, non precisato"},
+    {"n": 3, "line": 17, "written": "art. 21 CCNL", "articles": ["21"], "belongs_to": "other", "how": "written", "note": "CCNL applicato, non precisato; senza preposizione"},
+    {"n": 4, "line": 21, "written": "artt. 30 e 31 del CCNL applicato", "articles": ["30", "31"], "belongs_to": "other", "how": "written", "note": "CCNL applicato, non precisato"},
+    {"n": 5, "line": 21, "written": "art. 42", "articles": ["42"], "belongs_to": "other", "how": "context", "note": "articolo da solo: la lettera ha punti numerati fino a 12 e non ha articoli; la conservazione del posto in malattia è materia del CCNL applicato citato nella frase prima"},
+    {"n": 6, "line": 23, "written": "art. 60 del CCNL applicato", "articles": ["60"], "belongs_to": "other", "how": "written", "note": "CCNL applicato, non precisato"},
+    {"n": 7, "line": 25, "written": "art. 18 dello Statuto dei Lavoratori (legge 20 maggio 1970, n. 300)", "articles": ["18"], "belongs_to": "IT:legge:1970:300", "how": "written", "note": ""},
+    {"n": 8, "line": 27, "written": "art. 2087 c.c.", "articles": ["2087"], "belongs_to": "IT:cc", "how": "written", "note": ""},
+    {"n": 9, "line": 27, "written": "art. 18 del d.lgs. 9 aprile 2008, n. 81", "articles": ["18"], "belongs_to": "IT:dlgs:2008:81", "how": "written", "note": "stesso numero dell'art. 18 dello Statuto dei Lavoratori citato alla riga 25, ma altro atto"},
+    {"n": 10, "line": 29, "written": "art. 4, comma 3, Statuto dei Lavoratori", "articles": ["4"], "belongs_to": "IT:legge:1970:300", "how": "written", "note": "senza preposizione"},
+    {"n": 11, "line": 29, "written": "art. 8 del Regolamento", "articles": ["8"], "belongs_to": "other", "how": "context", "note": "«Regolamento» riprende il Regolamento aziendale sugli strumenti informatici nominato nella stessa frase; non è il Regolamento (UE) 2016/679, che la lettera cita solo più avanti"},
+    {"n": 12, "line": 30, "written": "art. 114 del Codice privacy", "articles": ["114"], "belongs_to": "IT:dlgs:2003:196", "how": "written", "note": ""},
+    {"n": 13, "line": 32, "written": "art. 13 del Regolamento (UE) 2016/679", "articles": ["13"], "belongs_to": "32016R0679", "how": "written", "note": ""},
+    {"n": 14, "line": 32, "written": "Allegato 2", "articles": ["Allegato 2"], "belongs_to": "own", "how": "context", "note": "allegato della lettera, tra parentesi subito dopo la citazione del Regolamento (UE) 2016/679: non è un allegato del regolamento"},
+    {"n": 15, "line": 33, "written": "art. 9, par. 2, lett. b), GDPR", "articles": ["9"], "belongs_to": "32016R0679", "how": "written", "note": "la sigla GDPR non è definita nella lettera"},
+    {"n": 16, "line": 35, "written": "art. 1375 c.c.", "articles": ["1375"], "belongs_to": "IT:cc", "how": "written", "note": ""},
+    {"n": 17, "line": 36, "written": "artt. 50-53 del CCNL applicato", "articles": ["50", "51", "52", "53"], "belongs_to": "other", "how": "written", "note": "CCNL applicato, non precisato; intervallo"},
+    {"n": 18, "line": 36, "written": "art. 3 del Codice Etico", "articles": ["3"], "belongs_to": "other", "how": "written", "note": "Codice Etico della Società"},
+    {"n": 19, "line": 38, "written": "Allegato 1", "articles": ["Allegato 1"], "belongs_to": "own", "how": "context", "note": "allegato della lettera"},
+    {"n": 20, "line": 40, "written": "art. 24 del CAD (d.lgs. 82/2005)", "articles": ["24"], "belongs_to": "IT:dlgs:2005:82", "how": "written", "note": ""},
+    {"n": 21, "line": 45, "written": "Allegati 1 e 2", "articles": ["Allegato 1", "Allegato 2"], "belongs_to": "own", "how": "context", "note": "allegati della lettera, al plurale"}
+  ]
+}

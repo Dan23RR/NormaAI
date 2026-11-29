@@ -1,0 +1,52 @@
+DATA PROCESSING AGREEMENT
+This Data Processing Agreement (the "Agreement") is entered into on 14 September 2026 between Tessitura Beta S.p.A., with registered office in Como, Italy (the "Controller"), and Gamma Cloud Services Ltd, with registered office in Dublin, Ireland (the "Processor"). The Controller and the Processor are together the "Parties".
+WHEREAS
+(A) Under the Master Services Agreement signed by the Parties on 3 March 2026 (the "MSA"), the Processor provides the Controller with a cloud-based human resources platform, as described in Article 2 of the MSA.
+(B) In providing those services the Processor processes personal data on behalf of the Controller, and the Parties wish to regulate that processing in accordance with Article 28 of Regulation (EU) 2016/679 of the European Parliament and of the Council (the "Regulation").
+(C) The Controller is also subject to Italian Legislative Decree No. 196/2003 (the "Privacy Code") and, as an employer, to Italian Law No. 300/1970 (the "Workers' Statute").
+NOW, THEREFORE, the Parties agree as follows.
+1. Definitions and interpretation
+1.1 The terms "personal data", "processing", "data subject", "personal data breach" and "supervisory authority" have the meaning given to them in the Regulation.
+1.2 Unless the context requires otherwise, a reference to a numbered provision or to an attachment is a reference to a provision of, or an attachment to, this Agreement.
+2. Instructions of the Controller
+2.1 The Processor shall process personal data only on documented instructions from the Controller, as required by Article 28(3)(a) of the Regulation, including with regard to transfers of personal data to a third country.
+2.2 The Processor shall immediately inform the Controller if, in its opinion, an instruction infringes the Regulation or the Privacy Code. The instructions in force on the date of signature are those set out in Annex 1.
+3. Purpose, lawfulness and duration
+3.1 The Processor processes the personal data of the Controller's employees and job applicants for the sole purpose of providing the services. The Controller warrants that each processing operation rests on a legal basis under Article 6 and, for health data, on one of the conditions of Article 9(2) of the Regulation.
+3.2 This Agreement remains in force for as long as the MSA is in force. On termination, Article 12 applies.
+4. Security of processing
+4.1 The Processor shall implement the technical and organisational measures described in Annex 2, which the Parties consider appropriate to the risk in accordance with the Regulation (Article 32).
+4.2 Where the Controller uses the attendance-monitoring features of the platform, the Controller alone is responsible for complying with Article 4 of the Workers' Statute and with Article 114 of the Privacy Code; the measures referred to in Article 4.1 do not replace the agreement with the works council.
+5. Confidentiality
+5.1 The Processor ensures that the persons authorised to process personal data have committed themselves to confidentiality or are under a statutory obligation of confidentiality, also after the end of their employment.
+6. Sub-processors
+6.1 The Controller gives a general authorisation to engage sub-processors. The Processor shall inform the Controller of any intended addition or replacement at least 30 days in advance, so that the Controller may object.
+6.2 The Processor shall impose on each sub-processor, by contract, the same data protection obligations as set out in this Agreement, as provided by Article 28(4).
+6.3 Where a sub-processor is established in the United Kingdom, the Processor shall ensure that the sub-processor also complies with Article 28 of the UK GDPR and that the transfer relies on the adequacy decision of the European Commission.
+7. Rights of data subjects
+7.1 The Processor shall assist the Controller, by appropriate technical and organisational measures, in responding to requests from data subjects under the following provisions of the Regulation:
+(a) Articles 15 to 18 (access, rectification, erasure and restriction);
+(b) Article 20 (data portability);
+(c) Articles 21 and 22 (objection and automated decision-making).
+7.2 The Processor shall forward any such request to the Controller within three working days and shall not reply to the data subject, except to confirm receipt. The time limit laid down in Article 12(3) runs from receipt of the request by either Party.
+8. Personal data breaches
+8.1 The Processor shall notify the Controller of any personal data breach without undue delay and in any event within 24 hours of becoming aware of it, so that the Controller can meet the 72-hour deadline of Article 33.
+8.2 The notification shall be sent to dpo@beta.esempio.example and shall describe the nature of the breach, the categories and approximate number of data subjects concerned and the measures taken or proposed.
+9. Audits
+9.1 The Processor shall make available to the Controller all information necessary to demonstrate compliance with this Agreement and shall allow for audits, including inspections, with 15 days' prior notice.
+9.2 The costs of an audit are borne by the Controller, unless the audit reveals a breach of Article 4 or Article 6 of this Agreement.
+10. International transfers
+10.1 The Processor shall not transfer personal data outside the European Economic Area without the Controller's prior written consent. Where a transfer takes place, the Parties shall rely on the standard contractual clauses adopted by the European Commission, whose Clause 14 requires an assessment of the laws of the country of destination.
+10.2 The Parties acknowledge that any transfer must respect the essence of the rights guaranteed by Articles 7 and 8 of the Charter of Fundamental Rights of the European Union.
+11. Liability
+11.1 Each Party is liable towards data subjects as provided by the Regulation. As between the Parties, the Processor is liable for any breach of this Agreement under Article 1218 of the Italian Civil Code, within the limits set out in Article 14 of the MSA.
+12. Return and deletion of data
+12.1 On termination of the MSA the Processor shall, at the choice of the Controller, return or delete all personal data within 60 days, unless Union or Member State law requires storage of the data.
+12.2 Payroll records that the Controller must keep under Italian law are returned in a format that preserves their evidentiary value as electronic documents under Article 20 of Legislative Decree No. 82/2005 (the "CAD").
+13. Final provisions
+13.1 This Agreement is governed by Italian law and is signed with a digital signature within the meaning of Article 24 of the CAD.
+13.2 In the event of conflict between this Agreement and the MSA, this Agreement prevails with regard to the protection of personal data.
+13.3 Pursuant to Articles 1341 and 1342 of the Italian Civil Code, the Processor specifically approves the following provisions: Article 6 (Sub-processors), Article 9 (Audits) and Article 11 (Liability).
+Signed digitally by the legal representatives of the Parties.
+For the Controller: Caia, Chief Executive Officer
+For the Processor: Tizio, Director

@@ -1,0 +1,42 @@
+RHO MARKETPLACE - TERMS AND CONDITIONS FOR BUYERS
+Version 4.0, in force from 1 December 2026
+These terms and conditions govern the use of the Rho website and mobile app (the "Platform"), operated by Gamma Market S.p.A., Via dei Mandorli 22, Milan, Italy ("Gamma", "we", "us"). Please read them carefully before you open an account.
+ARTICLE 1 - DEFINITIONS
+"Buyer" or "you" means any person who opens an account to buy on the Platform. "Seller" means a trader offering goods on the Platform. "Consumer" means a Buyer who is a natural person acting outside his or her trade, business or profession.
+"Civil Code" means the Italian Civil Code. "Consumer Code" means Italian Legislative Decree No. 206 of 6 September 2005. "GDPR" means Regulation (EU) 2016/679.
+"Terms" means these terms and conditions together with the documents attached to them. "Platform Rules" means the rules of conduct published in the Help section of the Platform. "Seller Agreement" means the separate agreement between Gamma and each Seller.
+ARTICLE 2 - OUR ROLE
+2.1 The Platform is an online marketplace. Goods are sold by the Sellers, who are businesses within the meaning of Article 2082 of the Civil Code. Unless the product page says "Sold by Gamma", we are not a party to the contract of sale.
+2.2 Each Seller undertakes in the Seller Agreement (Article 6) to deliver the goods as described and to honour the legal guarantee of conformity.
+ARTICLE 3 - YOUR ACCOUNT
+3.1 You must be at least 18 years old and give accurate information. You are responsible for keeping your password secret.
+3.2 You must follow the Platform Rules. In particular, Article 5 of the Platform Rules forbids fake reviews and the sale of counterfeit goods.
+3.3 If you breach the Terms or the Platform Rules we may suspend or close your account as described in Article 9.2 below.
+3.4 You may close your account at any time from the Settings page; open orders remain valid.
+ARTICLE 4 - ORDERS AND PAYMENT
+4.1 The contract with the Seller is made when you receive the order confirmation by e-mail. Please keep it: you will need it for returns and guarantee claims.
+4.2 Prices include VAT. Delivery costs and service fees are shown before you confirm the order.
+4.3 Payments are collected on behalf of the Seller by our payment partner. We never store full card numbers.
+4.4 If a product is out of stock the Seller cancels the order and you are refunded within the time limit set out in Clause 5.2.
+ARTICLE 5 - RIGHT OF WITHDRAWAL
+5.1 If you are a Consumer you may withdraw from the contract within 14 days of delivery without giving any reason, under Article 52 of the Consumer Code. You can use the model form in Annex 1 to these Terms.
+5.2 The Seller refunds the price and the standard delivery costs within 14 days of your notice. The right of withdrawal does not apply to made-to-measure or perishable goods.
+5.3 Section 3 of the Help Centre explains step by step how to send the goods back.
+ARTICLE 6 - REVIEWS AND CONTENT
+6.1 You keep the rights in the reviews and photos you post, which may be works protected under Article 1 of Law No. 633 of 22 April 1941 (the "Act"). You grant us a free, non-exclusive licence to show them on the Platform.
+6.2 You may quote short passages of other users' reviews for the purpose of criticism or discussion, within the limits of Article 70 of the Act.
+6.3 Our shopping assistant is an AI system and says so at the start of every chat, as required by Article 50 of Regulation (EU) 2024/1689. It is not a high-risk system under Article 6 of the Regulation.
+ARTICLE 7 - LIABILITY
+7.1 We are liable for failing to perform our own obligations, in accordance with Article 1218 of the Civil Code. We are not liable for a Seller's failure to perform, except where the law provides otherwise.
+7.2 Nothing in the Terms excludes or limits the rights that Consumers have by law. No term is meant to be unfair within the meaning of the Consumer Code (Article 33); if a court finds otherwise, the rest of the Terms remains in force.
+ARTICLE 8 - PERSONAL DATA
+8.1 We process your personal data as explained in our Privacy Notice, given under Article 13 GDPR. Personal data breaches are notified to the Italian data protection authority in accordance with Article 33.
+8.2 We send marketing e-mails about similar products unless you object, as allowed by Article 130(4) of Italian Legislative Decree No. 196/2003. You may object at any time (Article 21).
+ARTICLE 9 - CHANGES, SUSPENSION AND TERMINATION
+9.1 We may change the Terms for objective reasons, such as new laws or new features. We will tell you by e-mail at least 30 days in advance; if you do not agree you may close your account at no cost.
+9.2 We may suspend your account at once in case of fraud, repeated non-payment or serious breach of the Platform Rules, and we will give you our reasons. You may complain to reclami@esempio.example.
+ARTICLE 10 - LAW, DISPUTES AND FINAL PROVISIONS
+10.1 The Terms are governed by Italian law. If you are a Consumer habitually resident in another country, you keep the protection of the mandatory rules of that country; for Buyers resident in Switzerland this includes Article 120 of the Swiss Federal Act on Private International Law.
+10.2 Before going to court you may try mediation under the Mediation Rules of the Alfa Chamber of Arbitration (Article 4). If you are a Consumer, the court of your place of residence or domicile has exclusive jurisdiction; otherwise the Court of Milan has jurisdiction.
+10.3 Pursuant to Articles 1341 and 1342 of the Italian Civil Code, a Buyer who is not a Consumer specifically approves Articles 7 (Liability), 9 (Changes, suspension and termination) and 10.2 (Jurisdiction).
+Gamma Market S.p.A. - Customer service: aiuto@esempio.example

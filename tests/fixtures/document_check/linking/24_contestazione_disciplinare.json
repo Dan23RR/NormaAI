@@ -1,0 +1,305 @@
+{
+  "document": "24_contestazione_disciplinare.txt",
+  "type": "lettera di contestazione disciplinare a un dipendente",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 6,
+      "written": "art. 225 del CCNL Terziario, Distribuzione e Servizi",
+      "articles": [
+        "225"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo, fuori lista"
+    },
+    {
+      "n": 2,
+      "line": 13,
+      "written": "Allegato 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato della lettera"
+    },
+    {
+      "n": 3,
+      "line": 13,
+      "written": "Allegato 2",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato della lettera"
+    },
+    {
+      "n": 4,
+      "line": 16,
+      "written": "art. 4, comma 1, della legge 20 maggio 1970, n. 300",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "line": 17,
+      "written": "art. 13 del Regolamento (UE) 2016/679",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 6,
+      "line": 17,
+      "written": "art. 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è il Regolamento (UE) 2016/679, ma «lo stesso art. 4», con il suo comma 3 sull'informazione al lavoratore, è quello dello Statuto citato alla riga 16"
+    },
+    {
+      "n": 7,
+      "line": 18,
+      "written": "art. 6, par. 1, lett. f)",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "citazione coordinata con il considerando 47 «del Regolamento»: Regolamento (UE) 2016/679 della riga 17"
+    },
+    {
+      "n": 8,
+      "line": 18,
+      "written": "considerando 47 del Regolamento",
+      "articles": [
+        "considerando 47"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "«Regolamento» non è definito: è il Regolamento (UE) 2016/679 citato alla riga 17, non il Regolamento aziendale definito più avanti"
+    },
+    {
+      "n": 9,
+      "line": 19,
+      "written": "art. 114 del Codice privacy",
+      "articles": [
+        "114"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": "nome d'uso del d.lgs. 196/2003"
+    },
+    {
+      "n": 10,
+      "line": 21,
+      "written": "art. 4 del Regolamento aziendale sull'uso dei veicoli e delle carte carburante",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "regolamento aziendale; stesso numero dell'art. 4 dello Statuto"
+    },
+    {
+      "n": 11,
+      "line": 22,
+      "written": "artt. 3 e 5 del Codice Etico",
+      "articles": [
+        "3",
+        "5"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "documento aziendale"
+    },
+    {
+      "n": 12,
+      "line": 23,
+      "written": "art. 220",
+      "articles": [
+        "220"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "nessun atto accanto: per numero e contenuto (doveri del lavoratore) è il CCNL; in ogni caso un atto fuori lista"
+    },
+    {
+      "n": 13,
+      "line": 24,
+      "written": "art. 1218 c.c.",
+      "articles": [
+        "1218"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 14,
+      "line": 24,
+      "written": "art. 1375",
+      "articles": [
+        "1375"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "context",
+      "note": "stessa frase: codice civile («c.c.»)"
+    },
+    {
+      "n": 15,
+      "line": 25,
+      "written": "art. 2043 cod. civ.",
+      "articles": [
+        "2043"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 16,
+      "line": 25,
+      "written": "art. 646 c.p.",
+      "articles": [
+        "646"
+      ],
+      "belongs_to": "IT:cp",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 17,
+      "line": 25,
+      "written": "art. 61, n. 11, dello stesso codice",
+      "articles": [
+        "61"
+      ],
+      "belongs_to": "IT:cp",
+      "how": "context",
+      "note": "«lo stesso codice» è il codice penale appena citato, non il codice civile nominato prima nella stessa frase"
+    },
+    {
+      "n": 18,
+      "line": 25,
+      "written": "art. 640",
+      "articles": [
+        "640"
+      ],
+      "belongs_to": "IT:cp",
+      "how": "context",
+      "note": "stessa frase, dopo due articoli del codice penale: rilevanza penale dei fatti"
+    },
+    {
+      "n": 19,
+      "line": 26,
+      "written": "art. 225, quinto comma",
+      "articles": [
+        "225"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "CCNL nominato nella stessa frase"
+    },
+    {
+      "n": 20,
+      "line": 27,
+      "written": "art. 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "unclear",
+      "how": "context",
+      "note": "davvero incerto: può essere l'art. 4 dello Statuto (controlli a distanza, riga 16) o l'art. 4 del Regolamento aziendale (divieto di uso privato, riga 21); la frase nomina entrambi gli atti e non scioglie il dubbio. Se si deve scegliere, la lettura più probabile è il Regolamento aziendale (other): è l'ultimo atto nominato ed è la regola violata"
+    },
+    {
+      "n": 21,
+      "line": 28,
+      "written": "art. 225 del CCNL",
+      "articles": [
+        "225"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo; «CCNL» definito alla riga 8"
+    },
+    {
+      "n": 22,
+      "line": 30,
+      "written": "art. 227",
+      "articles": [
+        "227"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "sospensione cautelare: CCNL nominato due capoversi prima; in ogni caso un atto fuori lista"
+    },
+    {
+      "n": 23,
+      "line": 32,
+      "written": "art. 9 del Regolamento aziendale",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "nome definito alla riga 21"
+    },
+    {
+      "n": 24,
+      "line": 33,
+      "written": "art. 15 GDPR",
+      "articles": [
+        "15"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 25,
+      "line": 33,
+      "written": "art. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "stessa frase: GDPR"
+    },
+    {
+      "n": 26,
+      "line": 39,
+      "written": "Allegato 1 - Estratto conto della carta carburante, ottobre 2026",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un allegato della lettera"
+    },
+    {
+      "n": 27,
+      "line": 40,
+      "written": "Allegato 2 - Rapporto del sistema di geolocalizzazione per i giorni 3, 10 e 17 ottobre 2026",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un allegato della lettera"
+    }
+  ]
+}

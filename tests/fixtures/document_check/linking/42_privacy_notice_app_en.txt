@@ -1,0 +1,43 @@
+PRIVACY NOTICE FOR THE LAMBDA APP
+Last updated: 3 November 2026
+1. Who we are
+Alfa Benessere S.r.l., with registered office at Via dei Glicini 8, Milan, Italy ("Alfa", "we", "us"), is the controller of the personal data collected through the Lambda wellbeing app (the "App"). You can write to us at privacy@esempio.example.
+In this notice, "GDPR" means Regulation (EU) 2016/679, "Privacy Code" means Italian Legislative Decree No. 196 of 30 June 2003 and "AI Act" means Regulation (EU) 2024/1689.
+This notice is given to you under Articles 13 and 14 of the GDPR. We take seriously the right to the protection of personal data recognised by Article 8 of the Charter of Fundamental Rights of the European Union.
+We have appointed a data protection officer (Article 37 GDPR), who can be reached at dpo@esempio.example.
+2. What data we collect
+Account data: name, e-mail address, password and language.
+Wellbeing data: mood entries, sleep and activity logs, answers to self-assessment questionnaires and the notes you write in your journal. Some of these are data concerning health.
+Technical data: device model, operating system, app version, crash reports and traffic data.
+Data from third parties: if you join through your employer or your health insurer, we receive your name and work e-mail address from them.
+3. Why we use your data and on what legal basis
+We use your data only for the purposes listed below. For each purpose we state the legal basis under the GDPR:
+- to create your account and provide the features you ask for: performance of the contract (Article 6(1)(b));
+- to process your wellbeing data: your explicit consent (Art. 9(2)(a)), which you give in the App when you switch on each feature and can withdraw at any time in Settings (Article 7(3));
+- to keep the App secure and to prevent abuse and fraud: our legitimate interest (Article 6(1)(f); see also Recital 47);
+- to send you our newsletter and offers for services similar to those you already use: the so-called soft opt-in allowed by Article 130(4) of the Privacy Code;
+- to issue invoices and handle disputes: legal obligations and our legitimate interest. Traffic data are kept only for as long as Article 123 of Legislative Decree No. 196/2003 allows.
+4. The AI coach
+The App includes a conversational coach, which is an AI system. As required by Article 50 of the AI Act, the coach always tells you that you are talking to a machine. We do not use subliminal or manipulative techniques, nor any other practice banned by Article 5 thereof.
+The coach suggests exercises on the basis of your entries. It does not take decisions that produce legal effects on you or affect you in a similarly significant way (Article 22 GDPR). The "How the coach works" page of the App gives you meaningful information about the logic involved, as Article 13(2)(f) requires.
+5. If you use the App through your employer
+Your employer never sees your entries, your scores or whether you use the App at all. The App is not a tool for monitoring workers within the meaning of Article 4 of Law No. 300/1970 (the Italian Workers' Statute).
+Your employer only receives anonymous statistics for groups of at least 20 people, as set out in the Corporate Programme Agreement (Article 4).
+6. Who receives your data
+Our hosting, e-mail delivery and customer support providers, which act as processors under Article 28 of the GDPR. The up-to-date list is in Annex 1 to this notice.
+Our analytics provider is established in the United Kingdom, a country covered by an adequacy decision of the European Commission; the provider is also bound by Article 28 of the UK GDPR.
+Where a provider is located in another country outside the European Economic Area, we rely on the standard contractual clauses adopted by the European Commission (article 46(2)(c) GDPR). You can ask us for a copy.
+We do not sell your data and we do not share wellbeing data with advertisers.
+7. How we protect your data and how long we keep it
+We apply the technical and organisational measures required by Article 32 of the GDPR, including encryption of journal entries on your device and in transit. If a breach is likely to result in a high risk to you, we will tell you without undue delay, as Article 34 requires.
+Before launching the App we carried out a data protection impact assessment (GDPR, Article 35).
+We keep wellbeing data until you delete them or close your account, and account data for 12 months after closure, in line with the storage limitation principle (Article 5(1)(e) of the GDPR). Invoices are kept for ten years as required by the Italian Civil Code.
+8. Subscriptions
+Paid plans are governed by our Terms of Use (Article 9), which explain how to cancel. If you are a consumer, you may withdraw within 14 days under Article 52 of the Italian Consumer Code.
+9. Your rights
+You have the rights granted by Articles 15 to 18, 20 and 21 of the Regulation: access, rectification, erasure, restriction, portability and objection. To exercise them, use the "My data" section of the App or write to us.
+You can lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali) under Article 77 GDPR, and you may claim compensation before the courts if you have suffered damage (Article 82).
+10. Children
+The App is for adults only. We do not knowingly collect data from anyone under 18; if you believe a minor has opened an account, please tell us and we will delete it.
+11. Changes to this notice
+We will tell you in the App at least 15 days before any material change takes effect. Earlier versions of this notice are available on request.

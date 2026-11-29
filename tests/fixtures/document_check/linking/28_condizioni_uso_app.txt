@@ -1,0 +1,43 @@
+CONDIZIONI D'USO DELL'APP «SIGMA»
+Versione in vigore dal 1° dicembre 2026
+Le presenti condizioni d'uso (di seguito, le «Condizioni») regolano il rapporto tra Sentieri Omicron S.r.l., con sede in Trento, via del Brennero 110 (di seguito, il «Fornitore»), e chi scarica e usa l'applicazione «Sigma» (di seguito, l'«App» e l'«Utente»).
+ARTICOLO 1 - OGGETTO E ACCETTAZIONE
+1.1 L'App offre mappe di sentieri, registrazione dei percorsi e un assistente virtuale che suggerisce itinerari. Le funzioni di base sono gratuite; le funzioni «Plus» sono a pagamento.
+1.2 Creando un account l'Utente accetta le Condizioni. L'Utente che agisce per scopi estranei alla propria attività professionale è un consumatore e beneficia delle tutele del d.lgs. 6 settembre 2005, n. 206 (di seguito, il «Codice del consumo»).
+ARTICOLO 2 - ACCOUNT
+2.1 Per creare un account occorre avere compiuto diciotto anni e fornire dati veri. L'Utente custodisce le proprie credenziali e risponde dell'uso dell'account fino alla segnalazione di un accesso non autorizzato.
+2.2 L'Utente può cancellare l'account in ogni momento dalle impostazioni dell'App.
+ARTICOLO 3 - ABBONAMENTO PLUS E PAGAMENTI
+3.1 L'abbonamento Plus ha durata mensile o annuale e si rinnova alla scadenza, salvo disdetta comunicata almeno ventiquattro ore prima. Il prezzo è indicato nell'App prima dell'acquisto.
+3.2 Gli acquisti fatti tramite lo store del dispositivo sono regolati anche dalle condizioni dello store; ai rimborsi gestiti dallo store si applica l'art. 6 dei Termini di servizio dello store.
+ARTICOLO 4 - DIRITTO DI RECESSO
+4.1 Il consumatore può recedere dall'abbonamento Plus entro quattordici giorni dall'acquisto, senza indicarne il motivo, ai sensi dell'art. 52 del Codice del consumo, usando il modulo riportato nell'Allegato 1 o qualsiasi altra dichiarazione esplicita.
+4.2 Se l'Utente ha chiesto di usare subito le funzioni Plus, in caso di recesso paga un importo proporzionale al periodo di uso.
+4.3 Il recesso regolato dal presente articolo è diverso dalla disdetta del rinnovo, regolata dall'art. 3.1 delle presenti Condizioni.
+ARTICOLO 5 - ASSISTENTE VIRTUALE E SICUREZZA IN MONTAGNA
+5.1 L'assistente virtuale è un sistema di intelligenza artificiale: l'Utente ne è informato all'avvio di ogni conversazione, come richiede l'art. 50 dell'AI Act. I suggerimenti dell'assistente sono generati in modo automatico e possono contenere errori.
+5.2 L'App non sostituisce la preparazione, l'attrezzatura e la prudenza richieste in montagna. L'Utente verifica sempre le condizioni del sentiero e del meteo e rispetta le ordinanze locali e, nel territorio della Provincia, la segnaletica prevista dall'art. 22 della legge provinciale di Trento 15 marzo 1993, n. 8.
+5.3 In caso di emergenza l'Utente chiama il numero unico 112: l'App non è un sistema di soccorso.
+ARTICOLO 6 - CONTENUTI E PROPRIETÀ INTELLETTUALE
+6.1 Il software, le mappe, i testi e le fotografie dell'App sono opere protette ai sensi dell'art. 1 della legge 22 aprile 1941, n. 633 e restano del Fornitore o dei suoi licenzianti. L'Utente riceve una licenza personale, non esclusiva e non trasferibile.
+6.2 L'Utente può pubblicare recensioni e fotografie dei percorsi e ne resta titolare; concede al Fornitore una licenza gratuita per mostrarle nell'App. Altri utenti possono citarne brevi brani nei limiti dell'art. 70 l.d.a.
+ARTICOLO 7 - DATI PERSONALI
+7.1 Il Fornitore tratta i dati dell'Utente come descritto nell'Informativa privacy, resa ai sensi degli artt. 13 e 14 del GDPR. I dati sulla posizione sono trattati solo quando la registrazione del percorso è attiva.
+7.2 I dati sulla frequenza cardiaca, se l'Utente collega un sensore, sono dati relativi alla salute e sono trattati solo con il suo consenso esplicito (art. 9, par. 2, lett. a)), che può essere revocato come indicato all'art. 6 dell'Informativa privacy.
+ARTICOLO 8 - OBBLIGHI DELL'UTENTE E SOSPENSIONE
+8.1 L'Utente non usa l'App per scopi illeciti, non ne altera il funzionamento e non pubblica contenuti offensivi o che violano diritti di terzi.
+8.2 In caso di violazione dell'art. 8.1 o dell'articolo 6 il Fornitore può sospendere l'account, dandone comunicazione motivata all'Utente.
+ARTICOLO 9 - RESPONSABILITÀ
+9.1 Il Fornitore risponde dei danni causati all'Utente dal proprio inadempimento secondo l'art. 1218 c.c. Nessuna clausola delle Condizioni esclude o limita la responsabilità del Fornitore per dolo o colpa grave o per morte o lesioni della persona, né i diritti che la legge riconosce al consumatore.
+9.2 Le clausole delle Condizioni non si applicano al consumatore nella parte in cui risultino vessatorie ai sensi dell'art. 33.
+9.3 Il Fornitore non risponde dei danni dovuti a forza maggiore o all'indisponibilità della rete di telecomunicazione.
+ARTICOLO 10 - MODIFICHE, LEGGE APPLICABILE E FORO
+10.1 Il Fornitore può modificare le Condizioni per giustificati motivi, con preavviso di trenta giorni; l'Utente che non accetta le modifiche può recedere senza costi.
+10.2 Le Condizioni sono regolate dalla legge italiana. Per le controversie con i consumatori è competente il giudice del luogo di residenza o di domicilio del consumatore.
+10.3 Per reclami e assistenza l'Utente può scrivere a assistenza.sigma@esempio.example.
+Approvazione specifica (solo per gli Utenti che non sono consumatori). Ai sensi degli artt. 1341 e 1342 del Codice Civile l'Utente approva specificamente gli artt. 3.1 (rinnovo), 8.2 (sospensione dell'account) e 10.1 (modifica delle Condizioni).
+Allegato 1 - Modulo di recesso
+(Compilare e inviare il presente modulo solo se si desidera recedere dal contratto.)
+Destinatario: Sentieri Omicron S.r.l., via del Brennero 110, Trento, recesso.sigma@esempio.example.
+Con la presente comunico il recesso dal contratto di abbonamento Plus acquistato il ____________.
+Nome e indirizzo del consumatore: ____________ Data e firma: ____________

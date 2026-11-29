@@ -1,0 +1,341 @@
+{
+  "document": "22_nda_en.txt",
+  "type": "accordo di riservatezza (NDA) in inglese tra una società italiana e una società francese",
+  "language": "EN",
+  "references": [
+    {
+      "n": 1,
+      "line": 9,
+      "written": "Article 2082 of the Italian Civil Code",
+      "articles": [
+        "2082"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "line": 11,
+      "written": "Article 1 – Definitions",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un articolo dell'accordo"
+    },
+    {
+      "n": 3,
+      "line": 12,
+      "written": "Annex 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato dell'accordo (nel testo: Annex 1)"
+    },
+    {
+      "n": 4,
+      "line": 13,
+      "written": "Article 2 – Confidentiality undertakings",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 5,
+      "line": 14,
+      "written": "Annex 2",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato dell'accordo (nel testo: Annex 2)"
+    },
+    {
+      "n": 6,
+      "line": 14,
+      "written": "this Article 2",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "«this Article 2»: rinvio interno all'articolo in cui si trova"
+    },
+    {
+      "n": 7,
+      "line": 17,
+      "written": "Article 3 – Exceptions",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 8,
+      "line": 18,
+      "written": "Article 2 of this Agreement",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "written",
+      "note": "«of this Agreement»: articolo dell'accordo"
+    },
+    {
+      "n": 9,
+      "line": 19,
+      "written": "Article 4 – Personal data",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 10,
+      "line": 20,
+      "written": "Article 28",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "«thereof» rinvia al «Regulation» della stessa frase, definito all'Article 1 come Regolamento (UE) 2016/679"
+    },
+    {
+      "n": 11,
+      "line": 21,
+      "written": "Article 9 of the Regulation",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "«Regulation» definito all'Article 1 (riga 12); l'accordo ha anche un proprio Article 9"
+    },
+    {
+      "n": 12,
+      "line": 21,
+      "written": "Article 32",
+      "articles": [
+        "32"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "stesso comma: il «Regulation»"
+    },
+    {
+      "n": 13,
+      "line": 22,
+      "written": "Article 5 – Artificial intelligence",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo; stesso numero dell'Article 5 dell'AI Act citato al comma 5.2"
+    },
+    {
+      "n": 14,
+      "line": 24,
+      "written": "Article 5 of the AI Act",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "«AI Act» definito all'Article 1 come Regolamento (UE) 2024/1689"
+    },
+    {
+      "n": 15,
+      "line": 24,
+      "written": "Article 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "classificazione ad alto rischio: è l'AI Act della frase precedente, non l'Article 6 dell'accordo (durata)"
+    },
+    {
+      "n": 16,
+      "line": 24,
+      "written": "Annex III",
+      "articles": [
+        "Allegato III"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "allegato dell'AI Act (nel testo: Annex III); l'accordo ha solo Annex 1 e Annex 2"
+    },
+    {
+      "n": 17,
+      "line": 25,
+      "written": "Article 6 – Term, return and destruction",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 18,
+      "line": 26,
+      "written": "Articles 2 and 5",
+      "articles": [
+        "2",
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "articoli dell'accordo (riservatezza e intelligenza artificiale): non l'Article 5 dell'AI Act"
+    },
+    {
+      "n": 19,
+      "line": 28,
+      "written": "Article 7 – Intellectual property",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 20,
+      "line": 29,
+      "written": "Article 1 of Italian Law No. 633 of 22 April 1941",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "IT:legge:1941:633",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 21,
+      "line": 30,
+      "written": "Article 70 of the Copyright Law",
+      "articles": [
+        "70"
+      ],
+      "belongs_to": "IT:legge:1941:633",
+      "how": "written",
+      "note": "«Copyright Law» definito al comma 7.1 come legge 633/1941"
+    },
+    {
+      "n": 22,
+      "line": 31,
+      "written": "Article 8 – Liability",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 23,
+      "line": 32,
+      "written": "Article 1218 of the Civil Code",
+      "articles": [
+        "1218"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": "«Civil Code» definito al considerando (C) come codice civile italiano"
+    },
+    {
+      "n": 24,
+      "line": 32,
+      "written": "Article 2043",
+      "articles": [
+        "2043"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "context",
+      "note": "stessa frase: il «Civil Code», cioè il codice civile italiano"
+    },
+    {
+      "n": 25,
+      "line": 33,
+      "written": "Article 1112-2 of the French Civil Code",
+      "articles": [
+        "1112-2"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "legge straniera: non è il «Civil Code» definito nell'accordo"
+    },
+    {
+      "n": 26,
+      "line": 35,
+      "written": "Article 9 – Governing law and arbitration",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 27,
+      "line": 37,
+      "written": "Article 44 of the Rules",
+      "articles": [
+        "44"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "regolamento arbitrale, non una legge"
+    },
+    {
+      "n": 28,
+      "line": 38,
+      "written": "Article 24 of Italian Legislative Decree No. 82 of 7 March 2005",
+      "articles": [
+        "24"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": "d.lgs. 82/2005 (CAD) scritto in inglese"
+    },
+    {
+      "n": 29,
+      "line": 41,
+      "written": "Articles 1341 and 1342 of the Civil Code",
+      "articles": [
+        "1341",
+        "1342"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": "«Civil Code» definito al considerando (C)"
+    },
+    {
+      "n": 30,
+      "line": 41,
+      "written": "Articles 5 (Artificial intelligence), 8 (Liability) and 9",
+      "articles": [
+        "5",
+        "8",
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: seguono «Civil Code», ma sono gli articoli dell'accordo approvati in modo specifico"
+    }
+  ]
+}

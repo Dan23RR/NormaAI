@@ -344,6 +344,16 @@ class TestItalianCitations:
         assert extract_references("artt. 1341 e 1342 c.c.")[0].act.key == "IT:cc"
         assert extract_references("c.c., art. 2043")[0].act.key == "IT:cc"
         assert extract_references("art. 5 del codice penale militare di pace")[0].act is None
+        # Longer initials and the military code are other acts, which the check does not
+        # know: since 29 November 2026 the reference keeps the name the document writes,
+        # so that no act named elsewhere takes the article.
+        for text, name in (
+            ("art. 30 c.c.n.l. Metalmeccanici", "c.c.n.l. Metalmeccanici"),
+            ("art. 133 c.p.a.", "c.p.a."),
+            ("art. 5 del codice penale militare di pace", "codice penale militare di pace"),
+        ):
+            assert mentioned_acts(text) == [], text
+            assert extract_references(text)[0].other == name, text
 
     @pytest.mark.parametrize(
         ("article", "name", "key"),
@@ -416,7 +426,9 @@ class TestItalianCitations:
             "Codice di Procedura Penale svizzero",
         ):
             assert mentioned_acts(f"Il contratto è retto dal {name}.") == [], name
-            assert extract_references(f"Si veda l'art. 1 del {name}.")[0].act is None, name
+            # The article is the Swiss code's, which the check does not know.
+            [ref] = extract_references(f"Si veda l'art. 1 del {name}.")
+            assert ref.act is None and ref.other == name, name
         assert [a.key for a in mentioned_acts("Si applica il Codice Civile italiano.")] == ["IT:cc"]
         # Not after initials: their full stop may end the sentence, and the next may begin
         # with "Militare" or "Svizzero".

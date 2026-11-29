@@ -19,10 +19,16 @@ with no database and no network:
 
 A stored finding is the API finding. Besides the fields of the contract it has
 ``altered_quote``, ``provision.paragraphs``, ``before.version_id``,
-``before.as_of`` (the report needs them), ``dependency``: the provision of
-``dependencies`` it relies on, as ``{"source", "act", "key"}``, and ``rule``:
-for a sentence that states a rule as it was before an amendment, the
+``before.as_of``, ``act_inferred`` (the report needs them), ``dependency``: the
+provision of ``dependencies`` it relies on, as ``{"source", "act", "key"}``, and
+``rule``: for a sentence that states a rule as it was before an amendment, the
 ``stale_facts`` rule it matched ("R1"); null for a reference.
+
+``act_inferred`` is true when the document does not write the act next to the
+reference and the check deduced it: the reports say so in their tables. ``act.id``
+is null, with the name the document gives in ``act.name``, for an act or a
+document the check does not know ("Carta dei servizi"); ``act.source`` is null
+for an act known by name that neither source gives (a treaty of the Union).
 """
 
 from __future__ import annotations
@@ -116,8 +122,14 @@ def clip_context(context: str, raw: str, limit: int = CONTEXT_LIMIT) -> str:
     return f"{left}{text[start:end].strip()}{right}"
 
 
-def act_source(act: Act) -> str:
-    """Where the act's official text comes from: "eurlex" or "normattiva"."""
+def act_source(act: Act) -> str | None:
+    """Where the act's official text comes from: "eurlex" or "normattiva".
+
+    None for an act the check knows by name and reads on neither: a treaty of the Union,
+    the Charter, the Convention on Human Rights.
+    """
+    if act.key.startswith("INT:"):
+        return None
     explicit = getattr(act, "source", None) or getattr(act, "fonte", None)
     if explicit in SOURCES:
         return str(explicit)
@@ -211,6 +223,7 @@ def _finding_json(finding: Finding, number: int, entry: dict[str, Any] | None) -
             "name": finding.act_name,
             "label": act.label if act else finding.act_name,
         },
+        "act_inferred": bool(act is not None and ref.act_inferred),
         "provision": {
             "key": provision.key if provision else None,
             "label": provision.label if provision else ref.raw,
@@ -472,11 +485,11 @@ class _StoredAct(Act):
 
     @property
     def eu(self) -> bool:
-        return self.stored_source != "normattiva"
+        return self.stored_source == "eurlex"
 
     @property
     def source(self) -> str:
-        return "normattiva" if self.stored_source == "normattiva" else "eurlex"
+        return "eurlex" if self.stored_source == "eurlex" else "normattiva"
 
     @property
     def urn(self) -> str | None:
@@ -534,7 +547,8 @@ def _finding_from_json(item: dict[str, Any], lang: str) -> Finding:
         act = _StoredAct(
             str(act_json["id"]),
             str(act_json.get("label") or act_json.get("name") or act_json["id"]),
-            stored_source=str(act_json.get("source") or "eurlex"),
+            # No source: an act that neither source gives (a treaty), stored as such.
+            stored_source=str(act_json.get("source") or ""),
         )
     provision: Provision | None = None
     if provision_json.get("key"):
@@ -549,6 +563,7 @@ def _finding_from_json(item: dict[str, Any], lang: str) -> Finding:
         end=0,
         provisions=[provision] if provision else [],
         act=act,
+        act_inferred=bool(act is not None and item.get("act_inferred")),
         quotes=quotes,
         raw=str(item.get("raw") or ""),
         line=int(item.get("line") or 0),

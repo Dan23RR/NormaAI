@@ -2,15 +2,20 @@
 
 For every reference ``extract`` finds:
 
-1. No act at all, or an act the check does not read (a regional law, a
-   ministerial decree, a circular): reported as such. An Italian act is read
-   on Normattiva, article by article (see "Italian law" below); the steps that
-   follow are those of an EU act.
+1. No act at all, an act the check does not read (a regional law, a
+   ministerial decree, a circular, a treaty) or something it does not know by
+   name (``Reference.other``: a collective agreement, a company regulation):
+   reported as such. An Italian act is read on Normattiva, article by article
+   (see "Italian law" below); the steps that follow are those of an EU act.
 2. The provision must exist in the version in force (the latest consolidated
    text dated no later than the day of the check: CELLAR lists some ahead of
    their date, and those are only mentioned), and so must each cited
    paragraph. A provision missing today but present in an earlier version was
-   repealed or renumbered.
+   repealed or renumbered. A recital is read in the act as adopted when the
+   consolidated text leaves the recitals out. A provision missing from an act
+   the document never wrote for it (the only act it names, the act of the line
+   that opens a list, the act written for the article before it on the line)
+   is reported as a reference without act, not as an error of the document.
 3. Each quote goes through the production verifier
    (src/agents/citation_verifier.py: same normalisation, same thresholds): in
    the cited provision, then elsewhere in the act, then in the earlier
@@ -204,10 +209,17 @@ class Finding:
     # reference is the words that state the old rule; ``official_quote`` is the
     # passage of the provision in force that states the rule now.
     rule: str | None = None
+    # The act whose text was read for a reference that ends up without act: the act
+    # deduced for it, where the provision turned out not to be.
+    read_in: Act | None = None
 
     @property
     def act_name(self) -> str:
         if self.act is None:
+            # An act or a document the check does not know keeps the name the document
+            # gives it: "Carta dei servizi", "CCNL applicato".
+            if self.status is NOT_COVERED and self.reference.other:
+                return self.reference.other
             return "Atto non indicato"
         return ACT_NAMES.get(self.act.key, self.act.label)
 
@@ -381,6 +393,34 @@ def _paragraphs_it_has(paragraphs: tuple[str, ...]) -> str:
     return f"ha i paragrafi {', '.join(parts[:-1])} e {parts[-1]}"
 
 
+def _is_recital(key: str) -> bool:
+    return key.startswith("recital:")
+
+
+def _with_recitals(
+    articles: list[ArticleText], versions: list[Version], source: TextSource, lang: str
+) -> tuple[list[ArticleText], Version | None]:
+    """``articles`` with the recitals of the act as adopted, when they have none.
+
+    A consolidated text on EUR-Lex leaves the recitals out: later acts do not amend
+    them, and those of the act as adopted stay the act's recitals. Without them
+    "considerando 47 del GDPR" was reported as missing from the text in force. The
+    version the recitals were read in comes second; None when nothing was added.
+    """
+    if any(_is_recital(a.key) for a in articles):
+        return articles, None
+    for version in versions:
+        if version.as_of is not None and not version.initial:
+            continue
+        try:
+            recitals = [a for a in source.articles(version, lang) if _is_recital(a.key)]
+        except TextUnavailableError:
+            continue
+        if recitals:
+            return [*recitals, *articles], version
+    return articles, None
+
+
 def _check_provision(
     ref: Reference,
     provision: Provision,
@@ -390,11 +430,37 @@ def _check_provision(
     source: TextSource,
     lang: str,
     document_date: str | None,
+    recitals_in: Version | None = None,
 ) -> Finding:
     current = versions[-1]
     finding = Finding(ref, provision, act, VALID, lang=lang, version=current)
     name = _capitalized(Provision(provision.key).label)
     article = find_article(in_force, provision.key)
+    if article is not None and recitals_in is not None and _is_recital(provision.key):
+        # Read in the act as adopted: that is the text its link opens.
+        finding.article, finding.version = article, recitals_in
+        finding.messages.append(
+            f"{name} esiste nel {recitals_in.label}: i testi consolidati non riportano i "
+            "considerando."
+        )
+        return finding
+    if article is None and recitals_in is not None and _is_recital(provision.key):
+        # Looked for where the recitals are: the act as adopted.
+        finding.status, finding.version = MISSING, recitals_in
+        finding.messages.append(
+            f"{name} non esiste nel {recitals_in.label} ({act.label}): i testi consolidati "
+            "non riportano i considerando."
+        )
+        return finding
+    if article is None and _is_recital(provision.key) and current.as_of is not None:
+        if not any(_is_recital(a.key) for a in in_force):
+            # No text with the recitals could be read: nothing says this one is missing.
+            finding.status = UNAVAILABLE
+            finding.messages.append(
+                f"Il {current.label} non riporta i considerando, e il testo originale di "
+                f"{act.label} non è leggibile su CELLAR: da controllare su EUR-Lex."
+            )
+            return finding
     if article is None:
         finding.status = MISSING
         for version in reversed(versions[:-1]):
@@ -550,6 +616,16 @@ def _place(
     # Close to the text in force but with different words: kept for the end,
     # an earlier version may have the quote word for word.
     near = near_cited or (result if result.differences else None)
+    # The words of a recital next to an article ("l'art. 6 del GDPR: «...»"): the
+    # consolidated text has no recitals, and found in the act as adopted they would
+    # look like an older wording of the article.
+    with_recitals = any(_is_recital(a.key) for a in in_force)
+    if not with_recitals:
+        recitals, read_in = _with_recitals([], versions, source, lang)
+        if read_in is not None:
+            in_recitals = searches.run(quote, provision, act, read_in, recitals, lang)
+            if in_recitals is not None and in_recitals.verified:
+                return _Placement("elsewhere", in_recitals)
     # The quote stopped matching at the oldest newer version that lacks it.
     newer_without = current
     for version in reversed(versions[:-1]):
@@ -557,6 +633,8 @@ def _place(
             articles = source.articles(version, lang)
         except TextUnavailableError:
             continue
+        if not with_recitals:
+            articles = [a for a in articles if not _is_recital(a.key)]
         old = searches.run(quote, provision, act, version, articles, lang)
         if old is None:
             return _Placement(
@@ -596,11 +674,18 @@ def _apply(
     elif placement.kind == "elsewhere" and result is not None:
         first.status = _worse(first.status, ELSEWHERE)
         first.official_quote = result.official_quote
-        where = result.article or "un'altra parte dell'atto"
-        first.messages.append(
-            f"La citazione è nel testo vigente{in_name}, ma in {where}, non nella disposizione "
-            "citata."
-        )
+        key = parse_article(result.article) if result.article else None
+        if key and _is_recital(key):
+            first.messages.append(
+                f"La citazione è nel {Provision(key).label} dell'atto{in_name}, non nella "
+                "disposizione citata."
+            )
+        else:
+            where = result.article or "un'altra parte dell'atto"
+            first.messages.append(
+                f"La citazione è nel testo vigente{in_name}, ma in {where}, non nella "
+                "disposizione citata."
+            )
     elif placement.kind == "outdated" and placement.version is not None:
         first.status = _worse(first.status, OUTDATED)
         if name is None:
@@ -665,6 +750,8 @@ def _check_quotes(
                 except TextUnavailableError:
                     unreadable.append(language)
                     continue
+                if any(f.provision and _is_recital(f.provision.key) for f in findings):
+                    texts, _ = _with_recitals(texts, versions, source, language)
             placement = _place(quote, findings, act, versions, texts, source, language, searches)
             if placement.kind == "absent":
                 absent.append(language)
@@ -864,6 +951,48 @@ def _note_unread(findings: list[Finding], read: Version, unread: list[Version]) 
         finding.messages.append(note)
 
 
+# Why an article whose act the check does not know is not checked.
+_UNKNOWN_ACT = "Il controllo non riconosce questo atto o documento"
+
+
+def _doubt_the_deduced_act(ref: Reference, findings: list[Finding]) -> list[Finding]:
+    """A provision that is not in the act deduced for it may not be that act's at all.
+
+    "Si veda l'art. 114" in a notice that names only the GDPR: the GDPR has no article
+    114, and the document never said the article is the GDPR's. The act was deduced
+    because it is the only one the check reads among those named, so the missing
+    provision is not reported as to be corrected: it is a reference whose act the
+    document does not say, with what was found. The same for the item of a list, whose
+    act is the one of the line that opens the list, and for an article whose act was
+    named earlier on its line for something else: at another article ("non opera il
+    divieto dell'art. 22 del GDPR, e gli obblighi seguono il calendario dell'art. 113":
+    article 113 is the AI Act's) or in another sentence ("Il GDPR chiede trasparenza.
+    Il preavviso è regolato dall'art. 2118"). An act written next to the article, named
+    in its sentence before it ("Il GDPR chiede trasparenza: si veda l'art. 114") or meant
+    by its kind ("art. 114 del Regolamento") is the document's own word and stays.
+    """
+    if ref.inferred_by not in ("only", "list", "after"):
+        return findings
+    for finding in findings:
+        if finding.status is not MISSING or finding.act is None:
+            continue
+        found = [m for m in finding.messages if not m.startswith("Atto dedotto dal contesto")]
+        where = {
+            "only": "nell'unico atto che legge fra quelli che il documento nomina",
+            "list": "nell'atto nominato dalla riga che apre l'elenco",
+            "after": "nell'atto nominato prima sulla stessa riga",
+        }[ref.inferred_by]
+        finding.messages = [
+            "Il documento non scrive di quale atto è questo riferimento. Il controllo l'ha "
+            f"cercato {where} ({finding.act_name}), e lì non c'è: può essere di un altro atto, "
+            "oppure il numero è sbagliato.",
+            *found,
+        ]
+        finding.read_in, finding.status, finding.act = finding.act, NO_ACT, None
+        finding.version = finding.article = finding.before = finding.before_version = None
+    return findings
+
+
 def _check_reference(
     ref: Reference,
     source: TextSource,
@@ -873,18 +1002,35 @@ def _check_reference(
     searches: _Searches | None = None,
 ) -> list[Finding]:
     act = ref.act
-    if act is None:
-        return [
-            Finding(
-                ref,
-                None,
-                None,
-                NO_ACT,
-                ["Il documento non dice di quale atto è questo riferimento."],
-                lang=lang,
-                shows_quotes=True,
-            )
+    if act is None and ref.other:
+        # "art. 8 della Carta dei servizi": the article of something the check does not
+        # know. It is not checked, and no act named elsewhere takes it.
+        findings = [
+            Finding(ref, provision, None, NOT_COVERED, [f"{_UNKNOWN_ACT}: da controllare a mano."])
+            for provision in ref.provisions
         ]
+        findings[0].shows_quotes = True
+        return findings
+    if act is None:
+        messages = ["Il documento non dice di quale atto è questo riferimento."]
+        if ref.maybe_own:
+            messages.append(
+                "Può essere un articolo del documento stesso, non di una legge: il controllo "
+                "non sceglie."
+            )
+        if ref.maybe_act is not None:
+            # "art. 7 dello Statuto": the workers' statute, or the statute of the company.
+            messages.append(
+                f"«{ref.maybe_other}» può essere {ref.maybe_act.label}, che il documento nomina, "
+                "oppure un documento che il controllo non legge (lo statuto di una società, per "
+                "esempio): il controllo non sceglie."
+            )
+        elif ref.maybe_other:
+            messages.append(
+                f"Il documento nomina «{ref.maybe_other}», che il controllo non legge: il "
+                "riferimento può essere suo."
+            )
+        return [Finding(ref, None, None, NO_ACT, messages, lang=lang, shows_quotes=True)]
     if not act.eu:
         italian: ItalianTextSource | None = getattr(source, "italian", None)
         if italian is not None and act.urn:
@@ -916,12 +1062,26 @@ def _check_reference(
     # Newer versions that could not be read are set aside: everything below
     # treats the newest readable version as the text in force, and says so.
     unread, versions = versions[index + 1 :], versions[: index + 1]
+    recitals_in: Version | None = None
+    cites_recitals = any(_is_recital(provision.key) for provision in ref.provisions)
+    if cites_recitals:
+        in_force, recitals_in = _with_recitals(in_force, versions, source, lang)
     findings = [
-        _check_provision(ref, provision, act, versions, in_force, source, lang, document_date)
+        _check_provision(
+            ref, provision, act, versions, in_force, source, lang, document_date, recitals_in
+        )
         for provision in ref.provisions
     ]
     findings[0].shows_quotes = True
-    _check_quotes(ref, findings, act, versions, in_force, source, lang, searches)
+    if cites_recitals and not any(_is_recital(a.key) for a in in_force):
+        # The text with the recitals could not be read: a quote of one is not in the
+        # articles, and "Citazione non trovata" would be said of a quote nobody read.
+        if ref.quotes:
+            findings[0].messages.append(
+                "La citazione non è stata cercata: i considerando non sono leggibili."
+            )
+    else:
+        _check_quotes(ref, findings, act, versions, in_force, source, lang, searches)
     if unread:
         _note_unread(findings, versions[-1], unread)
     if later:
@@ -1580,7 +1740,8 @@ def check_text(
     searches = _Searches()
     references, own = split_references(text)
     for ref in references:
-        findings.extend(_check_reference(ref, source, lang, document_date, today, searches))
+        checked = _check_reference(ref, source, lang, document_date, today, searches)
+        findings.extend(_doubt_the_deduced_act(ref, checked))
     findings.extend(_check_statements(text, references, source, lang, document_date, today))
     findings.sort(key=lambda f: f.reference.start)  # stable: the document's order
     return DocumentCheck(
@@ -1615,7 +1776,11 @@ def build_lock(check: DocumentCheck) -> dict[str, Any]:
                 "nome": f.act_name,
                 "versione": f.version.celex,
                 "consolidato_al": f.version.as_of,
-                "articolo": f.article.label,
+                "articolo": (
+                    _capitalized(Provision(f.article.key).label)
+                    if _is_recital(f.article.key)
+                    else f.article.label
+                ),
                 "chiave": f.article.key,
                 "lingua": f.lang,
                 "impronta": fingerprint(f.article.text),
@@ -1684,6 +1849,49 @@ def _recheck_italian(entry: dict[str, Any], italian: ItalianTextSource | None) -
     return Change(entry, "invariato", message, version)
 
 
+def _recheck_recital(
+    entry: dict[str, Any], versions: list[Version], source: TextSource, lang: str
+) -> Change:
+    """What happened to a recital since its lock entry was written.
+
+    A recital is read in the act as adopted: the consolidated texts leave the recitals
+    out, so a new consolidated text is no news for it, and one that cannot be read
+    today is not a recital that was removed.
+    """
+    name = _capitalized(Provision(str(entry["chiave"])).label)
+    recitals, read_in = _with_recitals([], versions, source, lang)
+    if read_in is None:
+        return Change(
+            entry,
+            "non_disponibile",
+            "Il testo originale dell'atto, dove si leggono i considerando, oggi non è "
+            "leggibile su CELLAR.",
+        )
+    article = find_article(recitals, entry["chiave"])
+    if article is None:
+        return Change(
+            entry,
+            "soppresso",
+            f"{name} non c'è nel {read_in.label}.",
+            read_in,
+            entry.get("testo"),
+        )
+    if fingerprint(article.text) != entry["impronta"]:
+        return Change(
+            entry,
+            "cambiato",
+            f"{name} è cambiato nel {read_in.label}.",
+            read_in,
+            entry.get("testo"),
+            article.text,
+        )
+    return Change(
+        entry,
+        "invariato",
+        f"{name} è uguale nel {read_in.label}: i testi consolidati non riportano i considerando.",
+    )
+
+
 def recheck(lock: dict[str, Any], source: TextSource, today: str | None = None) -> list[Change]:
     """Compare a lock file's provisions with the texts in force now.
 
@@ -1703,6 +1911,9 @@ def recheck(lock: dict[str, Any], source: TextSource, today: str | None = None) 
             versions, later = _applicable(source.versions(entry["atto"]), today)
             if not versions:
                 raise TextUnavailableError(f"nessuna versione di {entry['atto']} in vigore oggi")
+            if _is_recital(str(entry["chiave"])):
+                changes.append(_recheck_recital(entry, versions, source, lang))
+                continue
             current = versions[-1]
             if current.celex == entry["versione"]:
                 note = f" {_note_later(later, current)}" if later else ""

@@ -16,7 +16,7 @@ import importlib.util
 import json
 import re
 import tempfile
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -742,7 +742,10 @@ class TestSource:
         NormattivaTextSource(tmp_path, api).article(PRIVACY, "art:2ter", "2020-01-01")
         path = tmp_path / "stato_decreto.legislativo_2003_196_art_2ter.json"
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["answers"][0]["fetched_at"] = "2026-11-01T08:00:00+00:00"
+        # Older than a day, younger than a month, counted from the day the test runs: the
+        # fixed 1 November 2026 that stood here ran out on 1 December 2026.
+        fetched = datetime.now(UTC) - NormattivaTextSource.CLOSED_TTL + timedelta(days=1)
+        data["answers"][0]["fetched_at"] = fetched.isoformat()
         path.write_text(json.dumps(data), encoding="utf-8")
         again = NormattivaTextSource(tmp_path, api).article(PRIVACY, "art:2ter", "2019-06-30")
         assert (again.start, again.end) == ("2018-09-19", "2021-10-08")

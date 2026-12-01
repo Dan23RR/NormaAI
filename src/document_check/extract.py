@@ -905,8 +905,10 @@ _BARE_NUMBER = (
     r"\d[\w.\-]*(?:\s(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies"
     r"|undecies|duodecies|terdecies|quaterdecies|quinquiesdecies|sexiesdecies)\b)?"
 )
+# "e" and "ed" join two numbers only with spaces around them, as before "Costituzione".
 _ARTICLE_RIGHT_BEFORE_RE = re.compile(
-    rf"(?:\bartt?\.?|\barticol[oi])\s*{_BARE_NUMBER}(?:\s*(?:,|e|ed)\s*{_BARE_NUMBER})*"
+    rf"(?:\bartt?\.?|\barticol[oi])\s*{_BARE_NUMBER}"
+    rf"(?:(?:\s*,\s*|\s+(?:e|ed)\s+){_BARE_NUMBER})*"
     r"(?:\s*(?:,\s*)?(?:comm[ai]|co\.)\s*[\w-]+)?\s+$",
     re.IGNORECASE,
 )

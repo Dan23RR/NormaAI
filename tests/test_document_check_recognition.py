@@ -690,15 +690,16 @@ def test_the_setting_up_of_a_company_is_not_the_constitution(text):
     assert _keys(text) == [], text
 
 
-def test_a_number_written_with_many_e_does_not_stop_the_check():
+@pytest.mark.parametrize("after", ["Costituzione e sede", "cc"])
+def test_a_number_written_with_many_e_does_not_stop_the_check(after):
     # "1e0e0e0..." is one number. Read also as 1, 0, 0... joined by "e", each "e0" nearly
-    # doubled the time spent looking for an article before "Costituzione": the 36 that
-    # fit in the 80 characters looked at would have taken hours (CodeQL, 30 November
-    # 2026).
-    text = "art. 1" + "e0" * 36 + "! Costituzione e sede"
+    # doubled the time spent looking for an article before "Costituzione" (CodeQL, 30
+    # November 2026) or before bare initials like "cc" (the review, 1 December 2026). 26
+    # fit in both windows: without the rule this test fails within minutes, not hours.
+    text = "art. 1" + "e0" * 26 + "! " + after
     started = time.perf_counter()
     assert _keys(text) == []
-    assert all(r.act is None or r.act.key != "IT:cost" for r in extract_references(text))
+    assert all(r.act is None for r in extract_references(text))
     assert time.perf_counter() - started < 2.0
 
 

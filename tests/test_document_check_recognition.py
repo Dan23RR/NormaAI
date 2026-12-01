@@ -21,6 +21,8 @@ European Union on CELLAR (OJ C 202 of 7 June 2016).
 
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from src.document_check.extract import (
@@ -657,6 +659,7 @@ def test_two_names_between_straight_marks_do_not_make_a_quote_of_what_stands_bet
         "Il principio è sancito in Costituzione all'art. 3.",
         "ex art. 3 Costituzione",
         "ex artt. 3 e 41 Costituzione",
+        "ex artt. 3, 41 Costituzione",
         "Costituzione, artt. 3 e 41",
         "Si veda l'art. 3 della Costituzione italiana.",
         "Si veda l'art. 3 della Costituzione della Repubblica.",
@@ -685,6 +688,18 @@ def test_the_constitution(text):
 )
 def test_the_setting_up_of_a_company_is_not_the_constitution(text):
     assert _keys(text) == [], text
+
+
+def test_a_number_written_with_many_e_does_not_stop_the_check():
+    # "1e0e0e0..." is one number. Read also as 1, 0, 0... joined by "e", each "e0" nearly
+    # doubled the time spent looking for an article before "Costituzione": the 36 that
+    # fit in the 80 characters looked at would have taken hours (CodeQL, 30 November
+    # 2026).
+    text = "art. 1" + "e0" * 36 + "! Costituzione e sede"
+    started = time.perf_counter()
+    assert _keys(text) == []
+    assert all(r.act is None or r.act.key != "IT:cost" for r in extract_references(text))
+    assert time.perf_counter() - started < 2.0
 
 
 # ─── Annexes ─────────────────────────────────────────────────────────

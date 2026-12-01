@@ -504,8 +504,13 @@ _BEING_SET_UP_RE = re.compile(
     r"|s\.?[^\S\n]?r\.?[^\S\n]?l\.?|s\.?[^\S\n]?p\.?[^\S\n]?a\.?)[^\S\n]+in[^\S\n]+$",
     re.IGNORECASE,
 )
+# The article right before it: "art. 3", "artt. 3, 41", "artt. 3 e 41". "e" and "ed"
+# join two numbers only with spaces around them. Without that rule "1e0e0e0" was also 1,
+# 0, 0 and 0 joined by "e": the search tried every way of cutting it, and each "e0" nearly
+# doubled its time (CodeQL, 30 November 2026).
 _CONSTITUTION_ARTICLE_RE = re.compile(
-    r"(?:\bartt?\.?|\barticol[oi])[^\S\n]*\d[\w.]*(?:[^\S\n]*(?:,|e|ed)[^\S\n]*\d[\w.]*)*"
+    r"(?:\bartt?\.?|\barticol[oi])[^\S\n]*\d[\w.]*"
+    r"(?:(?:[^\S\n]*,[^\S\n]*|[^\S\n]+(?:e|ed)[^\S\n]+)\d[\w.]*)*"
     r"(?:,[^\S\n]*(?:comma|commi|co\.)[^\S\n]*[\w-]+)?,?[^\S\n]+$",
     re.IGNORECASE,
 )

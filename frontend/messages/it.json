@@ -854,7 +854,7 @@
   "ambito": {
     "title": "Ambito",
     "description": "Quali obblighi si applicano a un’impresa, e da quando, con il passaggio di legge che lo stabilisce.",
-    "meta": "Ogni fonte dice se e quando il passaggio è stato ritrovato nel testo ufficiale (ultimo controllo: {date}). Primo filtro indicativo, non un parere legale.",
+    "meta": "Ogni fonte dice se e quando il passaggio è stato ritrovato nel testo ufficiale (ultimo controllo completo: {date}). Primo filtro indicativo, non un parere legale.",
     "loading": "Caricamento della pagina Ambito",
     "formError": "Indica dipendenti e ricavi netti, oppure rispondi ad almeno una sezione (IA e lavoro, NIS, macchine, AI Act), poi premi di nuovo Verifica l’ambito.",
     "copy": {
@@ -1098,7 +1098,8 @@
     },
     "rules": {
       "shared": {
-        "obligation": "{who}: {title} ({article})."
+        "obligation": "{who}: {title} ({article}).",
+        "highRiskLegacy": "Sistemi ad alto rischio già sul mercato: l’AI Act si applica agli operatori dei sistemi immessi sul mercato o messi in servizio prima della data di applicazione del capo III (l’art. 113 ne indica più d’una) solo se da quella data la progettazione subisce modifiche significative; i divieti dell’art. 5 valgono comunque. Conta quando è stata immessa sul mercato o messa in servizio la prima unità di quel tipo e modello nell’Unione, non quando si compra la propria (considerando 39 del regolamento (UE) 2026/1744). Se i sistemi sono destinati a essere utilizzati dalle autorità pubbliche, fornitori e deployer si adeguano in ogni caso entro il {authorities} (art. 111, par. 2). Per i componenti di sistemi IT su larga scala indicati all’art. 111, par. 1, vale invece quel paragrafo."
       },
       "csrd": {
         "fromLabel": "Nuovo perimetro: esercizi che iniziano dal {date} (direttiva (UE) 2022/2464, art. 5, par. 2)",
@@ -1154,7 +1155,7 @@
         "noneReason": "Nessuna delle quattro situazioni dell’art. 50 risulta applicabile. Fuori dall’art. 50 non significa fuori dall’AI Act.",
         "noneNote1": "Alfabetizzazione in materia di IA (art. 4, in applicazione dal {date}): chi fornisce o utilizza sistemi di IA adotta misure per sostenere l’alfabetizzazione del proprio personale, senza dover garantire un livello specifico.",
         "noneNote2": "Pratiche vietate (art. 5): in applicazione dal {date}, per esempio inferire le emozioni delle persone sul luogo di lavoro; dal {added} si aggiungono i divieti delle lettere b bis) e b ter) del paragrafo 1.",
-        "noneNote3": "Modelli di IA per finalità generali: per chi li fornisce gli obblighi del capo V si applicano dal {date}.",
+        "noneNote3": "Modelli di IA per finalità generali: per chi li fornisce gli obblighi del capo V si applicano dal {date}; per i modelli immessi sul mercato prima di quella data il termine per conformarsi è il {legacy} (art. 111, par. 3).",
         "noneNote4": "Sistemi ad alto rischio: le regole si applicano dal {annexIII} per i sistemi dell’allegato III e dal {annexI} per quelli dell’allegato I (art. 113).",
         "inHeadline": "L’art. 50, in applicazione dal {date}, riguarda le situazioni che hai indicato.",
         "inFromLabel": "In applicazione dal {date} (art. 113)",
@@ -1217,7 +1218,7 @@
           "information": {
             "title": "Informativa prima dell’avvio e motivazione su richiesta",
             "requirement": "Prima dell’avvio del trattamento il datore di lavoro assolve agli obblighi di informativa dell’art. 1-bis del D.Lgs. 152/1997. Il lavoratore può ottenere, a richiesta e con l’intervento di una persona fisica, una motivazione intelligibile della decisione che lo riguarda.",
-            "exception": "L’art. 1-bis riguarda i sistemi decisionali o di monitoraggio integralmente automatizzati; la comunicazione va fatta anche alle rappresentanze sindacali (art. 1-bis, commi 1 e 6)."
+            "exception": "L’art. 1-bis riguarda i sistemi decisionali o di monitoraggio integralmente automatizzati; la comunicazione va fatta anche alle rappresentanze sindacali (art. 1-bis, commi 1 e 6). Dal {platforms} l’articolo obbliga espressamente anche le piattaforme di lavoro digitali; per il lavoro tramite piattaforme c’è poi un decreto apposito, il D.Lgs. 208/2026, qui non valutato."
           },
           "highRisk": {
             "title": "Sistemi ad alto rischio sul luogo di lavoro: informare lavoratori e rappresentanti",
@@ -1375,6 +1376,7 @@
       "pastLead": "Date già superate: l’obbligo continua, la voce resta per riferimento.",
       "who": "A chi si applica: ",
       "what": "Cosa fare: ",
+      "legacy": "Già sul mercato: ",
       "related": "Vedi anche: ",
       "hidden": "{count, plural, one {# voce non è mostrata: la sua fonte non è ancora verificata sul testo ufficiale.} other {# voci non sono mostrate: le loro fonti non sono ancora verificate sul testo ufficiale.}}"
     },
@@ -1509,7 +1511,8 @@
       "aiact-high-risk-annex-iii": {
         "title": "AI Act: sistemi ad alto rischio dell’allegato III",
         "who": "Fornitori e deployer di sistemi di IA ad alto rischio dell’allegato III",
-        "what": "Le sezioni 1, 2 e 3 del capo III si applicano da questa data ai sistemi dell’allegato III (art. 113). Tra gli obblighi dei deployer: informare lavoratori e rappresentanti prima di usare un sistema ad alto rischio sul luogo di lavoro (art. 26, par. 7)."
+        "what": "Le sezioni 1, 2 e 3 del capo III si applicano da questa data ai sistemi dell’allegato III (art. 113). Tra gli obblighi dei deployer: informare lavoratori e rappresentanti prima di usare un sistema ad alto rischio sul luogo di lavoro (art. 26, par. 7).",
+        "legacy": "per i sistemi immessi sul mercato o messi in servizio prima della data di applicazione del capo III (l’art. 113 ne indica più d’una) il regolamento si applica agli operatori solo se da quella data la progettazione subisce modifiche significative; i divieti dell’art. 5 valgono comunque. Conta quando è stata immessa sul mercato o messa in servizio la prima unità di quel tipo e modello nell’Unione, non quando si compra la propria (considerando 39 del regolamento (UE) 2026/1744). Se i sistemi sono destinati a essere utilizzati dalle autorità pubbliche, fornitori e deployer si adeguano in ogni caso entro il 2 agosto 2030 (art. 111, par. 2). Per i componenti dei sistemi IT su larga scala dell’allegato X immessi sul mercato o messi in servizio prima del 2 agosto 2027 il termine è il 31 dicembre 2030 (art. 111, par. 1)."
       },
       "cra-full-application": {
         "title": "CRA: applicazione del regolamento",
@@ -1524,12 +1527,23 @@
       "aiact-high-risk-annex-i": {
         "title": "AI Act: sistemi ad alto rischio dell’allegato I",
         "who": "Fornitori e deployer di sistemi di IA classificati ad alto rischio ai sensi dell’art. 6, par. 1, e dell’allegato I",
-        "what": "Le sezioni 1, 2 e 3 del capo III si applicano da questa data a questi sistemi (art. 113)."
+        "what": "Le sezioni 1, 2 e 3 del capo III si applicano da questa data a questi sistemi (art. 113).",
+        "legacy": "per i sistemi immessi sul mercato o messi in servizio prima della data di applicazione del capo III (l’art. 113 ne indica più d’una) il regolamento si applica agli operatori solo se da quella data la progettazione subisce modifiche significative; i divieti dell’art. 5 valgono comunque. Conta quando è stata immessa sul mercato o messa in servizio la prima unità di quel tipo e modello nell’Unione, non quando si compra la propria (considerando 39 del regolamento (UE) 2026/1744). Se i sistemi sono destinati a essere utilizzati dalle autorità pubbliche, fornitori e deployer si adeguano in ogni caso entro il 2 agosto 2030 (art. 111, par. 2). Per i componenti dei sistemi IT su larga scala dell’allegato X immessi sul mercato o messi in servizio prima del 2 agosto 2027 il termine è il 31 dicembre 2030 (art. 111, par. 1)."
       },
       "csddd-first-compliance": {
         "title": "CSDDD: applicazione",
         "who": "Società con più di 5.000 dipendenti e fatturato netto mondiale superiore a 1,5 miliardi di euro",
         "what": "Gli Stati membri applicano le misure di recepimento da questa data (art. 37, par. 1)."
+      },
+      "aiact-public-authorities-legacy": {
+        "title": "AI Act: sistemi ad alto rischio già sul mercato destinati alle autorità pubbliche",
+        "who": "Fornitori e deployer di sistemi di IA ad alto rischio destinati a essere utilizzati dalle autorità pubbliche, immessi sul mercato o messi in servizio prima della data di applicazione del capo III (l’art. 113 ne indica più d’una), diversi dai sistemi dell’art. 111, par. 1, che hanno tempo fino al 31 dicembre 2030",
+        "what": "Entro questa data adottano in ogni caso le misure necessarie per conformarsi ai requisiti e agli obblighi del regolamento. Prima il regolamento si applica solo se, dalla data di applicazione del capo III, la progettazione subisce modifiche significative; i divieti dell’art. 5 valgono comunque (art. 111, par. 2)."
+      },
+      "aiact-large-scale-it-legacy": {
+        "title": "AI Act: componenti già sul mercato dei sistemi IT su larga scala (allegato X)",
+        "who": "Sistemi di IA che sono componenti dei sistemi IT su larga scala istituiti dagli atti dell’allegato X, per esempio il sistema di informazione Schengen e il sistema di informazione visti, immessi sul mercato o messi in servizio prima del 2 agosto 2027",
+        "what": "Entro questa data sono resi conformi al regolamento; i divieti dell’art. 5 valgono comunque (art. 111, par. 1)."
       }
     },
     "alerts": {

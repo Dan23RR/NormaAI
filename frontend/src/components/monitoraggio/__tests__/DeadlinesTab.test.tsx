@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { screen, within } from '@testing-library/react'
 import { renderWithIntl, textContextFor } from '@/test/i18n'
 import { dateWithArticle } from '@/lib/scope/sources'
-import { verifiedOn } from '@/lib/verification'
+import { verificationOf, verifiedOn } from '@/lib/verification'
 import { DeadlinesTab } from '../DeadlinesTab'
 
 const TODAY = new Date(2026, 10, 11) // 11 novembre 2026
@@ -89,6 +89,42 @@ describe('DeadlinesTab', () => {
     expect(screen.getByText('IA nei rapporti di lavoro: D.Lgs. 179/2026 in vigore')).toBeInTheDocument()
     expect(screen.getByText('11 settembre 2026')).toBeInTheDocument()
     expect(screen.getByText('2 agosto 2026')).toBeInTheDocument()
+  })
+
+  it('shows the high-risk date of Annex III with the rule for the systems already on the market', () => {
+    renderWithIntl(<DeadlinesTab today={new Date(2026, 11, 2)} />)
+    const row = screen.getByText('AI Act: sistemi ad alto rischio dell’allegato III').closest('li') as HTMLElement
+    expect(within(row).getByText('2 dicembre 2027')).toBeInTheDocument()
+    // One row in this window says what changes for what is already on the market, on a line of its own.
+    expect(screen.getAllByText('Già sul mercato:')).toHaveLength(1)
+    expect(within(row).getByText(/solo se da quella data la progettazione subisce modifiche significative/)).toHaveTextContent(
+      'si adeguano in ogni caso entro il 2 agosto 2030 (art. 111, par. 2)',
+    )
+    expect(within(row).getByRole('link', { name: /art\. 111, par\. 2$/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining(`CELEX:${verificationOf('ai-act-111-2')?.version}`),
+    )
+  })
+
+  it('keeps the rule for the systems already on the market after the date has passed', () => {
+    renderWithIntl(<DeadlinesTab today={new Date(2027, 11, 3)} />)
+    const past = screen.getByRole('region', { name: 'Già in applicazione' })
+    const row = within(past).getByText('AI Act: sistemi ad alto rischio dell’allegato III').closest('li') as HTMLElement
+    expect(within(row).getByText(/solo se da quella data la progettazione subisce modifiche significative/)).toBeInTheDocument()
+    // What to do stays out of the rows already in application.
+    expect(within(past).queryByText('Cosa fare:')).not.toBeInTheDocument()
+  })
+
+  it('lists the two AI Act deadlines of 2030, each with the passage that sets its date', () => {
+    renderWithIntl(<DeadlinesTab today={new Date(2030, 0, 1)} />)
+    const authorities = screen.getByText(/già sul mercato destinati alle autorità pubbliche/).closest('li') as HTMLElement
+    expect(within(authorities).getByText('2 agosto 2030')).toBeInTheDocument()
+    expect(within(authorities).getByText(/^Fatta salva l'applicazione dell'articolo 5, .* entro il 2 agosto 2030$/)).toBeInTheDocument()
+
+    const components = screen.getByText(/componenti già sul mercato dei sistemi IT su larga scala/).closest('li') as HTMLElement
+    expect(within(components).getByText('31 dicembre 2030')).toBeInTheDocument()
+    expect(within(components).getByText(/^Fatta salva l'applicazione dell'articolo 5 .* entro il 31 dicembre 2030$/)).toBeInTheDocument()
+    expect(within(components).getByRole('link', { name: /allegato X$/ })).toBeInTheDocument()
   })
 
   it('gives every row a verification date and claims nothing live or internal', () => {

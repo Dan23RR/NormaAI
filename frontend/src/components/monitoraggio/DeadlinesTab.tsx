@@ -34,6 +34,12 @@ function ObligationRow({ o, compact }: { o: Obligation; compact?: boolean }) {
             {o.what}
           </p>
         )}
+        {o.legacy && (
+          <p className="mt-0.5 text-small text-ink-2">
+            <span className="text-ink-3">{t('legacy')}</span>
+            {o.legacy}
+          </p>
+        )}
         <div className="mt-2 space-y-1">
           <SourceReference source={o.source} />
           <VerificationMark source={o.source} className="flex text-caption" />

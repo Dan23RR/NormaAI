@@ -142,6 +142,8 @@ export interface ScopeObligation {
   requirement: string
   /** Exceptions, limits, deadlines: what to keep in mind next to the duty. */
   exception?: string
+  /** What changes for what was already on the market; most duties say nothing about it. */
+  legacy?: string
   article: string
   source: Source
 }

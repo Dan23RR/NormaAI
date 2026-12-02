@@ -854,7 +854,7 @@
   "ambito": {
     "title": "Scope",
     "description": "Which obligations apply to a company, and from when, with the passage of law that says so.",
-    "meta": "Every source says whether and when the passage was found in the official text (last check: {date}). A first indicative filter, not legal advice.",
+    "meta": "Every source says whether and when the passage was found in the official text (last full check: {date}). A first indicative filter, not legal advice.",
     "loading": "Loading the Scope page",
     "formError": "Enter employees and net turnover, or answer at least one section (AI at work, NIS, machinery, AI Act), then press Check the scope again.",
     "copy": {
@@ -1098,7 +1098,8 @@
     },
     "rules": {
       "shared": {
-        "obligation": "{who}: {title} ({article})."
+        "obligation": "{who}: {title} ({article}).",
+        "highRiskLegacy": "High-risk systems already on the market: the AI Act applies to operators of systems placed on the market or put into service before the date of application of Chapter III (Art. 113 gives more than one) only if, as from that date, the design undergoes significant changes; the prohibitions of Art. 5 apply regardless. What counts is when the first unit of that type and model was placed on the market or put into service in the Union, not when you buy yours (recital 39 of Regulation (EU) 2026/1744). If the systems are intended to be used by public authorities, providers and deployers comply in any case by {authorities} (Art. 111(2)). For the components of large-scale IT systems indicated in Art. 111(1), that paragraph applies instead."
       },
       "csrd": {
         "fromLabel": "New scope: financial years starting from {date} (Directive (EU) 2022/2464, Art. 5(2))",
@@ -1154,7 +1155,7 @@
         "noneReason": "None of the four situations of Art. 50 applies. Outside Art. 50 does not mean outside the AI Act.",
         "noneNote1": "AI literacy (Art. 4, applicable from {date}): anyone who provides or uses AI systems takes measures to support the AI literacy of their staff, without having to guarantee a specific level.",
         "noneNote2": "Prohibited practices (Art. 5): applicable from {date}, for example inferring people’s emotions in the workplace; from {added} the prohibitions of points (ba) and (bb) of paragraph 1 are added.",
-        "noneNote3": "General-purpose AI models: for those who provide them the obligations of Chapter V apply from {date}.",
+        "noneNote3": "General-purpose AI models: for those who provide them the obligations of Chapter V apply from {date}; for models placed on the market before that date the deadline to comply is {legacy} (Art. 111(3)).",
         "noneNote4": "High-risk systems: the rules apply from {annexIII} for the systems of Annex III and from {annexI} for those of Annex I (Art. 113).",
         "inHeadline": "Art. 50, applicable from {date}, covers the situations you indicated.",
         "inFromLabel": "Applicable from {date} (Art. 113)",
@@ -1217,7 +1218,7 @@
           "information": {
             "title": "Information before starting and reasons on request",
             "requirement": "Before the processing starts the employer fulfils the information duties of Art. 1-bis of Legislative Decree 152/1997. The worker may obtain, on request and through a natural person, intelligible reasons for the decision that concerns them.",
-            "exception": "Art. 1-bis covers fully automated decision-making or monitoring systems; the information must also be given to the trade union representatives (Art. 1-bis(1) and (6))."
+            "exception": "Art. 1-bis covers fully automated decision-making or monitoring systems; the information must also be given to the trade union representatives (Art. 1-bis(1) and (6)). From {platforms} the Article expressly binds digital labour platforms as well; platform work also has a decree of its own, Legislative Decree 208/2026, not assessed here."
           },
           "highRisk": {
             "title": "High-risk systems in the workplace: inform workers and their representatives",
@@ -1375,6 +1376,7 @@
       "pastLead": "Dates already passed: the obligation continues, the entry stays for reference.",
       "who": "Who it applies to: ",
       "what": "What to do: ",
+      "legacy": "Already on the market: ",
       "related": "See also: ",
       "hidden": "{count, plural, one {# entry is not shown: its source is not yet verified against the official text.} other {# entries are not shown: their sources are not yet verified against the official text.}}"
     },
@@ -1509,7 +1511,8 @@
       "aiact-high-risk-annex-iii": {
         "title": "AI Act: high-risk systems of Annex III",
         "who": "Providers and deployers of high-risk AI systems of Annex III",
-        "what": "Sections 1, 2 and 3 of Chapter III apply from this date to the systems of Annex III (Art. 113). Among the deployers’ obligations: informing workers and their representatives before using a high-risk system in the workplace (Art. 26(7))."
+        "what": "Sections 1, 2 and 3 of Chapter III apply from this date to the systems of Annex III (Art. 113). Among the deployers’ obligations: informing workers and their representatives before using a high-risk system in the workplace (Art. 26(7)).",
+        "legacy": "for systems placed on the market or put into service before the date of application of Chapter III (Art. 113 gives more than one) the Regulation applies to operators only if, as from that date, the design undergoes significant changes; the prohibitions of Art. 5 apply regardless. What counts is when the first unit of that type and model was placed on the market or put into service in the Union, not when you buy yours (recital 39 of Regulation (EU) 2026/1744). If the systems are intended to be used by public authorities, providers and deployers comply in any case by 2 August 2030 (Art. 111(2)). For the components of the large-scale IT systems of Annex X placed on the market or put into service before 2 August 2027 the deadline is 31 December 2030 (Art. 111(1))."
       },
       "cra-full-application": {
         "title": "CRA: application of the Regulation",
@@ -1524,12 +1527,23 @@
       "aiact-high-risk-annex-i": {
         "title": "AI Act: high-risk systems of Annex I",
         "who": "Providers and deployers of AI systems classified as high-risk under Art. 6(1) and Annex I",
-        "what": "Sections 1, 2 and 3 of Chapter III apply from this date to these systems (Art. 113)."
+        "what": "Sections 1, 2 and 3 of Chapter III apply from this date to these systems (Art. 113).",
+        "legacy": "for systems placed on the market or put into service before the date of application of Chapter III (Art. 113 gives more than one) the Regulation applies to operators only if, as from that date, the design undergoes significant changes; the prohibitions of Art. 5 apply regardless. What counts is when the first unit of that type and model was placed on the market or put into service in the Union, not when you buy yours (recital 39 of Regulation (EU) 2026/1744). If the systems are intended to be used by public authorities, providers and deployers comply in any case by 2 August 2030 (Art. 111(2)). For the components of the large-scale IT systems of Annex X placed on the market or put into service before 2 August 2027 the deadline is 31 December 2030 (Art. 111(1))."
       },
       "csddd-first-compliance": {
         "title": "CSDDD: application",
         "who": "Companies with more than 5,000 employees and a net worldwide turnover above 1.5 billion euro",
         "what": "Member States apply the transposition measures from this date (Art. 37(1))."
+      },
+      "aiact-public-authorities-legacy": {
+        "title": "AI Act: high-risk systems already on the market intended for public authorities",
+        "who": "Providers and deployers of high-risk AI systems intended to be used by public authorities, placed on the market or put into service before the date of application of Chapter III (Art. 113 gives more than one), other than the systems of Art. 111(1), which have until 31 December 2030",
+        "what": "By this date they take the necessary steps to comply with the requirements and obligations of the Regulation in any case. Until then the Regulation applies only if, as from the date of application of Chapter III, the design undergoes significant changes; the prohibitions of Art. 5 apply regardless (Art. 111(2))."
+      },
+      "aiact-large-scale-it-legacy": {
+        "title": "AI Act: components of large-scale IT systems already on the market (Annex X)",
+        "who": "AI systems that are components of the large-scale IT systems established by the legal acts listed in Annex X, for example the Schengen Information System and the Visa Information System, placed on the market or put into service before 2 August 2027",
+        "what": "By this date they are brought into compliance with the Regulation; the prohibitions of Art. 5 apply regardless (Art. 111(1))."
       }
     },
     "alerts": {

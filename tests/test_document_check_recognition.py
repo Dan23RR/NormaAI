@@ -21,11 +21,13 @@ European Union on CELLAR (OJ C 202 of 7 June 2016).
 
 from __future__ import annotations
 
+import re
 import time
 
 import pytest
 
 from src.document_check.extract import (
+    _ARTICLES_RE,
     _OTHER_COUNTRY_RE,
     extract_references,
     mentioned_acts,
@@ -700,6 +702,19 @@ def test_a_number_written_with_many_e_does_not_stop_the_check(after):
     started = time.perf_counter()
     assert _keys(text) == []
     assert all(r.act is None for r in extract_references(text))
+    assert time.perf_counter() - started < 2.0
+
+
+@pytest.mark.parametrize("between", [", ", ", e "])
+def test_the_spaces_in_a_list_of_articles_are_read_in_one_way_only(between):
+    # Until 5 December 2026 the spaces after the comma, or after the "e", could be shared
+    # between two "\s*" of the separator. The search for references stops at the end of the
+    # list, so it cost nothing; with "\s+$" after the list every way was tried, and each
+    # article more doubled the time: these 22 took more than ten seconds. Now one way.
+    pattern = re.compile(_ARTICLES_RE.pattern + r"\s+$", _ARTICLES_RE.flags)
+    text = "artt. " + ("1" + between) * 22 + "x"
+    started = time.perf_counter()
+    assert pattern.search(text) is None
     assert time.perf_counter() - started < 2.0
 
 

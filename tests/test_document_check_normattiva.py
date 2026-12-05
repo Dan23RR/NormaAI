@@ -751,6 +751,21 @@ class TestSource:
         assert (again.start, again.end) == ("2018-09-19", "2021-10-08")
         assert len(api.asked) == 1
 
+    def test_a_wording_that_has_ended_is_asked_again_after_a_month(self, tmp_path, api):
+        NormattivaTextSource(tmp_path, api).article(PRIVACY, "art:2ter", "2020-01-01")
+        path = tmp_path / "stato_decreto.legislativo_2003_196_art_2ter.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        # 31 days before the day the test runs: older than the month an ended wording is kept.
+        fetched = datetime.now(UTC) - timedelta(days=31)
+        data["answers"][0]["fetched_at"] = fetched.isoformat()
+        path.write_text(json.dumps(data), encoding="utf-8")
+        again = NormattivaTextSource(tmp_path, api).article(PRIVACY, "art:2ter", "2019-06-30")
+        assert (again.start, again.end) == ("2018-09-19", "2021-10-08")
+        assert api.asked == [
+            f"{PRIVACY}~art2ter!vig=2020-01-01",
+            f"{PRIVACY}~art2ter!vig=2019-06-30",
+        ]
+
     def test_when_the_api_does_not_answer_an_older_answer_is_used_and_said(self, tmp_path, api):
         NormattivaTextSource(tmp_path, api).article(AI_LAW, "art:13", TODAY)
         path = tmp_path / "stato_legge_2025_132_art_13.json"

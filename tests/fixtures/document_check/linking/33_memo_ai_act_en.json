@@ -1,0 +1,327 @@
+{
+  "document": "33_memo_ai_act_en.txt",
+  "type": "legal memorandum",
+  "language": "EN",
+  "references": [
+    {
+      "n": 1,
+      "line": 11,
+      "written": "Article 26 of the AI Act",
+      "articles": [
+        "26"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "«AI Act» è definito alla riga 9"
+    },
+    {
+      "n": 2,
+      "line": 15,
+      "written": "Annex III",
+      "articles": [
+        "Annex III"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "nessun atto accanto: il titolo della sezione (riga 14) dice che si parla dell'AI Act"
+    },
+    {
+      "n": 3,
+      "line": 15,
+      "written": "Article 6(2) and (3)",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "regole di classificazione: art. 6 dell'AI Act; alla riga 29 lo stesso numero 6 è il GDPR"
+    },
+    {
+      "n": 4,
+      "line": 16,
+      "written": "Annex III",
+      "articles": [
+        "Annex III"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "allegato dell'AI Act (sezione sulla classificazione)"
+    },
+    {
+      "n": 5,
+      "line": 17,
+      "written": "Article 6(3)",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è il GDPR («within the meaning of the GDPR»), ma la deroga dell'art. 6(3) è dell'AI Act"
+    },
+    {
+      "n": 6,
+      "line": 18,
+      "written": "Article 5(1)(f) of the AI Act",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "line": 20,
+      "written": "Article 26",
+      "articles": [
+        "26"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "nessun atto accanto: obblighi del deployer, art. 26 AI Act (vedi riga 11)"
+    },
+    {
+      "n": 8,
+      "line": 23,
+      "written": "Article 26(7)",
+      "articles": [
+        "26"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "elenco introdotto dalla riga 20 («Under Article 26, ...:»)"
+    },
+    {
+      "n": 9,
+      "line": 24,
+      "written": "Article 26(11)",
+      "articles": [
+        "26"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "elenco introdotto dalla riga 20"
+    },
+    {
+      "n": 10,
+      "line": 25,
+      "written": "Article 50(1) of the Regulation",
+      "articles": [
+        "50"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "nome generico non definito: nel memo ci sono due regolamenti (AI Act e GDPR); l'obbligo di dire che si interagisce con un sistema di IA è l'art. 50 dell'AI Act"
+    },
+    {
+      "n": 11,
+      "line": 26,
+      "written": "Article 113",
+      "articles": [
+        "113"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "nessun atto accanto: date di applicazione dell'AI Act"
+    },
+    {
+      "n": 12,
+      "line": 28,
+      "written": "Article 5 GDPR",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "stesso numero 5 della riga 18 (AI Act), atto diverso"
+    },
+    {
+      "n": 13,
+      "line": 29,
+      "written": "Article 6(1)(b) and (f)",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "base giuridica del trattamento: art. 6 GDPR, scritto solo dopo («recital 47 of the GDPR»); alle righe 15 e 17 lo stesso numero 6 è l'AI Act"
+    },
+    {
+      "n": 14,
+      "line": 29,
+      "written": "recital 47 of the GDPR",
+      "articles": [
+        "recital 47"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "considerando"
+    },
+    {
+      "n": 15,
+      "line": 29,
+      "written": "Article 7",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "condizioni per il consenso: art. 7 GDPR (sezione «Data protection»)"
+    },
+    {
+      "n": 16,
+      "line": 30,
+      "written": "Article 9",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "categorie particolari di dati: art. 9 GDPR (sezione «Data protection»)"
+    },
+    {
+      "n": 17,
+      "line": 31,
+      "written": "Articles 13 and 14 of the GDPR",
+      "articles": [
+        "13",
+        "14"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 18,
+      "line": 32,
+      "written": "Article 22(1)",
+      "articles": [
+        "22"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "decisioni automatizzate: art. 22 GDPR (sezione «Data protection»)"
+    },
+    {
+      "n": 19,
+      "line": 32,
+      "written": "Article 22(3)",
+      "articles": [
+        "22"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "come la voce precedente"
+    },
+    {
+      "n": 20,
+      "line": 33,
+      "written": "GDPR, Article 35",
+      "articles": [
+        "35"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "atto scritto prima dell'articolo"
+    },
+    {
+      "n": 21,
+      "line": 34,
+      "written": "Art. 15 GDPR",
+      "articles": [
+        "15"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 22,
+      "line": 36,
+      "written": "Article 4 of Law No. 300/1970",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 23,
+      "line": 36,
+      "written": "Article 8 of the European Convention on Human Rights",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "CEDU"
+    },
+    {
+      "n": 24,
+      "line": 37,
+      "written": "Article 3 of the Italian Constitution",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "IT:cost",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 25,
+      "line": 37,
+      "written": "Article 21 of the Charter of Fundamental Rights of the European Union",
+      "articles": [
+        "21"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "Carta dei diritti fondamentali"
+    },
+    {
+      "n": 26,
+      "line": 37,
+      "written": "Article 41",
+      "articles": [
+        "41"
+      ],
+      "belongs_to": "IT:cost",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è la Carta dei diritti fondamentali, ma la libertà di iniziativa economica privata è l'art. 41 della Costituzione italiana (nella Carta l'art. 41 è la buona amministrazione)"
+    },
+    {
+      "n": 27,
+      "line": 38,
+      "written": "Article 13 of Italian Law No. 132 of 23 September 2025",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "IT:legge:2025:132",
+      "how": "written",
+      "note": "stesso numero 13 della riga 31 (GDPR), atto diverso"
+    },
+    {
+      "n": 28,
+      "line": 40,
+      "written": "Article L. 1221-8 of the French Labour Code",
+      "articles": [
+        "L. 1221-8"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "legge straniera"
+    },
+    {
+      "n": 29,
+      "line": 46,
+      "written": "Article 9 of the CCNL for logistics, freight transport and shipping",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo; stesso numero 9 della riga 30 (GDPR)"
+    }
+  ]
+}

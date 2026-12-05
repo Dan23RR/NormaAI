@@ -1,0 +1,31 @@
+{
+  "document": "17_nota_sicurezza_informatica.txt",
+  "type": "nota interna",
+  "language": "IT",
+  "references": [
+    {"n": 1, "line": 9, "written": "GDPR, artt. 32-34", "articles": ["32", "33", "34"], "belongs_to": "32016R0679", "how": "written", "note": "atto scritto prima degli articoli"},
+    {"n": 2, "line": 9, "written": "Codice dell'amministrazione digitale (CAD), artt. 20 e 24", "articles": ["20", "24"], "belongs_to": "IT:dlgs:2005:82", "how": "written", "note": "atto scritto prima degli articoli"},
+    {"n": 3, "line": 15, "written": "art. 32", "articles": ["32"], "belongs_to": "32016R0679", "how": "context", "note": "segue la frase che nomina il Regolamento (UE) 2016/679"},
+    {"n": 4, "line": 17, "written": "art. 30", "articles": ["30"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 5, "line": 17, "written": "artt. 5, par. 2, e 24 del Regolamento", "articles": ["5", "24"], "belongs_to": "32016R0679", "how": "written", "note": "«Regolamento» è definito alla riga 15 (GDPR); stesso numero dell'art. 24 del CAD alla riga 9"},
+    {"n": 6, "line": 20, "written": "art. 6 della Procedura Incidenti", "articles": ["6"], "belongs_to": "other", "how": "written", "note": "procedura interna; non l'art. 6 del GDPR"},
+    {"n": 7, "line": 22, "written": "art. 33, par. 1", "articles": ["33"], "belongs_to": "32016R0679", "how": "context", "note": "l'ultimo documento nominato è la Procedura Incidenti, ma la notifica al Garante entro 72 ore è l'art. 33 del GDPR"},
+    {"n": 8, "line": 23, "written": "art. 34", "articles": ["34"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 9, "line": 23, "written": "art. 34, par. 3, lett. a)", "articles": ["34"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 10, "line": 24, "written": "art. 33, par. 5", "articles": ["33"], "belongs_to": "32016R0679", "how": "context", "note": "«della Procedura» alla fine della frase vale solo per l'art. 9: l'art. 33, par. 5, è del GDPR"},
+    {"n": 11, "line": 24, "written": "art. 9 della Procedura", "articles": ["9"], "belongs_to": "other", "how": "context", "note": "«Procedura» è la forma breve, non definita, di «Procedura Incidenti» (procedura interna)"},
+    {"n": 12, "line": 25, "written": "art. 33, par. 2", "articles": ["33"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 13, "line": 25, "written": "art. 28 GDPR", "articles": ["28"], "belongs_to": "32016R0679", "how": "written", "note": ""},
+    {"n": 14, "line": 28, "written": "art. 20, comma 1-bis, del d.lgs. 7 marzo 2005, n. 82", "articles": ["20"], "belongs_to": "IT:dlgs:2005:82", "how": "written", "note": "il Codice dell'amministrazione digitale, indicato con data e numero"},
+    {"n": 15, "line": 29, "written": "CAD, art. 24, comma 4-bis", "articles": ["24"], "belongs_to": "IT:dlgs:2005:82", "how": "written", "note": "atto scritto prima dell'articolo; «CAD» è l'abbreviazione introdotta alla riga 9"},
+    {"n": 16, "line": 30, "written": "art. 24, comma 1, CAD", "articles": ["24"], "belongs_to": "IT:dlgs:2005:82", "how": "written", "note": ""},
+    {"n": 17, "line": 30, "written": "art. 11 del Regolamento aziendale sull'uso degli strumenti informatici", "articles": ["11"], "belongs_to": "other", "how": "written", "note": "regolamento aziendale interno: non è il «Regolamento» definito alla riga 15 (GDPR)"},
+    {"n": 18, "line": 33, "written": "art. 6, par. 1, lett. e), del Regolamento", "articles": ["6"], "belongs_to": "32016R0679", "how": "written", "note": "nome definito alla riga 15"},
+    {"n": 19, "line": 33, "written": "art. 2-ter del Codice privacy", "articles": ["2-ter"], "belongs_to": "IT:dlgs:2003:196", "how": "written", "note": ""},
+    {"n": 20, "line": 34, "written": "art. 83, par. 4", "articles": ["83"], "belongs_to": "32016R0679", "how": "context", "note": "l'ultimo atto nominato è il Codice privacy (riga 33), ma le sanzioni dell'art. 83 sono del GDPR"},
+    {"n": 21, "line": 34, "written": "art. 82", "articles": ["82"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 22, "line": 34, "written": "art. 15 della Procedura Incidenti", "articles": ["15"], "belongs_to": "other", "how": "written", "note": "procedura interna; non l'art. 15 del GDPR"},
+    {"n": 23, "line": 34, "written": "art. 48 del CCNL applicato", "articles": ["48"], "belongs_to": "other", "how": "written", "note": "contratto collettivo applicato, non una legge"},
+    {"n": 24, "line": 38, "written": "Allegato 2 alla Procedura Incidenti", "articles": ["allegato 2"], "belongs_to": "other", "how": "written", "note": "allegato di una procedura interna, non di questa nota"}
+  ]
+}

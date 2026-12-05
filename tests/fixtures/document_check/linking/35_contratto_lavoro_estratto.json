@@ -1,0 +1,329 @@
+{
+  "document": "35_contratto_lavoro_estratto.txt",
+  "type": "contratto di lavoro subordinato (estratto)",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 7,
+      "written": "art. 2 del CCNL",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo («CCNL» è definito alla riga 4)"
+    },
+    {
+      "n": 2,
+      "line": 11,
+      "written": "Allegato 2",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato del Contratto"
+    },
+    {
+      "n": 3,
+      "line": 11,
+      "written": "art. 3.1",
+      "articles": [
+        "3.1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "clausola del Contratto"
+    },
+    {
+      "n": 4,
+      "line": 13,
+      "written": "art. 7 del CCNL",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo"
+    },
+    {
+      "n": 5,
+      "line": 16,
+      "written": "art. 5 del Regolamento",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "«Regolamento» qui è il Regolamento premi aziendale nominato nella stessa frase, non il GDPR; stesso numero della clausola 5 in cui si trova"
+    },
+    {
+      "n": 6,
+      "line": 19,
+      "written": "art. 4, comma 3, della legge n. 300/1970",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 7,
+      "line": 19,
+      "written": "art. 114 del codice privacy",
+      "articles": [
+        "114"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": "nome d'uso (d.lgs. 196/2003)"
+    },
+    {
+      "n": 8,
+      "line": 20,
+      "written": "art. 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: subito prima c'è l'art. 4 della legge 300/1970, ma «gli orari di cui all'art. 4» sono quelli della clausola 4 del Contratto (Orario di lavoro)"
+    },
+    {
+      "n": 9,
+      "line": 22,
+      "written": "art. 2087 c.c.",
+      "articles": [
+        "2087"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "line": 22,
+      "written": "art. 18 del D.Lgs. n. 81/08",
+      "articles": [
+        "18"
+      ],
+      "belongs_to": "IT:dlgs:2008:81",
+      "how": "written",
+      "note": "anno scritto con due cifre: è il d.lgs. 81/2008"
+    },
+    {
+      "n": 11,
+      "line": 25,
+      "written": "art. 1 della legge 22 aprile 1941, n. 633",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "IT:legge:1941:633",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 12,
+      "line": 26,
+      "written": "art. 8.1",
+      "articles": [
+        "8.1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "clausola del Contratto"
+    },
+    {
+      "n": 13,
+      "line": 26,
+      "written": "art. 1218 del codice civile",
+      "articles": [
+        "1218"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 14,
+      "line": 26,
+      "written": "art. 11",
+      "articles": [
+        "11"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "«il successivo art. 11»: clausola del Contratto (Sanzioni disciplinari); l'atto più vicino è il codice civile"
+    },
+    {
+      "n": 15,
+      "line": 28,
+      "written": "art. 13 del Regolamento (UE) 2016/679",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 16,
+      "line": 28,
+      "written": "Allegato 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato del Contratto"
+    },
+    {
+      "n": 17,
+      "line": 29,
+      "written": "art. 9, par. 2, lett. b)",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "trappola: siamo dentro la clausola 9 del Contratto, ma «par. 2, lett. b)» e i dati sulla salute indicano l'art. 9 del GDPR, definito alla riga 28"
+    },
+    {
+      "n": 18,
+      "line": 30,
+      "written": "art. 22 Reg. UE 2016/679",
+      "articles": [
+        "22"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "forma abbreviata del Regolamento (UE) 2016/679"
+    },
+    {
+      "n": 19,
+      "line": 32,
+      "written": "art. 6 del d.lgs. 8 giugno 2001, n. 231",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 20,
+      "line": 32,
+      "written": "art. 12 del Codice etico",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "documento interno"
+    },
+    {
+      "n": 21,
+      "line": 34,
+      "written": "artt. 8, 9 e 10 del CCNL",
+      "articles": [
+        "8",
+        "9",
+        "10"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo; stessi numeri delle clausole 8, 9 e 10 del Contratto"
+    },
+    {
+      "n": 22,
+      "line": 35,
+      "written": "art. 18 dello Statuto dei lavoratori",
+      "articles": [
+        "18"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": "nome d'uso (legge 300/1970); stesso numero 18 della riga 22 (d.lgs. 81/2008)"
+    },
+    {
+      "n": 23,
+      "line": 39,
+      "written": "art. 20, comma 1-bis, del d.lgs. 7 marzo 2005, n. 82",
+      "articles": [
+        "20"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 24,
+      "line": 40,
+      "written": "art. 1375 c.c.",
+      "articles": [
+        "1375"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 25,
+      "line": 41,
+      "written": "artt. 1341 e 1342 c.c.",
+      "articles": [
+        "1341",
+        "1342"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 26,
+      "line": 41,
+      "written": "art. 2",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è il codice civile, ma sono le clausole del Contratto approvate specificamente; alla riga 7 «art. 2» era il CCNL"
+    },
+    {
+      "n": 27,
+      "line": 41,
+      "written": "art. 3.2",
+      "articles": [
+        "3.2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "clausola del Contratto"
+    },
+    {
+      "n": 28,
+      "line": 41,
+      "written": "art. 8",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "clausola del Contratto"
+    },
+    {
+      "n": 29,
+      "line": 41,
+      "written": "art. 12",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "clausola del Contratto (Patto di non concorrenza); alla riga 32 «art. 12» era il Codice etico"
+    }
+  ]
+}

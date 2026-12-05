@@ -1,0 +1,49 @@
+INFORMATIVA SULLA PRIVACY DEL SITO WWW.ESEMPIO.EXAMPLE
+Ultimo aggiornamento: 15 settembre 2026
+
+Alfa Servizi S.r.l. (di seguito "Alfa Servizi" o "noi") tiene alla riservatezza dei propri utenti. In questa pagina spieghiamo quali dati personali raccogliamo attraverso il sito www.esempio.example, perché lo facciamo e quali sono i tuoi diritti.
+L'informativa è resa ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR) e nel rispetto del D.Lgs. 196/2003, come successivamente modificato.
+
+1. CHI È IL TITOLARE DEL TRATTAMENTO
+Il titolare del trattamento è Alfa Servizi S.r.l., con sede in Milano, Via dell'Esempio 10. Per qualsiasi richiesta puoi scrivere a privacy@esempio.example.
+Abbiamo nominato un Responsabile della protezione dei dati (DPO), come previsto dall'art. 37 del Reg. UE 2016/679: puoi contattarlo all'indirizzo dpo@esempio.example.
+
+2. QUALI DATI RACCOGLIAMO
+- Dati di navigazione: indirizzo IP, tipo di browser, pagine visitate, data e ora della visita.
+- Dati che ci fornisci tu: nome, e-mail e testo dei messaggi inviati con il modulo di contatto o al momento della registrazione.
+- Dati relativi agli ordini: prodotti acquistati, indirizzo di consegna, stato dei pagamenti.
+Non ti chiediamo dati appartenenti alle "categorie particolari" di cui all'art. 9 del Regolamento Europeo n. 679/2016 (per esempio dati sulla salute): ti invitiamo a non inserirli nei campi a testo libero.
+
+3. PERCHÉ TRATTIAMO I TUOI DATI E CON QUALE BASE GIURIDICA
+a) Per rispondere alle tue richieste e gestire gli ordini: il trattamento serve a eseguire il contratto o le misure precontrattuali (art. 6, par. 1, lett. b).
+b) Per rispettare gli obblighi fiscali e contabili: la base è un obbligo di legge (art. 6, par. 1, lett. c).
+c) Per inviarti la newsletter: solo se ci dai il consenso (art. 6, par. 1, lett. a), che puoi revocare quando vuoi come previsto dall'art. 7.
+d) Per proporti via e-mail prodotti simili a quelli che hai già acquistato: lo consente l'art. 130, comma 4, del D.Lgs. 196/2003, e puoi opporti in ogni momento con il link in fondo a ogni messaggio.
+e) Per la sicurezza del sito e la prevenzione delle frodi: perseguiamo un nostro legittimo interesse (art. 6, par. 1, lett. f; si veda anche il considerando 47 del GDPR).
+
+4. PER QUANTO TEMPO CONSERVIAMO I DATI
+Conserviamo i dati solo per il tempo necessario agli scopi indicati sopra, nel rispetto del principio di limitazione della conservazione (art. 5, par. 1, lett. e):
+- dati degli ordini e delle fatture: 10 anni;
+- messaggi del modulo di contatto: 12 mesi dall'ultima risposta;
+- iscrizione alla newsletter: fino alla revoca del consenso.
+
+5. A CHI COMUNICHIAMO I DATI
+I dati sono trattati dal nostro personale autorizzato e da fornitori che lavorano per nostro conto (hosting, spedizioni, invio delle e-mail), nominati responsabili del trattamento ai sensi dell'art. 28 del GDPR. Non vendiamo i tuoi dati a nessuno.
+Proteggiamo i dati con misure tecniche e organizzative adeguate, come richiesto dall'art. 32.
+
+6. I TUOI DIRITTI
+In ogni momento puoi esercitare i diritti previsti dagli artt. 15 e seguenti del Regolamento. In particolare puoi:
+- sapere quali dati abbiamo su di te e riceverne una copia (diritto di accesso, art. 15);
+- farli correggere o completare (art. 16);
+- chiederne la cancellazione, il cosiddetto "diritto all'oblio" (art. 17);
+- chiedere la limitazione del trattamento (art. 18);
+- ricevere i dati in un formato elettronico di uso comune e trasferirli a un altro fornitore (art. 20);
+- opporti al trattamento fondato sul legittimo interesse e al marketing diretto (art. 21).
+Non prendiamo decisioni basate unicamente su trattamenti automatizzati, compresa la profilazione (art. 22 GDPR).
+Ti risponderemo senza ritardo e comunque entro un mese dalla richiesta, come stabilito dall'art. 12 del Regolamento.
+
+7. RECLAMO
+Se ritieni che il trattamento dei tuoi dati violi la normativa, puoi presentare reclamo al Garante per la protezione dei dati personali (art. 77 GDPR) oppure rivolgerti al giudice.
+
+8. MODIFICHE A QUESTA INFORMATIVA
+Possiamo aggiornare questa informativa per adeguarla a nuove norme o a nuovi servizi. La versione in vigore è sempre quella pubblicata su questa pagina, con la data dell'ultimo aggiornamento.

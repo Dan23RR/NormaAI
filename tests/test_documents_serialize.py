@@ -573,3 +573,60 @@ def test_iso_z():
     assert serialize.iso_z(datetime(2026, 11, 11, 16, 20, tzinfo=UTC)) == "2026-11-11T16:20:00Z"
     # SQLite gives back datetimes without a zone: they are UTC.
     assert serialize.iso_z(datetime(2026, 11, 11, 16, 20, 5, 999)) == "2026-11-11T16:20:05Z"
+
+
+def test_a_stored_finding_says_when_its_act_was_deduced():
+    check = check_text(
+        "Si applica il GDPR.\nSi veda l'art. 13.\nSi veda anche l'art. 13 del GDPR.",
+        FakeSource(),
+        document="nota.txt",
+        today="2026-11-03",
+    )
+    deduced, written = serialize.findings_to_json(check, build_lock(check))
+    assert deduced["act_inferred"] is True and written["act_inferred"] is False
+    # Beyond the contract: the act keeps its four fields.
+    assert set(deduced["act"]) == {"source", "id", "name", "label"}
+    again = serialize.check_from_json(
+        [deduced, written],
+        document="nota.txt",
+        checked_on="2026-11-03",
+        document_date=None,
+        lang="IT",
+    )
+    assert [f.reference.act_inferred for f in again.findings] == [True, False]
+    assert render_html(again).count("(atto dedotto dal contesto)") == 1
+    # A finding stored before the field existed is read as not deduced.
+    del deduced["act_inferred"]
+    again = serialize.check_from_json(
+        [deduced], document="nota.txt", checked_on="2026-11-03", document_date=None, lang="IT"
+    )
+    assert again.findings[0].reference.act_inferred is False
+
+
+def test_a_treaty_and_a_document_the_check_does_not_know_have_no_source():
+    check = check_text(
+        "Si vedano l'art. 16 TFUE e l'art. 8 della Carta dei servizi.",
+        FakeSource(),
+        document="nota.txt",
+        today="2026-11-03",
+    )
+    treaty, unknown = serialize.findings_to_json(check, build_lock(check))
+    assert treaty["act"] == {"source": None, "id": "INT:tfue", "name": "TFUE", "label": "TFUE"}
+    assert unknown["act"] == {
+        "source": None,
+        "id": None,
+        "name": "Carta dei servizi",
+        "label": "Carta dei servizi",
+    }
+    assert {treaty["group"], unknown["group"]} == {"non_coperto"}
+    # The report made from them names no source: no text was read.
+    again = serialize.check_from_json(
+        [treaty, unknown],
+        document="nota.txt",
+        checked_on="2026-11-03",
+        document_date=None,
+        lang="IT",
+    )
+    html = render_html(again)
+    assert '<p class="meta">Controllato il 03/11/2026. Data del documento' in html
+    assert "TFUE, art. 16" in html and "Carta dei servizi, art. 8" in html

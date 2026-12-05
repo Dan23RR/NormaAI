@@ -1,0 +1,40 @@
+INFORMATIVA SUL TRATTAMENTO DEI DATI PERSONALI DEI CLIENTI DEL NEGOZIO ONLINE
+Caseificio Beta S.r.l. - ultimo aggiornamento: 2 novembre 2026
+La presente informativa è resa ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (di seguito, «GDPR») a chi acquista sul sito, si iscrive alla newsletter o aderisce al programma fedeltà «Carta Beta».
+Art. 1 - Titolare
+Titolare del trattamento è Caseificio Beta S.r.l., con sede in Reggio Emilia, via della Latteria 5 (di seguito, il «Titolare»), che si può contattare all'indirizzo privacy.beta@esempio.example.
+Art. 2 - Dati trattati
+Il Titolare tratta le seguenti categorie di dati:
+- dati anagrafici e di contatto (nome, cognome, indirizzo, e-mail, telefono);
+- dati sugli ordini, sulle consegne e sui resi;
+- dati di pagamento, limitati all'esito della transazione;
+- dati sull'uso della Carta Beta (punti accumulati e premi richiesti).
+Il conferimento dei dati contrassegnati come obbligatori è necessario per concludere l'acquisto; gli altri dati sono facoltativi.
+Art. 3 - Finalità e basi giuridiche
+I dati sono trattati per le finalità e sulle basi giuridiche che seguono, tutte previste dall'art. 6, par. 1, GDPR:
+a) gestione degli ordini, dei pagamenti e delle consegne: esecuzione del contratto (lett. b);
+b) adempimenti fiscali e contabili: obbligo di legge (lett. c);
+c) invio della newsletter e di offerte personalizzate: consenso (lett. a);
+d) prevenzione delle frodi nei pagamenti: legittimo interesse del Titolare (lett. f e considerando 47);
+e) gestione del programma fedeltà, compreso il calcolo dei punti previsto dall'art. 4 del Regolamento «Carta Beta»: esecuzione del contratto (lett. b).
+Art. 4 - Comunicazioni commerciali (art. 130 Codice privacy)
+Se Lei ha già acquistato da noi, possiamo inviarLe per e-mail offerte su prodotti analoghi a quelli acquistati senza chiederLe il consenso, come consente il comma 4 di tale articolo; Lei può opporsi in ogni momento, anche con il link presente in ogni messaggio.
+Per le altre comunicazioni commerciali chiediamo il Suo consenso, come indicato all'Art. 3, lett. c), della presente informativa. Il consenso può essere revocato in ogni momento, senza pregiudicare la liceità del trattamento svolto prima della revoca (art. 7, par. 3).
+Art. 5 - Destinatari dei dati
+I dati sono trattati dal personale autorizzato del Titolare e dai fornitori che operano come responsabili del trattamento in base a un contratto conforme all'art. 28 (corrieri, fornitore della piattaforma di posta elettronica, società di assistenza informatica). I dati non sono diffusi.
+I dati non sono trasferiti fuori dallo Spazio economico europeo.
+Art. 6 - Conservazione
+I dati degli ordini sono conservati per dieci anni; i dati necessari a gestire il diritto di recesso di cui all'art. 52 del Codice del consumo e le garanzie sono conservati per il tempo previsto dalle Condizioni generali di vendita (art. 8). I dati usati per la newsletter sono conservati fino alla revoca del consenso o all'opposizione.
+Decorsi questi termini i dati sono cancellati o resi anonimi, nel rispetto del principio di limitazione della conservazione (GDPR, art. 5, par. 1, lett. e)).
+Art. 7 - Diritti dell'interessato
+Nei casi e nei limiti previsti dal GDPR, Lei ha diritto di:
+- accedere ai Suoi dati e riceverne copia (art. 15);
+- farli rettificare o cancellare (artt. 16 e 17);
+- ottenere la limitazione del trattamento (art. 18);
+- ricevere i dati in un formato strutturato e trasmetterli a un altro titolare (art. 20);
+- opporsi al trattamento fondato sul legittimo interesse o svolto per finalità di marketing (art. 21).
+Per esercitare questi diritti basta scrivere al Titolare, che risponde entro un mese dal ricevimento della richiesta, come previsto dall'art. 12.
+Art. 8 - Reclamo e tutela
+Se ritiene che il trattamento violi la normativa, o se non riceve risposta a una richiesta presentata ai sensi dell'art. 7, Lei può proporre reclamo al Garante per la protezione dei dati personali (art. 77 GDPR) o rivolgersi all'autorità giudiziaria; resta fermo il diritto al risarcimento del danno previsto dall'art. 82.
+Art. 9 - Modifiche
+Il Titolare può aggiornare la presente informativa; le modifiche sostanziali sono comunicate per e-mail e pubblicate sul sito. Per i cookie si rinvia alla Cookie policy; per il contratto di vendita valgono le Condizioni generali di vendita.

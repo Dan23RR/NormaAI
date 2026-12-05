@@ -1,0 +1,326 @@
+{
+  "document": "37_diffida_legale.txt",
+  "type": "lettera di diffida di uno studio legale",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 9,
+      "written": "Allegato 2 al Contratto",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "allegato del contratto tra le parti: la lettera non ha allegati né articoli propri"
+    },
+    {
+      "n": 2,
+      "line": 10,
+      "written": "art. 4 del Contratto",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto tra le parti («Contratto» è definito alla riga 9): è un documento diverso dalla lettera, quindi other e non own"
+    },
+    {
+      "n": 3,
+      "line": 16,
+      "written": "art. 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "nessun atto accanto: sono le obbligazioni dell'art. 4 del Contratto (riga 10); in una lettera gli articoli del contratto sono di un altro documento, quindi other e non own"
+    },
+    {
+      "n": 4,
+      "line": 16,
+      "written": "art. 1218 c.c.",
+      "articles": [
+        "1218"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 5,
+      "line": 17,
+      "written": "art. 7",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "coordinato con «art. 8 dello stesso Contratto»: è l'art. 7 del Contratto (riservatezza); alla riga 21 lo stesso numero 7 è il GDPR"
+    },
+    {
+      "n": 6,
+      "line": 17,
+      "written": "art. 8 dello stesso Contratto",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto tra le parti; «Contratto» è un nome definito (riga 9), quindi written anche se c'è «stesso»"
+    },
+    {
+      "n": 7,
+      "line": 17,
+      "written": "art. 1375 cod. civ.",
+      "articles": [
+        "1375"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 8,
+      "line": 18,
+      "written": "art. 9.2",
+      "articles": [
+        "9.2"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "nessun atto accanto: clausola penale del Contratto (capoversi prima)"
+    },
+    {
+      "n": 9,
+      "line": 20,
+      "written": "art. 28, par. 3, lett. a), del Regolamento (UE) 2016/679",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 10,
+      "line": 20,
+      "written": "art. 3 dell'atto di nomina",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "atto di nomina a responsabile del trattamento (documento tra le parti)"
+    },
+    {
+      "n": 11,
+      "line": 21,
+      "written": "art. 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: basi giuridiche del trattamento, art. 6 del GDPR (definito alla riga 20)"
+    },
+    {
+      "n": 12,
+      "line": 21,
+      "written": "art. 7",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "trappola: alla riga 17 «art. 7» era il Contratto; qui il consenso che deve essere dimostrabile è l'art. 7 del GDPR"
+    },
+    {
+      "n": 13,
+      "line": 23,
+      "written": "art. 130, commi 1 e 2, del d.lgs. 196/2003",
+      "articles": [
+        "130"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 14,
+      "line": 24,
+      "written": "GDPR, art. 33, par. 2",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "atto scritto prima dell'articolo"
+    },
+    {
+      "n": 15,
+      "line": 24,
+      "written": "art. 34",
+      "articles": [
+        "34"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: comunicazione della violazione agli interessati, art. 34 GDPR (frase prima)"
+    },
+    {
+      "n": 16,
+      "line": 25,
+      "written": "art. 28",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "«il medesimo art. 28»: è l'art. 28 del GDPR citato alla riga 20"
+    },
+    {
+      "n": 17,
+      "line": 25,
+      "written": "art. 5 dell'atto di nomina",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "atto di nomina (documento tra le parti)"
+    },
+    {
+      "n": 18,
+      "line": 27,
+      "written": "art. 83 GDPR",
+      "articles": [
+        "83"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 19,
+      "line": 27,
+      "written": "art. 82, par. 5",
+      "articles": [
+        "82"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: regresso tra titolare e responsabile, art. 82, par. 5, GDPR (frase prima); l'atto scritto subito dopo è il codice civile"
+    },
+    {
+      "n": 20,
+      "line": 27,
+      "written": "art. 2043 c.c.",
+      "articles": [
+        "2043"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 21,
+      "line": 29,
+      "written": "art. 640 c.p.",
+      "articles": [
+        "640"
+      ],
+      "belongs_to": "IT:cp",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 22,
+      "line": 29,
+      "written": "art. 646 dello stesso codice",
+      "articles": [
+        "646"
+      ],
+      "belongs_to": "IT:cp",
+      "how": "context",
+      "note": "anafora: «stesso codice» è il codice penale citato subito prima"
+    },
+    {
+      "n": 23,
+      "line": 29,
+      "written": "art. 335 c.p.p.",
+      "articles": [
+        "335"
+      ],
+      "belongs_to": "IT:cpp",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 24,
+      "line": 33,
+      "written": "art. 12 del Contratto",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto tra le parti; anche il GDPR ha un art. 12"
+    },
+    {
+      "n": 25,
+      "line": 34,
+      "written": "art. 33, par. 3",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è il Contratto (lettera b), ma le informazioni sulla violazione sono quelle dell'art. 33, par. 3, GDPR"
+    },
+    {
+      "n": 26,
+      "line": 36,
+      "written": "art. 14",
+      "articles": [
+        "14"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "nessun atto accanto: clausola risolutiva espressa del Contratto; anche il GDPR ha un art. 14"
+    },
+    {
+      "n": 27,
+      "line": 36,
+      "written": "art. 163 c.p.c.",
+      "articles": [
+        "163"
+      ],
+      "belongs_to": "IT:cpc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 28,
+      "line": 37,
+      "written": "art. 77 del GDPR",
+      "articles": [
+        "77"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 29,
+      "line": 38,
+      "written": "art. 7",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "unclear",
+      "how": "context",
+      "note": "davvero incerto: «art. 7» è stato usato sia per il Contratto (riservatezza, riga 17) sia per il GDPR (consenso, riga 21) e la frase sta bene con entrambi; l'atto nominato per ultimo, nel capoverso prima, è il GDPR"
+    }
+  ]
+}

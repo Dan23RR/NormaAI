@@ -1,0 +1,337 @@
+{
+  "document": "34_regolamento_videosorveglianza.txt",
+  "type": "regolamento interno sulla videosorveglianza",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 4,
+      "written": "Articolo 1",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 2,
+      "line": 8,
+      "written": "Articolo 2",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 3,
+      "line": 9,
+      "written": "art. 4, comma 1, della legge 20 maggio 1970, n. 300",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "line": 10,
+      "written": "art. 6, par. 1, lett. f)",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "l'atto è scritto solo dopo, con il considerando: «del RGPD» vale per entrambi"
+    },
+    {
+      "n": 5,
+      "line": 10,
+      "written": "considerando 47 del RGPD",
+      "articles": [
+        "considerando 47"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "«RGPD» è definito alla riga 6"
+    },
+    {
+      "n": 6,
+      "line": 10,
+      "written": "art. 2087 del codice civile",
+      "articles": [
+        "2087"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": "attenzione: «Codice» con la maiuscola è definito alla riga 6 come d.lgs. 196/2003, ma qui è scritto «codice civile»"
+    },
+    {
+      "n": 7,
+      "line": 11,
+      "written": "art. 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "context",
+      "note": "«il citato art. 4»: è l'art. 4 della legge 300/1970 della riga 9 (accordo sindacale), non l'Articolo 4 del Regolamento (Informativa)"
+    },
+    {
+      "n": 8,
+      "line": 11,
+      "written": "art. 114 del Codice",
+      "articles": [
+        "114"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": "«Codice» è definito alla riga 6 come d.lgs. 196/2003 (non è il codice civile della riga 10)"
+    },
+    {
+      "n": 9,
+      "line": 12,
+      "written": "Articolo 3",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 10,
+      "line": 13,
+      "written": "Allegato 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato del Regolamento"
+    },
+    {
+      "n": 11,
+      "line": 16,
+      "written": "art. 5 del Regolamento (UE) 2024/1689",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "trappola: comincia come «art. 5 del Regolamento» (che nel documento è il regolamento stesso), ma è il Regolamento (UE) 2024/1689"
+    },
+    {
+      "n": 12,
+      "line": 17,
+      "written": "Articolo 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 13,
+      "line": 20,
+      "written": "art. 4, comma 3, dello Statuto dei lavoratori",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": "nome d'uso (legge 300/1970); siamo dentro l'Articolo 4 del Regolamento"
+    },
+    {
+      "n": 14,
+      "line": 21,
+      "written": "Articolo 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 15,
+      "line": 22,
+      "written": "art. 5, par. 1, lett. e)",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "trappola: siamo dentro l'Articolo 5 del Regolamento, ma il principio di limitazione della conservazione è l'art. 5, par. 1, lett. e), del RGPD"
+    },
+    {
+      "n": 16,
+      "line": 24,
+      "written": "Articolo 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 17,
+      "line": 25,
+      "written": "art. 7 del Regolamento",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "own",
+      "how": "written",
+      "note": "«Regolamento» è definito alla riga 5 come questo documento: non è il RGPD"
+    },
+    {
+      "n": 18,
+      "line": 27,
+      "written": "art. 28 del RGPD",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 19,
+      "line": 27,
+      "written": "art. 32 dello stesso regolamento",
+      "articles": [
+        "32"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "anafora: «stesso regolamento» (minuscolo) è il RGPD citato subito prima, non il Regolamento aziendale"
+    },
+    {
+      "n": 20,
+      "line": 28,
+      "written": "Articolo 7",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 21,
+      "line": 30,
+      "written": "art. 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "«soggetti di cui all'art. 6»: è l'Articolo 6 del Regolamento (Soggetti autorizzati), non l'art. 6 del RGPD della riga 10"
+    },
+    {
+      "n": 22,
+      "line": 30,
+      "written": "art. 71 del CCNL Metalmeccanica Industria",
+      "articles": [
+        "71"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collettivo"
+    },
+    {
+      "n": 23,
+      "line": 32,
+      "written": "Articolo 8",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 24,
+      "line": 34,
+      "written": "art. 17",
+      "articles": [
+        "17"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: diritto alla cancellazione, art. 17 RGPD (il RGPD è nominato nel capoverso prima)"
+    },
+    {
+      "n": 25,
+      "line": 34,
+      "written": "art. 5",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: la sovrascrittura è prevista dall'Articolo 5 del Regolamento (Conservazione); alla riga 22 «art. 5» era il RGPD e alla riga 16 l'AI Act"
+    },
+    {
+      "n": 26,
+      "line": 36,
+      "written": "Articolo 9",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di articolo del Regolamento"
+    },
+    {
+      "n": 27,
+      "line": 37,
+      "written": "art. 4 della Procedura",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "«Procedura» è la Procedura data breach aziendale nominata nella stessa frase (documento interno); è il terzo «art. 4» diverso del documento"
+    },
+    {
+      "n": 28,
+      "line": 37,
+      "written": "art. 33",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è la Procedura, ma il termine da rispettare è quello di 72 ore dell'art. 33 RGPD"
+    },
+    {
+      "n": 29,
+      "line": 38,
+      "written": "articolo 3",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "nessun atto accanto: le modifiche dell'impianto sono regolate dall'Articolo 3 del Regolamento"
+    },
+    {
+      "n": 30,
+      "line": 39,
+      "written": "art. 2 del presente Regolamento",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "written",
+      "note": ""
+    }
+  ]
+}

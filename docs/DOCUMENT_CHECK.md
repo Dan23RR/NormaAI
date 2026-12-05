@@ -12,22 +12,34 @@ For every reference it finds ("art. 13 del GDPR", "Article 6(1)(f) GDPR", "art. 
 AI Act", "artt. 15-17", "considerando 47", "Allegato III", "paragrafo 9 dell'articolo 50"):
 
 1. **Act.** The act written next to the reference, a name the document defines
-   ("(di seguito «Regolamento»)"), or the act named earlier on the same line. Italian acts
+   ("(di seguito «Regolamento»)"), the document itself, something the check does not know,
+   or an act deduced from the rest of the document: see «Di chi è un articolo». Italian acts
    are resolved to their URN:NIR (see "Italian law" below); an act that cannot be resolved
-   without guessing is reported, not checked. An act that amends another never takes the
+   without guessing is reported, not checked. An act that amends another does not take the
    article: "Article 50(2), as amended by Regulation (EU) 2026/1744" is checked in the
-   consolidated AI Act, and so is an article in a paragraph that names only the Omnibus.
+   consolidated AI Act, and so is an article in a paragraph that names only the Omnibus
+   (not an article written as the amending act's own: "Regulation (EU) 2026/1744, Article
+   4").
    Acts named side by side ("Regulation (EU) 2016/679, Regulation (EU) 2018/1725 or
-   Directive (EU) 2016/680") leave the article after them without act.
+   Directive (EU) 2016/680") are acts to choose from: a bare article further on takes none
+   of them, while an article written right after the last one ("del Regolamento (UE)
+   2016/679 e del d.lgs. 196/2003, art. 2-ter") is that act's.
 2. **Provision.** The article, recital or annex must exist in the latest CELLAR consolidated
    text dated no later than the day of the check (see «Versioni consolidate con una data
    futura»; for Italian law: the article in force today on Normattiva), and so must each cited
    paragraph or comma. A provision missing today but present in an earlier version is
-   reported as repealed or renumbered.
+   reported as repealed or renumbered. A recital is read in the act as adopted when the
+   consolidated text has none: EUR-Lex leaves the recitals out of consolidated texts, and
+   "considerando 47 del GDPR" used to be reported as missing. A recital that is not in the
+   act as adopted either is reported as missing there, and the message says that the
+   consolidated texts carry no recitals. When the recitals cannot be read at all, a quote
+   next to one is not searched: the message says so.
 3. **Quotes.** Each quote («...», “...”, "...") goes through the production verifier
    (`src/agents/citation_verifier.py`, same normalisation and thresholds): in the cited
    provision, then elsewhere in the act, then in the earlier versions. A quote found only in
    an earlier version is **outdated**, and the report shows the provision then and now.
+   Which reference a quote belongs to, and when words between quotation marks are a name
+   and no quote, is told in «Di chi è un articolo».
 4. **Document date** (`--data`). The provision in force on that date is compared with
    today's. When paragraphs are cited, only those paragraphs count.
 5. **Statements.** A sentence that states in its own words a rule an amendment changed
@@ -38,8 +50,10 @@ Every provision found in force goes into a lock file (`*.norma-lock.json`): sour
 (`fonte`: `eurlex` or `normattiva`), act (CELEX or URN:NIR), version, article, text, SHA-256
 of the normalised text. For an Italian article `versione` and `consolidato_al` are the day
 the text in force was read. `--ricontrolla` compares a lock file with the texts in force and
-reports what changed: "which documents to redo". A lock file written before Italian law was
-read has no `fonte`: its entries are EU provisions.
+reports what changed: "which documents to redo". A recital is compared with the act as
+adopted, where recitals are: "Considerando 47 è uguale nel testo originale"; when that text
+cannot be read today the re-check says so, and does not call the recital removed. A lock
+file written before Italian law was read has no `fonte`: its entries are EU provisions.
 
 ## Outcomes
 
@@ -60,9 +74,9 @@ read has no `fonte`: its entries are EU provisions.
 | Articolo letto solo in parte | da controllare | Italian law: the API gives only the first 100 commi of a very long article |
 | Modifica pubblicata, non ancora in vigore | da controllare | Italian law: the wording in force already has its last day set (a repeal or an amendment published) |
 | Sentenza della Corte costituzionale in nota | da controllare | Italian law: Normattiva reports a ruling of unconstitutionality under the article; the text is unchanged |
-| Atto non indicato | da controllare | A reference whose act cannot be told |
-| Riferimento valido, Citazione verificata | a posto | The provision exists; the quote is in the text in force, word for word |
-| Atto che il controllo non legge | fuori copertura | Regional laws, ministerial decrees, d.P.C.M., circulars, annexes of Italian acts |
+| Atto non indicato | da controllare | A reference whose act cannot be told: the document names two acts it could belong to, has an article of its own with that number, writes next to it a name the check does not recognise, or says "dello Statuto" where it names the workers' statute and may mean the company's (the message says which, when the words give a reason). Also a provision that is missing from an act the document never wrote for it: the only act it names among those the check reads, the act of the line that opens the list, or the act named earlier on the line for another article or in another sentence (the message says where it was looked for, and what was found there) |
+| Riferimento valido, Citazione verificata | a posto | The provision exists; the quote is in the text in force, word for word. The table says "(atto dedotto dal contesto)" when the act was not written next to the reference |
+| Atto che il controllo non legge | fuori copertura | Regional laws, ministerial decrees, d.P.C.M., circulars, annexes of Italian acts; the EU treaties, the Charter of Fundamental Rights and the ECHR; and anything the check does not know, under the name the document gives it (a collective agreement, a company regulation, another contract, a foreign code) |
 
 ## Statements about rules that changed
 
@@ -106,13 +120,46 @@ per request, as in force on a day (`POST .../atto/dettaglio-atto-urn` with
 is needed; the data are licensed CC BY 4.0. The whole act is never downloaded.
 
 - **Citation forms.** "d.lgs. 196/2003", "D.Lgs. n. 196 del 2003", "decreto legislativo
-  30 giugno 2003, n. 196", "legge 241/90", "l. 300/1970", "decreto-legge", "D.L.", "D.P.R.",
-  "r.d.", "legge costituzionale", "Cost."; the codes and common names: Codice civile (c.c.,
-  cod. civ.), Codice penale (c.p.), c.p.c., c.p.p., Codice privacy, Statuto dei lavoratori,
-  Codice del consumo, CAD, TUIR, legge fallimentare, and acts cited by number (d.lgs.
-  231/2001, d.lgs. 81/2008, l. 241/1990). Commi: "comma 1-bis", "secondo comma", "commi primo
-  e secondo". A bare "decreto 81/2008", or an article that could belong to two acts, is not
-  guessed.
+  30 giugno 2003, n. 196", "D.Lgs.vo 9 aprile 2008 n. 81", "legge 241/90", "l. 300/1970",
+  "legge n° 300 del 1970", "legge 300 del 1970", "decreto-legge", "D.L.", "D.P.R.", "r.d.",
+  "legge costituzionale", "Cost.", "Carta costituzionale"; the codes and common names: Codice
+  civile (c.c., cod. civ.), Codice penale (c.p.), c.p.c., c.p.p., Codice privacy, Statuto dei
+  lavoratori ("Statuto lavoratori", "St. lav.", "Stat. Lav."), Codice del consumo (cod.
+  cons.), CAD, TUIR, TUF, TUB, TUEL, Codice della crisi (CCII), legge fallimentare (l. fall.,
+  l.f.), Codice della strada (C.d.S.), Testo unico sulla sicurezza, legge sul diritto
+  d'autore, legge sul procedimento amministrativo, and acts cited by number (d.lgs. 231/2001,
+  d.lgs. 81/2008, l. 241/1990, "DL 127/2021", "D.P.R. n. 445 del 28/12/2000"). The names in
+  full are read with whatever capitals ("Codice Privacy", "STATUTO DEI LAVORATORI"). The forms
+  cut short and the initials ("c.c.", "Cod. Civ.", "C.C.", "Cost.", "St. lav.", "cod. cons.",
+  "l. fall.", CAD, TUIR, TUF, TUB, TUEL, CCII, C.d.S., l.d.a.) count only next to an article:
+  "regolato dal c.c." names no act. "Cost." and the initials in capitals are read in these
+  capitals only (TUIR, TUF, TUB, TUEL also with full stops, "T.U.I.R.", or with the first
+  capital alone, "Tuir"). Without their full stops, the initials of the four codes ("cc", "cp",
+  "cpc", "cpp", "cod civ") and "Cost" are read only right after an article ("art. 2043 cc",
+  "art. 615 ter cp", "art. 3 Cost"). "Costituzione" is the Constitution when the words say so
+  ("della Costituzione", "Costituzione italiana", "art. 3 Costituzione"), not at the head of
+  a title, with its object after it or said of a company being set up ("Art. 1 - Costituzione
+  e denominazione", "Costituzione in mora", "la Società in Costituzione"). A code followed by
+  "militare", "svizzero" or the name of another country is another act ("Codice penale
+  militare di pace", "Codice civile svizzero", "c.c. svizzero"). An act the document names in
+  full can be cited after that by its number alone ("il D.Lgs. 81", "il Decreto 81"); a number
+  that no act named in full gives a year to leaves the article without act. "Il Decreto 231"
+  is d.lgs. 231/2001, its name in use, unless the document has named in full, before, another
+  legislative decree 231 and not that one: in a note on the decree of 2007 against money
+  laundering it may be either, and the article stays without act. "Il D.Lgs. 231" is the
+  legislative decree 231 the document names in full, d.lgs. 231/2001 when it names none; when
+  it names two, the one written in full on the same line, and no act when the line has both
+  or neither. A name the document defines for another decree wins. "l.d.a." and "l. aut." are
+  the copyright law. In
+  English: "Italian Civil Code", "Italian Criminal Code", "Italian Consumer Code", "Italian
+  Privacy Code", "Italian Workers' Statute", "Italian Constitution", "Italian Legislative
+  Decree No. 231/2001". Without "Italian", an act with its number ("Legislative Decree No.
+  196/2003", "Law No. 300/1970") is an Italian act when the document names Italy, and a code
+  ("the Civil Code", "the Consumer Code") only when it names no other country; the country
+  named last before the act on its line decides ("Italy: Legislative Decree No. 196/2003;
+  Portugal: Law No. 58/2019"), and so does a word like "Spanish" or "Greek" right before it.
+  Commi: "comma 1-bis", "secondo comma", "commi primo e secondo". A bare "decreto 81/2008", or
+  an article that could belong to two acts, is not guessed.
 - **Checks.** The article and each cited comma must be in the text in force today. A quote
   is verified word for word with the production verifier on the article in force; failing
   that, on the wording in force on the document's date, the earlier wordings (up to five)
@@ -145,6 +192,188 @@ applicabile non è un cambiamento e non fa scattare avvisi; dal giorno della sua
 testo vigente e, se l'articolo cambia, il ricontrollo lo segnala. Con `--data` il testo alla
 data del documento è, come prima, il più recente con una data non successiva a quella.
 
+## Di chi è un articolo
+
+Per ogni riferimento il controllo decide a quale atto appartiene, in due passate (`_link_acts`
+in `src/document_check/extract.py`): prima legge ciò che è scritto accanto a ogni riferimento
+(punti da 1 a 4), poi deduce ciò che non è scritto (punto 5).
+`tests/test_document_check_linking.py` fissa le regole con i loro esempi e
+`tests/test_document_check_corpus.py` le misura su documenti interi. Le parole dentro una
+citazione tra virgolette (venti caratteri o più) sono della legge citata, non del documento: lì
+dentro non si cercano i nomi che il documento si dà («il presente regolamento» in un passo
+citato non fa del documento un regolamento).
+
+1. **Le parole dicono che è del documento**: «art. 12 del presente Contratto», «il presente
+   art. 6», «art. 5.3», «Allegato 1», le clausole approvate una per una. Vedi «Articoli del
+   documento».
+2. **L'atto è scritto accanto.** Subito dopo («art. 13 del GDPR», «art. 2043 c.c.»), anche con
+   parole che lo descrivono soltanto («del citato Regolamento (UE) 2016/679», «del Regolamento
+   DORA», «of the EU AI Act», «del testo consolidato del Regolamento (UE) 2024/1689», «artt. 15
+   e seguenti del GDPR», «del nostro Codice civile», «del cosiddetto AI Act»), oltre una breve
+   parentesi («art. 5 (principi) del GDPR») o un a capo dopo «del». Subito prima sulla stessa
+   riga («GDPR, art. 13», «Codice dell'amministrazione digitale (CAD), art. 20», «il GDPR, il
+   cui art. 5», «il GDPR, all'art. 5», «il GDPR nel suo art. 5», «the GDPR, in its Article 5»),
+   anche quando è l'ultimo di più atti in fila («del Regolamento (UE) 2016/679 e del d.lgs.
+   196/2003, art. 2-ter» è del decreto), ma non quando quell'atto è già scritto per l'articolo
+   che precede («Article 1229 of the Civil Code, Article 3»). Oppure poco dopo nella stessa
+   frase, entro 90 caratteri e senza un altro articolo in mezzo («l'art. 5, come richiesto dal
+   GDPR»); in questo caso, se il documento ha un proprio articolo con quel numero, il controllo
+   non sceglie. Due articoli uniti da «e», «o» o da una virgola condividono l'atto scritto dopo
+   il secondo («l'art. 13 e l'art. 14 del GDPR»). Con altre parole in mezzo no («l'art. 7 e, in
+   caso di violazione dell'art. 82 del GDPR»), salvo che sia lo stesso articolo citato due
+   volte nella frase («Article 6(1)(b) and, for service improvement, Article 6(1)(f) of the
+   GDPR»).
+3. **È scritto il nome di qualcosa che il controllo non conosce**: dopo l'articolo («art. 8
+   della Carta dei servizi», «art. 7 del CCNL applicato», «art. 30 c.c.n.l.», «art. 5 del
+   Regolamento aziendale», «art. 4 del Regolamento «Carta Beta»», «art. 2 del Codice civile
+   svizzero», «Article 6 UK GDPR») o subito prima («Condizioni generali di vendita (art. 8)»,
+   «Codice Etico, art. 3», «lo Statuto sociale, all'art. 22», «la Carta della Qualità dei
+   Servizi, il cui art. 4»). Il nome finisce dove la frase riprende («art. 8 della Carta dei
+   servizi sottoscritta il 3 marzo» tiene «Carta dei servizi»; «art. 8 del Codice del Terzo
+   settore il patrimonio è destinato» tiene «Codice del Terzo settore») e non passa sopra un
+   atto che il controllo conosce. Il riferimento tiene quel nome, non viene controllato («Atto
+   che il controllo non legge») e nessun atto nominato altrove lo prende. I trattati
+   dell'Unione (TFUE, TUE), la Carta dei diritti fondamentali («Carta di Nizza») e la CEDU sono
+   riconosciuti per nome e trattati come gli altri atti che il controllo non legge. Non sono
+   nomi di atti le parole generiche per la legge («art. 15 della normativa privacy», «della
+   disciplina vigente»), il titolo di un articolo tra parentesi («art. 11 (Legge applicabile e
+   foro competente)»), il nome di una società («ai sensi dell'art. 28 ALFA S.p.A. è nominata»)
+   e le sigle d'uso che non sono atti («DPO», «DPIA», «RSPP», «ODV», «PEC»): dopo queste parole
+   il riferimento resta da dedurre (punto 5). Un atto citato con il solo numero che il
+   documento non scioglie («del D.Lgs. 231» dove sono nominati per esteso il d.lgs. 231/2001 e
+   il d.lgs. 231/2007, «del Decreto 81» dove nessun decreto 81 è nominato per esteso) non è una
+   cosa sconosciuta: il riferimento resta senza atto, e nessun altro atto lo prende.
+4. **È scritto un nome generico**: «del Regolamento», «del Decreto», «della medesima legge»,
+   «of the Regulation», «d.lgs. cit.», «Article 28 thereof», e anche prima dell'articolo, con
+   la maiuscola («Il Regolamento, all'art. 5»). È l'atto di quel tipo nominato per ultimo sulla
+   riga; con una parola che rinvia indietro («medesimo», «stesso», «citato», «sopra citato»,
+   «summenzionato», «said», «above») l'ultimo nominato nel documento, quali che siano le
+   parole che seguono («della stessa legge sull'abuso di dipendenza economica»); altrimenti
+   l'unico atto di quel tipo che il documento nomina. Per «Codice» e «Testo unico» conta solo
+   un atto che il documento stesso chiama così («Codice privacy», non «d.lgs. 196/2003» o
+   «c.c.»), anche con il nome che gli dà («il Codice dei contratti pubblici (d.lgs. 36/2023)»
+   e poi «l'art. 119 del Codice in materia di subappalto»). Se il documento usa la stessa
+   parola anche per altro («Codice Etico», «Regolamento aziendale») o nomina due atti di quel
+   tipo, nessun atto viene scelto; se ha definito quella parola per un documento che non è un
+   atto («il regolamento interno di tesoreria (di seguito, il «Regolamento»)»), è quel
+   documento; se chiama così sé stesso («il presente Regolamento»), vale quanto detto in
+   «Articoli del documento». Se non nomina nessun atto di quel tipo, il riferimento tiene il
+   nome scritto. Un nome generico seguito da parole che il controllo non sa leggere («della
+   direttiva whistleblowing») ferma la deduzione: può essere il nome di un altro atto. Detto
+   dell'Unione («del Regolamento UE», «del Regolamento europeo sulla privacy», «of the EU
+   Regulation»), o scritto per un considerando o un articolo con paragrafi («considerando 47
+   del Regolamento»), è sempre un atto dell'Unione, qualunque altra cosa il documento chiami
+   così: l'ultimo di quel tipo sulla riga, altrimenti l'unico che il documento nomina. Una
+   parola generica per la legge con una parola che rinvia indietro («della citata normativa»,
+   «dello stesso») è l'atto nominato per ultimo prima dell'articolo sulla riga.
+
+   **«Statuto» da solo** è un caso a parte: nelle carte di una società «lo Statuto» è il suo,
+   in una lettera di contestazione è lo Statuto dei lavoratori, e le parole sono le stesse. Se
+   il documento non nomina nessuno statuto che il controllo legge, il riferimento tiene il
+   nome scritto («Atto che il controllo non legge»). Se nomina lo Statuto dei lavoratori (o
+   quello del contribuente), sulla stessa riga o altrove, il controllo non sceglie: «Atto non
+   indicato», con il messaggio che dice le due possibilità. Sceglie lo statuto di legge solo
+   quando lo stesso numero di articolo è già stato citato con quello («l'art. 7 della legge
+   300/1970 (Statuto dei lavoratori)» e poi «a norma dell'art. 7 dello Statuto»). «Dello
+   Statuto medesimo» dopo un «dello Statuto» rimasto senza atto resta senza atto anche lui.
+5. **Non è scritto niente.** In ordine:
+   - l'articolo indicato come già citato («il medesimo art. 6», «ex art. 7 cit.»): è dell'atto,
+     o del documento, con cui quel numero è stato citato l'ultima volta;
+   - «il successivo art. 14», «il precedente art. 1176» subito dopo un altro articolo: vedi
+     «Articoli del documento»;
+   - l'atto nominato per ultimo prima dell'articolo sulla stessa riga, o quello dell'articolo
+     che lo precede sulla riga;
+   - l'atto della riga che apre l'elenco, se quella riga nomina un solo atto e gli articoli
+     dell'elenco proseguono quelli citati lì («i diritti degli artt. 15 e seguenti del
+     Regolamento. In particolare puoi:» e sotto «- farli correggere (art. 16);»);
+   - l'unico atto, fra quelli che il controllo legge, che il documento nomina (un decreto
+     ministeriale, un trattato o un contratto collettivo nominati accanto non contano).
+
+   Un riferimento scritto come si citano solo gli atti dell'Unione («art. 6, par. 1»,
+   «considerando 47») non va a un atto italiano: va all'unico atto dell'Unione che il
+   documento nomina. Il controllo non sceglie, e il messaggio dice perché, quando: il
+   documento ha un proprio articolo con quel numero; l'articolo che precede sulla riga è di
+   qualcosa che il controllo non conosce («l'art. 8 della Carta dei servizi e l'art. 9»);
+   l'atto della riga è uno che il controllo non legge e il documento ne nomina altri che
+   legge («... e art. 8 CEDU; si veda anche l'art. 45»). Non sceglie nemmeno, senza altre
+   parole nel messaggio, quando l'atto è nominato in fila con altri, o con cose che il
+   controllo non conosce («copia dello Statuto dei lavoratori, del CCNL e del Regolamento
+   aziendale»: è uno fra tanti), e quando l'articolo è unito a un altro che ha il suo atto
+   scritto («ex art. 2043 sulla responsabilità e art. 2050 c.c.»: può essere dell'atto scritto
+   al secondo, non di quello nominato prima nella riga). Lo stesso numero di articolo citato
+   prima con un atto non basta: su documenti mai visti una regola così sbagliava una volta su
+   tre (era l'articolo di un altro atto, o del documento).
+6. **Altrimenti nessun atto**: «Atto non indicato», da controllare. Il messaggio dice che
+   cosa ha fermato il controllo: il documento ha un articolo con quel numero, oppure nomina
+   qualcosa che il controllo non legge e a cui il riferimento può appartenere.
+
+Un atto dedotto (punti 4 e 5) è segnato: nelle schede con «Atto dedotto dal contesto», nella
+tabella dei riferimenti a posto con «(atto dedotto dal contesto)»; l'API lo dice con
+`act_inferred`. Alcune deduzioni sono più deboli delle altre: l'unico atto del documento,
+l'atto della riga che apre l'elenco, e l'atto nominato prima sulla stessa riga per altro, cioè
+scritto per un altro articolo («non opera il divieto dell'art. 22 del GDPR, e gli obblighi
+seguono il calendario dell'art. 113») o in un'altra frase («Il GDPR chiede trasparenza. Il
+preavviso è regolato dall'art. 2118»; anche dopo un punto e virgola). Se la disposizione
+nell'atto dedotto così non esiste, l'esito è «Atto non indicato» e non «Non esiste nel testo
+vigente»: il documento non ha mai scritto che l'articolo è di quell'atto. Il messaggio dice in
+quale atto è stato cercato e che cosa è stato trovato. Resta «Non esiste nel testo vigente»
+quando l'atto è scritto accanto all'articolo, è nominato prima dell'articolo nella sua stessa
+frase senza essere di un altro («Il GDPR chiede trasparenza: si veda l'art. 114») o è
+indicato con il suo tipo («art. 114 del Regolamento»).
+
+**Come si riconosce un atto dell'Unione.** «Regolamento (UE) 2016/679», «Regolamento UE
+2016/679», «Regolamento U.E. 2016/679», «Reg. UE 2016/679», «Reg.to UE 2016/679», «Regolamento
+europeo n. 679/2016», «Regolamento (UE) n. 679 del 2016», «Regolamento (UE) 27 aprile 2016, n.
+679», «EU Regulation 2016/679», «Regolamento 2016/679/UE», «Direttiva 2013/34/UE»,
+«Regolamento (CE) n. 1907/2006»; in inglese anche con chi ha adottato l'atto e di che tipo è
+(«Commission Implementing Regulation (EU) 2024/2690», «Council Regulation (EC) No 1/2003»); i
+nomi (GDPR, «G.D.P.R.», RGPD, «Regolamento generale sulla protezione dei dati», «General Data
+Protection Regulation», AI Act, «Artificial Intelligence Act», NIS2, DORA, CSRD e gli altri atti
+che NormaAI segue). L'anno con due cifre («Reg. UE 679/16») si legge solo per gli atti che
+NormaAI segue. Senza l'Unione («Regolamento 2016/679») solo se il numero è quello di un atto
+che NormaAI segue o che il documento nomina per esteso: un «Regolamento n. 5/2019» può essere di
+chiunque. «UK GDPR» non è il regolamento dell'Unione.
+
+**I nomi che il documento definisce.** Un nome definito vale da lì in poi. Può stare tra
+parentesi dopo l'atto («(di seguito «Regolamento»)», «(nel seguito: Decreto)», anche da solo,
+«(TUE)», «(decreto NIS)», e anche dopo le parole del titolo dell'atto: «Regulation (EU)
+2024/1689 laying down harmonised rules on artificial intelligence (the "Regulation")»); prima
+della parentesi in cui sta l'atto, come sigla o per esteso («il TUE (d.P.R. 380/2001)», «il
+Codice dei contratti pubblici (d.lgs. 36/2023)», «the Whistleblowing Decree (Legislative Decree
+No. 24/2023)»), e allora vale anche accorciato («del Codice delle assicurazioni» dopo «il
+Codice delle assicurazioni private (d.lgs. 209/2005)»); o in una clausola di definizioni
+(«"Regulation" means Regulation (EU) 2016/679», «per «Decreto» si intende il d.lgs.
+231/2001»). Vale solo un nome che può essere quello di un atto: con una parola come
+Regolamento, Decreto, Codice, Legge, Normativa, Act, oppure una sigla («GDPR», «TUF»). Non
+sono nomi dell'atto: una parola per altro («(di seguito, il «Modello»)», «(di seguito, il
+«Gestore»)»); una sigla che abbrevia le parole scritte prima dell'atto («This Data Processing
+Agreement [...] (the "DPA")») o che è già scritta prima sulla riga; la sigla di un ruolo o di
+un documento («(the "DPIA")», «(di seguito «DPO»)»); una sigla in una parentesi che nomina
+anche una parte («(di seguito «BSP» o «Titolare»)»). Dopo un atto che ne modifica un altro, il
+nome tra parentesi è dell'atto modificato; scritto prima della parentesi è dell'atto che sta
+nella parentesi. Un nome definito vince sul nome d'uso di un altro atto, e seguito da un'altra
+parola è un altro nome («Regolamento interno», «Regolamento DORA»).
+
+**Elenchi di articoli.** Dopo il plurale («artt.», «articoli», «Articles») l'elenco si legge
+anche oltre una virgola prima dell'ultima «e» («artt. 5, 26, par. 7, e 50») e oltre ciò che sta
+tra parentesi dopo un articolo. Se è il suo titolo, l'elenco continua («artt. 4 (Durata e
+rinnovo), 5 (Corrispettivi) e 11 (Foro competente)»). Se è un atto che il controllo conosce,
+ogni articolo prende il suo («artt. 2043 (c.c.) e 185 (c.p.)», «artt. 13 (GDPR), 4 (Statuto dei
+lavoratori) e 114 (Codice privacy)»), e gli articoli che seguono senza parentesi sono dedotti
+dall'articolo prima («artt. 13 (GDPR) e 14»). Se sono maiuscole o numeri che il controllo non
+conosce («artt. 5 (CCNL) e 7») può essere un atto: l'elenco finisce lì, e ciò che segue non è
+letto.
+
+**A quale riferimento va una citazione.** Al riferimento più vicino sulla stessa riga, entro
+300 caratteri prima della citazione o 150 dopo (quello che la segue conta come lontano il
+doppio): prima uno della stessa frase, poi gli altri. Viene prima di tutti il riferimento che
+le parole danno come fonte: dopo la citazione (««...», come chiede l'art. 5»,
+««...» (art. 1229 c.c.)», «"..." as required by Article 5») o prima («l'art. 5 dispone che i
+dati sono «...»»). Un nome tra virgolette non è una citazione, per quanto lungo: il nome
+dell'atto da solo tra parentesi («Regolamento (UE) 2016/679 ("Regolamento generale sulla
+protezione dei dati")») e il nome che una clausola definisce («"Normativa Applicabile in
+materia di Protezione dei Dati" indica»).
+
 ## Articoli del documento
 
 Un contratto numera i propri articoli e li richiama: non sono articoli della legge che nomina.
@@ -152,26 +381,105 @@ Non vengono controllati né messi nel file delle disposizioni (quindi la sorvegl
 segue); il report HTML e la riga di comando li elencano come «Articoli del documento, non
 controllati». L'API e l'interfaccia per ora non li mostrano: non sono salvati con il controllo.
 
-- **Riferimenti al documento stesso**: l'articolo seguito da «del presente contratto», «accordo»,
-  «atto», «documento», «regolamento», «disciplinare», «statuto»; «delle presenti condizioni
-  (generali)»; «delle Condizioni Generali (di contratto, di servizio, di vendita, di fornitura,
-  d'uso)»; «del contratto» (non «del contratto collettivo»); «dell'accordo» (non «dell'accordo
-  di», «sul», «quadro»); «of this Agreement», «of this Contract», «of this Addendum» (anche con
-  «the»), «of this Policy», «of these Terms», «of the Terms and Conditions», «hereof», «herein»,
-  «hereunder», «hereto». Vale anche se dopo è nominato un atto. «Del Regolamento» da solo non
-  conta: è il modo in cui un documento chiama il GDPR definito come «Regolamento».
-- **Titoli degli articoli**: una riga che comincia con un articolo seguito solo da un titolo
-  («Art. 5 - Durata», «Articolo 5 (Durata)», «Art. 5. Durata», «ARTICOLO 5 - OGGETTO», «Article
-  5 - Term»), senza un atto scritto accanto. Conta solo in un documento che ha articoli propri:
-  che si dice contratto, accordo, condizioni generali o termini («il presente Contratto», «these
-  Terms», «hereof»), o che ha una riga per il suo articolo 1 («Art. 1 - Oggetto»). Così in
-  un'informativa che elenca «Art. 15 - Diritto di accesso» l'articolo resta quello del GDPR.
-  «Section 5. Fees» non è mai stato letto come riferimento. Una riga con il solo «Articolo 5»,
-  senza titolo, resta un riferimento normale.
-- **Un atto nominato accanto vince**: «Art. 33 GDPR - Notifica», «Articolo 13 del Regolamento
-  (UE) 2016/679», «art. 28 del GDPR (Responsabile del trattamento)» restano articoli del GDPR.
-  Un'informativa che nomina il GDPR una volta e poi cita «art. 15» continua a dare l'articolo al
-  GDPR, e l'articolo entra nel file delle disposizioni.
+- **Riferimenti al documento stesso**: l'articolo seguito da «del presente» o «della presente»
+  e un nome qualunque («del presente Contratto», «della presente Policy», «della presente»);
+  «delle Condizioni Generali (di contratto, di servizio, di vendita, di fornitura, d'uso)»;
+  «del contratto» (non «del contratto collettivo», né un altro contratto con il suo nome: «del
+  Contratto di Servizi»); «dell'accordo» (non «dell'accordo di», «sul», «quadro», né un accordo
+  con il suo nome: «dell'Accordo Stato-Regioni»); «of this Agreement», «of this Policy», «of
+  this Code», «of these Terms», «of the Terms and Conditions», «hereof», «herein»,
+  «hereunder», «hereto». Solo «del» e «of» dicono di chi è l'articolo: «l'art. 7 nella
+  presente fattispecie» e «Article 6 in this respect» dicono altro, e non sono nomi del
+  documento le parole per la legge in genere o per un tipo di cosa («della presente
+  disciplina», «of this kind»). Un allegato può anche essere allegato «al» documento:
+  «Allegato II al presente Contratto», «Annex I to this Agreement». Le parole valgono anche
+  dopo il titolo dell'articolo tra parentesi («artt. 4 (Durata) e 11 (Foro) del contratto») e
+  anche se dopo è nominato un atto.
+- **Il nome che il documento si dà**: dopo «il presente Codice Etico», «art. 5 del Codice
+  Etico» è un articolo del documento; dopo «this Data Processing Agreement (the "DPA")»,
+  «Article 7 of the DPA». Quando il nome è solo un tipo di atto («il presente Regolamento», «il
+  presente Statuto», «this Code») serve una prova in più, perché anche una nota che riporta le
+  parole di una legge scrive «il presente decreto»: lo dice il titolo (una delle prime tre
+  righe comincia con quella parola, «REGOLAMENTO AZIENDALE», o in inglese finisce con quella,
+  «ACCEPTABLE USE REGULATION») o la prima riga («Il presente Regolamento disciplina»); il
+  documento lo definisce tra parentesi («Il presente regolamento (di seguito «Regolamento»)»);
+  non nomina nessun atto di quel tipo; oppure lo dice più di una volta e ha articoli propri
+  (in una nota senza titoli, due capoversi di una legge riportati non bastano). Il titolo da
+  solo non basta: il documento deve chiamarsi così almeno una volta. Poi: se il documento ha
+  definito la parola per sé, o non nomina nessun atto di quel tipo, «art. 4 del Regolamento» è
+  sempre un suo articolo. Se nomina anche un regolamento di legge (il GDPR): con il GDPR
+  nominato prima sulla riga, l'articolo è del GDPR, a meno che il documento abbia un articolo
+  con quel numero tra i suoi titoli (allora il controllo non sceglie); con il documento
+  nominato sulla riga («del presente Regolamento»), è del documento, a meno che il numero sia
+  oltre l'ultimo dei suoi titoli (non sceglie); senza niente sulla riga, è del documento se
+  tra i suoi titoli c'è un articolo con quel numero o se non ha titoli, e resta senza atto
+  («può essere un articolo del documento stesso») negli altri casi. «Del medesimo
+  regolamento» è sempre il regolamento nominato per ultimo.
+- **Parole prima dell'articolo**: «il presente art. 6», «this Article 6». «Il successivo art.
+  5», «il seguente art. 5», «the following Article 4», «the next Article 5», «il precedente
+  art. 3», «the previous Article 3» indicano l'articolo dopo o prima di quello appena citato,
+  sulla stessa riga o su quella prima. Se i numeri vanno in quel verso ed è vicino, è un
+  articolo dello stesso atto: unito a lui («l'art. 18 del d.lgs. 81/2008 e al successivo art.
+  26»), o a non più di cinque numeri sulla stessa riga («l'art. 13 del GDPR impone
+  l'informativa; il successivo art. 14 [...]»). Più lontano, o sulla riga prima, un documento
+  che ha un articolo con quel numero intende il proprio («l'art. 24 dello statuto sociale
+  [...] in coerenza con il precedente art. 9»). Se i numeri non vanno in quel verso («l'art.
+  1218 del codice civile; resta salvo il successivo art. 11»), è un articolo del documento,
+  quando il documento ha articoli propri; altrimenti nessuno può dirlo: «Atto non indicato».
+  «I seguenti artt. 15, 16 e 17» e «the following Articles 15 to 22» annunciano un elenco, non
+  l'articolo successivo. Un possessivo dice invece che l'articolo è di ciò che è appena stato
+  nominato, non del documento: «al suo art. 1», «its Article 5».
+- **Numeri con il punto**: «art. 5.3», «Art. 6.1» sono la numerazione di un contratto o di una
+  policy, mai di una legge.
+- **Titoli degli articoli**: una riga che comincia con un articolo seguito da un titolo («Art.
+  5 - Durata», «Articolo 5 (Durata)», «Art. 5. Durata», «Art. 5) Durata», «Art. 5 Durata»,
+  «ARTICOLO 5 - OGGETTO», «Article 5 - Term») o dal solo numero, con il titolo sulla riga dopo.
+  Conta solo in un documento che ha articoli propri: che si dice contratto, accordo,
+  disciplinare, condizioni o termini («il presente Contratto», «these Terms», «hereof»); che
+  ha per titolo, nelle prime tre righe, «Condizioni generali», «Terms and Conditions», «Terms
+  of Use»; che è uno statuto o un regolamento (vedi sopra); che ha una riga per il suo articolo
+  1 («Art. 1 - Oggetto»); o che ha un titolo come solo i titoli sono scritti («Art. 4 Dei
+  soci»). Così in un'informativa che elenca «Art. 15 - Diritto di accesso» l'articolo resta
+  quello del GDPR. Le «Condizioni Generali» nominate più sotto nel testo («l'utente accetta le
+  Condizioni Generali del sito») sono un altro documento. «Section 5. Fees» non è mai stato
+  letto come riferimento.
+- **Un titolo che nomina un atto**: «Art. 7 - Riservatezza e Codice Privacy» è un titolo del
+  documento se il numero continua quello del titolo prima, o porta a quello dopo; «Art. 15 -
+  Diritto di accesso (GDPR)» dopo l'articolo 7 del documento è un articolo del GDPR. L'atto
+  scritto al numero vince sempre: «Art. 33 GDPR - Notifica», «Articolo 13 del Regolamento (UE)
+  2016/679» restano articoli del GDPR.
+- **Articoli senza atto**: in un documento con almeno due titoli propri, che non si dice
+  informativa, lettera, nota, parere, comunicazione, relazione, verbale o avviso, un articolo
+  senza suddivisioni il cui numero è anche quello di un suo titolo è del documento («di cui
+  all'art. 2»). Se sulla riga è nominato un atto, se il documento ha già citato quel numero
+  con un atto, o se accanto all'articolo c'è una citazione tra virgolette, il controllo non
+  sceglie: «Atto non indicato», con la nota che il documento ha un articolo con quel numero.
+  Un articolo con paragrafi o commi («art. 5, par. 1») non è mai preso per un articolo del
+  documento.
+- **Dopo il nome di un altro documento**: «Condizioni generali di vendita (art. 8)» è
+  l'articolo di quel documento. Non vale per un articolo con commi o paragrafi («previsto dal
+  Modello (art. 6, comma 1, lett. b)» è del decreto), né dove il documento dice che cos'è («il
+  presente Accordo sul trattamento dei dati (art. 28)»: l'articolo è della legge in base a cui
+  è fatto), né per un numero che il documento non può avere («Risoluzione del Contratto (art.
+  1456)»).
+- **Allegati**: un allegato con il numero arabo («Allegato 1», «Annex 2») è del documento, a
+  meno che l'atto sia scritto accanto («Allegato 1 al d.lgs. ...»): gli atti dell'Unione
+  numerano gli allegati con i numeri romani. «Allegato 2 alla Procedura Incidenti» è
+  l'allegato di un altro documento. «Allegato C» non è un riferimento.
+- **Clausole approvate una per una**: «dichiara di approvare specificamente gli artt. 5, 7 e
+  12», «di accettare espressamente», «specifically approves». Le parole di approvazione da
+  sole non bastano («accetta espressamente il trattamento dei dati di cui all'art. 9» non
+  approva nessuna clausola): la frase deve citare l'art. 1341 o 1342 del codice civile, oppure
+  gli articoli devono essere ciò che è approvato («approva specificamente gli artt. 5 e 7», con
+  quelli uniti a loro), oppure stare nelle righe dell'elenco che quelle parole aprono. Nella
+  frase che cita l'art. 1341 non sono clausole approvate un articolo citato come si cita una
+  legge («ai sensi dell'art. 66-bis», «ex art. 33») e quelli che vengono dopo che la frase ha
+  cambiato discorso («..., ma resta ferma la nullità di protezione dell'art. 36»). Gli
+  articoli elencati sono del documento; quelli con l'atto scritto accanto («la deroga all'art.
+  1218 c.c.») e i numeri che nessun articolo del documento raggiunge restano della legge.
+- **Un'informativa resta com'era**: un'informativa che nomina il GDPR una volta e poi cita
+  «art. 15» continua a dare l'articolo al GDPR, e l'articolo entra nel file delle
+  disposizioni.
 
 ## Paragrafo e comma citati
 
@@ -223,11 +531,13 @@ non si può fermare, quindi è il lavoro stesso a dover finire presto.
 - **Lettura dei riferimenti.** Il tempo cresce con la lunghezza del testo, non con il suo
   quadrato. Un testo di 400.000 caratteri fatto per essere lento (migliaia di atti con nomi
   definiti, riferimenti, citazioni e atti modificativi sulla stessa riga, oppure lunghe file
-  di spazi dopo un riferimento o dopo le virgolette che aprono una citazione) si legge in uno o
-  due secondi; prima ne servivano da 40 secondi a più di 19 minuti, e 20 KB fatti di spazi
-  bastavano per 55 secondi. Un nome definito («di seguito "Regolamento"») indica l'atto della
-  sua ultima definizione che lo precede. `tests/test_document_check_scale.py` lo controlla in
-  CI con un limite di 15 secondi per testo.
+  di spazi dopo un riferimento o dopo le virgolette che aprono una citazione) si legge in un
+  tempo da uno a tre secondi (le regole di «Di chi è un articolo» leggono più parole attorno a
+  ogni riferimento: prima di loro bastavano uno o due secondi); prima ancora ne servivano da 40
+  secondi a più di 19 minuti, e 20 KB fatti di spazi bastavano per 55 secondi. Un nome definito
+  («di seguito "Regolamento"») indica l'atto della sua ultima definizione che lo precede.
+  `tests/test_document_check_scale.py` lo controlla in CI con un limite di 15 secondi per
+  testo.
 - **Citazioni.** Una citazione si cerca prima nella disposizione citata, in pochi millesimi
   di secondo. Solo se lì non c'è si cerca nel resto dell'atto e nelle versioni precedenti, e
   ognuna di queste ricerche rilegge l'intero atto (da un decimo a qualche decimo di
@@ -267,6 +577,13 @@ when set, otherwise in `~/.cache/normaai/cellar`, or under the system temporary 
 home cache cannot be created (`--cache` to change it); Italian articles go in its `normattiva`
 folder. The list of EU versions is asked again after a day.
 
+When something is wrong the command says what, in one line, and ends with code 2 before
+reading anything on the network: the document or the lock file is not there, the file is not
+what its extension says ("non sembra un file .docx valido"), the folder of `--report` or
+`--lock` does not exist, or the file given to `--ricontrolla` is not a lock file written by
+this command, or `--data` is not a date. A lock file with no provisions is re-checked to
+"niente da ricontrollare".
+
 From Python (the API and the scheduled re-check use the same objects):
 
 ```python
@@ -291,12 +608,42 @@ changes = recheck(build_lock(check), default_source())
 | `tests/test_document_check.py` | Offline tests with a fake source |
 | `tests/test_document_check_stale_facts.py` | Offline tests of the statements, English and Italian, with a fake source of the AI Act before and after the Omnibus |
 | `tests/test_document_check_normattiva.py` | Offline tests on Normattiva answers recorded on 2026-11-11 (`tests/fixtures/normattiva/`) |
+| `tests/test_document_check_recognition.py` | The ways an act is written that the check reads, and the ones it leaves alone |
+| `tests/test_document_check_linking.py` | Whose article is it: the rules of «Di chi è un articolo», each with its examples |
+| `tests/test_document_check_corpus.py` | The extractor measured on forty sample documents with the act of every reference labelled (`tests/fixtures/document_check/linking/`, with a README on how they were made) |
+| `tests/test_document_check_recitals.py`, `tests/test_document_check_output.py` | Recitals read in the act as adopted; what the report and the command line say |
 
 ## Known limits
 
 - EUR-Lex consolidated texts are documentation; only the Official Journal is authentic.
 - Unusual ways of citing can be missed; an article without an act ("si veda l'art. 22") is
-  reported, not guessed, when the document names more than one EU act.
+  reported, not guessed, when the document names more than one act and nothing else says
+  whose it is (see «Di chi è un articolo»). The rules that deduce an act read the words, not
+  the meaning: "il consenso è revocabile (art. 7)" in a notice that names the GDPR and the
+  Codice privacy stays without act, though a reader knows it is the GDPR's.
+- An article of the document itself is told by its words or by the document's headings. A
+  contract without headings that refers to its own clauses with a bare "art. 5", and names
+  one act only, still has that article read as the act's.
+- Two things the rules of «Di chi è un articolo» get wrong, found on documents nobody had
+  opened before (the third series of `tests/fixtures/document_check/linking/`, pinned in
+  `tests/test_document_check_corpus.py`) and again by the trial of 29 November 2026. A bare
+  article takes the act named earlier on its line, at another article or in another sentence,
+  though the document has moved on to another act: "non opera il divieto dell'art. 22 del
+  GDPR, e gli obblighi sui sistemi ad alto rischio si applicheranno secondo il calendario
+  dell'art. 113" (the AI Act's). When the act taken has no such article the outcome is "Atto
+  non indicato" and not an error of the document; when it has one ("under Article 35 of the
+  GDPR [...]; the fundamental rights impact assessment of Article 27", the AI Act's), the
+  reference is checked in the wrong act, found valid and marked "atto dedotto dal contesto".
+  And a citation of law with the number of one of the document's own articles, under one of
+  its headings and with no act on the line ("secondo l'art. 7", the workers' statute, in a
+  company regulation that has an article 7), is taken for the document's and not checked.
+- "Lo Statuto" alone is left without act wherever the document names the workers' statute:
+  the words do not tell it from the statute of the company.
+- An article of another contract cited without a name of its own ("l'art. 7 del contratto di
+  appalto principale") is listed among the articles of the document.
+- The web page shows less than the HTML report: the API does not store the document's own
+  articles, and the page does not show the name of something the check does not know (the API
+  returns it in `act.name`, with no `id`; a treaty has an `id`, "INT:tfue").
 - Some consolidated versions have no XHTML in CELLAR (the AI Act of 2024-07-12 in Italian):
   the check falls back to the version before, down to the act as adopted.
 - Italian law: only the cited articles of state acts on Normattiva are read; regional
@@ -322,3 +669,24 @@ force) took 79 s, 64 s with the cache (almost all of it reading the EU texts); a
 Italian references with four planted errors (a number changed in a quote, an article that does
 not exist, a repealed article, a quote of a wording replaced after the note's date) and a
 provision amended after that date: all found, 13 s on the first run, 4 s with the cache.
+
+Measured on 2026-11-29 on the forty sample documents of
+`tests/fixtures/document_check/linking/` (1,115 references, each labelled with what it belongs
+to; the README there says how they were made, and that no lawyer has reviewed the labels): 993
+read as labelled, 119 on which the extractor does not decide, 1 citation of law left unchecked
+and 2 given to the wrong act. `main` on the same documents: 612, 412, 2 and 89. The 993 are 537
+citations of law given to their act, 306 articles of the document itself, 132 references to
+something the check does not read, 10 that not even a reader can settle (left without act) and
+8 that are not read as references at all (annexes with a letter, an article of a foreign
+code). The 119 are 114 references left without act and 5 articles of another document taken
+for the document's own. Of the 619 citations of law alone: 537 right, 79 left without act, 1
+unchecked, 2 wrong. The documents came in three series, each written without seeing the
+rules. The rules were written on the first and corrected on what the second showed: on its
+first reading the second series had 14 references given to the wrong act and 5 left unchecked
+out of 469 (`main`: 59 wrong). The third was read once before anybody opened it: 3 wrong and 1
+left unchecked out of 237 (`main`: 14 and 1). Of those three, "lo Statuto" alone is now left
+without act; the other two and the one left unchecked are in «Known limits». The whole check,
+with EUR-Lex and Normattiva, on the same day: 576 provisions found in force, 156 to check (126
+references without act, 30 Italian articles with a ruling of the Constitutional Court in the
+notes), 148 outside what the check reads, none to correct; 312 articles of the documents
+themselves listed and not checked.

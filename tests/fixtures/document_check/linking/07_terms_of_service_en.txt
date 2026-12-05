@@ -1,0 +1,46 @@
+KAPPA ANALYTICS - TERMS OF SERVICE
+Last updated: 1 October 2026
+
+These Terms of Service (the "Terms") govern access to and use of the Kappa Dashboard online analytics platform (the "Services") provided by Kappa Analytics S.r.l., an Italian company with registered office in Milan ("Provider"), to the business customer identified in the order form ("Customer").
+
+Article 1 - Definitions
+1.1 "Customer Data" means all data uploaded to the Services by or on behalf of Customer. "Order Form" means the ordering document accepted by the parties. "Users" means the individuals authorised by Customer to use the Services.
+
+Article 2 - Account and Access
+2.1 Provider grants Customer a non-exclusive, non-transferable right to use the Services for its internal business purposes during the subscription term. Customer is responsible for its Users and for keeping login credentials confidential.
+2.2 The Services are offered to business users only. Customer confirms that it is not acting as a consumer and that the right of withdrawal under Article 52 of the Italian Consumer Code (Legislative Decree No. 206/2005) does not apply.
+
+Article 3 - Fees
+3.1 Customer shall pay the fees set out in the Order Form within 30 days of the invoice date. Fees are exclusive of VAT.
+3.2 Provider may suspend the Services if an undisputed invoice remains unpaid for more than 15 days after written notice.
+
+Article 4 - Acceptable Use
+4.1 Customer shall not use the Services to store or transmit unlawful content, to attempt to gain unauthorised access to any system, or to resell the Services without Provider's written consent.
+4.2 Customer shall not use the AI features of the Services for any practice prohibited under Article 5 of Regulation (EU) 2024/1689 (the "AI Act").
+
+Article 5 - Customer Data
+5.1 Customer retains all rights in Customer Data and grants Provider a limited licence to host and process it solely to provide the Services. Provider handles personal data contained in Customer Data only as described in Article 6 and in Annex 1 (Data Processing Details).
+5.2 Customer may export Customer Data at any time during the term and for 30 days after termination, after which Provider deletes it.
+
+Article 6 - Data Protection
+6.1 With respect to personal data contained in Customer Data, Customer is the controller and Provider is the processor within the meaning of Article 28 of Regulation (EU) 2016/679 (the "GDPR"). Provider processes such data only on Customer's documented instructions and returns or deletes it when the Services end.
+6.2 Provider implements the technical and organisational measures required by Article 32 GDPR and notifies Customer of any personal data breach without undue delay, so that Customer can meet its own obligations under Articles 33 and 34.
+6.3 Provider acts as controller of account and billing data, which it processes on the basis of Article 6(1)(b) and, for service improvement, Article 6(1)(f) of the GDPR.
+6.4 Provider assists Customer in responding to requests from data subjects under Articles 15 to 18 and 20 to 22 of the GDPR. Data subjects may also lodge a complaint with the competent supervisory authority (Art. 77).
+6.5 Provider may send Users product updates by e-mail in accordance with Article 130(4) of Legislative Decree No. 196/2003 (the Italian Privacy Code). Users may opt out at any time by writing to privacy@esempio.example.
+
+Article 7 - AI Features
+7.1 The Services include an assistant that generates summaries and charts. In line with Article 50 of the AI Act, Users are informed that they are interacting with an AI system and AI-generated output is labelled as such.
+7.2 The AI features are not designed to be used as a high-risk AI system within the meaning of Article 6 of the AI Act, and Customer shall not use them for that purpose. Each party is responsible for its own obligations under the AI Act as from the dates of application laid down in Article 113 thereof.
+
+Article 8 - Warranties and Liability
+8.1 Provider warrants that the Services will perform materially as described in the documentation. To the extent permitted by law, Provider's total liability in any contract year is limited to the fees paid by Customer in that year.
+8.2 NOTHING IN THESE TERMS LIMITS LIABILITY FOR WILFUL MISCONDUCT OR GROSS NEGLIGENCE, OR THE RIGHTS OF DATA SUBJECTS UNDER ARTICLE 82 OF THE GDPR.
+
+Article 9 - Term and Termination
+9.1 These Terms apply for the subscription term stated in the Order Form and renew for successive 12-month periods unless either party gives at least 60 days' written notice.
+9.2 Either party may terminate for material breach not remedied within 30 days of written notice. On termination, personal data is returned or deleted in accordance with Article 6 hereof.
+
+Article 10 - Governing Law and Jurisdiction
+10.1 These Terms are governed by Italian law. The Court of Milan has exclusive jurisdiction over any dispute arising from them.
+10.2 Pursuant to Articles 1341 and 1342 of the Italian Civil Code, Customer specifically approves the following clauses: Articles 3, 8, 9 and 10.

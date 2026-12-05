@@ -1,0 +1,48 @@
+LAMBDA ENERGIA S.P.A.
+REGOLAMENTO AZIENDALE PER L'USO DEGLI STRUMENTI INFORMATICI E PER I CONTROLLI A DISTANZA
+Versione 3.0 del 15 settembre 2026
+
+Articolo 1 (Oggetto e destinatari)
+1. Il presente regolamento (di seguito «Regolamento») disciplina l'uso degli strumenti informatici messi a disposizione da Lambda Energia S.p.A. (di seguito «Società») e le modalità dei controlli che la Società può svolgere. Si applica a dipendenti, collaboratori e tirocinanti.
+2. Il Regolamento costituisce l'informazione ai lavoratori richiesta dall'art. 4, comma 3, della legge 20 maggio 1970, n. 300 (di seguito «Statuto») e integra l'informativa sul trattamento dei dati personali già consegnata.
+
+Articolo 2 (Principi)
+1. I trattamenti di dati personali connessi all'uso degli strumenti avvengono nel rispetto del Regolamento (UE) 2016/679 (di seguito «GDPR») e del d.lgs. 196/2003 (di seguito «Codice Privacy»), secondo i principi di liceità, necessità e proporzionalità (GDPR, art. 5).
+2. La Società adotta misure che prevengono gli usi impropri prima di ricorrere ai controlli, in applicazione del principio di protezione dei dati fin dalla progettazione (art. 25).
+
+Articolo 3 (Strumenti di lavoro)
+1. Computer, telefoni, caselle di posta elettronica e applicazioni aziendali elencati nell'Allegato 1 sono strumenti utilizzati dal lavoratore per rendere la prestazione lavorativa ai sensi dell'art. 4, comma 2, Statuto dei Lavoratori.
+2. Gli strumenti restano di proprietà della Società, sono affidati al lavoratore per ragioni di servizio e vanno restituiti alla cessazione del rapporto.
+
+Articolo 4 (Credenziali e sicurezza)
+1. Le credenziali sono personali e non possono essere cedute. Il lavoratore segnala subito al servizio informatico lo smarrimento di un dispositivo o il sospetto di un accesso abusivo.
+2. Le misure tecniche e organizzative adottate dalla Società ai sensi dell'art. 32 del GDPR non possono essere disattivate né aggirate dal lavoratore.
+
+Articolo 5 (Posta elettronica)
+1. La casella di posta aziendale è uno strumento di lavoro. In caso di assenza programmata il lavoratore attiva la risposta automatica e, se necessario, delega un collega alla consultazione dei messaggi.
+2. Alla cessazione del rapporto la casella è disattivata entro trenta giorni; il contenuto è conservato per il tempo indicato all'art. 8.
+
+Articolo 6 (Navigazione in Internet)
+1. La navigazione è consentita per ragioni di servizio. Un uso personale moderato è tollerato fuori dall'orario di lavoro, purché non riguardi i siti delle categorie bloccate dai filtri.
+2. I registri di navigazione sono conservati in forma aggregata e per non più di novanta giorni.
+
+Articolo 7 (Riservatezza e Codice Privacy)
+1. Il lavoratore tratta i dati personali di clienti e colleghi secondo le istruzioni ricevute e non li copia su dispositivi o servizi non autorizzati.
+2. Ogni violazione dei dati personali, anche solo sospetta, va comunicata immediatamente al responsabile della protezione dei dati, perché la Società possa rispettare i termini dell'art. 33.
+
+Articolo 8 (Controlli)
+1. La Società non svolge controlli prolungati, costanti o indiscriminati. Gli impianti di videosorveglianza e gli altri strumenti di cui all'art. 4, comma 1, dello Statuto sono installati solo previo accordo con le rappresentanze sindacali o, in mancanza, previa autorizzazione dell'Ispettorato del lavoro.
+2. I controlli sugli strumenti di lavoro sono graduali: prima su dati aggregati per reparto, poi, se l'anomalia persiste, sul singolo dispositivo. La base giuridica è il legittimo interesse della Società alla sicurezza dei sistemi (art. 6, par. 1, lett. f), GDPR).
+3. Le informazioni così raccolte sono utilizzabili a tutti i fini connessi al rapporto di lavoro, alle condizioni di cui all'art. 4, comma 3. Resta fermo l'art. 114 del Codice Privacy.
+4. I dati dei controlli e le copie di sicurezza delle caselle sono conservati per sei mesi, salvo che servano per un procedimento disciplinare o giudiziario.
+
+Articolo 9 (Sistemi di intelligenza artificiale)
+1. È consentito l'uso dei soli sistemi di intelligenza artificiale approvati dal servizio informatico. In nessun caso gli strumenti aziendali possono essere usati per le pratiche vietate dall'art. 5 del Regolamento (UE) 2024/1689.
+2. Prima di mettere in servizio sul luogo di lavoro un sistema ad alto rischio la Società informa i lavoratori interessati e i loro rappresentanti, come previsto dall'art. 26, par. 7, del medesimo regolamento.
+
+Articolo 10 (Sanzioni)
+1. La violazione degli artt. 4, 5 e 6 del Regolamento costituisce illecito disciplinare ed è sanzionata secondo l'art. 45 del CCNL applicato, in proporzione alla gravità del fatto.
+2. Restano ferme la responsabilità per i danni cagionati alla Società o a terzi (art. 2043 c.c.) e, nei casi più gravi, la responsabilità penale, ad esempio per l'appropriazione di beni aziendali (art. 646 del codice penale).
+
+Articolo 11 (Entrata in vigore)
+1. Il Regolamento entra in vigore il 1° ottobre 2026 e sostituisce la versione precedente. È pubblicato sulla intranet aziendale; per chiarimenti si può scrivere a privacy@esempio.example.

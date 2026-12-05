@@ -1,0 +1,51 @@
+DELTA INGEGNERIA S.p.A.
+POLICY AZIENDALE SULL'USO DEI SISTEMI DI INTELLIGENZA ARTIFICIALE
+Approvata dal Consiglio di Amministrazione il 20 ottobre 2026 - Rev. 1.0
+
+Premessa
+Delta Ingegneria S.p.A. (di seguito «Società») promuove un uso consapevole e responsabile dell'intelligenza artificiale (di seguito «IA»). La presente Policy tiene conto del Regolamento (UE) 2024/1689 (di seguito «AI Act»), del Regolamento (UE) 2016/679 (di seguito «GDPR») e della legge 23 settembre 2025, n. 132, e integra il Codice Etico della Società.
+
+Art. 1 - Oggetto e ambito di applicazione
+1.1 La Policy disciplina l'uso dei sistemi di IA, compresi gli strumenti di IA generativa, da parte di dipendenti, collaboratori e consulenti della Società.
+1.2 La Policy si aggiunge alle regole sull'uso degli strumenti informatici e agli obblighi di riservatezza previsti dall'art. 9 del Codice Etico.
+
+Art. 2 - Definizioni e quadro normativo
+2.1 Ai fini della Policy valgono le definizioni dell'AI Act. La Società agisce di regola come «deployer», cioè come utilizzatore di sistemi forniti da terzi.
+2.2 Le disposizioni del Regolamento sull'intelligenza artificiale diventano applicabili per gradi, secondo il calendario fissato dal suo art. 113; i divieti relativi alle pratiche di IA vietate si applicano dal 2 febbraio 2025.
+
+Art. 3 - Strumenti autorizzati
+3.1 Per finalità lavorative possono essere usati solo gli strumenti elencati nell'Allegato 1 alla presente Policy, con gli account forniti dalla Società.
+3.2 L'adozione di un nuovo strumento va chiesta alla Funzione ICT, che la valuta insieme alla Funzione Compliance secondo quanto previsto al successivo art. 5.
+3.3 L'uso degli strumenti autorizzati su dati di clienti è consentito solo alle condizioni stabilite dall'art. 6 in materia di dati personali e riservatezza.
+
+Art. 4 - Usi vietati
+4.1 È vietato qualsiasi uso che rientri nelle pratiche vietate dall'art. 5 dell'AI Act, tra cui le tecniche manipolative o ingannevoli, lo sfruttamento delle vulnerabilità delle persone e il riconoscimento delle emozioni sul luogo di lavoro.
+4.2 È inoltre vietato:
+a) inserire in strumenti non autorizzati dati personali, informazioni riservate di clienti o segreti commerciali;
+b) utilizzare i risultati generati dall'IA senza la verifica di una persona competente;
+c) presentare come opera esclusivamente umana relazioni, elaborati o progetti generati in tutto o in gran parte dall'IA.
+
+Art. 5 - Sistemi ad alto rischio
+5.1 Prima dell'adozione di un sistema, la Funzione Compliance verifica se esso sia classificabile ad alto rischio ai sensi dell'art. 6 e dell'Allegato III dell'AI Act, con particolare attenzione ai sistemi usati per la selezione del personale, la valutazione dei lavoratori e l'assegnazione dei compiti (Allegato III, punto 4).
+5.2 Per i sistemi ad alto rischio la Società adempie agli obblighi dei deployer previsti dall'art. 26 del Regolamento (UE) 2024/1689: uso conforme alle istruzioni del fornitore, sorveglianza umana affidata a persone competenti, conservazione dei log, informazione preventiva ai lavoratori interessati e ai loro rappresentanti (art. 26, par. 7).
+
+Art. 6 - Dati personali e riservatezza
+6.1 Ogni trattamento di dati personali effettuato con sistemi di IA rispetta i principi dell'art. 5 del GDPR e richiede una base giuridica ai sensi dell'art. 6 del medesimo Regolamento.
+6.2 Quando l'uso di un sistema di IA può presentare un rischio elevato per i diritti e le libertà delle persone, la Società svolge prima una valutazione d'impatto sulla protezione dei dati, avvalendosi anche delle informazioni rese dal fornitore.
+6.3 Nei prompt non vanno inseriti dati personali se non è strettamente necessario; i dati appartenenti a categorie particolari non vanno inseriti mai.
+
+Art. 7 - Trasparenza e supervisione umana
+7.1 Chi interagisce con un chatbot o con un assistente virtuale della Società è informato del fatto che sta interagendo con un sistema di IA; i contenuti audio, video o immagine generati o manipolati artificialmente sono resi riconoscibili come tali (art. 50 dell'AI Act).
+7.2 I professionisti iscritti agli albi che operano per la Società usano l'IA solo per attività strumentali e di supporto e comunicano al cliente, con linguaggio chiaro, semplice ed esaustivo, le informazioni sui sistemi utilizzati, come previsto dall'art. 13 della legge n. 132/2025.
+7.3 La responsabilità dei contenuti resta in capo a chi li utilizza, secondo quanto stabilito dall'art. 4.2, lett. b), della presente Policy.
+
+Art. 8 - Controlli, sanzioni ed entrata in vigore
+8.1 La Società può verificare il rispetto della Policy attraverso gli strumenti di lavoro assegnati, nei limiti dell'art. 4 dello Statuto dei lavoratori (legge n. 300/1970) e previa informativa ai lavoratori ai sensi dell'art. 13 del GDPR.
+8.2 La violazione dei divieti di cui all'art. 4 costituisce illecito disciplinare ed è sanzionata secondo il sistema disciplinare aziendale e il CCNL applicato.
+8.3 La Policy entra in vigore il 1° novembre 2026 ed è riesaminata almeno una volta l'anno.
+8.4 Entro il 31 dicembre 2026 la Funzione Legale aggiorna i modelli di informativa ai clienti per adeguarli all'art. 13.
+
+Allegato 1 - Strumenti di IA autorizzati
+1. Assistente di scrittura integrato nella suite d'ufficio aziendale (uso generale).
+2. Strumento di traduzione automatica con contratto aziendale (solo documenti non riservati).
+3. Assistente di programmazione per l'area Sviluppo (solo codice di proprietà della Società).

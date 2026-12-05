@@ -1,0 +1,42 @@
+STUDIO LEGALE SEMPRONIO E ASSOCIATI
+Milano, 16 novembre 2026
+Spettabile Gamma Logistica S.p.A., alla cortese attenzione della direttrice del personale, dott.ssa Caia Bianchi
+Oggetto: parere sul licenziamento disciplinare del sig. Mevio e sull'utilizzabilità dei dati raccolti con gli strumenti informatici aziendali
+1. Il quesito
+Ci chiedete se la Società possa licenziare per giusta causa il sig. Mevio, autista assunto nel 2011, sulla base dei dati del localizzatore satellitare del veicolo, delle carte carburante e della posta elettronica aziendale, e quali rischi comporti un'eventuale impugnazione.
+Abbiamo esaminato la lettera di contestazione, le giustificazioni del lavoratore, il regolamento aziendale, l'accordo sindacale del 3 maggio 2019 e i tabulati che ci avete trasmesso.
+2. I fatti
+Dai tracciati del localizzatore risulta che, in undici giornate fra luglio e settembre 2026, il sig. Mevio ha interrotto il servizio per soste non autorizzate di oltre due ore, dichiarando poi nei fogli di viaggio di avere lavorato.
+Dalle carte carburante risultano sei rifornimenti per quantità superiori alla capienza del serbatoio. In tre messaggi di posta elettronica il sig. Mevio concorda con il gestore di un distributore la restituzione in contanti della differenza.
+Con lettera del 2 novembre 2026 la Società ha contestato gli addebiti. Il lavoratore ha risposto il 6 novembre negando i fatti e sostenendo che i dati sono stati raccolti in violazione della sua riservatezza.
+3. La procedura disciplinare
+La contestazione rispetta l'art. 7 della legge 20 maggio 1970, n. 300 (di seguito, lo «Statuto»): è scritta, specifica e tempestiva, e il codice disciplinare è affisso in tutti i depositi. Il termine a difesa di cinque giorni, previsto dal quinto comma dello stesso art. 7, è trascorso, e il sig. Mevio non ha chiesto di essere sentito.
+Il contratto collettivo applicato punisce con il licenziamento senza preavviso chi «si appropria di beni aziendali o altera i documenti di servizio» (art. 32, lett. B), del CCNL logistica, trasporto merci e spedizione). La previsione collettiva non vincola il giudice, ma è un indice importante della gravità del fatto.
+Ricordiamo che il licenziamento dovrà essere comunicato per iscritto, con l'indicazione specifica dei motivi.
+4. I controlli a distanza
+Il localizzatore è installato su tutti i veicoli per ragioni organizzative e di sicurezza, in forza dell'accordo sindacale del 3 maggio 2019: è quindi rispettato il primo comma dell'art. 4 dello Statuto. La posta elettronica e le carte carburante sono strumenti usati per rendere la prestazione e non richiedono accordo (comma 2).
+Il punto delicato è il comma 3: i dati sono utilizzabili «a tutti i fini connessi al rapporto di lavoro» solo se il lavoratore ha ricevuto un'adeguata informazione sulle modalità d'uso degli strumenti e sui controlli, e nel rispetto della disciplina sulla protezione dei dati, che a sua volta tiene ferma la norma dello Statuto (art. 114 del D.Lgs. 30 giugno 2003, n. 196).
+La Società ha consegnato al sig. Mevio, nel 2019, il regolamento aziendale sull'uso dei veicoli e degli strumenti informatici (di seguito, il «Regolamento»), il cui art. 6 descrive il localizzatore e i dati registrati, e nel 2022 l'informativa prevista dall'art. 13 Reg. UE 2016/679 (di seguito, «GDPR»).
+A nostro avviso l'informazione è adeguata per il localizzatore. Lo è meno per la posta elettronica: l'art. 9 del Regolamento dice soltanto che la Società «può effettuare verifiche», senza indicarne modalità e tempi.
+5. La protezione dei dati personali
+I trattamenti devono rispettare i principi di liceità, correttezza e minimizzazione fissati dal GDPR (artt. 5 e 6). Il Garante ha più volte ritenuto illecita la conservazione prolungata dei metadati della posta dei dipendenti e ha applicato le sanzioni dell'art. 83.
+Un giudice potrebbe perciò dichiarare inutilizzabili i messaggi, ma non i tracciati del localizzatore, che la Società conserva per soli sessanta giorni, come dichiarato ai lavoratori nell'art. 6.
+La Corte europea dei diritti dell'uomo ammette i controlli sugli strumenti di lavoro se il lavoratore è stato avvertito prima e se il controllo è proporzionato (art. 8 della Convenzione europea dei diritti dell'uomo); lo stesso equilibrio fra libertà d'impresa e dignità della persona è imposto dall'articolo 41, secondo comma, della Costituzione.
+La Società ci ha riferito che i tracciati sono stati analizzati con un programma che segnala in automatico le soste anomale. Se il programma è un sistema di intelligenza artificiale destinato a monitorare e valutare il comportamento dei lavoratori, rientra fra quelli ad alto rischio (Allegato III, punto 4, del Regolamento (UE) 2024/1689) e l'art. 26, par. 7 impone di informare prima i lavoratori e i loro rappresentanti.
+In ogni caso la decisione di contestare gli addebiti è stata presa da una persona, sicché non viene in rilievo l'art. 22 GDPR.
+6. La giusta causa
+Le soste non dichiarate e la falsa compilazione dei fogli di viaggio violano gli obblighi di diligenza e di fedeltà e il dovere di eseguire il contratto secondo buona fede (art. 1375 c.c.); ripetute per mesi, sono idonee a ledere in modo irreparabile la fiducia del datore di lavoro.
+I rifornimenti eccedenti possono integrare il reato di appropriazione indebita (art. 646 c.p.), aggravato dall'abuso di relazioni di prestazione d'opera (art. 61, n. 11); le false dichiarazioni sui fogli di viaggio, se hanno procurato il pagamento di ore non lavorate, quello di truffa (art. 640).
+Se la Società presenterà querela, il Pubblico ministero iscriverà la notizia di reato nel registro previsto dall'art. 335 c.p.p.; il procedimento penale non sospende quello disciplinare.
+La giurisprudenza ritiene proporzionato il licenziamento quando la condotta, per intenzionalità e ripetizione, fa venir meno l'affidamento sulla futura correttezza del dipendente.
+7. I rischi in caso di impugnazione
+Il sig. Mevio è stato assunto prima del 7 marzo 2015: se il licenziamento fosse dichiarato illegittimo si applicherebbe l'art. 18 dello Statuto. La reintegrazione è prevista se il fatto contestato non sussiste o è punito dal contratto collettivo con una sanzione conservativa; negli altri casi è dovuta un'indennità fra dodici e ventiquattro mensilità.
+Il rischio principale riguarda la prova. Se il giudice ritenesse violato l'art. 4, comma 3, i messaggi di posta non potrebbero essere usati; restano però i tracciati, le carte carburante e le testimonianze dei colleghi.
+La Società potrà inoltre chiedere il risarcimento del danno per il carburante sottratto: al sig. Mevio a titolo di inadempimento (art. 1218 del Codice Civile) e al gestore del distributore a titolo di fatto illecito (art. 2043). Contro quest'ultimo la domanda va proposta con atto di citazione, che deve avere il contenuto indicato dall'art. 163 c.p.c.
+8. Conclusioni
+Riteniamo che il licenziamento per giusta causa sia sostenibile, a queste condizioni:
+a) la lettera di licenziamento si fondi sui tracciati del localizzatore e sulle carte carburante, e richiami la posta elettronica solo a conferma;
+b) la Società integri al più presto il Regolamento, e in particolare il suo art. 9, con la descrizione dei controlli sulla posta e dei tempi di conservazione, da ridurre secondo il principio della protezione dei dati per impostazione predefinita (art. 25 GDPR);
+c) la querela sia presentata entro tre mesi dalla scoperta dei fatti.
+Vi informiamo infine, come richiede l'art. 13 della legge 23 settembre 2025, n. 132, che per le ricerche di giurisprudenza ci siamo serviti di uno strumento di intelligenza artificiale, sotto il nostro diretto controllo.
+Restiamo a disposizione per ogni chiarimento. Con i migliori saluti, avv. Sempronio Gialli

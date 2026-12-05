@@ -1,0 +1,48 @@
+ACCORDO PER LA NOMINA DEL RESPONSABILE DEL TRATTAMENTO
+ai sensi dell'art. 28 del Regolamento (UE) 2016/679
+
+Tra Zeta Mobilità S.p.A., con sede legale in Como, gestore del servizio di trasporto pubblico locale (di seguito «Titolare»), ed Eta Software S.r.l., con sede legale in Milano (di seguito «Responsabile»).
+
+Premesso che:
+a) il Titolare tratta i dati personali degli utenti del servizio per l'esecuzione di un compito di interesse pubblico, ai sensi dell'art. 6, par. 1, lett. e), del Regolamento (UE) 2016/679 (di seguito «Regolamento») e dell'art. 2-ter del d.lgs. 30 giugno 2003, n. 196 (di seguito «Codice Privacy»);
+b) con contratto del 15 dicembre 2025 (di seguito «Contratto di Servizi») il Titolare ha affidato al Responsabile la gestione della piattaforma di bigliettazione elettronica, e il Responsabile dichiara di disporre di garanzie sufficienti per mettere in atto misure tecniche e organizzative adeguate;
+le parti convengono quanto segue.
+
+Art. 1 - Oggetto e durata
+1.1 Il Titolare nomina il Responsabile per i trattamenti descritti nell'Allegato A, che indica natura e finalità del trattamento, tipi di dati personali e categorie di interessati.
+1.2 Il presente accordo (di seguito «Accordo») ha la stessa durata del Contratto di Servizi. In caso di contrasto tra i due testi prevale l'Accordo, fermo l'art. 7 del Contratto di Servizi in materia di corrispettivi.
+
+Art. 2 - Istruzioni del Titolare
+2.1 Il Responsabile tratta i dati personali soltanto su istruzione documentata del Titolare e nel rispetto dei principi di cui all'art. 5 del Regolamento. Se ritiene che un'istruzione violi la normativa, ne informa immediatamente il Titolare.
+
+Art. 3 - Obblighi del Responsabile
+3.1 Il Responsabile garantisce che le persone autorizzate al trattamento siano impegnate alla riservatezza e abbiano ricevuto la formazione necessaria.
+3.2 Il Responsabile tiene il registro delle categorie di attività di trattamento svolte per conto del Titolare (art. 30, par. 2, del Regolamento) e designa un responsabile della protezione dei dati nei casi previsti dall'art. 37.
+
+Art. 4 - Misure di sicurezza
+4.1 Il Responsabile adotta le misure richieste dall'art. 32 del Regolamento, descritte nell'Allegato B, e le aggiorna tenendo conto dello stato dell'arte e dei rischi del trattamento.
+
+Art. 5 - Sub-responsabili
+5.1 Il Titolare autorizza in via generale il ricorso a sub-responsabili. Il Responsabile ne tiene l'elenco aggiornato e comunica con almeno trenta giorni di anticipo ogni aggiunta o sostituzione, perché il Titolare possa opporsi.
+5.2 Il Responsabile impone a ciascun sub-responsabile, con contratto scritto, gli stessi obblighi previsti dall'Accordo e resta responsabile del loro adempimento nei confronti del Titolare, come previsto dall'art. 28, parr. 2 e 4, del Regolamento.
+
+Art. 6 - Diritti degli interessati
+6.1 Il Responsabile assiste il Titolare nel dare seguito alle richieste di esercizio dei diritti di cui agli artt. da 15 a 18, 20 e 21 del Regolamento e gli trasmette entro tre giorni lavorativi quelle ricevute direttamente, così che siano rispettati i termini dell'art. 12.
+
+Art. 7 - Violazioni dei dati personali
+7.1 Il Responsabile informa il Titolare di ogni violazione dei dati personali senza ingiustificato ritardo, e comunque entro ventiquattro ore dalla scoperta, ai sensi dell'art. 33, par. 2, del Regolamento.
+7.2 Il Responsabile fornisce le informazioni utili alla notifica all'autorità di controllo e alla comunicazione agli interessati (artt. 33 e 34) e collabora alle misure di contenimento.
+
+Art. 8 - Verifiche
+8.1 Il Responsabile mette a disposizione del Titolare le informazioni necessarie a dimostrare il rispetto dell'Accordo e consente le verifiche, anche presso i sub-responsabili di cui all'art. 5, con preavviso di dieci giorni lavorativi.
+8.2 Il Responsabile assiste il Titolare nelle valutazioni d'impatto sulla protezione dei dati ex art. 35 Regolamento.
+
+Art. 9 - Responsabilità
+9.1 Il Responsabile risponde dei danni causati dal trattamento nei limiti di cui all'art. 82, par. 2, del Regolamento. Se determina finalità e mezzi del trattamento in violazione dell'Accordo è considerato titolare del trattamento in questione.
+
+Art. 10 - Cessazione del trattamento
+10.1 Alla cessazione del Contratto di Servizi il Responsabile, a scelta del Titolare, restituisce o cancella i dati personali e le copie esistenti, salvo che la legge ne imponga la conservazione.
+10.2 Gli obblighi di cui agli artt. 3 e 4 del presente Accordo restano efficaci fino alla completa cancellazione dei dati.
+
+Como, 15 dicembre 2025
+Zeta Mobilità S.p.A. - Eta Software S.r.l.

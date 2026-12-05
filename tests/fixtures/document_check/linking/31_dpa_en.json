@@ -1,0 +1,343 @@
+{
+  "document": "31_dpa_en.txt",
+  "type": "data processing agreement",
+  "language": "EN",
+  "references": [
+    {
+      "n": 1,
+      "line": 4,
+      "written": "Article 2 of the MSA",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collegato (MSA), non questo accordo"
+    },
+    {
+      "n": 2,
+      "line": 5,
+      "written": "Article 28 of Regulation (EU) 2016/679",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "line": 12,
+      "written": "Article 28(3)(a) of the Regulation",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "«Regulation» è definito alla riga 5"
+    },
+    {
+      "n": 4,
+      "line": 13,
+      "written": "Annex 1",
+      "articles": [
+        "Annex 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato di questo accordo"
+    },
+    {
+      "n": 5,
+      "line": 15,
+      "written": "Article 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "base giuridica: è l'art. 6 del GDPR, non l'art. 6 dell'accordo (Sub-processors); l'atto è scritto solo dopo il secondo articolo della frase"
+    },
+    {
+      "n": 6,
+      "line": 15,
+      "written": "Article 9(2) of the Regulation",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "«Regulation» è definito alla riga 5; anche l'accordo ha un art. 9 (Audits)"
+    },
+    {
+      "n": 7,
+      "line": 16,
+      "written": "Article 12",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "nessun atto accanto: è l'art. 12 dell'accordo (Return and deletion of data), non l'art. 12 del GDPR"
+    },
+    {
+      "n": 8,
+      "line": 18,
+      "written": "Annex 2",
+      "articles": [
+        "Annex 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato di questo accordo"
+    },
+    {
+      "n": 9,
+      "line": 18,
+      "written": "the Regulation (Article 32)",
+      "articles": [
+        "32"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "atto scritto prima, articolo tra parentesi"
+    },
+    {
+      "n": 10,
+      "line": 19,
+      "written": "Article 4 of the Workers' Statute",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "IT:legge:1970:300",
+      "how": "written",
+      "note": "nome d'uso definito alla riga 6 (legge 300/1970)"
+    },
+    {
+      "n": 11,
+      "line": 19,
+      "written": "Article 114 of the Privacy Code",
+      "articles": [
+        "114"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": "nome definito alla riga 6 (d.lgs. 196/2003)"
+    },
+    {
+      "n": 12,
+      "line": 19,
+      "written": "Article 4.1",
+      "articles": [
+        "4.1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: nella stessa frase c'è l'art. 4 dello Statuto, ma 4.1 è la clausola dell'accordo sulle misure"
+    },
+    {
+      "n": 13,
+      "line": 24,
+      "written": "Article 28(4)",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: obblighi verso il sub-responsabile, art. 28(4) GDPR; l'accordo non ha un art. 28"
+    },
+    {
+      "n": 14,
+      "line": 25,
+      "written": "Article 28 of the UK GDPR",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "legge straniera (UK GDPR), non il Regolamento (UE) 2016/679"
+    },
+    {
+      "n": 15,
+      "line": 28,
+      "written": "Articles 15 to 18",
+      "articles": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "elenco dopo la riga 27, che finisce con «provisions of the Regulation:»"
+    },
+    {
+      "n": 16,
+      "line": 29,
+      "written": "Article 20",
+      "articles": [
+        "20"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "elenco dopo i due punti della riga 27"
+    },
+    {
+      "n": 17,
+      "line": 30,
+      "written": "Articles 21 and 22",
+      "articles": [
+        "21",
+        "22"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "elenco dopo i due punti della riga 27"
+    },
+    {
+      "n": 18,
+      "line": 31,
+      "written": "Article 12(3)",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "termine di un mese per rispondere agli interessati: art. 12(3) GDPR; alla riga 16 lo stesso numero 12 era l'articolo dell'accordo"
+    },
+    {
+      "n": 19,
+      "line": 33,
+      "written": "Article 33",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: termine di 72 ore per la notifica, art. 33 GDPR"
+    },
+    {
+      "n": 20,
+      "line": 37,
+      "written": "Article 4",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "coordinato con «Article 6 of this Agreement»: è l'art. 4 dell'accordo, non lo Statuto dei lavoratori della riga 19"
+    },
+    {
+      "n": 21,
+      "line": 37,
+      "written": "Article 6 of this Agreement",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 22,
+      "line": 40,
+      "written": "Articles 7 and 8 of the Charter of Fundamental Rights of the European Union",
+      "articles": [
+        "7",
+        "8"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "Carta dei diritti fondamentali"
+    },
+    {
+      "n": 23,
+      "line": 42,
+      "written": "Article 1218 of the Italian Civil Code",
+      "articles": [
+        "1218"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 24,
+      "line": 42,
+      "written": "Article 14 of the MSA",
+      "articles": [
+        "14"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto collegato (MSA); anche il GDPR ha un art. 14"
+    },
+    {
+      "n": 25,
+      "line": 45,
+      "written": "Article 20 of Legislative Decree No. 82/2005",
+      "articles": [
+        "20"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": "stesso numero 20 della riga 29 (GDPR), atto diverso"
+    },
+    {
+      "n": 26,
+      "line": 47,
+      "written": "Article 24 of the CAD",
+      "articles": [
+        "24"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": "«CAD» è definito alla riga 45 (d.lgs. 82/2005)"
+    },
+    {
+      "n": 27,
+      "line": 49,
+      "written": "Articles 1341 and 1342 of the Italian Civil Code",
+      "articles": [
+        "1341",
+        "1342"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 28,
+      "line": 49,
+      "written": "Article 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è il codice civile, ma sono le clausole dell'accordo approvate specificamente; alla riga 15 «Article 6» era il GDPR"
+    },
+    {
+      "n": 29,
+      "line": 49,
+      "written": "Article 9",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "clausola dell'accordo (Audits), non l'art. 9 del GDPR"
+    },
+    {
+      "n": 30,
+      "line": 49,
+      "written": "Article 11",
+      "articles": [
+        "11"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "clausola dell'accordo (Liability)"
+    }
+  ]
+}

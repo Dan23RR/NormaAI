@@ -62,8 +62,9 @@ from src.document_check.report import (
     GROUP_TITLES,
     _italian_date,
     _official_label,
-    _sources,
     _title,
+    checked_line,
+    outcome,
 )
 from src.reports.letterhead import logo_size
 
@@ -408,10 +409,7 @@ def _indented(pdf: _ReportPDF, by: float) -> None:
 def _heading(pdf: _ReportPDF, check: DocumentCheck, rechecked_on: str | None) -> None:
     _paragraph(pdf, KICKER, size=9, color=_MUTED, line=4.6, after=0.5)
     _paragraph(pdf, check.document or "Documento", style="B", size=16, line=7.4, after=1.5)
-    meta = (
-        f"Controllato il {_italian_date(check.checked_on)} {_sources(check)}. "
-        f"Data del documento: {_italian_date(check.document_date)}."
-    )
+    meta = f"{checked_line(check)} Data del documento: {_italian_date(check.document_date)}."
     if rechecked_on:
         meta += f" Norme citate ricontrollate il {_italian_date(rechecked_on)}."
     _paragraph(pdf, meta, size=9.5, color=_MUTED, after=0)
@@ -603,7 +601,7 @@ def _fine_table(pdf: _ReportPDF, findings: list[Finding]) -> None:
                 (str(f.reference.line), None),
                 (f.reference.raw, None),
                 (_title(f), f.url),
-                (f.status.label, None),
+                (outcome(f), None),
                 (f.version.label if f.version else "", None),
             ]
             for f in findings

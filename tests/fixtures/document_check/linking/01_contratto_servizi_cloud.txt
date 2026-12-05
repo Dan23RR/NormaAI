@@ -1,0 +1,55 @@
+CONTRATTO DI FORNITURA DI SERVIZI CLOUD
+
+Tra Alfa Servizi S.r.l., con sede legale in Milano, in persona del legale rappresentante pro tempore (di seguito «Fornitore»), e Beta Logistica S.p.A., con sede legale in Como, in persona del legale rappresentante pro tempore (di seguito «Cliente»); congiuntamente, le «Parti».
+
+Premesso che il Cliente intende avvalersi di servizi di infrastruttura e di piattaforma in cloud per la gestione dei propri magazzini e che il Fornitore dispone dell'organizzazione e delle competenze necessarie, le Parti convengono e stipulano quanto segue.
+
+Art. 1 - Oggetto
+1.1 Il Fornitore si impegna a erogare al Cliente i servizi cloud descritti nell'Allegato 1 (Descrizione tecnica dei Servizi), con i livelli di servizio e le penali indicati nell'Allegato 2 (Livelli di servizio).
+1.2 Le premesse e gli allegati formano parte integrante e sostanziale del presente contratto (di seguito «Contratto»).
+
+Art. 2 - Corrispettivi e pagamenti
+2.1 Il Cliente corrisponde i canoni previsti dal Listino Alfa Servizi in vigore alla data dell'ordine. Per l'adeguamento annuale dei prezzi si applica l'art. 4 del Listino.
+2.2 Le fatture sono pagate entro trenta giorni dalla data di emissione. In caso di ritardo superiore a quindici giorni il Fornitore può sospendere i Servizi alle condizioni di cui al successivo art. 5.
+
+Art. 3 - Obblighi del Cliente
+3.1 Il Cliente utilizza i Servizi nel rispetto della legge e dell'art. 3 della Policy di uso accettabile pubblicata dal Fornitore, custodisce con diligenza le credenziali di accesso e risponde delle attività svolte dai propri utenti.
+3.2 Il Cliente non può cedere il Contratto né concedere a terzi l'uso dei Servizi senza il consenso scritto del Fornitore.
+
+Art. 4 - Durata e rinnovo
+4.1 Il Contratto ha durata di trentasei mesi dalla data di attivazione dei Servizi.
+4.2 Fatto salvo il recesso di cui all'art. 16, alla scadenza il Contratto si rinnova tacitamente per periodi successivi di dodici mesi, salvo disdetta comunicata con preavviso di novanta giorni.
+
+Art. 5 - Sospensione dei Servizi
+5.1 Il Fornitore può sospendere in tutto o in parte i Servizi, previa diffida scritta con termine di dieci giorni, in caso di mancato pagamento dei corrispettivi di cui all'art. 2 o di uso dei Servizi in violazione di legge.
+5.2 Durante la sospensione i dati del Cliente sono conservati e restano dovuti i canoni maturati.
+
+Art. 6 - Limitazione di responsabilità
+6.1 Il Fornitore risponde dell'inadempimento ai sensi dell'art. 1218 Cod. Civ.; salvi i casi di dolo o colpa grave, il risarcimento non può superare i corrispettivi versati dal Cliente nei dodici mesi precedenti l'evento.
+6.2 Il Fornitore non risponde dei danni derivanti da interruzioni dovute a forza maggiore, a fatto del Cliente o a manutenzione programmata comunicata con il preavviso concordato.
+
+Art. 7 - Protezione dei dati personali
+7.1 Per i dati personali trattati per conto del Cliente il Fornitore agisce quale responsabile del trattamento ai sensi dell'art. 28 del Regolamento (UE) 2016/679 (di seguito «GDPR»), alle condizioni dell'accordo riportato nell'Allegato 3.
+7.2 Il Fornitore adotta le misure tecniche e organizzative richieste dall'art. 32 GDPR e informa il Cliente senza ingiustificato ritardo di ogni violazione dei dati personali; per il contenuto minimo della comunicazione si veda l'art. 33.
+7.3 I dati relativi al traffico generati dai servizi di posta elettronica e di connettività sono conservati nei limiti di cui all'art. 123 del D.Lgs. 196/2003.
+
+Art. 8 - Riservatezza
+8.1 Ciascuna Parte mantiene riservate le informazioni tecniche e commerciali dell'altra Parte apprese in esecuzione del Contratto e le utilizza ai soli fini di questo. L'obbligo resta in vigore per cinque anni dalla cessazione del Contratto.
+
+Art. 9 - Risoluzione
+9.1 Ciascuna Parte può risolvere il Contratto, con comunicazione scritta a mezzo posta elettronica certificata, in caso di grave inadempimento dell'altra Parte non sanato entro trenta giorni dalla diffida.
+9.2 Il Fornitore può inoltre risolvere il Contratto con effetto immediato in caso di violazione degli artt. 2, 3 e 8 del presente Contratto.
+9.3 Alla cessazione il Fornitore mette a disposizione del Cliente i dati in formato standard per sessanta giorni, decorsi i quali li cancella.
+
+Art. 10 - Forma e sottoscrizione
+10.1 Il Contratto è formato come documento informatico e sottoscritto da entrambe le Parti con firma digitale ai sensi dell'art. 24 del D.Lgs. 7 marzo 2005, n. 82 (Codice dell'amministrazione digitale), con l'efficacia di cui all'art. 20 del medesimo decreto.
+10.2 Ogni modifica richiede la forma scritta. Le comunicazioni sono inviate agli indirizzi contratti.alfaservizi@esempio.example e acquisti.betalogistica@esempio.example.
+
+Art. 11 - Legge applicabile e foro competente
+11.1 Il Contratto è regolato dalla legge italiana. Per ogni controversia è competente in via esclusiva il Foro di Milano.
+
+Milano, 12 gennaio 2026
+Alfa Servizi S.r.l. - Beta Logistica S.p.A.
+
+Ai sensi e per gli effetti degli artt. 1341 e 1342 del codice civile, il Cliente dichiara di aver letto e di approvare specificamente le clausole di cui agli artt. 4 (Durata e rinnovo), 5 (Sospensione dei Servizi), 6 (Limitazione di responsabilità), 9 (Risoluzione) e 11 (Legge applicabile e foro competente).
+Beta Logistica S.p.A.

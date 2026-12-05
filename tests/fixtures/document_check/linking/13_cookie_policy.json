@@ -1,0 +1,26 @@
+{
+  "document": "13_cookie_policy.txt",
+  "type": "cookie policy",
+  "language": "IT",
+  "references": [
+    {"n": 1, "line": 4, "written": "art. 13 del Regolamento generale sulla protezione dei dati", "articles": ["13"], "belongs_to": "32016R0679", "how": "written", "note": "nome per esteso; segue tra parentesi «Regolamento (UE) 2016/679»"},
+    {"n": 2, "line": 10, "written": "artt. 12 e 13 del Regolamento", "articles": ["12", "13"], "belongs_to": "32016R0679", "how": "context", "note": "nome generico non definito: il documento nomina un solo regolamento"},
+    {"n": 3, "line": 16, "written": "art. 6, par. 1, lett. a)", "articles": ["6"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 4, "line": 16, "written": "art. 7", "articles": ["7"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 5, "line": 17, "written": "art. 25, par. 2, del Regolamento", "articles": ["25"], "belongs_to": "32016R0679", "how": "context", "note": "nome generico non definito"},
+    {"n": 6, "line": 18, "written": "art. 28", "articles": ["28"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 7, "line": 18, "written": "Allegato 1 alla presente Cookie Policy", "articles": ["allegato 1"], "belongs_to": "own", "how": "written", "note": ""},
+    {"n": 8, "line": 21, "written": "art. 130, commi 1 e 2, del Codice privacy", "articles": ["130"], "belongs_to": "IT:dlgs:2003:196", "how": "written", "note": "segue tra parentesi «d.lgs. 196/2003»"},
+    {"n": 9, "line": 21, "written": "art. 130, comma 4", "articles": ["130"], "belongs_to": "IT:dlgs:2003:196", "how": "context", "note": ""},
+    {"n": 10, "line": 24, "written": "art. 123 del Codice", "articles": ["123"], "belongs_to": "IT:dlgs:2003:196", "how": "context", "note": "«Codice» è la forma breve, non definita, di «Codice privacy»: l'unico codice nominato"},
+    {"n": 11, "line": 24, "written": "art. 123, comma 2", "articles": ["123"], "belongs_to": "IT:dlgs:2003:196", "how": "context", "note": ""},
+    {"n": 12, "line": 27, "written": "Allegato 1", "articles": ["allegato 1"], "belongs_to": "own", "how": "context", "note": "allegato di questa Cookie Policy"},
+    {"n": 13, "line": 27, "written": "art. 5, par. 1, lett. e), del Regolamento", "articles": ["5"], "belongs_to": "32016R0679", "how": "context", "note": "nome generico non definito; gli ultimi articoli citati (righe 21 e 24) sono del Codice privacy, qui si torna al GDPR"},
+    {"n": 14, "line": 30, "written": "art. 7, par. 3", "articles": ["7"], "belongs_to": "32016R0679", "how": "context", "note": "revoca del consenso: art. 7 del GDPR"},
+    {"n": 15, "line": 33, "written": "artt. 15-18 e 20-22 del Regolamento", "articles": ["15", "16", "17", "18", "20", "21", "22"], "belongs_to": "32016R0679", "how": "context", "note": "due intervalli, 15-18 e 20-22: il 19 non è citato. Nome generico non definito"},
+    {"n": 16, "line": 33, "written": "art. 21, par. 2", "articles": ["21"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 17, "line": 33, "written": "art. 12", "articles": ["12"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 18, "line": 33, "written": "art. 77 del Regolamento", "articles": ["77"], "belongs_to": "32016R0679", "how": "context", "note": "nome generico non definito"},
+    {"n": 19, "line": 38, "written": "Allegato 1 - Elenco dei cookie", "articles": ["allegato 1"], "belongs_to": "own", "how": "context", "note": "titolo dell'allegato del documento"}
+  ]
+}

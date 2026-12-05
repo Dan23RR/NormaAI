@@ -1,0 +1,41 @@
+BANCA DELTA S.P.A.
+Sede in Brescia, corso dei Mille 21. Capitale sociale euro 50.000.000,00 interamente versato. Iscritta all'albo delle banche.
+VERBALE DELLA RIUNIONE DEL CONSIGLIO DI AMMINISTRAZIONE DEL 26 OTTOBRE 2026
+Il giorno 26 ottobre 2026, alle ore 15.00, presso la sede sociale, si è riunito il Consiglio di amministrazione di Banca Delta S.p.A. (di seguito, la «Banca»), convocato con avviso del 19 ottobre 2026 a norma dell'art. 18 dello Statuto sociale.
+Assume la presidenza il Presidente, dott. Tizio Neri, che chiama a fungere da segretario l'avv. Caia Verdi.
+Sono presenti i Consiglieri Sempronio Gialli e Mevia Bruni e, collegato in videoconferenza come consente l'art. 20 dello Statuto, il Consigliere Filano Grigi.
+Per il Collegio sindacale sono presenti la Presidente, dott.ssa Calpurnia Rosa, e il sindaco effettivo dott. Lucio Bianco. Assiste, su invito del Presidente, il responsabile della funzione Compliance, dott. Ottavio Blu.
+Il Presidente constata che la riunione è validamente costituita e dà atto che il verbale sarà formato come documento informatico ai sensi dell'art. 20 del CAD e firmato digitalmente. Passa quindi all'ordine del giorno:
+1) aggiornamento del modello di organizzazione, gestione e controllo;
+2) relazione annuale del responsabile della protezione dei dati;
+3) politica sull'uso dei sistemi di intelligenza artificiale;
+4) varie ed eventuali.
+Punto 1. Il Presidente ricorda che la Banca, che esercita l'attività bancaria definita dall'art. 10 TUB, ha adottato dal 2009 un modello di organizzazione, gestione e controllo (di seguito, il «Modello») ai sensi del D.Lgs. 8 giugno 2001, n. 231 (di seguito, il «Decreto»).
+L'avv. Verdi illustra le modifiche proposte dall'Organismo di vigilanza. La mappatura dei rischi è stata estesa alla truffa in danno dello Stato (art. 640, secondo comma, n. 1, c.p.), in relazione ai finanziamenti con garanzia pubblica, e all'omicidio colposo commesso con violazione delle norme sulla sicurezza del lavoro (art. 589 del codice penale).
+Sono stati riscritti i protocolli per i soggetti apicali e per i sottoposti, in coerenza con gli artt. 6 e 7 del Decreto, ed è stato aggiornato il sistema disciplinare (art. 9 del Modello).
+Il Consigliere Gialli chiede se l'Organismo di vigilanza conservi l'autonomia richiesta dall'art. 6, comma 1, lett. b). Il Presidente conferma e ricorda che il compenso dei componenti è fissato dal Consiglio, come prevede il Regolamento dell'Organismo (art. 3).
+L'avv. Verdi aggiunge che nel 2026 sono stati formati 412 dipendenti e che i flussi informativi verso l'Organismo sono arrivati con regolarità.
+Il Consiglio, all'unanimità, delibera:
+a) di approvare il Modello nel testo riportato nell'Allegato 1;
+b) di dare mandato all'Amministratore delegato di curarne la diffusione e la formazione del personale.
+Punto 2. Il responsabile della protezione dei dati, designato ai sensi dell'articolo 37 del Regolamento (UE) 2016/679 (di seguito, il «GDPR»), ha trasmesso la relazione annuale, che il Presidente riassume.
+Il registro delle attività di trattamento (art.30 GDPR) è stato aggiornato con 14 nuovi trattamenti. Nel periodo si sono verificate due violazioni di dati personali: la prima è stata notificata al Garante entro 72 ore, come prescrive l'art. 33; per la seconda non è stata ritenuta necessaria la comunicazione agli interessati ex art. 34.
+Le richieste di esercizio dei diritti sono state 37, tutte evase nei termini; non risultano reclami al Garante.
+Il Collegio sindacale raccomanda di completare entro l'anno la valutazione d'impatto sul nuovo servizio di firma a distanza (art. 35 del Regolamento). Il Consiglio prende atto della relazione.
+Punto 3. Il Presidente presenta la proposta di politica sull'uso dei sistemi di intelligenza artificiale (di seguito, la «Policy»), predisposta alla luce del Regolamento (UE) 2024/1689 (di seguito, l'«AI Act») e della legge 23 settembre 2025, n. 132.
+La Policy contiene l'inventario dei sistemi in uso: un assistente per la redazione di testi, un sistema antifrode e il sistema di valutazione del merito creditizio.
+Il dott. Blu spiega che il sistema usato per valutare il merito creditizio delle persone fisiche è ad alto rischio ai sensi dell'art. 6, par. 2, e dell'Allegato III dell'AI Act. Elenca poi gli obblighi che l'AI Act pone alla Banca in quanto deployer:
+- uso del sistema secondo le istruzioni del fornitore e conservazione dei log (art. 26);
+- sorveglianza umana affidata a persone competenti (art. 14);
+- alfabetizzazione di tutto il personale che usa sistemi di intelligenza artificiale (art. 4).
+La Consigliera Bruni osserva che l'art. 9 pone il sistema di gestione dei rischi a carico del fornitore e non della Banca, e chiede che il contratto imponga al fornitore la consegna delle istruzioni per l'uso previste dall'art. 13 dell'AI Act.
+Il Presidente precisa che nessuna domanda di credito è respinta senza l'intervento di un addetto, così che non opera il divieto dell'art. 22 del GDPR, e che gli obblighi sui sistemi ad alto rischio si applicheranno secondo il calendario dell'art. 113.
+L'avv. Verdi segnala che l'art. 13 della legge n. 132 del 2025 riguarda i professionisti e non la Banca; i consulenti esterni saranno comunque invitati a dichiarare se e come usano sistemi di intelligenza artificiale negli incarichi ricevuti.
+La dott.ssa Rosa chiede che la prossima relazione della funzione Compliance dia conto anche dello stato degli adempimenti relativi all'art. 13.
+Il Consiglio, all'unanimità, delibera:
+a) di approvare la Policy, che entrerà in vigore il 1° dicembre 2026;
+b) di incaricare l'Amministratore delegato di rivedere entro la stessa data il contratto con il fornitore del sistema di valutazione del merito creditizio.
+Punto 4. L'Amministratore delegato informa che l'Arbitro Bancario Finanziario ha giudicato vessatoria, ai sensi dell'art. 33 del Codice del consumo, la clausola sulle spese di chiusura del conto; il modulo sarà corretto.
+Ricorda inoltre che l'offerta di servizi di investimento resta soggetta ai criteri di diligenza, correttezza e trasparenza dell'art. 21 TUF e al Regolamento Consob n. 20307 del 2018 (art. 36).
+Null'altro essendovi da deliberare, il Presidente dichiara chiusa la riunione alle ore 17.10, previa lettura e approvazione del presente verbale.
+Il Presidente: Tizio Neri. Il Segretario: Caia Verdi.

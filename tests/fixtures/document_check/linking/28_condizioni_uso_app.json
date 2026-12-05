@@ -1,0 +1,319 @@
+{
+  "document": "28_condizioni_uso_app.txt",
+  "type": "condizioni d'uso di un'app per consumatori",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 4,
+      "written": "ARTICOLO 1 - OGGETTO E ACCETTAZIONE",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un articolo delle Condizioni, in maiuscolo"
+    },
+    {
+      "n": 2,
+      "line": 7,
+      "written": "ARTICOLO 2 - ACCOUNT",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 3,
+      "line": 10,
+      "written": "ARTICOLO 3 - ABBONAMENTO PLUS E PAGAMENTI",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 4,
+      "line": 12,
+      "written": "art. 6 dei Termini di servizio dello store",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto di un terzo (lo store), fuori lista"
+    },
+    {
+      "n": 5,
+      "line": 13,
+      "written": "ARTICOLO 4 - DIRITTO DI RECESSO",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 6,
+      "line": 14,
+      "written": "art. 52 del Codice del consumo",
+      "articles": [
+        "52"
+      ],
+      "belongs_to": "IT:dlgs:2005:206",
+      "how": "written",
+      "note": "nome definito alla riga 6 come d.lgs. 206/2005"
+    },
+    {
+      "n": 7,
+      "line": 14,
+      "written": "Allegato 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: anche il Codice del consumo, appena citato, ha un Allegato I con il modulo tipo di recesso; ma le Condizioni hanno un proprio «Allegato 1 - Modulo di recesso» (riga 39) ed è a quello che si rinvia"
+    },
+    {
+      "n": 8,
+      "line": 16,
+      "written": "art. 3.1 delle presenti Condizioni",
+      "articles": [
+        "3.1"
+      ],
+      "belongs_to": "own",
+      "how": "written",
+      "note": "rinvio a un comma numerato delle Condizioni"
+    },
+    {
+      "n": 9,
+      "line": 17,
+      "written": "ARTICOLO 5 - ASSISTENTE VIRTUALE E SICUREZZA IN MONTAGNA",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 10,
+      "line": 18,
+      "written": "art. 50 dell'AI Act",
+      "articles": [
+        "50"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "nome d'uso del regolamento (UE) 2024/1689, senza numero"
+    },
+    {
+      "n": 11,
+      "line": 19,
+      "written": "art. 22 della legge provinciale di Trento 15 marzo 1993, n. 8",
+      "articles": [
+        "22"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "legge provinciale, fuori lista"
+    },
+    {
+      "n": 12,
+      "line": 21,
+      "written": "ARTICOLO 6 - CONTENUTI E PROPRIETÀ INTELLETTUALE",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 13,
+      "line": 22,
+      "written": "art. 1 della legge 22 aprile 1941, n. 633",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "IT:legge:1941:633",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 14,
+      "line": 23,
+      "written": "art. 70 l.d.a.",
+      "articles": [
+        "70"
+      ],
+      "belongs_to": "IT:legge:1941:633",
+      "how": "written",
+      "note": "«l.d.a.» è l'abbreviazione d'uso della legge sul diritto d'autore (legge 633/1941), citata per esteso al comma 6.1"
+    },
+    {
+      "n": 15,
+      "line": 24,
+      "written": "ARTICOLO 7 - DATI PERSONALI",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 16,
+      "line": 25,
+      "written": "artt. 13 e 14 del GDPR",
+      "articles": [
+        "13",
+        "14"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 17,
+      "line": 26,
+      "written": "art. 9, par. 2, lett. a)",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "categorie particolari di dati e consenso esplicito: GDPR citato al comma 7.1; non è l'ARTICOLO 9 delle Condizioni (responsabilità)"
+    },
+    {
+      "n": 18,
+      "line": 26,
+      "written": "art. 6 dell'Informativa privacy",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "documento collegato, fuori lista; le Condizioni hanno un proprio ARTICOLO 6"
+    },
+    {
+      "n": 19,
+      "line": 27,
+      "written": "ARTICOLO 8 - OBBLIGHI DELL'UTENTE E SOSPENSIONE",
+      "articles": [
+        "8"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 20,
+      "line": 29,
+      "written": "art. 8.1",
+      "articles": [
+        "8.1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "rinvio a un comma numerato delle Condizioni"
+    },
+    {
+      "n": 21,
+      "line": 29,
+      "written": "articolo 6",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: l'ultimo «art. 6» citato è quello dell'Informativa privacy (comma 7.2), ma qui gli obblighi violati dall'Utente sono quelli dell'ARTICOLO 6 delle Condizioni (contenuti e proprietà intellettuale)"
+    },
+    {
+      "n": 22,
+      "line": 30,
+      "written": "ARTICOLO 9 - RESPONSABILITÀ",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 23,
+      "line": 31,
+      "written": "art. 1218 c.c.",
+      "articles": [
+        "1218"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 24,
+      "line": 32,
+      "written": "art. 33",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "IT:dlgs:2005:206",
+      "how": "context",
+      "note": "clausole vessatorie nei contratti con i consumatori: Codice del consumo (definito alla riga 6); l'atto più vicino nel testo è il codice civile del comma 9.1"
+    },
+    {
+      "n": 25,
+      "line": 34,
+      "written": "ARTICOLO 10 - MODIFICHE, LEGGE APPLICABILE E FORO",
+      "articles": [
+        "10"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo"
+    },
+    {
+      "n": 26,
+      "line": 38,
+      "written": "artt. 1341 e 1342 del Codice Civile",
+      "articles": [
+        "1341",
+        "1342"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 27,
+      "line": 38,
+      "written": "artt. 3.1 (rinnovo), 8.2 (sospensione dell'account) e 10.1",
+      "articles": [
+        "3.1",
+        "8.2",
+        "10.1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "trappola: seguono «Codice Civile», ma sono le clausole delle Condizioni approvate in modo specifico"
+    },
+    {
+      "n": 28,
+      "line": 39,
+      "written": "Allegato 1 - Modulo di recesso",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un allegato delle Condizioni"
+    }
+  ]
+}

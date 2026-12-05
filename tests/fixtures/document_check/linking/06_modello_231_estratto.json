@@ -1,0 +1,30 @@
+{
+  "document": "06_modello_231_estratto.txt",
+  "type": "modello di organizzazione, gestione e controllo ex d.lgs. 231/2001 (estratto della parte generale)",
+  "language": "IT",
+  "references": [
+    {"n": 1, "line": 7, "written": "art. 6, comma 1, lett. a), del Decreto", "articles": ["6"], "belongs_to": "IT:dlgs:2001:231", "how": "written", "note": "«Decreto» definito alla riga 6"},
+    {"n": 2, "line": 8, "written": "Allegato A", "articles": ["Allegato A"], "belongs_to": "own", "how": "context", "note": "allegato del Modello"},
+    {"n": 3, "line": 11, "written": "art. 6, comma 2, del Decreto", "articles": ["6"], "belongs_to": "IT:dlgs:2001:231", "how": "written", "note": "«Decreto» definito alla riga 6"},
+    {"n": 4, "line": 12, "written": "medesimo art. 6", "articles": ["6"], "belongs_to": "IT:dlgs:2001:231", "how": "context", "note": "«comma 3 del medesimo art. 6»: è l'art. 6 del Decreto citato alla riga prima"},
+    {"n": 5, "line": 13, "written": "Allegato B", "articles": ["Allegato B"], "belongs_to": "own", "how": "context", "note": "allegato del Modello: contiene il Codice Etico"},
+    {"n": 6, "line": 16, "written": "art. 41 Cost.", "articles": ["41"], "belongs_to": "IT:cost", "how": "written", "note": ""},
+    {"n": 7, "line": 16, "written": "art. 3 della Costituzione", "articles": ["3"], "belongs_to": "IT:cost", "how": "written", "note": ""},
+    {"n": 8, "line": 16, "written": "art. 2 del Codice Etico", "articles": ["2"], "belongs_to": "other", "how": "written", "note": "Codice Etico della Società; nella stessa frase di due articoli della Costituzione"},
+    {"n": 9, "line": 17, "written": "artt. 5 e 6 del Codice Etico", "articles": ["5", "6"], "belongs_to": "other", "how": "written", "note": "Codice Etico della Società; l'art. 6 qui non è quello del Decreto"},
+    {"n": 10, "line": 20, "written": "art. 6, comma 1, lett. b), del Decreto", "articles": ["6"], "belongs_to": "IT:dlgs:2001:231", "how": "written", "note": "«Decreto» definito alla riga 6"},
+    {"n": 11, "line": 21, "written": "art. 22 dello Statuto", "articles": ["22"], "belongs_to": "other", "how": "context", "note": "statuto sociale della Società: si parla del compenso deciso dal Consiglio di Amministrazione; «Statuto» non è definito e non è lo Statuto dei lavoratori"},
+    {"n": 12, "line": 24, "written": "art. 6, comma 2-bis, del Decreto", "articles": ["6"], "belongs_to": "IT:dlgs:2001:231", "how": "written", "note": "«2-bis» è il comma, non l'articolo"},
+    {"n": 13, "line": 25, "written": "artt. 13 e 14 del Regolamento (UE) 2016/679", "articles": ["13", "14"], "belongs_to": "32016R0679", "how": "written", "note": ""},
+    {"n": 14, "line": 28, "written": "art. 640, comma 2, n. 1, c.p.", "articles": ["640"], "belongs_to": "IT:cp", "how": "written", "note": ""},
+    {"n": 15, "line": 29, "written": "legge 7 agosto 1990, n. 241, art. 2", "articles": ["2"], "belongs_to": "IT:legge:1990:241", "how": "written", "note": "atto prima dell'articolo"},
+    {"n": 16, "line": 32, "written": "art. 12 del Regolamento interno", "articles": ["12"], "belongs_to": "other", "how": "written", "note": "Regolamento interno del personale della Società: non è un regolamento UE"},
+    {"n": 17, "line": 32, "written": "art. 646 c.p.", "articles": ["646"], "belongs_to": "IT:cp", "how": "written", "note": ""},
+    {"n": 18, "line": 35, "written": "art. 2087 c.c.", "articles": ["2087"], "belongs_to": "IT:cc", "how": "written", "note": ""},
+    {"n": 19, "line": 35, "written": "D.Lgs. 81/2008, art. 18", "articles": ["18"], "belongs_to": "IT:dlgs:2008:81", "how": "written", "note": "atto prima dell'articolo; non è «il Decreto» del Modello"},
+    {"n": 20, "line": 38, "written": "art. 48 del CCNL applicato", "articles": ["48"], "belongs_to": "other", "how": "written", "note": "CCNL applicato, non precisato"},
+    {"n": 21, "line": 38, "written": "art. 15 del Regolamento interno", "articles": ["15"], "belongs_to": "other", "how": "written", "note": "Regolamento interno del personale della Società"},
+    {"n": 22, "line": 40, "written": "Allegato C", "articles": ["Allegato C"], "belongs_to": "own", "how": "context", "note": "allegato del Modello"},
+    {"n": 23, "line": 40, "written": "art. 6, comma 2, lett. e)", "articles": ["6"], "belongs_to": "IT:dlgs:2001:231", "how": "context", "note": "articolo da solo: il Modello non ha articoli propri e il sistema disciplinare è richiesto dall'art. 6, comma 2, lett. e), del Decreto; non è l'art. 6 del Codice Etico né del Regolamento interno citati poco prima"}
+  ]
+}

@@ -1,0 +1,42 @@
+ACCORDO DI CONTITOLARITÀ DEL TRATTAMENTO DEI DATI PERSONALI
+Tra Alfa Mobilità S.p.A., società a controllo pubblico che gestisce il trasporto pubblico locale nel Comune di Verona, con sede in Verona, viale delle Acacie 3 (di seguito, «Alfa»), e Beta Sosta S.r.l., con sede in Verona, via dei Platani 15, che gestisce i parcheggi in struttura della città (di seguito, «Beta» e, insieme ad Alfa, le «Parti»).
+Premesso che:
+a) il 2 marzo 2026 le Parti hanno sottoscritto un contratto di collaborazione per lo sviluppo e la gestione dell'applicazione «Kappa», con la quale gli utenti acquistano con un solo profilo biglietti, abbonamenti e soste;
+b) per i trattamenti svolti con l'applicazione le Parti stabiliscono insieme finalità e mezzi e sono perciò contitolari del trattamento;
+c) la protezione dei dati personali è un diritto riconosciuto dall'art. 16 del Trattato sul funzionamento dell'Unione europea, e la disciplina europea impone ai contitolari di ripartire in modo trasparente, con un accordo interno, le rispettive responsabilità.
+Le Parti convengono quanto segue.
+Articolo 1 – Definizioni
+Nel presente accordo si intende per:
+«Regolamento»: il Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016;
+«Codice»: il decreto legislativo 30 giugno 2003, n. 196;
+«Accordo»: il presente accordo, con i documenti che vi sono uniti;
+«Contratto di collaborazione»: il contratto del 2 marzo 2026 richiamato in premessa;
+«App»: l'applicazione «Kappa»; «Garante»: il Garante per la protezione dei dati personali.
+Articolo 2 – Oggetto, finalità e basi giuridiche
+2.1 L'Accordo regola i trattamenti svolti in contitolarità attraverso l'App e descritti nell'Allegato 1: registrazione degli utenti, vendita dei titoli di viaggio e di sosta, assistenza, statistiche sugli spostamenti.
+2.2 Le Parti trattano i dati nel rispetto dei principi dell'art. 5 del Regolamento. La base giuridica è l'esecuzione del contratto con l'utente; per i trattamenti di Alfa legati al servizio pubblico di trasporto è l'esecuzione di un compito di interesse pubblico, nei limiti dell'art. 2-ter del Codice; per le statistiche è il legittimo interesse delle Parti, valutato anche alla luce del considerando 47.
+Articolo 3 – Ruoli delle Parti
+3.1 Alfa gestisce l'infrastruttura dell'App, i profili degli utenti e il punto di contatto unico per gli interessati. Beta gestisce i dati di accesso ai parcheggi e le targhe dei veicoli.
+3.2 Ciascuna Parte adotta, per quanto le compete, le misure richieste dall'art. 24 del Regolamento. Alfa cura inoltre, anche per conto di Beta, i seguenti adempimenti previsti dal Regolamento:
+a) il registro delle attività di trattamento (art. 30);
+b) la notifica delle violazioni al Garante (art. 33) e, quando è dovuta, la comunicazione agli interessati;
+c) i rapporti con i responsabili del trattamento, scelti e vincolati come vuole l'art. 28.
+Articolo 4 – Informativa, consenso e diritti degli interessati
+4.1 Alfa rende agli utenti, anche per conto di Beta, l'informativa prevista dagli articoli 13 e 14 del Regolamento e pubblica nell'App il contenuto essenziale dell'Accordo.
+4.2 Le comunicazioni promozionali sono inviate solo a chi ha dato il consenso, nel rispetto dell'art. 130 del Codice.
+4.3 Gli interessati possono esercitare i diritti previsti dagli artt. 15, 16, 17, 18, 20 e 21 del Regolamento nei confronti di ciascuna Parte, scrivendo al punto di contatto di cui al precedente art. 3.1: privacy.kappa@esempio.example.
+4.4 La Parte che riceve una richiesta la inoltra all'altra entro tre giorni lavorativi. Alfa risponde all'interessato nel termine dell'art. 12, par. 3; Beta fornisce le informazioni in suo possesso entro dieci giorni.
+Articolo 5 – Sicurezza e trasferimenti
+5.1 Le Parti applicano misure tecniche e organizzative adeguate al rischio, come richiede l'art. 32 del Regolamento, e le riesaminano ogni anno.
+5.2 La Parte che scopre una violazione dei dati personali avvisa l'altra entro ventiquattro ore e le fornisce le informazioni necessarie per la notifica.
+5.3 I dati sono conservati nello Spazio economico europeo. Un trasferimento verso paesi terzi è ammesso solo alle condizioni degli artt. 44 e 46 e con l'accordo scritto di entrambe le Parti.
+Articolo 6 – Assistente virtuale
+6.1 L'App comprende un assistente virtuale basato su un sistema di intelligenza artificiale. Le Parti verificano che l'utente sia informato di parlare con una macchina, come richiede l'art. 50 del Regolamento (UE) 2024/1689. Se l'assistente sarà usato anche per valutare il diritto alle tariffe agevolate, le Parti applicheranno prima gli obblighi dei deployer stabiliti dall'art. 26 del medesimo regolamento.
+6.2 L'assistente non prende decisioni sugli utenti: resta escluso ogni trattamento che rientri nell'art. 22 del Regolamento.
+Articolo 7 – Responsabilità
+7.1 Verso gli interessati ciascuna Parte risponde dell'intero danno, come previsto dall'art. 82, par. 4, del Regolamento. Nei rapporti interni la Parte che ha pagato si rivale sull'altra in proporzione alla rispettiva responsabilità, secondo i criteri del Contratto di collaborazione (art. 7).
+7.2 Le sanzioni amministrative restano a carico della Parte cui la violazione è imputabile.
+Articolo 8 – Durata e disposizioni finali
+8.1 L'Accordo ha la stessa durata del Contratto di collaborazione. Alla cessazione i dati degli utenti restano ad Alfa, che prosegue il servizio di trasporto; Beta cancella i dati non più necessari entro novanta giorni.
+8.2 L'Accordo è sottoscritto con firma digitale ai sensi dell'art. 24 del d.lgs. 7 marzo 2005, n. 82. Per le controversie vale il foro indicato nel Contratto di collaborazione.
+Verona, 9 novembre 2026. Alfa Mobilità S.p.A. Beta Sosta S.r.l.

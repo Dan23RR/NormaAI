@@ -29,13 +29,36 @@ from src.document_check.service import DocumentCheckError
 from tests.test_document_check import FakeSource
 
 SIZE = 400_000
-# Seconds for one 400 KB document. The extraction takes one or two seconds on a
-# laptop; before, the texts below took 40 s to several minutes.
+# Seconds for one 400 KB document. The extraction takes from one to three seconds on a
+# laptop: two or three times what it took before the rules of 29 November 2026 that say
+# whose an article is, which read more around each reference. Before 18 November the
+# texts below took 40 s to several minutes.
 BUDGET = 15.0
 
 
 def _repeat(unit: str, size: int = SIZE) -> str:
     return (unit * (size // len(unit) + 1))[:size]
+
+
+def _numbered(make, size: int = SIZE) -> str:
+    """Units that differ by a number (``make(0)``, ``make(1)``, ...), up to ``size`` characters."""
+    parts: list[str] = []
+    n = total = 0
+    while total < size:
+        parts.append(make(n))
+        total += len(parts[-1])
+        n += 1
+    return "".join(parts)[:size]
+
+
+def _word(n: int) -> str:
+    """A name made of letters, different for each ``n``: "Aa", "Ab", ..., "Ba"."""
+    letters = ""
+    n += 26
+    while n:
+        n, last = divmod(n, 26)
+        letters = chr(97 + last) + letters
+    return letters.capitalize()
 
 
 def _amended_far_back(size: int = SIZE) -> str:
@@ -99,6 +122,65 @@ ADVERSARIAL = {
     "paragraphs first, one per line": lambda: _repeat(
         "Il paragrafo 9 dell'articolo 50 e il comma 1-bis dell'art. 13 del GDPR.\n"
     ),
+    # The rules of 29 November 2026 that say whose an article is read more around each
+    # reference: the name after "del", the words before it, the names and the headings of
+    # the document, the line that opens a list. On one long line two of them took 80 and
+    # 215 seconds before they were bounded.
+    "names the check does not know": lambda: _repeat(
+        "Vale l'art. 5 della Carta dei servizi di Alfa, "
+    ),
+    "names the document defines": lambda: _numbered(
+        lambda n: f"Il documento (di seguito «Nome{n}») e l'art. 3 del Nome{n} valgono. "
+    ),
+    "names the document gives itself": lambda: _numbered(
+        lambda n: f"il presente Contratto{n}, l'art. 4 del Contratto{n} e l'art. 9 GDPR; "
+    ),
+    "bare kinds of act": lambda: _numbered(
+        lambda n: f"Il GDPR, l'art. 5 del Regolamento e il Regolamento aziendale{n}.\n"
+    ),
+    "laws in English on one line": lambda: _repeat("Article 4 of Law No. 1/2000 and "),
+    "the article of what stands before, on one line": lambda: _repeat(
+        "Si veda il Regolamento aziendale, il cui art. 12 vale. "
+    ),
+    "a list after a colon": lambda: (
+        "Con il GDPR e l'art. 6 dell'AI Act puoi:\n" + _repeat("- accedere ai dati (art. 15);\n")
+    )[:SIZE],
+    "articles joined one after the other": lambda: _repeat("l'art. 5 e l'art. 6 e "),
+    "headings and clauses of the document": lambda: _numbered(
+        lambda n: (
+            f"Art. {n % 900 + 1} Durata\nIl Cliente approva specificamente gli artt. 5 e 7; "
+            "vale l'art. 13 del GDPR.\n"
+        )
+    ),
+    "blanks after del and between articles": lambda: _repeat(
+        "art. 5 del" + " " * 3000 + "x art. 5" + " " * 3000 + "e art. 6 del GDPR "
+    ),
+    # Found by the review of 29 November 2026, from 10 seconds to 10 minutes each: the
+    # names above end with a number, and were all read as one name.
+    "names the document gives itself, each its own": lambda: _numbered(
+        lambda n: (
+            f"il presente Contratto {_word(n)}, l'art. 4 del Contratto {_word(n)} e l'art. 9 GDPR; "
+        )
+    ),
+    "names defined before their act, each its own": lambda: _numbered(
+        lambda n: (
+            f'"Law {_word(n)}" means Regulation (EU) 2016/679. Article 5 of the Law {_word(n)}. '
+        )
+    ),
+    "headings that name an act": lambda: ("this Agreement\n" + _repeat("Art. 5 - GDPR\n"))[:SIZE],
+    "recitals of the regulation, with many acts": lambda: _repeat(
+        "il GDPR e il considerando 47 del Regolamento; "
+    ),
+    "paragraphs of the regulation, with many acts": lambda: _repeat(
+        "il GDPR e l'art. 6, par. 1, del Regolamento; "
+    ),
+    "a list of short lines that nothing opens": lambda: _repeat("- art. 15\n"),
+    "words of approval again and again on one line": lambda: _repeat(
+        "approva specificamente gli artt. 5, 7 e 12 e l'art. 1341 c.c.; "
+    ),
+    "laws in English and a country, on one line": lambda: (
+        "Italy\n" + _repeat("Law No. 241/1990 and Article 4 of Law No. 300 of 1970; ")
+    )[:SIZE],
 }
 
 

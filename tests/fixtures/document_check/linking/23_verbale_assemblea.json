@@ -1,0 +1,337 @@
+{
+  "document": "23_verbale_assemblea.txt",
+  "type": "verbale di assemblea dei soci di una s.r.l.",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 5,
+      "written": "art. 14 dello statuto sociale",
+      "articles": [
+        "14"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "statuto della società"
+    },
+    {
+      "n": 2,
+      "line": 7,
+      "written": "art. 12",
+      "articles": [
+        "12"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "termine di convocazione: è lo Statuto nominato alla riga 5, unico atto citato fin qui"
+    },
+    {
+      "n": 3,
+      "line": 8,
+      "written": "Allegato 1",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato del verbale"
+    },
+    {
+      "n": 4,
+      "line": 9,
+      "written": "art. 20 dello Statuto",
+      "articles": [
+        "20"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "statuto della società, definito alla riga 5"
+    },
+    {
+      "n": 5,
+      "line": 10,
+      "written": "art. 15",
+      "articles": [
+        "15"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "maggioranze assembleari: Statuto, nominato nella voce precedente dello stesso elenco"
+    },
+    {
+      "n": 6,
+      "line": 17,
+      "written": "Allegato 2",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato del verbale"
+    },
+    {
+      "n": 7,
+      "line": 17,
+      "written": "art. 1",
+      "articles": [
+        "1"
+      ],
+      "belongs_to": "IT:dlgs:2019:14",
+      "how": "context",
+      "note": "«suo»: del d.lgs. 14/2019 nominato nella stessa frase"
+    },
+    {
+      "n": 8,
+      "line": 18,
+      "written": "art. 2, comma 1, lett. a), del Codice della crisi",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "IT:dlgs:2019:14",
+      "how": "written",
+      "note": "nome definito alla riga 17"
+    },
+    {
+      "n": 9,
+      "line": 19,
+      "written": "art. 7 del Regolamento interno di tesoreria",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "regolamento aziendale"
+    },
+    {
+      "n": 10,
+      "line": 22,
+      "written": "art. 3 del Regolamento",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "«Regolamento» è definito alla riga 19 come regolamento interno di tesoreria: non è un regolamento UE"
+    },
+    {
+      "n": 11,
+      "line": 23,
+      "written": "art. 10 del decreto legislativo 1° settembre 1993, n. 385",
+      "articles": [
+        "10"
+      ],
+      "belongs_to": "IT:dlgs:1993:385",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 12,
+      "line": 24,
+      "written": "art. 5 del patto parasociale del 3 marzo 2022",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "contratto tra i soci"
+    },
+    {
+      "n": 13,
+      "line": 25,
+      "written": "art. 15",
+      "articles": [
+        "15"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "trappola: gli atti più vicini sono il patto parasociale e il Regolamento, ma le maggioranze assembleari sono quelle dell'art. 15 dello Statuto (riga 10)"
+    },
+    {
+      "n": 14,
+      "line": 27,
+      "written": "art. 6 del D.Lgs. 231/2001",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 15,
+      "line": 27,
+      "written": "art. 6 del Modello",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "«Modello» definito nella stessa riga: stesso numero 6, ma del modello aziendale (documento interno), non del decreto"
+    },
+    {
+      "n": 16,
+      "line": 28,
+      "written": "art. 37 del Regolamento (UE) 2016/679",
+      "articles": [
+        "37"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 17,
+      "line": 28,
+      "written": "art. 4 del Regolamento",
+      "articles": [
+        "4"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "trappola: segue il Regolamento (UE) 2016/679, ma «Regolamento» da solo è il regolamento interno di tesoreria definito alla riga 19 (limiti di spesa)"
+    },
+    {
+      "n": 18,
+      "line": 28,
+      "written": "art. 30",
+      "articles": [
+        "30"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "registro delle attività di trattamento: Regolamento (UE) 2016/679 nominato nella stessa frase, non il regolamento interno appena citato"
+    },
+    {
+      "n": 19,
+      "line": 29,
+      "written": "Allegato III del regolamento (UE) 2024/1689",
+      "articles": [
+        "Allegato III"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "allegato del regolamento, non del verbale"
+    },
+    {
+      "n": 20,
+      "line": 29,
+      "written": "art. 26",
+      "articles": [
+        "26"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "obblighi dei deployer: regolamento (UE) 2024/1689 nominato nella stessa frase"
+    },
+    {
+      "n": 21,
+      "line": 29,
+      "written": "art. 113",
+      "articles": [
+        "113"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "stessa frase: regolamento (UE) 2024/1689"
+    },
+    {
+      "n": 22,
+      "line": 30,
+      "written": "art. 13 della legge 23 settembre 2025, n. 132",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "IT:legge:2025:132",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 23,
+      "line": 30,
+      "written": "Allegato 3",
+      "articles": [
+        "Allegato 3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "allegato del verbale"
+    },
+    {
+      "n": 24,
+      "line": 31,
+      "written": "art. 13",
+      "articles": [
+        "13"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è la legge 132/2025 (riga 30, stesso numero 13), ma l'informativa sul trattamento dei dati personali ai candidati è quella dell'art. 13 del Regolamento (UE) 2016/679 citato alla riga 28"
+    },
+    {
+      "n": 25,
+      "line": 32,
+      "written": "art. 6 del Decreto",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "context",
+      "note": "«Decreto» non è definito e nel verbale i decreti citati sono più d'uno (d.lgs. 14/2019, d.lgs. 385/1993, D.Lgs. 231/2001): il Modello e l'esonero da responsabilità rinviano al D.Lgs. 231/2001 della riga 27"
+    },
+    {
+      "n": 26,
+      "line": 34,
+      "written": "art. 3 della legge regionale Lombardia 19 febbraio 2014, n. 11",
+      "articles": [
+        "3"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "legge regionale, fuori lista"
+    },
+    {
+      "n": 27,
+      "line": 36,
+      "written": "art. 20 del Codice dell'amministrazione digitale",
+      "articles": [
+        "20"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": "nome per esteso del d.lgs. 82/2005; stesso numero dell'art. 20 dello Statuto (riga 9)"
+    },
+    {
+      "n": 28,
+      "line": 39,
+      "written": "Allegato 1 - Foglio presenze",
+      "articles": [
+        "Allegato 1"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un allegato del verbale"
+    },
+    {
+      "n": 29,
+      "line": 40,
+      "written": "Allegato 2 - Situazione economica e finanziaria al 30 settembre 2026",
+      "articles": [
+        "Allegato 2"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un allegato del verbale"
+    },
+    {
+      "n": 30,
+      "line": 41,
+      "written": "Allegato 3 - Comunicazione dello studio professionale sull'uso di sistemi di intelligenza artificiale",
+      "articles": [
+        "Allegato 3"
+      ],
+      "belongs_to": "own",
+      "how": "context",
+      "note": "titolo di un allegato del verbale"
+    }
+  ]
+}

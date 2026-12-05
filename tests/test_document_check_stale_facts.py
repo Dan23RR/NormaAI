@@ -493,7 +493,10 @@ class TestCheckStatements:
         assert [(f.reference.raw, f.status) for f in references] == [
             ("Article 10(5) of the AI Act", MISSING),
             ("Article 4 of the AI Act", VALID),
-            ("Annex III systems apply from 2 August 2026 (Article 113 of the AI Act", VALID),
+            # The annex is the AI Act's by the act named earlier on the line: since 29
+            # November 2026 the act written after another article ("(Article 113 of the
+            # AI Act") is that article's, and no longer part of this reference.
+            ("Annex III", VALID),
             ("Article 113 of the AI Act", VALID),
             ("Article 50", VALID),
         ]

@@ -1,0 +1,44 @@
+COOKIE POLICY
+Sito www.esempio.example - versione 3.2 del 2 novembre 2026
+
+Questa Cookie Policy spiega che cosa sono i cookie, quali cookie utilizza il sito di Gamma Connessioni S.r.l. (di seguito «Gamma») e come l'utente può gestirli. Il documento integra l'informativa privacy resa ai sensi dell'art. 13 del Regolamento generale sulla protezione dei dati (Regolamento (UE) 2016/679), consultabile dal piè di pagina del sito.
+
+1. Che cosa sono i cookie
+I cookie sono piccoli file di testo che i siti visitati inviano al dispositivo dell'utente, dove vengono memorizzati per essere ritrasmessi agli stessi siti alla visita successiva. Le stesse regole valgono per gli altri strumenti di tracciamento, come pixel e fingerprinting.
+
+2. Cookie tecnici
+Servono al funzionamento del sito e all'erogazione dei servizi richiesti dall'utente: accesso all'Area Clienti, carrello, lingua. Non richiedono il consenso. L'utente ne è informato con questo documento, in attuazione degli obblighi di trasparenza previsti dagli artt. 12 e 13 del Regolamento.
+
+3. Cookie analitici
+Il sito usa cookie analitici di prima parte, con indirizzo IP mascherato, per contare i visitatori e capire quali pagine sono più consultate. I dati sono aggregati e non vengono incrociati con altre informazioni: per questo i cookie analitici sono trattati come i cookie tecnici.
+
+4. Cookie di profilazione e di terze parti
+Sono installati solo se l'utente dà il consenso con il banner mostrato al primo accesso. Il consenso è la base giuridica del trattamento (art. 6, par. 1, lett. a) e deve rispettare le condizioni dell'art. 7: è libero, è chiesto in modo chiaro e distinto da altre richieste e Gamma deve essere in grado di dimostrarlo.
+In applicazione del principio di protezione dei dati per impostazione predefinita (art. 25, par. 2, del Regolamento), al primo accesso sono attivi i soli cookie tecnici e analitici. Chi chiude il banner con la «X» prosegue la navigazione senza altri cookie.
+Le terze parti che installano cookie tramite il sito operano, secondo i casi, come titolari autonomi o come responsabili del trattamento ai sensi dell'art. 28. L'elenco aggiornato è nell'Allegato 1 alla presente Cookie Policy.
+
+5. Comunicazioni promozionali
+I dati raccolti con i cookie di profilazione possono essere usati per inviare offerte personalizzate via e-mail o SMS solo a chi ha dato lo specifico consenso richiesto dall'art. 130, commi 1 e 2, del Codice privacy (d.lgs. 196/2003). Ai clienti possono essere inviate e-mail su servizi analoghi a quelli già acquistati, salvo loro rifiuto (art. 130, comma 4).
+
+6. Dati relativi al traffico
+I cookie non vanno confusi con i dati relativi al traffico telefonico e telematico, che Gamma tratta come fornitore di servizi di comunicazione elettronica. Questi dati sono trattati nei limiti dell'art. 123 del Codice: a fini di fatturazione sono conservati per un periodo non superiore a sei mesi, salva l'ulteriore conservazione necessaria in caso di contestazione (art. 123, comma 2).
+
+7. Durata
+I cookie di sessione sono cancellati alla chiusura del browser. I cookie persistenti hanno la durata indicata nell'Allegato 1, comunque non superiore a 13 mesi, in coerenza con il principio di limitazione della conservazione (art. 5, par. 1, lett. e), del Regolamento). La scelta fatta con il banner è ricordata per 6 mesi.
+
+8. Come gestire i cookie
+L'utente può modificare o revocare il consenso in ogni momento dal link «Preferenze cookie», presente in ogni pagina, oppure dalle impostazioni del browser. La revoca è semplice quanto il consenso e non pregiudica la liceità del trattamento già effettuato (art. 7, par. 3).
+
+9. Diritti dell'utente
+L'utente può esercitare i diritti previsti dagli artt. 15-18 e 20-22 del Regolamento scrivendo a privacy@esempio.example. In particolare può opporsi in ogni momento alla profilazione per finalità di marketing diretto (art. 21, par. 2). Gamma risponde entro i termini dell'art. 12; l'utente che non è soddisfatto può proporre reclamo al Garante per la protezione dei dati personali ai sensi dell'art. 77 del Regolamento.
+
+10. Titolare
+Titolare del trattamento è Gamma Connessioni S.r.l., con sede in Bologna, Via dell'Esempio 7. Il Responsabile della protezione dei dati risponde all'indirizzo dpo@esempio.example.
+
+Allegato 1 - Elenco dei cookie
+Nome | Tipo | Prima o terza parte | Durata | Finalità
+sess_id | tecnico | prima parte | sessione | accesso all'Area Clienti
+pref_lang | tecnico | prima parte | 12 mesi | lingua preferita
+stat_v | analitico | prima parte | 13 mesi | statistiche aggregate
+adv_seg | profilazione | terza parte | 6 mesi | pubblicità personalizzata
+cons_banner | tecnico | prima parte | 6 mesi | ricorda le scelte fatte con il banner

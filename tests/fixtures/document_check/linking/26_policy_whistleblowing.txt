@@ -1,0 +1,41 @@
+OFFICINE LAMBDA S.P.A.
+POLICY SULLE SEGNALAZIONI DI ILLECITI (WHISTLEBLOWING)
+Approvata dal Consiglio di amministrazione il 22 settembre 2026 - Revisione 3
+Articolo 1 (Scopo e riferimenti)
+1. La presente policy (di seguito, la «Policy») disciplina il canale interno di segnalazione di Officine Lambda S.p.A. (di seguito, la «Società») in attuazione del d.lgs. 10 marzo 2023, n. 24 (di seguito, il «Decreto Whistleblowing»), che ha recepito la direttiva (UE) 2019/1937.
+2. La Policy è parte integrante del modello di organizzazione, gestione e controllo della Società (di seguito, il «Modello»), adottato ai sensi dell'art. 6 del d.lgs. 8 giugno 2001, n. 231 (di seguito, il «Decreto 231»), il cui comma 2-bis richiede che il Modello preveda canali di segnalazione interna, il divieto di ritorsione e un sistema disciplinare.
+Articolo 2 (Chi può segnalare e che cosa)
+1. Possono segnalare i dipendenti, i collaboratori, i consulenti, i fornitori, i tirocinanti, i soci e i componenti degli organi sociali.
+2. Sono oggetto di segnalazione le violazioni di norme nazionali o dell'Unione europea che ledono l'interesse pubblico o l'integrità della Società, le condotte rilevanti per il Decreto 231 e le violazioni del Modello e del Codice Etico, a partire da quelle dell'art. 12 del Codice Etico sui conflitti di interessi.
+3. Non sono segnalazioni le rivendicazioni di carattere personale che riguardano soltanto il proprio rapporto di lavoro; per esse resta ferma la procedura dell'art. 31 del CCNL applicato dalla Società.
+4. La segnalazione deve essere fatta in buona fede e contenere, per quanto possibile, la descrizione dei fatti, il tempo e il luogo in cui sono avvenuti e le persone coinvolte.
+Articolo 3 (Canali di segnalazione)
+1. La segnalazione può essere presentata: (a) in forma scritta, tramite la piattaforma informatica descritta nell'Allegato 1; (b) in forma orale, tramite la linea telefonica dedicata; (c) su richiesta del segnalante, in un incontro diretto con il Gestore.
+2. La piattaforma è fornita da un soggetto esterno, nominato responsabile del trattamento ai sensi dell'art. 28 del Reg. (UE) 2016/679 (di seguito, «GDPR»).
+3. Le segnalazioni anonime sono prese in considerazione se sono circostanziate e fondate su elementi precisi.
+Articolo 4 (Gestore delle segnalazioni)
+1. Il canale è gestito dall'Organismo di Vigilanza istituito in base all'art. 6, comma 1, lett. b), del Decreto 231 (di seguito, il «Gestore»), che opera con autonomia e con personale formato.
+2. Se la segnalazione riguarda un componente del Gestore, essa è trasmessa al Presidente del Collegio sindacale, come previsto dall'art. 7 della Procedura sui flussi informativi verso l'Organismo di Vigilanza.
+Articolo 5 (Procedura)
+1. Il Gestore rilascia al segnalante un avviso di ricevimento entro sette giorni e dà riscontro entro tre mesi.
+2. Il Gestore valuta l'ammissibilità della segnalazione, svolge l'istruttoria e ne comunica l'esito agli organi competenti. La segnalazione ricevuta da un soggetto diverso è trasmessa al Gestore entro sette giorni.
+3. Quando la segnalazione è presentata con le modalità di cui all'art. 3, comma 1, lett. c), il Gestore redige un verbale dell'incontro, che il segnalante può verificare, rettificare e sottoscrivere.
+4. Se la segnalazione risulta fondata, il Gestore ne informa l'Amministratore delegato o, se questi è coinvolto, il Presidente del Consiglio di amministrazione.
+5. Di ogni segnalazione il Gestore tiene un fascicolo riservato, accessibile soltanto ai suoi componenti.
+Articolo 6 (Riservatezza e protezione dei dati)
+1. L'identità del segnalante non può essere rivelata, senza il suo consenso espresso, a persone diverse da quelle competenti a ricevere le segnalazioni o a darvi seguito.
+2. I dati personali sono trattati nel rispetto dei principi dell'art. 5 GDPR; la base giuridica è l'adempimento di un obbligo legale (art. 6, par. 1, lett. c)). L'informativa ai segnalanti e alle persone coinvolte è riportata nell'Allegato 2 alla presente Policy ed è resa ai sensi degli artt. 13 e 14.
+3. Prima di attivare il canale la Società ha svolto una valutazione d'impatto sulla protezione dei dati (art. 35) e ha aggiornato il registro delle attività di trattamento. Le segnalazioni e i relativi documenti sono conservati per il tempo necessario a trattarle e comunque non oltre cinque anni dalla comunicazione dell'esito finale.
+4. Gli obblighi di riservatezza valgono anche nel procedimento disciplinare regolato dal successivo art. 8.
+Articolo 7 (Divieto di ritorsione)
+1. È vietato ogni atto di ritorsione, anche solo tentato o minacciato, nei confronti del segnalante e delle persone a lui collegate.
+2. Gli atti ritorsivi sono nulli. Il segnalante licenziato a causa della segnalazione ha diritto di essere reintegrato nel posto di lavoro, secondo l'art. 18 dello Statuto dei lavoratori o la diversa disciplina applicabile in ragione della data di assunzione.
+3. Le tutele del presente articolo non spettano quando è accertata, anche con sentenza di primo grado, la responsabilità del segnalante per aver riferito con dolo o colpa grave fatti non veri; in tal caso resta ferma la sua responsabilità per i danni ai sensi dell'art. 2043 c.c.
+Articolo 8 (Sistema disciplinare ex d.lgs. 231/2001)
+1. La violazione della Policy, e in particolare degli articoli 6 e 7, è sanzionata secondo il sistema disciplinare del Modello (Allegato 4 del Modello) e, per i lavoratori dipendenti, nel rispetto delle procedure e delle sanzioni degli artt. 8, 9 e 10 del CCNL.
+2. Per i dirigenti e per i componenti degli organi sociali si applicano le misure previste dal Modello; per i terzi, le clausole di risoluzione inserite nei contratti.
+Articolo 9 (Segnalazioni esterne e disposizioni finali)
+1. Nei casi previsti dal Decreto Whistleblowing il segnalante può rivolgersi al canale esterno gestito dall'Autorità nazionale anticorruzione.
+2. La Policy è pubblicata nella intranet e nel sito della Società ed è consegnata ai nuovi assunti. Per ogni chiarimento si può scrivere a segnalazioni.lambda@esempio.example.
+3. Per quanto non previsto si applicano il Decreto Whistleblowing e il Modello. Gli Allegati 1 e 2 sono parte integrante della Policy.
+Il Presidente del Consiglio di amministrazione - ing. Tizio

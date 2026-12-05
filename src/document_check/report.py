@@ -69,6 +69,7 @@ a { color: #1849a9; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid #e4e7ec;
   overflow-wrap: anywhere; }
+th { overflow-wrap: normal; white-space: nowrap; }
 footer { margin-top: 48px; color: #4b5563; font-size: .9rem; }
 .correggere { border-color: #b42318; } .correggere .pill, .tile.correggere { background: #fef3f2;
   color: #912018; }
@@ -223,13 +224,24 @@ def _linked_title(finding: Finding) -> str:
     return f'<a href="{escape(finding.url)}">{title}</a>' if finding.url else title
 
 
+def outcome(finding: Finding) -> str:
+    """The outcome of a finding in a table, with the note that its act was deduced.
+
+    "Riferimento valido" says the provision exists in the act: when the document does not
+    write that act next to the reference, the reader has to see that it was deduced.
+    """
+    if finding.reference.act_inferred and finding.act is not None:
+        return f"{finding.status.label} (atto dedotto dal contesto)"
+    return finding.status.label
+
+
 def _fine_table(findings: list[Finding]) -> str:
     rows = "".join(
         "<tr>"
         f"<td>{f.reference.line}</td>"
         f"<td>{escape(f.reference.raw)}</td>"
         f"<td>{_linked_title(f)}</td>"
-        f"<td>{escape(f.status.label)}</td>"
+        f"<td>{escape(outcome(f))}</td>"
         "</tr>"
         for f in findings
     )
@@ -268,12 +280,24 @@ def _page(title: str, body: str) -> str:
 def _sources(check: DocumentCheck) -> str:
     """The texts a check was made on: "sui testi consolidati di EUR-Lex e ..."."""
     italian = any(f.act and not f.act.eu and f.version for f in check.findings)
-    eu = any(f.act and f.act.eu for f in check.findings) or not italian
+    # ``read_in``: the act read for a reference that ended up without act.
+    eu = any((f.act and f.act.eu) or (f.read_in and f.read_in.eu) for f in check.findings)
+    italian = italian or any(f.read_in and not f.read_in.eu for f in check.findings)
+    if not eu and not italian:
+        # No reference with an act the check reads: no text was read, and none is named,
+        # unless the document has no reference at all (the check is on EUR-Lex by default).
+        eu = not check.findings
     names = [
         *(["sui testi consolidati di EUR-Lex"] if eu else []),
         *(["sui testi vigenti di Normattiva"] if italian else []),
     ]
     return " e ".join(names)
+
+
+def checked_line(check: DocumentCheck) -> str:
+    """ "Controllato il 29/11/2026 sui testi consolidati di EUR-Lex.": when, and on what texts."""
+    sources = _sources(check)
+    return f"Controllato il {_italian_date(check.checked_on)}{f' {sources}' if sources else ''}."
 
 
 def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
@@ -287,7 +311,7 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
     body = [
         '<header><p class="kicker">NormaAI, controllo del documento</p>',
         f"<h1>{escape(check.document or 'Documento')}</h1>",
-        f'<p class="meta">Controllato il {_italian_date(check.checked_on)} {_sources(check)}. '
+        f'<p class="meta">{checked_line(check)} '
         f"Data del documento: {_italian_date(check.document_date)}.</p></header>",
         f'<section class="summary" aria-label="Riepilogo">{tiles}</section>',
     ]
@@ -320,9 +344,12 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
         )
     if lock_name:
         watched = len({(f.act.key, f.article.key) for f in check.findings if f.act and f.article})
+        registered = (
+            "1 disposizione registrata" if watched == 1 else f"{watched} disposizioni registrate"
+        )
         body.append(
             "<section><h2>Sorveglianza</h2>"
-            f"<p>{watched} disposizioni registrate nel file <code>{escape(lock_name)}</code>, con il "
+            f"<p>{registered} nel file <code>{escape(lock_name)}</code>, con il "
             "testo di oggi. Per sapere più avanti quali sono cambiate: "
             f"<code>python scripts/check_document.py --ricontrolla {escape(lock_name)}</code>.</p>"
             "</section>"
@@ -400,9 +427,10 @@ def summary_lines(check: DocumentCheck) -> list[str]:
     """
     counts = {name: len(check.group(name)) for name in GROUPS}
     statements = sum(1 for f in check.findings if f.rule)
+    cited = len(check.findings) - statements
     head = (
         f"Controllo di {check.document or 'documento'} ({_italian_date(check.checked_on)}): "
-        f"{len(check.findings) - statements} disposizioni citate"
+        f"{'1 disposizione citata' if cited == 1 else f'{cited} disposizioni citate'}"
     )
     if statements:
         noun = "affermazione" if statements == 1 else "affermazioni"

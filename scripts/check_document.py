@@ -22,14 +22,16 @@ Formats: .docx, .pdf, .html, .txt, .md.
 
 import argparse
 import json
+import logging
 import sys
 from datetime import date
 from pathlib import Path
+from typing import NoReturn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.document_check.check import build_lock, check_text, recheck  # noqa: E402
-from src.document_check.extract import load_text  # noqa: E402
+from src.document_check.extract import UnsupportedFormatError, load_text  # noqa: E402
 from src.document_check.report import (  # noqa: E402
     render_html,
     render_recheck_html,
@@ -58,7 +60,9 @@ esiti:
                   Atto non indicato
   a posto         Riferimento valido; Citazione verificata
   fuori copertura Atto che il controllo non legge (leggi regionali, decreti ministeriali,
-                  circolari, allegati)
+                  circolari, allegati; i trattati dell'Unione, la Carta dei diritti
+                  fondamentali e la CEDU; ciò che il controllo non conosce: un contratto
+                  collettivo, un regolamento aziendale, un altro contratto)
 
 I testi di EUR-Lex e di Normattiva non sono ufficiali: fanno fede la Gazzetta ufficiale
 dell'Unione europea e la Gazzetta Ufficiale. Testi italiani: Normattiva, licenza CC BY 4.0.
@@ -68,6 +72,32 @@ dell'Unione europea e la Gazzetta Ufficiale. Testi italiani: Normattiva, licenza
 def _beside(path: Path, suffix: str) -> Path:
     name = path.name[: -len(LOCK_SUFFIX)] if path.name.endswith(LOCK_SUFFIX) else path.stem
     return path.with_name(name + suffix)
+
+
+def _stop(message: str) -> NoReturn:
+    """End the command with what went wrong, in words: no traceback, no usage text."""
+    print(f"check_document.py: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+# What every provision of a lock file has, and the re-check reads.
+_ENTRY_KEYS = ("atto", "nome", "versione", "articolo", "chiave", "impronta")
+
+
+def _is_a_lock(lock: object) -> bool:
+    """Whether ``lock`` has the shape of a lock file written by this command."""
+    if not isinstance(lock, dict) or not isinstance(lock.get("dipendenze"), list):
+        return False
+    return all(
+        isinstance(entry, dict) and all(isinstance(entry.get(key), str) for key in _ENTRY_KEYS)
+        for entry in lock["dipendenze"]
+    )
+
+
+def _writable(path: Path, what: str) -> None:
+    """Stop before the check when ``path`` cannot be written: its folder does not exist."""
+    if not path.parent.is_dir():
+        _stop(f"non posso scrivere {what} {path}: la cartella {path.parent} non esiste")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -107,13 +137,23 @@ def main(argv: list[str] | None = None) -> int:
     today = date.today().isoformat()
 
     if args.ricontrolla:
-        lock = json.loads(args.ricontrolla.read_text(encoding="utf-8"))
-        changes = recheck(lock, source)
+        if not args.ricontrolla.is_file():
+            _stop(f"non trovo il file delle disposizioni {args.ricontrolla}")
+        try:
+            lock = json.loads(args.ricontrolla.read_text(encoding="utf-8"))
+        except ValueError:
+            lock = None
+        if not _is_a_lock(lock):
+            _stop(f"{args.ricontrolla} non è un file delle disposizioni scritto da questo comando")
         report = args.report or _beside(args.ricontrolla, ".ricontrollo.html")
+        _writable(report, "il report")
+        changes = recheck(lock, source)
         report.write_text(render_recheck_html(lock, changes, today), encoding="utf-8")
         for change in changes:
             entry = change.entry
             print(f"- {entry['nome']}, {entry['articolo']}: {change.code}")
+        if not changes:
+            print("Il file non registra nessuna disposizione: niente da ricontrollare.")
         print(f"Report: {report}")
         return 0
 
@@ -123,9 +163,25 @@ def main(argv: list[str] | None = None) -> int:
         try:
             date.fromisoformat(args.data)
         except ValueError:
-            parser.error("--data vuole una data AAAA-MM-GG, per esempio 2026-03-01")
+            _stop("--data vuole una data AAAA-MM-GG, per esempio 2026-03-01")
 
-    text = load_text(args.documento)
+    if not args.documento.is_file():
+        _stop(f"non trovo il documento {args.documento}")
+    report = args.report or _beside(args.documento, ".controllo.html")
+    lock_path = args.lock or _beside(args.documento, LOCK_SUFFIX)
+    _writable(report, "il report")
+    _writable(lock_path, "il file delle disposizioni")
+    # The PDF reader logs what it finds wrong before it gives up: the line below says it.
+    logging.getLogger("pypdf").setLevel(logging.CRITICAL)
+    try:
+        text = load_text(args.documento)
+    except UnsupportedFormatError as e:
+        _stop(f"{e}. Formati letti: .docx, .pdf, .html, .txt, .md")
+    except Exception:  # noqa: BLE001 - whatever the parser raises, the file is not what it says
+        _stop(
+            f"non riesco a leggere {args.documento}: non sembra un file "
+            f"{args.documento.suffix.lower()} valido"
+        )
     check = check_text(
         text,
         source,
@@ -134,8 +190,6 @@ def main(argv: list[str] | None = None) -> int:
         document_date=args.data,
         today=today,
     )
-    report = args.report or _beside(args.documento, ".controllo.html")
-    lock_path = args.lock or _beside(args.documento, LOCK_SUFFIX)
     lock_path.write_text(
         json.dumps(build_lock(check), ensure_ascii=False, indent=2), encoding="utf-8"
     )

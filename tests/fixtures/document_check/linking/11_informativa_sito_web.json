@@ -1,0 +1,30 @@
+{
+  "document": "11_informativa_sito_web.txt",
+  "type": "informativa privacy",
+  "language": "IT",
+  "references": [
+    {"n": 1, "line": 5, "written": "art. 13 del Regolamento UE 2016/679", "articles": ["13"], "belongs_to": "32016R0679", "how": "written", "note": "il D.Lgs. 196/2003 nella stessa frase è richiamato per intero, senza articolo"},
+    {"n": 2, "line": 9, "written": "art. 37 del Reg. UE 2016/679", "articles": ["37"], "belongs_to": "32016R0679", "how": "written", "note": ""},
+    {"n": 3, "line": 15, "written": "art. 9 del Regolamento Europeo n. 679/2016", "articles": ["9"], "belongs_to": "32016R0679", "how": "written", "note": "numero e anno invertiti rispetto alla forma ufficiale (2016/679): è il GDPR"},
+    {"n": 4, "line": 18, "written": "art. 6, par. 1, lett. b)", "articles": ["6"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 5, "line": 19, "written": "art. 6, par. 1, lett. c)", "articles": ["6"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 6, "line": 20, "written": "art. 6, par. 1, lett. a)", "articles": ["6"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 7, "line": 20, "written": "art. 7", "articles": ["7"], "belongs_to": "32016R0679", "how": "context", "note": "revoca del consenso: art. 7 del GDPR"},
+    {"n": 8, "line": 21, "written": "art. 130, comma 4, del D.Lgs. 196/2003", "articles": ["130"], "belongs_to": "IT:dlgs:2003:196", "how": "written", "note": ""},
+    {"n": 9, "line": 22, "written": "art. 6, par. 1, lett. f", "articles": ["6"], "belongs_to": "32016R0679", "how": "context", "note": "l'ultimo atto nominato prima è il D.Lgs. 196/2003 (riga 21), ma è la base giuridica del GDPR; nella stessa parentesi il GDPR è nominato solo per il considerando"},
+    {"n": 10, "line": 22, "written": "considerando 47 del GDPR", "articles": ["considerando 47"], "belongs_to": "32016R0679", "how": "written", "note": ""},
+    {"n": 11, "line": 25, "written": "art. 5, par. 1, lett. e)", "articles": ["5"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 12, "line": 31, "written": "art. 28 del GDPR", "articles": ["28"], "belongs_to": "32016R0679", "how": "written", "note": ""},
+    {"n": 13, "line": 32, "written": "art. 32", "articles": ["32"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 14, "line": 35, "written": "artt. 15 e seguenti del Regolamento", "articles": ["15"], "belongs_to": "32016R0679", "how": "context", "note": "«e seguenti» apre un intervallo senza numero finale: è elencato solo il 15. «Regolamento» è un nome generico non definito: il documento nomina un solo regolamento, scritto in tre modi"},
+    {"n": 15, "line": 36, "written": "art. 15", "articles": ["15"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 16, "line": 37, "written": "art. 16", "articles": ["16"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 17, "line": 38, "written": "art. 17", "articles": ["17"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 18, "line": 39, "written": "art. 18", "articles": ["18"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 19, "line": 40, "written": "art. 20", "articles": ["20"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 20, "line": 41, "written": "art. 21", "articles": ["21"], "belongs_to": "32016R0679", "how": "context", "note": ""},
+    {"n": 21, "line": 42, "written": "art. 22 GDPR", "articles": ["22"], "belongs_to": "32016R0679", "how": "written", "note": ""},
+    {"n": 22, "line": 43, "written": "art. 12 del Regolamento", "articles": ["12"], "belongs_to": "32016R0679", "how": "context", "note": "nome generico non definito: il documento nomina un solo regolamento"},
+    {"n": 23, "line": 46, "written": "art. 77 GDPR", "articles": ["77"], "belongs_to": "32016R0679", "how": "written", "note": ""}
+  ]
+}

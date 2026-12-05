@@ -1,0 +1,328 @@
+{
+  "document": "36_nota_compliance_finanziaria.txt",
+  "type": "nota di compliance di un intermediario finanziario",
+  "language": "IT",
+  "references": [
+    {
+      "n": 1,
+      "line": 6,
+      "written": "art. 10 del d.lgs. 1° settembre 1993, n. 385",
+      "articles": [
+        "10"
+      ],
+      "belongs_to": "IT:dlgs:1993:385",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "line": 7,
+      "written": "art. 16 del Regolamento della Banca d'Italia del 5 dicembre 2019",
+      "articles": [
+        "16"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "regolamento di un'autorità di vigilanza"
+    },
+    {
+      "n": 3,
+      "line": 10,
+      "written": "art. 21, comma 1, lett. a), TUF",
+      "articles": [
+        "21"
+      ],
+      "belongs_to": "IT:dlgs:1998:58",
+      "how": "written",
+      "note": "nome d'uso (d.lgs. 58/1998)"
+    },
+    {
+      "n": 4,
+      "line": 11,
+      "written": "artt. 40 e 41 del regolamento adottato dalla Consob con delibera n. 20307 del 15 febbraio 2018",
+      "articles": [
+        "40",
+        "41"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "regolamento di un'autorità di vigilanza"
+    },
+    {
+      "n": 5,
+      "line": 12,
+      "written": "art. 7 della Policy conflitti di interesse",
+      "articles": [
+        "7"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "documento interno"
+    },
+    {
+      "n": 6,
+      "line": 12,
+      "written": "art. 21, comma 1-bis",
+      "articles": [
+        "21"
+      ],
+      "belongs_to": "IT:dlgs:1998:58",
+      "how": "context",
+      "note": "trappola: l'atto più vicino è la Policy, ma il comma 1-bis sui conflitti di interesse è dell'art. 21 TUF (riga 10); il GDPR, il cui art. 21 è citato alla riga 26, non ha un comma 1-bis"
+    },
+    {
+      "n": 7,
+      "line": 13,
+      "written": "art. 36 del Regolamento Intermediari",
+      "articles": [
+        "36"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "«Regolamento Intermediari» è definito alla riga 11: non è il GDPR"
+    },
+    {
+      "n": 8,
+      "line": 14,
+      "written": "art. 1341, secondo comma, c.c.",
+      "articles": [
+        "1341"
+      ],
+      "belongs_to": "IT:cc",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 9,
+      "line": 14,
+      "written": "art. 33 del codice del consumo",
+      "articles": [
+        "33"
+      ],
+      "belongs_to": "IT:dlgs:2005:206",
+      "how": "written",
+      "note": "nome d'uso (d.lgs. 206/2005)"
+    },
+    {
+      "n": 10,
+      "line": 15,
+      "written": "art. 24 CAD",
+      "articles": [
+        "24"
+      ],
+      "belongs_to": "IT:dlgs:2005:82",
+      "how": "written",
+      "note": "nome d'uso (d.lgs. 82/2005)"
+    },
+    {
+      "n": 11,
+      "line": 17,
+      "written": "Allegato III, punto 5, lett. b), del Regolamento (UE) 2024/1689",
+      "articles": [
+        "Allegato III"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 12,
+      "line": 17,
+      "written": "art. 6, par. 2, dello stesso regolamento",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "anafora: «stesso regolamento» è il Regolamento (UE) 2024/1689 citato subito prima"
+    },
+    {
+      "n": 13,
+      "line": 18,
+      "written": "AI Act, art. 26",
+      "articles": [
+        "26"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "written",
+      "note": "atto scritto prima dell'articolo; «AI Act» è definito alla riga 17"
+    },
+    {
+      "n": 14,
+      "line": 19,
+      "written": "art. 22, par. 3, del Regolamento (UE) 2016/679",
+      "articles": [
+        "22"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 15,
+      "line": 20,
+      "written": "art. 35",
+      "articles": [
+        "35"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: valutazione d'impatto sulla protezione dei dati, art. 35 del GDPR (definito alla riga 19)"
+    },
+    {
+      "n": 16,
+      "line": 20,
+      "written": "artt. 13 e 14",
+      "articles": [
+        "13",
+        "14"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: informativa agli interessati, artt. 13 e 14 del GDPR"
+    },
+    {
+      "n": 17,
+      "line": 21,
+      "written": "art. 6, par. 1, lett. f), GDPR",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": "stesso numero 6 della riga 17 (AI Act), atto diverso"
+    },
+    {
+      "n": 18,
+      "line": 22,
+      "written": "art. 28 GDPR",
+      "articles": [
+        "28"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 19,
+      "line": 22,
+      "written": "art. 9",
+      "articles": [
+        "9"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "tra parentesi subito dopo «Policy esternalizzazioni»: è l'art. 9 della Policy (documento interno); nella stessa frase è nominato anche il GDPR, che ha un suo art. 9"
+    },
+    {
+      "n": 20,
+      "line": 23,
+      "written": "art. 2, comma 1, lett. a), del Codice della crisi d'impresa e dell'insolvenza",
+      "articles": [
+        "2"
+      ],
+      "belongs_to": "IT:dlgs:2019:14",
+      "how": "written",
+      "note": "nome per esteso (d.lgs. 14/2019)"
+    },
+    {
+      "n": 21,
+      "line": 25,
+      "written": "art. 130, comma 4, del Codice privacy",
+      "articles": [
+        "130"
+      ],
+      "belongs_to": "IT:dlgs:2003:196",
+      "how": "written",
+      "note": "nome d'uso (d.lgs. 196/2003)"
+    },
+    {
+      "n": 22,
+      "line": 26,
+      "written": "art. 21 del Regolamento",
+      "articles": [
+        "21"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nome generico non definito: nel documento ci sono più regolamenti (Intermediari, AI Act, GDPR, Banca d'Italia), ma l'opposizione al marketing diretto è l'art. 21 del GDPR; non è l'art. 21 TUF delle righe 10 e 12"
+    },
+    {
+      "n": 23,
+      "line": 27,
+      "written": "art. 21",
+      "articles": [
+        "21"
+      ],
+      "belongs_to": "unclear",
+      "how": "context",
+      "note": "davvero incerto: può essere l'art. 21 TUF (comunicazioni promozionali corrette, chiare e non fuorvianti, frase prima) oppure l'art. 21 GDPR (opposizione al marketing, punto 4.2 alla riga 26); le due letture sono entrambe sensate"
+    },
+    {
+      "n": 24,
+      "line": 29,
+      "written": "art. 6 del Decreto 231",
+      "articles": [
+        "6"
+      ],
+      "belongs_to": "IT:dlgs:2001:231",
+      "how": "written",
+      "note": "nome d'uso del d.lgs. 231/2001 (modello e Organismo di Vigilanza); il d.lgs. 231/2007 nominato alla riga 30 è un altro decreto; è il terzo «art. 6» diverso del documento (AI Act riga 17, GDPR riga 21)"
+    },
+    {
+      "n": 25,
+      "line": 31,
+      "written": "art. 5 della Procedura",
+      "articles": [
+        "5"
+      ],
+      "belongs_to": "other",
+      "how": "context",
+      "note": "«Procedura» è la Procedura reclami nominata nella stessa frase (documento interno)"
+    },
+    {
+      "n": 26,
+      "line": 31,
+      "written": "art. 77",
+      "articles": [
+        "77"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "context",
+      "note": "nessun atto accanto: reclamo al Garante, art. 77 GDPR; il documento più vicino è la Procedura reclami"
+    },
+    {
+      "n": 27,
+      "line": 36,
+      "written": "art. 30 del GDPR",
+      "articles": [
+        "30"
+      ],
+      "belongs_to": "32016R0679",
+      "how": "written",
+      "note": ""
+    },
+    {
+      "n": 28,
+      "line": 38,
+      "written": "art. 113",
+      "articles": [
+        "113"
+      ],
+      "belongs_to": "32024R1689",
+      "how": "context",
+      "note": "nessun atto accanto: le date di applicazione degli obblighi per i sistemi ad alto rischio sono nell'art. 113 dell'AI Act"
+    },
+    {
+      "n": 29,
+      "line": 39,
+      "written": "Codice interno di comportamento, il cui art. 10",
+      "articles": [
+        "10"
+      ],
+      "belongs_to": "other",
+      "how": "written",
+      "note": "atto scritto prima («il cui art. 10»): documento interno; stesso numero 10 della riga 6 (TUB)"
+    }
+  ]
+}

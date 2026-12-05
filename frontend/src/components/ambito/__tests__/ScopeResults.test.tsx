@@ -61,6 +61,7 @@ describe('ScopeResults', () => {
 
     const work = screen.getByRole('region', { name: 'IA nei rapporti di lavoro' })
     expect(within(work).getByText('Decisioni sul rapporto di lavoro: mai solo automatiche')).toBeInTheDocument()
+    expect(within(work).getByText(/^Sistemi ad alto rischio già sul mercato: .* solo se .* modifiche significative/)).toBeInTheDocument()
     expect(within(work).getAllByRole('link', { name: /Normattiva/ }).length).toBeGreaterThan(0)
     expect(within(work).getAllByText(`Verificata ${dateWithArticle(verifiedOn('dlgs-179-2026-41-1') as string, it_)}`).length).toBeGreaterThan(0)
   })

@@ -74,7 +74,7 @@ const RECORD_BY_ID = new Map(RECORDS.map((r) => [r.id, r]))
 /** Every id of the registry, in its order. */
 export const LEGAL_SOURCE_IDS: string[] = SOURCES.map((s) => s.id)
 
-/** The day scripts/verify_site_sources.py last wrote its outcomes. */
+/** The day scripts/verify_site_sources.py last checked the whole registry; a run with --only leaves it as it is. */
 export const LAST_CHECK_ON: string = outcomes.generated_on
 
 export function hasLegalSource(id: string): boolean {

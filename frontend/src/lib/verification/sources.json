@@ -4,6 +4,10 @@
       "it": "Regolamento (UE) 2024/1689 (AI Act)",
       "en": "Regulation (EU) 2024/1689 (AI Act)"
     },
+    "32026R1744": {
+      "it": "Regolamento (UE) 2026/1744 (Omnibus digitale sull’IA)",
+      "en": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)"
+    },
     "32013L0034": {
       "it": "Direttiva 2013/34/UE (bilanci), come modificata dalla direttiva (UE) 2026/470",
       "en": "Directive 2013/34/EU (Accounting Directive), as amended by Directive (EU) 2026/470"
@@ -59,6 +63,10 @@
     "urn:nir:stato:decreto.legislativo:1997-05-26;152": {
       "it": "D.Lgs. 26 maggio 1997, n. 152",
       "en": "Italian Legislative Decree No 152 of 26 May 1997"
+    },
+    "urn:nir:stato:decreto.legislativo:2026-11-02;208": {
+      "it": "D.Lgs. 2 novembre 2026, n. 208 (lavoro mediante piattaforme digitali)",
+      "en": "Italian Legislative Decree No 208 of 2 November 2026 (platform work)"
     },
     "urn:nir:stato:decreto.legislativo:2024-09-06;125": {
       "it": "D.Lgs. 6 settembre 2024, n. 125",
@@ -162,6 +170,19 @@
         "en": "Annex III, point 4"
       },
       "excerpt": "Occupazione, gestione dei lavoratori e accesso al lavoro autonomo: a) i sistemi di IA destinati a essere utilizzati per l'assunzione o la selezione di persone fisiche [...] b) i sistemi di IA destinati a essere utilizzati per adottare decisioni riguardanti le condizioni dei rapporti di lavoro, la promozione o cessazione dei rapporti contrattuali di lavoro"
+    },
+    {
+      "id": "ai-act-annex-x",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Annex X",
+      "paragraph": "",
+      "lang": "IT",
+      "label": {
+        "it": "allegato X",
+        "en": "Annex X"
+      },
+      "excerpt": "Atti legislativi dell'Unione sui sistemi IT su larga scala nello spazio di libertà, sicurezza e giustizia 1. Sistema di informazione Schengen [...] 2. Sistema di informazione visti"
     },
     {
       "id": "ai-act-50-1",
@@ -268,6 +289,32 @@
       "excerpt": "Nel caso delle PMI, comprese le start-up, ciascuna sanzione pecuniaria di cui al presente articolo è pari al massimo alle percentuali o all'importo di cui ai paragrafi 3, 4 e 5, se inferiore."
     },
     {
+      "id": "ai-act-111-1",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Art. 111",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 111, par. 1",
+        "en": "Art. 111(1)"
+      },
+      "excerpt": "Fatta salva l'applicazione dell'articolo 5 di cui all'articolo 113, paragrafo 3, lettera a), i sistemi di IA che sono componenti di sistemi IT su larga scala istituiti dagli atti giuridici elencati nell'allegato X che sono stati immessi sul mercato o messi in servizio prima del 2 agosto 2027 sono resi conformi al presente regolamento entro il 31 dicembre 2030."
+    },
+    {
+      "id": "ai-act-111-2",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Art. 111",
+      "paragraph": "2",
+      "lang": "IT",
+      "label": {
+        "it": "art. 111, par. 2",
+        "en": "Art. 111(2)"
+      },
+      "excerpt": "Fatta salva l'applicazione dell'articolo 5, di cui all'articolo 113, terzo comma, lettera a), il presente regolamento si applica agli operatori dei sistemi di IA ad alto rischio, diversi dai sistemi di cui al paragrafo 1 del presente articolo, che sono stati immessi sul mercato o messi in servizio prima della data di applicazione del capo III di cui all'articolo 113 solo se, a decorrere da tale data, tali sistemi sono soggetti a modifiche significative della loro progettazione. In ogni caso, i fornitori e deployer di sistemi di IA ad alto rischio destinati a essere utilizzati dalle autorità pubbliche adottano le misure necessarie per conformarsi ai requisiti e agli obblighi di cui al presente regolamento entro il 2 agosto 2030."
+    },
+    {
       "id": "ai-act-111-3",
       "kind": "eurlex",
       "act": "32024R1689",
@@ -357,6 +404,19 @@
         "en": "Art. 113, third paragraph, point (c)(ii)"
       },
       "excerpt": "Il capo III, sezioni 1, 2 e 3, ad eccezione dell'articolo 6, paragrafo 5, si applica a decorrere dal: [...] ii) 2 agosto 2028 per quanto riguarda i sistemi di IA classificati come ad alto rischio ai sensi dell'articolo 6, paragrafo 1, e dell'allegato I"
+    },
+    {
+      "id": "reg-2026-1744-recital-39",
+      "kind": "eurlex",
+      "act": "32026R1744",
+      "article": "Recital 39",
+      "paragraph": "",
+      "lang": "IT",
+      "label": {
+        "it": "considerando 39",
+        "en": "recital 39"
+      },
+      "excerpt": "Ai fini dell'applicazione del periodo di tolleranza di cui all'articolo 111, paragrafo 2, il fattore determinante è la data in cui la prima unità di quel tipo e modello di sistema di IA ad alto rischio è stata immessa sul mercato o messa in servizio per la prima volta nel mercato dell'Unione."
     },
     {
       "id": "dir-2013-34-19bis-1",
@@ -1560,11 +1620,12 @@
       "article": "Art. 1-bis",
       "paragraph": "1",
       "lang": "IT",
+      "in_force_from": "2026-12-02",
       "label": {
         "it": "art. 1-bis, comma 1",
         "en": "Art. 1-bis(1)"
       },
-      "excerpt": "Il datore di lavoro o il committente pubblico e privato è tenuto a informare il lavoratore dell'utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti ai fini della assunzione o del conferimento dell'incarico, della gestione o della cessazione del rapporto di lavoro"
+      "excerpt": "Il datore di lavoro o il committente pubblico e privato e le piattaforme digitali come definite dall'articolo 3, comma 1, lettera a), del decreto legislativo di attuazione dell'articolo 11 della legge 13 giugno 2025, n. 91, sono tenuti a informare il lavoratore dell'utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti ai fini della assunzione o del conferimento dell'incarico, della gestione o della cessazione del rapporto di lavoro"
     },
     {
       "id": "dlgs-152-1997-1bis-6",
@@ -1578,6 +1639,19 @@
         "en": "Art. 1-bis(6)"
       },
       "excerpt": "La comunicazione delle medesime informazioni e dati deve essere effettuata anche alle rappresentanze sindacali aziendali ovvero alla rappresentanza sindacale unitaria"
+    },
+    {
+      "id": "dlgs-208-2026-1-1",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:2026-11-02;208",
+      "article": "Art. 1",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1, comma 1",
+        "en": "Art. 1(1)"
+      },
+      "excerpt": "Il presente decreto attua la direttiva (UE) 2024/2831 del Parlamento europeo e del Consiglio, del 23 ottobre 2024, e introduce misure volte a migliorare le condizioni di lavoro e la protezione dei dati personali delle persone fisiche che svolgono un lavoro mediante piattaforme digitali"
     },
     {
       "id": "dlgs-125-2024-17-1-b",

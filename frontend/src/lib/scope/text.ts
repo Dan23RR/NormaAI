@@ -75,8 +75,8 @@ function resultToText(r: ScopeResult, ctx: TextContext): string {
   for (const reason of r.reasons) lines.push(`- ${reason}`)
   if (r.obligations?.length) {
     for (const o of r.obligations) {
-      const exception = o.exception ? ` ${o.exception}` : ''
-      lines.push(`- ${o.whoLabel}: ${o.title} (${o.article}). ${o.requirement}${exception}`)
+      const said = [o.requirement, o.exception, o.legacy].filter(Boolean).join(' ')
+      lines.push(`- ${o.whoLabel}: ${o.title} (${o.article}). ${said}`)
     }
   }
   if (r.notes.length) {

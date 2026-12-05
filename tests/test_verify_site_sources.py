@@ -267,6 +267,52 @@ def test_http_request_reports_unreachable_after_its_attempts(vss, monkeypatch):
         vss.http_request("https://example.invalid/a", attempts=2, pause=0)
 
 
+def test_a_check_of_some_entries_does_not_move_the_day_of_the_last_full_one(
+    vss, tmp_path, monkeypatch
+):
+    """The site shows `generated_on` as the last check of its sources: three entries are not all."""
+    entry = {
+        "kind": "eurlex",
+        "act": "32024R1689",
+        "article": "Art. 50",
+        "paragraph": "1",
+        "lang": "IT",
+        "excerpt": "siano informate del fatto di stare interagendo con un sistema di IA",
+    }
+    registry = tmp_path / "sources.json"
+    registry.write_text(
+        json.dumps({"sources": [{**entry, "id": "old"}, {**entry, "id": "new"}]}), encoding="utf-8"
+    )
+    monkeypatch.setattr(vss, "check_entry", lambda entry, reader: {"status": "verified"})
+
+    def run(output, *args):
+        files = ["--registry", str(registry), "--output", str(output), "--cache", str(tmp_path)]
+        assert vss.main([*files, *args]) == 0
+        outcomes = json.loads(output.read_text(encoding="utf-8"))
+        days = {r["id"]: r["verified_on"] for r in outcomes["sources"]}
+        return outcomes["generated_on"], days
+
+    output = tmp_path / "sources.verified.json"
+    assert run(output, "--date", "2026-11-11") == (
+        "2026-11-11",
+        {"old": "2026-11-11", "new": "2026-11-11"},
+    )
+    assert run(output, "--date", "2026-12-02", "--only", "new") == (
+        "2026-11-11",
+        {"old": "2026-11-11", "new": "2026-12-02"},
+    )
+    assert run(output, "--date", "2026-12-03")[0] == "2026-12-03"
+    # With no outcomes, or none that state a day, there is no full check to keep the day of.
+    first = tmp_path / "first.json"
+    for content in (None, "", "[]", "{}", '{"generated_on": null}', '{"generated_on": "ieri"}'):
+        if content is not None:
+            first.write_text(content, encoding="utf-8")
+        assert run(first, "--date", "2026-12-04", "--only", "new") == (
+            "2026-12-04",
+            {"new": "2026-12-04"},
+        ), content
+
+
 def test_load_registry_refuses_malformed_entries(vss, tmp_path):
     def registry(**fields):
         path = tmp_path / "sources.json"

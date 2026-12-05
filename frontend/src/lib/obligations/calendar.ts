@@ -7,7 +7,8 @@
  * entry relies on. Whether and when each one was found in the official text
  * comes from scripts/verify_site_sources.py: an entry whose source that
  * check did not verify is not shown. The title, who and what of each entry
- * live in the `monitoraggio.calendar` messages.
+ * (and legacy, for what was already on the market) live in the
+ * `monitoraggio.calendar` messages.
  */
 import type { TextContext } from '@/i18n/types'
 import { scopeSource, scopeSources, type ScopeSource } from '@/lib/scope/sources'
@@ -32,6 +33,8 @@ export interface Obligation extends Omit<ObligationData, 'source' | 'related'> {
   who: string
   /** What to do. */
   what: string
+  /** What changes for what was already on the market; most entries say nothing about it. */
+  legacy?: string
   source: ScopeSource
   related: ScopeSource[]
   /** ISO date of the check that found the provision in the official text; undefined when not verified. */
@@ -66,11 +69,24 @@ export const OBLIGATION_DATA: ObligationData[] = [
   entry('csddd-guidelines', '2027-07-26', 'CSDDD', 'csddd-19-3'),
   entry('nis2-measures-2026', '2027-07-31', 'NIS2', 'acn-det-127434-2026-1-1', ['dlgs-138-2024-24-1']),
   entry('aiact-gpai-legacy', '2027-08-02', 'AI_ACT', 'ai-act-111-3'),
-  entry('aiact-high-risk-annex-iii', '2027-12-02', 'AI_ACT', 'ai-act-113-c-i', ['ai-act-26-7']),
+  entry('aiact-high-risk-annex-iii', '2027-12-02', 'AI_ACT', 'ai-act-113-c-i', [
+    'ai-act-26-7',
+    'ai-act-111-2',
+    'reg-2026-1744-recital-39',
+    'ai-act-111-1',
+    'ai-act-113-b',
+  ]),
   entry('cra-full-application', '2027-12-11', 'CRA', 'cra-71-2', ['cra-2-1']),
   entry('csddd-transposition', '2028-07-26', 'CSDDD', 'csddd-37-1-recepimento'),
-  entry('aiact-high-risk-annex-i', '2028-08-02', 'AI_ACT', 'ai-act-113-c-ii'),
+  entry('aiact-high-risk-annex-i', '2028-08-02', 'AI_ACT', 'ai-act-113-c-ii', [
+    'ai-act-111-2',
+    'reg-2026-1744-recital-39',
+    'ai-act-111-1',
+    'ai-act-113-b',
+  ]),
   entry('csddd-first-compliance', '2029-07-26', 'CSDDD', 'csddd-37-1-applicazione', ['csddd-2-1-a']),
+  entry('aiact-public-authorities-legacy', '2030-08-02', 'AI_ACT', 'ai-act-111-2', ['ai-act-113-b', 'ai-act-113-c-i', 'ai-act-113-c-ii', 'ai-act-111-1']),
+  entry('aiact-large-scale-it-legacy', '2030-12-31', 'AI_ACT', 'ai-act-111-1', ['ai-act-annex-x']),
 ]
 
 /** Every registry id the calendar cites. */
@@ -85,6 +101,9 @@ export function obligations(ctx: TextContext): Obligation[] {
       title: ctx.t(`monitoraggio.calendar.${data.id}.title`),
       who: ctx.t(`monitoraggio.calendar.${data.id}.who`),
       what: ctx.t(`monitoraggio.calendar.${data.id}.what`),
+      legacy: ctx.t.has(`monitoraggio.calendar.${data.id}.legacy`)
+        ? ctx.t(`monitoraggio.calendar.${data.id}.legacy`)
+        : undefined,
       source: primary,
       related: scopeSources(related, ctx),
       verifiedOn: primary.status === 'verified' ? primary.verifiedAt : undefined,

@@ -1443,7 +1443,11 @@ _ARTICLE_RE = re.compile(
 # its title ("artt. 4 (Durata e rinnovo), 5 (Corrispettivi) e 11 (Foro competente)") or
 # its act ("artt. 2043 (c.c.) e 185 (c.p.)"). ``_pieces`` tells them apart.
 _AND_WORDS = r"(?:e|ed|and|nonché)\b"
-_SEP_PLURAL = rf"\s*(?:,\s*(?:{_AND_WORDS}\s*)?|\b{_AND_WORDS}|-|–)\s*"
+# Each run of spaces can go to one "\s*" only. Before, the spaces right after the comma
+# (in ", ") or after the "e" (in ", e ") could be shared between two, one way more for each
+# space: no harm while the list ends the match, but a pattern that had to fail after the
+# list ("\s+$" at the end, a fullmatch) tried them all, at least twice the time per item.
+_SEP_PLURAL = rf"\s*(?:,(?:\s*{_AND_WORDS})?|\b{_AND_WORDS}|-|–)\s*"
 _TITLE_BETWEEN = r"(?:\s*\([^()\n]{1,60}\))?"
 # Capitals or a number between brackets may be an act the check does not know.
 _ACT_LIKE_RE = re.compile(r"(?-i:[A-Z]{2})|\d")

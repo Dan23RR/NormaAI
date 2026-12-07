@@ -61,6 +61,8 @@ describe('ScopeResults', () => {
 
     const work = screen.getByRole('region', { name: 'IA nei rapporti di lavoro' })
     expect(within(work).getByText('Decisioni sul rapporto di lavoro: mai solo automatiche')).toBeInTheDocument()
+    expect(within(work).getByText('Sistemi integralmente automatizzati: informare lavoratori e rappresentanze sindacali')).toBeInTheDocument()
+    expect(within(work).getByText(/segreto industriale e commerciale \(comma 8\)/)).toBeInTheDocument()
     expect(within(work).getByText(/^Sistemi ad alto rischio già sul mercato: .* solo se .* modifiche significative/)).toBeInTheDocument()
     expect(within(work).getAllByRole('link', { name: /Normattiva/ }).length).toBeGreaterThan(0)
     expect(within(work).getAllByText(`Verificata ${dateWithArticle(verifiedOn('dlgs-179-2026-41-1') as string, it_)}`).length).toBeGreaterThan(0)

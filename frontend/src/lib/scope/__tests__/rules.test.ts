@@ -12,9 +12,10 @@ import {
 import { EMPTY_INPUT, NO_AI, NO_MACHINERY, NO_NIS, NO_WORK_AI, keysToAi, keysToMachinery, keysToWork } from '../query'
 import { dateWithArticle, verificationLabel } from '../sources'
 import { assessmentCheckedOn, assessmentToText, byRelevance } from '../text'
-import type { NisSector, ScopeInput, ScopeResult } from '../types'
+import type { NisSector, ScopeInput, ScopeResult, WorkKey } from '../types'
 import { NIS_ANNEX_I, NIS_ANNEX_II } from '../types'
-import { verifiedOn } from '@/lib/verification'
+import { formatDate } from '@/i18n/format'
+import { LAST_CHECK_ON, verifiedOn } from '@/lib/verification'
 import { textContextFor } from '@/test/i18n'
 
 const M = 1_000_000
@@ -347,12 +348,12 @@ describe('AI nei rapporti di lavoro', () => {
     expect(r.obligations).toBeUndefined()
     expect(r.notes[0]).toContain('D.Lgs. 179/2026')
   })
-  it('decisioni sul personale: art. 41, informativa, alto rischio dal 2 dicembre 2027, formazione e alfabetizzazione', () => {
+  it('decisioni sul personale: art. 41, informativa, art. 1-bis, alto rischio dal 2 dicembre 2027, formazione e alfabetizzazione', () => {
     const r = result(company({ work: keysToWork(['dec']) }), 'AI_WORK')
     expect(r.status).toBe('in_scope')
     expect(r.from).toBe('2026-10-23')
     expect(r.fromLabel).toContain('23 ottobre 2026')
-    expect(duties(r)).toEqual(['decisions', 'information', 'highRisk', 'training', 'literacy'])
+    expect(duties(r)).toEqual(['decisions', 'information', 'automatedSystems', 'highRisk', 'training', 'literacy'])
     const byKey = Object.fromEntries((r.obligations ?? []).map((o) => [o.key, o]))
     expect(byKey.decisions.article).toBe('art. 41, comma 1')
     expect(byKey.decisions.requirement).toContain('persona fisica')
@@ -370,7 +371,9 @@ describe('AI nei rapporti di lavoro', () => {
         'dlgs-179-2026-41-4',
         'dlgs-179-2026-41-3',
         'dlgs-152-1997-1bis-1',
+        'dlgs-152-1997-1bis-2',
         'dlgs-152-1997-1bis-6',
+        'dlgs-152-1997-1bis-8',
         'legge-132-2025-11-2',
         'ai-act-26-7',
         'ai-act-annex-iii-4',
@@ -378,12 +381,12 @@ describe('AI nei rapporti di lavoro', () => {
       ]),
     )
   })
-  it('informativa: l’art. 1-bis nel testo in vigore dal 2 dicembre 2026, con le piattaforme digitali e il loro decreto', () => {
+  it('art. 1-bis nel testo in vigore dal 2 dicembre 2026, con le piattaforme digitali e il loro decreto', () => {
     const r = result(company({ work: keysToWork(['dec']) }), 'AI_WORK')
-    const information = r.obligations?.find((o) => o.key === 'information')
-    expect(information?.exception).toContain('commi 1 e 6')
-    expect(information?.exception).toContain('Dal 2 dicembre 2026 l’articolo obbliga espressamente anche le piattaforme di lavoro digitali')
-    expect(information?.exception).toContain('un decreto apposito, il D.Lgs. 208/2026, qui non valutato')
+    const automated = r.obligations?.find((o) => o.key === 'automatedSystems')
+    expect(automated?.requirement).toContain('commi 1, 2 e 6')
+    expect(automated?.exception).toContain('Dal 2 dicembre 2026 l’articolo obbliga espressamente anche le piattaforme di lavoro digitali')
+    expect(automated?.exception).toContain('un decreto apposito, il D.Lgs. 208/2026, qui non valutato')
     const notice = r.sources.find((s) => s.id === 'dlgs-152-1997-1bis-1')
     expect(notice?.quote).toContain("e le piattaforme digitali come definite dall'articolo 3, comma 1, lettera a)")
     expect(notice?.quote).toContain('sono tenuti a informare il lavoratore')
@@ -391,17 +394,18 @@ describe('AI nei rapporti di lavoro', () => {
     expect(platforms?.act).toBe('D.Lgs. 2 novembre 2026, n. 208 (lavoro mediante piattaforme digitali)')
     expect(platforms?.article).toBe('art. 1, comma 1')
     expect(platforms?.quote).toContain('delle persone fisiche che svolgono un lavoro mediante piattaforme digitali')
-    const english = result(company({ work: keysToWork(['dec']) }), 'AI_WORK', en).obligations?.find((o) => o.key === 'information')
+    const english = result(company({ work: keysToWork(['dec']) }), 'AI_WORK', en).obligations?.find((o) => o.key === 'automatedSystems')
     expect(english?.exception).toContain('From 2 December 2026 the Article expressly binds digital labour platforms as well')
     expect(english?.exception).toContain('a decree of its own, Legislative Decree 208/2026, not assessed here')
   })
-  it('organizzazione e sicurezza: art. 42, valutazione dei rischi e formazione', () => {
+  it('organizzazione e sicurezza: art. 1-bis per i sistemi integralmente automatizzati, art. 42, valutazione dei rischi e formazione', () => {
     const r = result(company({ work: keysToWork(['org']) }), 'AI_WORK')
     expect(r.status).toBe('in_scope')
     expect(r.from).toBe('2026-10-23')
-    expect(duties(r)).toEqual(['riskAssessment', 'training', 'literacy'])
-    expect(r.obligations?.[0].article).toBe('art. 42, comma 2')
-    expect(r.obligations?.[0].requirement).toContain('art. 28 del D.Lgs. 81/2008')
+    expect(duties(r)).toEqual(['automatedSystems', 'riskAssessment', 'training', 'literacy'])
+    const risk = r.obligations?.find((o) => o.key === 'riskAssessment')
+    expect(risk?.article).toBe('art. 42, comma 2')
+    expect(risk?.requirement).toContain('art. 28 del D.Lgs. 81/2008')
     expect(r.notes.join(' ')).not.toContain('selezione delle candidature')
   })
   it('solo uso da parte del personale: formazione e alfabetizzazione, senza la data del decreto', () => {
@@ -422,11 +426,11 @@ describe('AI nei rapporti di lavoro', () => {
     expect(clients?.exception).toContain('art. 13, comma 1')
     expect(ids(r)).toEqual(expect.arrayContaining(['legge-132-2025-13-2', 'legge-132-2025-13-1']))
   })
-  it('emozioni dei lavoratori: pratica vietata, detto nel titolo del risultato', () => {
+  it('emozioni dei lavoratori: pratica vietata, detto nel titolo del risultato, e art. 1-bis per i sistemi di monitoraggio', () => {
     const r = result(company({ work: keysToWork(['emo']) }), 'AI_WORK')
     expect(r.status).toBe('in_scope')
     expect(r.headline).toMatch(/pratica vietata/)
-    expect(duties(r)).toEqual(['emotions'])
+    expect(duties(r)).toEqual(['emotions', 'automatedSystems'])
     expect(r.obligations?.[0].article).toBe('art. 5, par. 1, lett. f)')
     expect(r.obligations?.[0].exception).toContain('2 febbraio 2025')
   })
@@ -438,6 +442,128 @@ describe('AI nei rapporti di lavoro', () => {
     expect(r.sources[0].act).toBe('Italian Legislative Decree No 179 of 7 October 2026')
     expect(r.sources[0].origin).toBe('Normattiva')
     expect(r.sources[0].url).toContain('normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-10-07;179~art41')
+  })
+})
+
+describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio integralmente automatizzati', () => {
+  // Who is bound, which systems, what they do, what to give and when, who else is told and what is
+  // left out: dropping one changes what the reader does.
+  const said = {
+    it: {
+      who: 'Il datore di lavoro o il committente informa il lavoratore',
+      systems: 'sistemi decisionali o di monitoraggio integralmente automatizzati',
+      decisions: 'indicazioni rilevanti per l’assunzione o il conferimento dell’incarico, per la gestione o la cessazione del rapporto di lavoro',
+      tasks: 'o per l’assegnazione di compiti o mansioni',
+      monitoring: 'indicazioni che incidono su sorveglianza, valutazione, prestazioni e adempimento delle obbligazioni contrattuali dei lavoratori',
+      contents:
+        'Prima dell’inizio dell’attività lavorativa gli fornisce anche le ulteriori informazioni elencate al comma 2, tra cui scopi, logica e funzionamento dei sistemi, categorie di dati e parametri principali usati per programmarli o addestrarli, misure di controllo e livello di accuratezza, robustezza e cybersicurezza, con le metriche usate per misurare tali parametri e gli impatti potenzialmente discriminatori delle metriche stesse',
+      unions:
+        'Le stesse informazioni vanno comunicate anche alle rappresentanze sindacali aziendali o alla rappresentanza sindacale unitaria e, se mancano, alle sedi territoriali dei sindacati comparativamente più rappresentativi sul piano nazionale (art. 1-bis, commi 1, 2 e 6, del D.Lgs. 152/1997)',
+      secrets: 'Gli obblighi informativi dell’art. 1-bis non si applicano ai sistemi protetti da segreto industriale e commerciale (comma 8)',
+    },
+    en: {
+      who: 'The employer or the principal informs the worker',
+      systems: 'fully automated decision-making or monitoring systems',
+      decisions: 'indications relevant to hiring or engagement, to the management or termination of the employment relationship',
+      tasks: 'or to the assignment of tasks or duties',
+      monitoring: 'indications affecting the surveillance, evaluation, performance and fulfilment of the contractual obligations of workers',
+      contents:
+        'Before work starts, they also give the worker the further information listed in paragraph 2, including the purposes, logic and functioning of the systems, the categories of data and main parameters used to program or train them, the control measures and the level of accuracy, robustness and cybersecurity, with the metrics used to measure these parameters and the potentially discriminatory impacts of those metrics',
+      unions:
+        'The same information must also be given to the company-level trade union representatives or the unitary trade union representation and, where there are none, to the local offices of the comparatively most representative trade unions at national level (Art. 1-bis(1), (2) and (6) of Legislative Decree 152/1997)',
+      secrets: 'The information duties of Art. 1-bis do not apply to systems protected by industrial and commercial secrecy (Art. 1-bis(8))',
+    },
+  }
+  const secrecy = { it: 'segreto industriale e commerciale', en: 'industrial and commercial secrecy' }
+
+  function automated(keys: WorkKey[], ctx = it_) {
+    return (result(company({ work: keysToWork(keys) }), 'AI_WORK', ctx).obligations ?? []).filter((o) => o.key === 'automatedSystems')
+  }
+
+  it('comes once to whoever ticks decisions on staff, the organisation of work or the emotions of workers', () => {
+    const cases = [['dec'], ['org'], ['emo'], ['dec', 'org'], ['org', 'uso'], ['emo', 'org'], ['uso', 'prof', 'emo'], ['dec', 'org', 'uso', 'prof', 'emo']]
+    for (const keys of cases as WorkKey[][]) {
+      expect(automated(keys), keys.join('+')).toHaveLength(1)
+    }
+  })
+  it('does not come to staff who only use AI tools or to a professional firm', () => {
+    for (const keys of [['uso'], ['prof'], ['uso', 'prof']] as WorkKey[][]) {
+      expect(automated(keys), keys.join('+')).toHaveLength(0)
+      const cited = ids(result(company({ work: keysToWork(keys) }), 'AI_WORK'))
+      for (const id of ['dlgs-152-1997-1bis-2', 'dlgs-152-1997-1bis-6', 'dlgs-152-1997-1bis-8']) {
+        expect(cited, `${keys.join('+')} ${id}`).not.toContain(id)
+      }
+    }
+  })
+  it('says who, which systems, what they do, what to give and when, who else is told and what is left out, in both languages', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      for (const keys of [['dec'], ['org'], ['emo']] as WorkKey[][]) {
+        const [duty] = automated(keys, ctx)
+        const words = said[language]
+        const where = `${language} ${keys.join('+')}`
+        expect(duty.who, where).toBe('employer')
+        expect(duty.title, where).toMatch(language === 'it' ? /^Sistemi integralmente automatizzati: / : /^Fully automated systems: /)
+        for (const part of [words.who, words.systems, words.decisions, words.tasks, words.monitoring, words.contents, words.unions]) {
+          expect(duty.requirement, where).toContain(part)
+        }
+        expect(duty.exception, where).toContain(words.secrets)
+        expect(duty.article, where).toBe(language === 'it' ? 'art. 1-bis, comma 1' : 'Art. 1-bis(1)')
+      }
+    }
+  })
+  it('rests on paragraphs 1, 2, 6 and 8 of the text in force, each with its official passage', () => {
+    const r = result(company({ work: keysToWork(['org']) }), 'AI_WORK')
+    expect(ids(r)).toEqual(
+      expect.arrayContaining([
+        'dlgs-152-1997-1bis-1',
+        'dlgs-152-1997-1bis-2',
+        'dlgs-152-1997-1bis-6',
+        'dlgs-152-1997-1bis-8',
+        'dlgs-208-2026-1-1',
+      ]),
+    )
+    const source = (id: string) => r.sources.find((s) => s.id === id)
+    expect(source('dlgs-152-1997-1bis-1')?.quote).toContain('Il datore di lavoro o il committente pubblico e privato')
+    expect(source('dlgs-152-1997-1bis-1')?.quote).toContain('sistemi decisionali o di monitoraggio integralmente automatizzati')
+    expect(source('dlgs-152-1997-1bis-1')?.quote).toContain('ai fini della assunzione o del conferimento dell')
+    expect(source('dlgs-152-1997-1bis-1')?.quote).toContain("della gestione o della cessazione del rapporto di lavoro, dell'assegnazione di compiti o mansioni")
+    expect(source('dlgs-152-1997-1bis-1')?.quote).toContain('indicazioni incidenti sulla sorveglianza, la valutazione, le prestazioni')
+    expect(source('dlgs-152-1997-1bis-2')?.article).toBe('art. 1-bis, comma 2')
+    expect(source('dlgs-152-1997-1bis-2')?.quote).toContain("prima dell'inizio dell'attività lavorativa, le seguenti ulteriori informazioni")
+    expect(source('dlgs-152-1997-1bis-2')?.quote).toContain('b) gli scopi e le finalità dei sistemi di cui al comma 1')
+    expect(source('dlgs-152-1997-1bis-2')?.quote).toContain('c) la logica ed il funzionamento dei sistemi di cui al comma 1')
+    expect(source('dlgs-152-1997-1bis-2')?.quote).toContain('d) le categorie di dati e i parametri principali utilizzati per programmare o addestrare')
+    expect(source('dlgs-152-1997-1bis-2')?.quote).toContain(
+      'e) le misure di controllo adottate per le decisioni automatizzate, gli eventuali processi di correzione e il responsabile del sistema di gestione della qualità',
+    )
+    // The whole paragraph, up to the end of letter f): a passage cut at letter e) would look like the full list.
+    expect(source('dlgs-152-1997-1bis-2')?.quote).toContain('f) il livello di accuratezza, robustezza e cybersicurezza dei sistemi di cui al comma 1')
+    expect(source('dlgs-152-1997-1bis-2')?.quote?.endsWith('gli impatti potenzialmente discriminatori delle metriche stesse')).toBe(true)
+    expect(source('dlgs-152-1997-1bis-6')?.quote).toContain('anche alle rappresentanze sindacali aziendali ovvero alla rappresentanza sindacale unitaria')
+    expect(source('dlgs-152-1997-1bis-6')?.quote).toContain(
+      'in assenza delle predette rappresentanze, alle sedi territoriali delle associazioni sindacali comparativamente più rappresentative sul piano nazionale',
+    )
+    expect(source('dlgs-152-1997-1bis-8')?.quote).toContain('non si applicano ai sistemi protetti da segreto industriale e commerciale')
+    expect(source('dlgs-152-1997-1bis-8')?.article).toBe('art. 1-bis, comma 8')
+  })
+  it('is said once: the duty to inform before the processing starts refers to it without repeating it', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const r = result(company({ work: keysToWork(['dec', 'org']) }), 'AI_WORK', ctx)
+      const information = r.obligations?.find((o) => o.key === 'information')
+      expect(information?.requirement, language).toContain('1-bis')
+      expect(information?.exception, language).toBeUndefined()
+      const wording = (r.obligations ?? []).map((o) => [o.title, o.requirement, o.exception, o.legacy].join(' ')).join(' ')
+      expect(wording.split(secrecy[language]), language).toHaveLength(2)
+      expect(wording.split('208/2026'), language).toHaveLength(2)
+    }
+  })
+  it('goes into the copied result', () => {
+    const text = assessmentToText(assessScope(company({ work: keysToWork(['org']) }), it_), it_)
+    expect(text).toContain(
+      '- Obbligo del datore di lavoro: Sistemi integralmente automatizzati: informare lavoratori e rappresentanze sindacali (art. 1-bis, comma 1). Il datore di lavoro o il committente informa',
+    )
+    expect(text).toContain(said.it.contents)
+    expect(text).toContain(said.it.secrets)
   })
 })
 
@@ -733,7 +859,7 @@ describe('the remaining branches', () => {
   it('AI at work: emotions with another situation keeps the prohibition in the headline and adds the duties', () => {
     const r = result(company({ work: keysToWork(['emo', 'org']) }), 'AI_WORK')
     expect(r.headline).toMatch(/pratica vietata/)
-    expect(duties(r)).toEqual(['emotions', 'riskAssessment', 'training', 'literacy'])
+    expect(duties(r)).toEqual(['emotions', 'automatedSystems', 'riskAssessment', 'training', 'literacy'])
     expect(r.from).toBe('2026-10-23')
   })
   it('NIS: in scope whatever the size, the category is the one ACN communicates', () => {
@@ -888,14 +1014,26 @@ describe('copied result', () => {
     machinery: keysToMachinery(['fab']),
   })
 
-  it('opens with the date of the check, the profile and the disclaimer', () => {
+  it('opens with the day of the last full check, the profile and the disclaimer', () => {
     const assessment = assessScope(input, it_)
     const lines = assessmentToText(assessment, it_).split('\n')
-    const checked = assessmentCheckedOn(assessment) as string
-    expect(lines[0]).toBe(`Ambito NormaAI, fonti controllate sul testo ufficiale ${dateWithArticle(checked, it_)}`)
+    expect(assessmentCheckedOn(assessment)).toBeDefined()
+    expect(lines[0]).toBe(`Ambito NormaAI, fonti controllate sul testo ufficiale (ultimo controllo completo: ${formatDate(LAST_CHECK_ON, it_)})`)
     expect(lines[1]).toContain('Officine Esempio Srl: 60 dipendenti')
     expect(lines[1]).toContain('settore NIS: Fabbricazione')
     expect(lines[2]).toBe('Primo filtro indicativo, non un parere legale.')
+  })
+
+  it('dates the header by the last full check, also when a cited source carries a later date of its own', () => {
+    // The organisation of work cites art. 1-bis, comma 2, of D.Lgs. 152/1997, added and checked on its own
+    // (verify_site_sources.py --only) after the full check: its line keeps its own date, the header does not take it.
+    const organisation = company({ work: keysToWork(['org']) })
+    expect(assessmentToText(assessScope(organisation, it_), it_).split('\n')[0]).toBe(
+      `Ambito NormaAI, fonti controllate sul testo ufficiale (ultimo controllo completo: ${formatDate(LAST_CHECK_ON, it_)})`,
+    )
+    expect(assessmentToText(assessScope(organisation, en), en).split('\n')[0]).toBe(
+      `NormaAI scope check, sources checked against the official text (last full check: ${formatDate(LAST_CHECK_ON, en)})`,
+    )
   })
 
   it('lists what applies first, each source with its verification and its passage', () => {

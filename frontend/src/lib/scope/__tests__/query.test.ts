@@ -13,6 +13,7 @@ import {
   queryToInput,
   workToKeys,
 } from '../query'
+import type { ScopeInput } from '../types'
 import { parseNumber, formatInt, formatEur, formatMillionsEur } from '@/i18n/format'
 import { textContextFor } from '@/test/i18n'
 
@@ -120,6 +121,26 @@ describe('query string round trip', () => {
     expect(queryToInput('mac=fab')?.machinery).toEqual(keysToMachinery(['fab']))
     expect(queryToInput('lav=prof')?.work).toEqual(keysToWork(['prof']))
     expect(queryToInput('nis=energia&nisdim=1')?.nis).toEqual({ sector: 'energia', anySize: true, linked: false })
+  })
+  it('reads every link made before the monitoring question as before: the key it lacks is simply not ticked', () => {
+    for (const lav of ['dec', 'org', 'uso', 'prof', 'emo', 'dec,org,uso,prof,emo', 'nessuna']) {
+      const input = queryToInput(`lav=${lav}`) as ScopeInput
+      expect(input.work?.monitoring, lav).toBe(false)
+      expect(inputToQuery(input).get('lav'), lav).toBe(lav)
+    }
+    expect(queryToInput('lav=dec,org,uso,prof,emo')?.work).toEqual({
+      decisions: true,
+      organisation: true,
+      monitoring: false,
+      staffUse: true,
+      professional: true,
+      emotions: true,
+    })
+  })
+  it('carries the monitoring of workers as "mon", after the organisation of work', () => {
+    expect(queryToInput('lav=mon')?.work).toEqual({ ...NO_WORK_AI, monitoring: true })
+    expect(inputToQuery({ ...EMPTY_INPUT, work: keysToWork(['emo', 'mon', 'dec']) }).get('lav')).toBe('dec,mon,emo')
+    expect(workToKeys(keysToWork(['mon']))).toEqual(['mon'])
   })
   it('returns null for a query with nothing to assess', () => {
     expect(queryToInput('')).toBeNull()

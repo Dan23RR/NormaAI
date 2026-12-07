@@ -9,7 +9,7 @@ import {
   nisCategory,
   nisSizeClass,
 } from '../rules'
-import { EMPTY_INPUT, NO_AI, NO_MACHINERY, NO_NIS, NO_WORK_AI, keysToAi, keysToMachinery, keysToWork } from '../query'
+import { EMPTY_INPUT, NO_AI, NO_MACHINERY, NO_NIS, NO_WORK_AI, keysToAi, keysToMachinery, keysToWork, queryToInput } from '../query'
 import { dateWithArticle, verificationLabel } from '../sources'
 import { assessmentCheckedOn, assessmentToText, byRelevance } from '../text'
 import type { NisSector, ScopeInput, ScopeResult, WorkKey } from '../types'
@@ -311,6 +311,12 @@ describe('what is already on the market (AI Act, Art. 111)', () => {
       const duty = work.obligations?.find((o) => o.key === 'highRisk')
       expect(duty?.exception).toContain(high[language])
       expect(duty?.legacy).toBe(rule)
+      // The same for the card on monitoring, if the monitoring system is an AI system.
+      const watch = result(company({ work: keysToWork(['mon']) }), 'AI_WORK', ctx)
+      const monitoring = watch.obligations?.find((o) => o.key === 'monitoringAi')
+      expect(monitoring?.exception).toContain(high[language])
+      expect(monitoring?.legacy).toBe(rule)
+      expect(ids(watch)).toEqual(expect.arrayContaining(['ai-act-111-2', 'reg-2026-1744-recital-39', 'ai-act-111-1', 'ai-act-113-c-i']))
       expect(assessmentToText(assessScope(company({ work: keysToWork(['dec']) }), ctx), ctx)).toContain(`${duty?.exception} ${rule}`)
       // The rule, the unit that counts, the systems it leaves out, and two of the dates Article 113 gives to Chapter III.
       for (const r of [none, some, work]) {
@@ -408,6 +414,68 @@ describe('AI nei rapporti di lavoro', () => {
     expect(risk?.requirement).toContain('art. 28 del D.Lgs. 81/2008')
     expect(r.notes.join(' ')).not.toContain('selezione delle candidature')
   })
+  it('monitoraggio o sorveglianza integralmente automatizzati: art. 1-bis, art. 4 della legge 300/1970 e, se il sistema è di IA, l’alto rischio; senza la data del decreto', () => {
+    const r = result(company({ work: keysToWork(['mon']) }), 'AI_WORK')
+    expect(r.status).toBe('in_scope')
+    expect(r.headline).toBe(
+      'Le norme sui sistemi integralmente automatizzati e sul controllo a distanza riguardano la situazione che hai indicato; se il sistema è di IA, anche quelle sull’IA.',
+    )
+    expect(r.from).toBeUndefined()
+    expect(r.fromLabel).toBeUndefined()
+    expect(r.reasons).toEqual([
+      'Un sistema integralmente automatizzato monitora o sorveglia i lavoratori: valgono l’art. 1-bis del D.Lgs. 152/1997 e, per il controllo a distanza, l’art. 4 della legge 300/1970; se il sistema è di IA, anche l’AI Act e l’art. 42, comma 3, del D.Lgs. 179/2026.',
+    ])
+    expect(duties(r)).toEqual(['automatedSystems', 'remoteControl', 'monitoringAi'])
+    expect(r.notes).toEqual([])
+    const english = result(company({ work: keysToWork(['mon']) }), 'AI_WORK', en)
+    expect(english.reasons).toEqual([
+      'A fully automated system monitors workers or keeps them under surveillance: Art. 1-bis of Legislative Decree 152/1997 applies and, for remote monitoring, so does Art. 4 of Law 300/1970; if the system is an AI system, so do the AI Act and Art. 42(3) of Legislative Decree 179/2026.',
+    ])
+  })
+  it('un indirizzo fatto prima della domanda sul monitoraggio dà lo stesso risultato di prima', () => {
+    // What these links gave before the monitoring question was added: the cards, and with them the
+    // headline, the date, the reasons and the notes the rules give to those situations, and none of
+    // the sources that only monitoring brings.
+    const MONITORING_ONLY = [
+      'legge-300-1970-4-1',
+      'legge-300-1970-4-1-autorizzazione',
+      'legge-300-1970-4-2',
+      'legge-300-1970-4-3',
+      'dlgs-152-1997-1bis-1-statuto',
+      'ai-act-annex-iii-4-b',
+    ]
+    const before: Record<string, string[]> = {
+      'lav=dec': ['decisions', 'information', 'automatedSystems', 'highRisk', 'training', 'literacy'],
+      'lav=org': ['automatedSystems', 'riskAssessment', 'training', 'literacy'],
+      'lav=uso': ['training', 'literacy'],
+      'lav=prof': ['literacy', 'clients'],
+      'lav=emo': ['emotions', 'automatedSystems'],
+      'lav=dec,org,uso,prof,emo': ['emotions', 'decisions', 'information', 'automatedSystems', 'highRisk', 'riskAssessment', 'training', 'literacy', 'clients'],
+    }
+    // Emotions alone have a headline of their own, emotions with other situations the one for
+    // several; every other link the usual one.
+    const headline: Record<string, string> = {
+      'lav=emo': 'inHeadlineProhibitedOnly',
+      'lav=dec,org,uso,prof,emo': 'inHeadlineProhibited',
+    }
+    for (const [query, expected] of Object.entries(before)) {
+      const input = queryToInput(query) as ScopeInput
+      expect(input.work?.monitoring, query).toBe(false)
+      const keys = query.slice('lav='.length).split(',') as WorkKey[]
+      const decree = keys.includes('dec') || keys.includes('org')
+      const r = result(input, 'AI_WORK')
+      expect(duties(r), query).toEqual(expected)
+      expect(r.headline, query).toBe(it_.t(`ambito.rules.work.${headline[query] ?? 'inHeadline'}`))
+      expect(r.from, query).toBe(decree ? '2026-10-23' : undefined)
+      expect(r.reasons, query).toEqual(keys.map((k) => it_.t(`ambito.rules.work.reasons.${k}`)))
+      expect(r.notes, query).toEqual([
+        ...(keys.includes('dec') ? [it_.t('ambito.rules.work.inNote1')] : []),
+        ...(decree ? [it_.t('ambito.rules.work.inNote2')] : []),
+      ])
+      for (const id of MONITORING_ONLY) expect(ids(r), `${query} ${id}`).not.toContain(id)
+    }
+    expect(result(queryToInput('lav=nessuna') as ScopeInput, 'AI_WORK').status).toBe('out_of_scope')
+  })
   it('solo uso da parte del personale: formazione e alfabetizzazione, senza la data del decreto', () => {
     const r = result(company({ work: keysToWork(['uso']) }), 'AI_WORK')
     expect(r.status).toBe('in_scope')
@@ -471,6 +539,11 @@ describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio 
       unions:
         'Le stesse informazioni vanno comunicate anche alle rappresentanze sindacali aziendali o alla rappresentanza sindacale unitaria e, se mancano, alle sedi territoriali dei sindacati comparativamente più rappresentativi sul piano nazionale (art. 1-bis, commi 1, 2 e 6, del D.Lgs. 152/1997)',
       secrets: 'Gli obblighi informativi dell’art. 1-bis non si applicano ai sistemi protetti da segreto industriale e commerciale (comma 8)',
+      others: 'L’articolo prevede anche: ',
+      access: 'accesso ai dati e richieste di ulteriori informazioni, con risposta scritta entro trenta giorni (comma 3)',
+      security: 'istruzioni sulla sicurezza dei dati, aggiornamento del registro dei trattamenti, analisi dei rischi e valutazione d’impatto (comma 4)',
+      changes: 'avviso scritto almeno 24 ore prima delle modifiche alle informazioni del comma 2 che cambiano le condizioni di lavoro (comma 5)',
+      format: 'comunicazione trasparente, in formato strutturato, di uso comune e leggibile da dispositivo automatico (comma 6)',
     },
     en: {
       who: 'The employer or the principal informs the worker',
@@ -483,6 +556,11 @@ describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio 
       unions:
         'The same information must also be given to the company-level trade union representatives or the unitary trade union representation and, where there are none, to the local offices of the comparatively most representative trade unions at national level (Art. 1-bis(1), (2) and (6) of Legislative Decree 152/1997)',
       secrets: 'The information duties of Art. 1-bis do not apply to systems protected by industrial and commercial secrecy (Art. 1-bis(8))',
+      others: 'The Article also provides for: ',
+      access: 'access to the data and requests for further information, with a written reply within thirty days (paragraph 3)',
+      security: 'instructions on data security, an updated record of processing activities, a risk analysis and an impact assessment (paragraph 4)',
+      changes: 'written notice at least 24 hours before changes to the information in paragraph 2 that alter working conditions (paragraph 5)',
+      format: 'transparent communication in a structured, commonly used and machine-readable format (paragraph 6)',
     },
   }
   const secrecy = { it: 'segreto industriale e commerciale', en: 'industrial and commercial secrecy' }
@@ -491,8 +569,21 @@ describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio 
     return (result(company({ work: keysToWork(keys) }), 'AI_WORK', ctx).obligations ?? []).filter((o) => o.key === 'automatedSystems')
   }
 
-  it('comes once to whoever ticks decisions on staff, the organisation of work or the emotions of workers', () => {
-    const cases = [['dec'], ['org'], ['emo'], ['dec', 'org'], ['org', 'uso'], ['emo', 'org'], ['uso', 'prof', 'emo'], ['dec', 'org', 'uso', 'prof', 'emo']]
+  it('comes once to whoever ticks decisions on staff, the organisation of work, the monitoring of workers or their emotions', () => {
+    const cases = [
+      ['dec'],
+      ['org'],
+      ['mon'],
+      ['emo'],
+      ['dec', 'org'],
+      ['org', 'uso'],
+      ['mon', 'uso'],
+      ['dec', 'mon'],
+      ['emo', 'org'],
+      ['mon', 'emo'],
+      ['uso', 'prof', 'emo'],
+      ['dec', 'org', 'mon', 'uso', 'prof', 'emo'],
+    ]
     for (const keys of cases as WorkKey[][]) {
       expect(automated(keys), keys.join('+')).toHaveLength(1)
     }
@@ -501,14 +592,22 @@ describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio 
     for (const keys of [['uso'], ['prof'], ['uso', 'prof']] as WorkKey[][]) {
       expect(automated(keys), keys.join('+')).toHaveLength(0)
       const cited = ids(result(company({ work: keysToWork(keys) }), 'AI_WORK'))
-      for (const id of ['dlgs-152-1997-1bis-2', 'dlgs-152-1997-1bis-6', 'dlgs-152-1997-1bis-8']) {
+      for (const id of [
+        'dlgs-152-1997-1bis-2',
+        'dlgs-152-1997-1bis-3',
+        'dlgs-152-1997-1bis-4',
+        'dlgs-152-1997-1bis-5',
+        'dlgs-152-1997-1bis-6',
+        'dlgs-152-1997-1bis-6-formato',
+        'dlgs-152-1997-1bis-8',
+      ]) {
         expect(cited, `${keys.join('+')} ${id}`).not.toContain(id)
       }
     }
   })
   it('says who, which systems, what they do, what to give and when, who else is told and what is left out, in both languages', () => {
     for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
-      for (const keys of [['dec'], ['org'], ['emo']] as WorkKey[][]) {
+      for (const keys of [['dec'], ['org'], ['mon'], ['emo']] as WorkKey[][]) {
         const [duty] = automated(keys, ctx)
         const words = said[language]
         const where = `${language} ${keys.join('+')}`
@@ -522,13 +621,30 @@ describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio 
       }
     }
   })
-  it('rests on paragraphs 1, 2, 6 and 8 of the text in force, each with its official passage', () => {
+  it('names the other duties of the Article, paragraphs 3 to 6, in one closing sentence, in both languages', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      for (const keys of [['dec'], ['org'], ['mon'], ['emo']] as WorkKey[][]) {
+        const [duty] = automated(keys, ctx)
+        const w = said[language]
+        const sentence = `${w.others}${w.access}; ${w.security}; ${w.changes}; ${w.format}.`
+        expect(duty.requirement.endsWith(` ${sentence}`), `${language} ${keys.join('+')}`).toBe(true)
+        // After what the card already said, said once.
+        expect(duty.requirement.indexOf(w.unions), `${language} ${keys.join('+')}`).toBeLessThan(duty.requirement.indexOf(w.others))
+        expect(duty.requirement.split(w.others), `${language} ${keys.join('+')}`).toHaveLength(2)
+      }
+    }
+  })
+  it('rests on paragraphs 1 to 6 and 8 of the text in force, each with its official passage', () => {
     const r = result(company({ work: keysToWork(['org']) }), 'AI_WORK')
     expect(ids(r)).toEqual(
       expect.arrayContaining([
         'dlgs-152-1997-1bis-1',
         'dlgs-152-1997-1bis-2',
+        'dlgs-152-1997-1bis-3',
+        'dlgs-152-1997-1bis-4',
+        'dlgs-152-1997-1bis-5',
         'dlgs-152-1997-1bis-6',
+        'dlgs-152-1997-1bis-6-formato',
         'dlgs-152-1997-1bis-8',
         'dlgs-208-2026-1-1',
       ]),
@@ -556,10 +672,29 @@ describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio 
     )
     expect(source('dlgs-152-1997-1bis-8')?.quote).toContain('non si applicano ai sistemi protetti da segreto industriale e commerciale')
     expect(source('dlgs-152-1997-1bis-8')?.article).toBe('art. 1-bis, comma 8')
+    expect(source('dlgs-152-1997-1bis-3')?.article).toBe('art. 1-bis, comma 3')
+    expect(source('dlgs-152-1997-1bis-3')?.quote).toContain('ha diritto di accedere ai dati e di richiedere ulteriori informazioni')
+    expect(source('dlgs-152-1997-1bis-3')?.quote).toContain('a trasmettere i dati richiesti e a rispondere per iscritto entro trenta giorni')
+    expect(source('dlgs-152-1997-1bis-4')?.article).toBe('art. 1-bis, comma 4')
+    expect(source('dlgs-152-1997-1bis-4')?.quote).toContain(
+      "con le istruzioni per il lavoratore in merito alla sicurezza dei dati e l'aggiornamento del registro dei trattamenti",
+    )
+    expect(source('dlgs-152-1997-1bis-4')?.quote).toContain("effettuano un'analisi dei rischi e una valutazione d'impatto degli stessi trattamenti")
+    expect(source('dlgs-152-1997-1bis-5')?.article).toBe('art. 1-bis, comma 5')
+    expect(source('dlgs-152-1997-1bis-5')?.quote).toContain('almeno 24 ore prima, devono essere informati per iscritto di ogni modifica')
+    expect(source('dlgs-152-1997-1bis-5')?.quote).toContain(
+      'incidente sulle informazioni fornite ai sensi del comma 2 che comportino variazioni delle condizioni di svolgimento del lavoro',
+    )
+    // A label of its own: the passage of paragraph 6 on who else is told is cited as well.
+    expect(source('dlgs-152-1997-1bis-6-formato')?.article).toBe('art. 1-bis, comma 6, primo periodo')
+    expect(source('dlgs-152-1997-1bis-6-formato')?.quote).toContain('Le informazioni e i dati di cui ai commi da 1 a 5 del presente articolo')
+    expect(source('dlgs-152-1997-1bis-6-formato')?.quote).toContain(
+      'in modo trasparente, in formato strutturato, di uso comune e leggibile da dispositivo automatico',
+    )
   })
   it('is said once: the duty to inform before the processing starts refers to it without repeating it', () => {
     for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
-      const r = result(company({ work: keysToWork(['dec', 'org']) }), 'AI_WORK', ctx)
+      const r = result(company({ work: keysToWork(['dec', 'org', 'mon']) }), 'AI_WORK', ctx)
       const information = r.obligations?.find((o) => o.key === 'information')
       expect(information?.requirement, language).toContain('1-bis')
       expect(information?.exception, language).toBeUndefined()
@@ -575,6 +710,261 @@ describe('art. 1-bis del D.Lgs. 152/1997: sistemi decisionali o di monitoraggio 
     )
     expect(text).toContain(said.it.contents)
     expect(text).toContain(said.it.secrets)
+    expect(text).toContain(`${said.it.others}${said.it.access}`)
+  })
+})
+
+describe('art. 4 della legge 300/1970: monitoraggio dei lavoratori e controllo a distanza', () => {
+  // The clause of Art. 1-bis that keeps Art. 4, which tools, for what, whose agreement or else
+  // whose authorisation, the tools it leaves out and the condition on using what is collected:
+  // dropping one changes what the reader does.
+  const said = {
+    it: {
+      title: 'Controllo a distanza: accordo sindacale o autorizzazione dell’Ispettorato',
+      statute: 'L’art. 1-bis del D.Lgs. 152/1997 lascia fermo l’art. 4 dello Statuto dei lavoratori.',
+      tools: 'Gli impianti audiovisivi e gli altri strumenti dai quali derivi anche la possibilità di controllo a distanza dell’attività dei lavoratori',
+      purposes: 'possono essere impiegati solo per esigenze organizzative e produttive, per la sicurezza del lavoro e per la tutela del patrimonio aziendale',
+      agreement: 'Possono essere installati previo accordo collettivo stipulato dalla rappresentanza sindacale unitaria o dalle rappresentanze sindacali aziendali',
+      // In the law's words, the national trade unions sign instead of the company ones, not with them.
+      national:
+        '(nelle imprese con unità produttive in più province o regioni, in alternativa, dalle associazioni sindacali comparativamente più rappresentative sul piano nazionale)',
+      authorisation: 'in mancanza di accordo, previa autorizzazione dell’Ispettorato nazionale del lavoro',
+      workTools:
+        'L’art. 4, comma 1, non si applica agli strumenti usati dal lavoratore per rendere la prestazione lavorativa e a quelli di registrazione degli accessi e delle presenze (art. 4, comma 2)',
+      use: 'Le informazioni raccolte sono utilizzabili a tutti i fini connessi al rapporto di lavoro a condizione che al lavoratore sia data adeguata informazione delle modalità d’uso degli strumenti e di effettuazione dei controlli, nel rispetto del D.Lgs. 196/2003 (art. 4, comma 3)',
+      act: 'Legge 20 maggio 1970, n. 300 (Statuto dei lavoratori)',
+      article: 'art. 4, comma 1, primo e secondo periodo',
+    },
+    en: {
+      title: 'Remote monitoring: a trade union agreement or the Inspectorate’s authorisation',
+      statute: 'Art. 1-bis of Legislative Decree 152/1997 leaves Art. 4 of the Workers’ Statute unaffected.',
+      tools: 'Audiovisual equipment and other tools that also make it possible to monitor the workers’ activity remotely',
+      purposes: 'may be used only for organisational and production needs, for safety at work and for the protection of company assets',
+      agreement: 'They may be installed after a collective agreement signed by the unitary trade union representation or the company-level trade union representatives',
+      national:
+        '(in companies with production units in more than one province or region, alternatively, by the comparatively most representative trade union associations at national level)',
+      authorisation: 'where there is no agreement, after authorisation by the National Labour Inspectorate',
+      workTools: 'Art. 4(1) does not apply to the tools the worker uses to perform their work or to tools that record access and attendance (Art. 4(2))',
+      use: 'The information collected may be used for all purposes connected with the employment relationship provided that the worker is given adequate information on how the tools are used and how checks are carried out, in compliance with Legislative Decree 196/2003 (Art. 4(3))',
+      act: 'Italian Law No 300 of 20 May 1970 (Workers’ Statute)',
+      article: 'Art. 4(1), first and second sentences',
+    },
+  }
+  const STATUTE_IDS = ['legge-300-1970-4-1', 'legge-300-1970-4-1-autorizzazione', 'legge-300-1970-4-2', 'legge-300-1970-4-3', 'dlgs-152-1997-1bis-1-statuto']
+  const OTHER_KEYS: WorkKey[] = ['dec', 'org', 'uso', 'prof', 'emo']
+
+  function remote(keys: WorkKey[], ctx = it_) {
+    return (result(company({ work: keysToWork(keys) }), 'AI_WORK', ctx).obligations ?? []).filter((o) => o.key === 'remoteControl')
+  }
+
+  it('comes once, right after the card on Art. 1-bis, to whoever ticks the monitoring of workers', () => {
+    for (const keys of [['mon'], ['mon', 'dec'], ['mon', 'org', 'emo'], ['dec', 'org', 'mon', 'uso', 'prof', 'emo']] as WorkKey[][]) {
+      const order = duties(result(company({ work: keysToWork(keys) }), 'AI_WORK'))
+      expect(remote(keys), keys.join('+')).toHaveLength(1)
+      expect(order.indexOf('remoteControl'), keys.join('+')).toBe(order.indexOf('automatedSystems') + 1)
+    }
+  })
+  it('does not come, nor do its sources, without the monitoring of workers', () => {
+    // Every combination of the other five situations.
+    for (let mask = 1; mask < 1 << OTHER_KEYS.length; mask++) {
+      const keys = OTHER_KEYS.filter((_, i) => mask & (1 << i))
+      expect(remote(keys), keys.join('+')).toHaveLength(0)
+      const cited = ids(result(company({ work: keysToWork(keys) }), 'AI_WORK'))
+      for (const id of STATUTE_IDS) expect(cited, `${keys.join('+')} ${id}`).not.toContain(id)
+    }
+  })
+  it('says which tools, for what, whose agreement or else whose authorisation, what it leaves out and how what is collected may be used, in both languages', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const [duty] = remote(['mon'], ctx)
+      const words = said[language]
+      expect(duty.who, language).toBe('employer')
+      expect(duty.title, language).toBe(words.title)
+      expect(duty.requirement.startsWith(words.statute), language).toBe(true)
+      for (const part of [words.tools, words.purposes, words.agreement, words.national, words.authorisation]) {
+        expect(duty.requirement, language).toContain(part)
+      }
+      for (const part of [words.workTools, words.use]) expect(duty.exception, language).toContain(part)
+      expect(duty.article, language).toBe(words.article)
+      expect(duty.source.act, language).toBe(words.act)
+    }
+  })
+  it('rests on paragraphs 1, 2 and 3 of Art. 4 and on the clause of Art. 1-bis(1) that keeps it, each with its official passage', () => {
+    const r = result(company({ work: keysToWork(['mon']) }), 'AI_WORK')
+    expect(ids(r)).toEqual(expect.arrayContaining(STATUTE_IDS))
+    const source = (id: string) => r.sources.find((s) => s.id === id)
+    // Labels by sentence: the first sentences of Art. 1-bis(1) and of Art. 4(1) are cited as well.
+    expect(source('dlgs-152-1997-1bis-1-statuto')?.article).toBe('art. 1-bis, comma 1, secondo periodo')
+    expect(source('legge-300-1970-4-1')?.article).toBe('art. 4, comma 1, primo e secondo periodo')
+    expect(source('dlgs-152-1997-1bis-1-statuto')?.quote).toBe("Resta fermo quanto disposto dall'articolo 4 della legge 20 maggio 1970, n. 300")
+    expect(source('legge-300-1970-4-1')?.quote).toContain("dai quali derivi anche la possibilità di controllo a distanza dell'attività dei lavoratori")
+    expect(source('legge-300-1970-4-1')?.quote).toContain(
+      'possono essere impiegati esclusivamente per esigenze organizzative e produttive, per la sicurezza del lavoro e per la tutela del patrimonio aziendale',
+    )
+    expect(source('legge-300-1970-4-1')?.quote).toContain(
+      'previo accordo collettivo stipulato dalla rappresentanza sindacale unitaria o dalle rappresentanze sindacali aziendali',
+    )
+    expect(source('legge-300-1970-4-1')?.quote).toContain(
+      'tale accordo può essere stipulato dalle associazioni sindacali comparativamente più rappresentative sul piano nazionale',
+    )
+    expect(source('legge-300-1970-4-1-autorizzazione')?.article).toBe('art. 4, comma 1, terzo periodo')
+    expect(source('legge-300-1970-4-1-autorizzazione')?.quote).toContain(
+      'In mancanza di accordo, gli impianti e gli strumenti di cui al primo periodo possono essere installati previa autorizzazione',
+    )
+    expect(source('legge-300-1970-4-1-autorizzazione')?.quote).toContain("della sede centrale dell'Ispettorato nazionale del lavoro")
+    expect(source('legge-300-1970-4-2')?.article).toBe('art. 4, comma 2')
+    expect(source('legge-300-1970-4-2')?.quote).toContain(
+      'non si applica agli strumenti utilizzati dal lavoratore per rendere la prestazione lavorativa e agli strumenti di registrazione degli accessi e delle presenze',
+    )
+    expect(source('legge-300-1970-4-3')?.article).toBe('art. 4, comma 3')
+    expect(source('legge-300-1970-4-3')?.quote).toContain(
+      "a condizione che sia data al lavoratore adeguata informazione delle modalità d'uso degli strumenti e di effettuazione dei controlli",
+    )
+    expect(source('legge-300-1970-4-3')?.quote).toContain('nel rispetto di quanto disposto dal decreto legislativo 30 giugno 2003, n. 196')
+  })
+  it('brings neither the risk assessment of Art. 42(2) nor the cards on AI: a fully automated monitoring system need not be an AI system', () => {
+    const r = result(company({ work: keysToWork(['mon']) }), 'AI_WORK')
+    for (const key of ['riskAssessment', 'training', 'literacy', 'highRisk']) expect(duties(r), key).not.toContain(key)
+    for (const id of ['dlgs-179-2026-42-2', 'legge-132-2025-11-2']) expect(ids(r), id).not.toContain(id)
+    // With the organisation of work ticked too, the cards of Art. 42 come as they did.
+    expect(duties(result(company({ work: keysToWork(['mon', 'org']) }), 'AI_WORK'))).toEqual([
+      'automatedSystems',
+      'remoteControl',
+      'monitoringAi',
+      'riskAssessment',
+      'training',
+      'literacy',
+    ])
+  })
+  it('goes into the copied result', () => {
+    const text = assessmentToText(assessScope(company({ work: keysToWork(['mon']) }), it_), it_)
+    expect(text).toContain(`- Obbligo del datore di lavoro: ${said.it.title} (${said.it.article}). ${said.it.statute}`)
+    expect(text).toContain(said.it.use)
+    expect(text).toContain(`${said.it.act}, art. 4, comma 2`)
+  })
+})
+
+describe('monitoraggio con un sistema di IA: alto rischio, detto come condizione', () => {
+  // The condition (an AI system that evaluates performance and behaviour), the systems Annex III
+  // lists, the duty to inform before use and from when, Art. 42(3) and Art. 4 and that they already
+  // apply: dropping one changes what the reader does.
+  const said = {
+    it: {
+      title:
+        'Se il monitoraggio è affidato a un sistema di IA che valuta prestazioni e comportamento: alto rischio, informare lavoratori e rappresentanti',
+      listed:
+        'I sistemi di IA destinati a essere utilizzati per monitorare e valutare le prestazioni e il comportamento delle persone nei rapporti di lavoro sono elencati nell’allegato III, punto 4, lett. b), dell’AI Act.',
+      condition:
+        'Se il sistema di monitoraggio è uno di questi, prima di metterlo in servizio o usarlo sul luogo di lavoro il datore di lavoro informa i rappresentanti dei lavoratori e i lavoratori interessati.',
+      training:
+        'l’informazione e la formazione dei lavoratori sui rischi specifici e sulle misure di prevenzione e protezione adottate (art. 42, comma 3, del D.Lgs. 179/2026)',
+      literacy: 'le misure per l’alfabetizzazione in materia di IA del personale (art. 4 dell’AI Act)',
+      exception:
+        'L’informazione prima dell’uso è un obbligo dei deployer di sistemi ad alto rischio: si applica dal 2 dicembre 2027 (art. 113). L’art. 42, comma 3, del D.Lgs. 179/2026 è già in vigore e l’art. 4 dell’AI Act si applica dal 2 febbraio 2025 (art. 113).',
+      article: 'art. 26, par. 7',
+      headline:
+        'Le norme sui sistemi integralmente automatizzati e sul controllo a distanza riguardano la situazione che hai indicato; se il sistema è di IA, anche quelle sull’IA.',
+    },
+    en: {
+      title:
+        'If the monitoring is carried out by an AI system that evaluates performance and behaviour: high risk, inform workers and their representatives',
+      listed:
+        'AI systems intended to be used to monitor and evaluate the performance and behaviour of persons in work-related relationships are listed in Annex III, point 4(b), of the AI Act.',
+      condition:
+        'If the monitoring system is one of them, the employer informs the workers’ representatives and the workers concerned before putting it into service or using it in the workplace.',
+      training:
+        'adequate information and training on the specific risks and on the prevention and protection measures adopted (Art. 42(3) of Legislative Decree 179/2026)',
+      literacy: 'measures are to be taken for the AI literacy of the staff (Art. 4 of the AI Act)',
+      exception:
+        'Informing before use is an obligation of the deployers of high-risk systems: it applies from 2 December 2027 (Art. 113). Art. 42(3) of Legislative Decree 179/2026 is already in force, and Art. 4 of the AI Act applies from 2 February 2025 (Art. 113).',
+      article: 'Art. 26(7)',
+      headline:
+        'The rules on fully automated systems and on remote monitoring cover the situation you indicated; if the system is an AI system, so do the rules on AI.',
+    },
+  }
+  const OTHER_KEYS: WorkKey[] = ['dec', 'org', 'uso', 'prof', 'emo']
+
+  function monitoring(keys: WorkKey[], ctx = it_) {
+    return (result(company({ work: keysToWork(keys) }), 'AI_WORK', ctx).obligations ?? []).filter((o) => o.key === 'monitoringAi')
+  }
+
+  it('comes once to whoever ticks the monitoring of workers, after the card on high-risk systems or else after the one on remote monitoring', () => {
+    for (const keys of [['mon'], ['mon', 'dec'], ['mon', 'org', 'emo'], ['dec', 'org', 'mon', 'uso', 'prof', 'emo']] as WorkKey[][]) {
+      const order = duties(result(company({ work: keysToWork(keys) }), 'AI_WORK'))
+      expect(monitoring(keys), keys.join('+')).toHaveLength(1)
+      const before = keys.includes('dec') ? 'highRisk' : 'remoteControl'
+      expect(order.indexOf('monitoringAi'), keys.join('+')).toBe(order.indexOf(before) + 1)
+    }
+  })
+  it('does not come, nor does the passage of Annex III on monitoring, without the monitoring of workers', () => {
+    // Every combination of the other five situations.
+    for (let mask = 1; mask < 1 << OTHER_KEYS.length; mask++) {
+      const keys = OTHER_KEYS.filter((_, i) => mask & (1 << i))
+      expect(monitoring(keys), keys.join('+')).toHaveLength(0)
+      expect(ids(result(company({ work: keysToWork(keys) }), 'AI_WORK')), keys.join('+')).not.toContain('ai-act-annex-iii-4-b')
+    }
+  })
+  it('says it as a condition: which systems, the duty to inform before use and from when, Art. 42(3) and Art. 4, in both languages', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const [duty] = monitoring(['mon'], ctx)
+      const words = said[language]
+      expect(duty.who, language).toBe('employer')
+      expect(duty.title, language).toBe(words.title)
+      expect(duty.requirement.startsWith(`${words.listed} ${words.condition}`), language).toBe(true)
+      for (const part of [words.training, words.literacy]) expect(duty.requirement, language).toContain(part)
+      expect(duty.exception, language).toBe(words.exception)
+      expect(duty.article, language).toBe(words.article)
+    }
+  })
+  it('with decisions, leaves the note on systems already on the market to the high-risk card just above', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const [alone] = monitoring(['mon'], ctx)
+      const cards = result(company({ work: keysToWork(['mon', 'dec']) }), 'AI_WORK', ctx).obligations ?? []
+      expect(alone.legacy, language).toBeTruthy()
+      // The same note, once, in the card on high-risk systems that comes just before.
+      expect(cards.filter((o) => o.legacy === alone.legacy).map((o) => o.key), language).toEqual(['highRisk'])
+      expect(cards.find((o) => o.key === 'monitoringAi')?.legacy, language).toBeUndefined()
+      const text = assessmentToText(assessScope(company({ work: keysToWork(['mon', 'dec']) }), ctx), ctx)
+      expect(text.split(alone.legacy as string).length - 1, language).toBe(1)
+    }
+  })
+  it('rests on Art. 26(7), on the words of Annex III, point 4(b), on monitoring, on Art. 42(3), on Art. 4(1) and on the date Art. 113 gives it, each with its official passage', () => {
+    const r = result(company({ work: keysToWork(['mon']) }), 'AI_WORK')
+    expect(ids(r)).toEqual(expect.arrayContaining(['ai-act-26-7', 'ai-act-annex-iii-4-b', 'dlgs-179-2026-42-3', 'ai-act-4-1', 'ai-act-113-a']))
+    const source = (id: string) => r.sources.find((s) => s.id === id)
+    expect(source('ai-act-annex-iii-4-b')?.article).toBe('allegato III, punto 4, lett. b)')
+    expect(source('ai-act-annex-iii-4-b')?.quote).toContain(
+      "per monitorare e valutare le prestazioni e il comportamento delle persone nell'ambito di tali rapporti di lavoro",
+    )
+    expect(source('ai-act-26-7')?.quote).toContain('informano i rappresentanti dei lavoratori e i lavoratori interessati')
+  })
+  it('gives monitoring alone a headline of its own, naming the rules that hold in any case', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      expect(result(company({ work: keysToWork(['mon']) }), 'AI_WORK', ctx).headline, language).toBe(said[language].headline)
+    }
+    // With a situation that says AI the usual headline comes back; with emotions, the prohibition, and
+    // monitoring is the other situation that carries obligations.
+    for (const other of ['dec', 'org', 'uso', 'prof'] as WorkKey[]) {
+      expect(result(company({ work: keysToWork(['mon', other]) }), 'AI_WORK').headline, other).toBe(
+        'Le norme sull’IA nei rapporti di lavoro riguardano le situazioni che hai indicato.',
+      )
+    }
+    expect(result(company({ work: keysToWork(['mon', 'emo']) }), 'AI_WORK').headline).toBe(
+      'Una delle situazioni indicate è una pratica vietata dall’AI Act; le altre comportano obblighi.',
+    )
+  })
+  it('never lists two sources under the same act and label, whatever is ticked', () => {
+    const ALL: WorkKey[] = ['dec', 'org', 'mon', 'uso', 'prof', 'emo']
+    for (let mask = 1; mask < 1 << ALL.length; mask++) {
+      const keys = ALL.filter((_, i) => mask & (1 << i))
+      for (const ctx of [it_, en]) {
+        const labels = result(company({ work: keysToWork(keys) }), 'AI_WORK', ctx).sources.map((s) => `${s.act} ${s.article}`)
+        expect(new Set(labels).size, keys.join('+')).toBe(labels.length)
+      }
+    }
+  })
+  it('goes into the copied result', () => {
+    const text = assessmentToText(assessScope(company({ work: keysToWork(['mon']) }), it_), it_)
+    expect(text).toContain(`- Obbligo del datore di lavoro: ${said.it.title} (${said.it.article}). ${said.it.listed}`)
   })
 })
 
@@ -929,7 +1319,7 @@ const MATRIX: ScopeInput[] = [
   company({ employees: 1500, turnoverEur: 620 * M, groupRole: 'parent', wave1Reporter: true, ai: keysToAi(['chat', 'gen', 'emo', 'deep']) }),
   company({ employees: 600, turnoverEur: 120 * M, ai: NO_AI, work: NO_WORK_AI, nis: NO_NIS, machinery: NO_MACHINERY }),
   company({ employees: 1200, turnoverEur: 380 * M }),
-  company({ employees: 6000, turnoverEur: 2000 * M, work: keysToWork(['dec', 'org', 'uso', 'prof', 'emo']) }),
+  company({ employees: 6000, turnoverEur: 2000 * M, work: keysToWork(['dec', 'org', 'mon', 'uso', 'prof', 'emo']) }),
   company({ nonEu: true, euTurnoverEur: 1600 * M }),
   company({ nonEu: true, euTurnoverEur: 300 * M }),
   company({ employees: 60, turnoverEur: 12 * M, groupRole: 'subsidiary', nis: nis('fabbricazione') }),

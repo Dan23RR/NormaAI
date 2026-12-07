@@ -64,6 +64,10 @@
       "it": "D.Lgs. 26 maggio 1997, n. 152",
       "en": "Italian Legislative Decree No 152 of 26 May 1997"
     },
+    "urn:nir:stato:legge:1970-05-20;300": {
+      "it": "Legge 20 maggio 1970, n. 300 (Statuto dei lavoratori)",
+      "en": "Italian Law No 300 of 20 May 1970 (Workers’ Statute)"
+    },
     "urn:nir:stato:decreto.legislativo:2026-11-02;208": {
       "it": "D.Lgs. 2 novembre 2026, n. 208 (lavoro mediante piattaforme digitali)",
       "en": "Italian Legislative Decree No 208 of 2 November 2026 (platform work)"
@@ -170,6 +174,19 @@
         "en": "Annex III, point 4"
       },
       "excerpt": "Occupazione, gestione dei lavoratori e accesso al lavoro autonomo: a) i sistemi di IA destinati a essere utilizzati per l'assunzione o la selezione di persone fisiche [...] b) i sistemi di IA destinati a essere utilizzati per adottare decisioni riguardanti le condizioni dei rapporti di lavoro, la promozione o cessazione dei rapporti contrattuali di lavoro"
+    },
+    {
+      "id": "ai-act-annex-iii-4-b",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Annex III",
+      "paragraph": "4",
+      "lang": "IT",
+      "label": {
+        "it": "allegato III, punto 4, lett. b)",
+        "en": "Annex III, point 4(b)"
+      },
+      "excerpt": "b) i sistemi di IA destinati a essere utilizzati per adottare decisioni riguardanti le condizioni dei rapporti di lavoro [...] o per monitorare e valutare le prestazioni e il comportamento delle persone nell'ambito di tali rapporti di lavoro"
     },
     {
       "id": "ai-act-annex-x",
@@ -1628,6 +1645,19 @@
       "excerpt": "Il datore di lavoro o il committente pubblico e privato e le piattaforme digitali come definite dall'articolo 3, comma 1, lettera a), del decreto legislativo di attuazione dell'articolo 11 della legge 13 giugno 2025, n. 91, sono tenuti a informare il lavoratore dell'utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti ai fini della assunzione o del conferimento dell'incarico, della gestione o della cessazione del rapporto di lavoro, dell'assegnazione di compiti o mansioni nonchè indicazioni incidenti sulla sorveglianza, la valutazione, le prestazioni e l'adempimento delle obbligazioni contrattuali dei lavoratori"
     },
     {
+      "id": "dlgs-152-1997-1bis-1-statuto",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
+      "article": "Art. 1-bis",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1-bis, comma 1, secondo periodo",
+        "en": "Art. 1-bis(1), second sentence"
+      },
+      "excerpt": "Resta fermo quanto disposto dall'articolo 4 della legge 20 maggio 1970, n. 300"
+    },
+    {
       "id": "dlgs-152-1997-1bis-2",
       "kind": "normattiva",
       "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
@@ -1639,6 +1669,45 @@
         "en": "Art. 1-bis(2)"
       },
       "excerpt": "Ai fini dell'adempimento degli obblighi di cui al comma 1, il datore di lavoro o il committente è tenuto a fornire al lavoratore, unitamente alle informazioni di cui all' articolo 1, prima dell'inizio dell'attività lavorativa, le seguenti ulteriori informazioni: a) gli aspetti del rapporto di lavoro sui quali incide l'utilizzo dei sistemi di cui al comma 1; b) gli scopi e le finalità dei sistemi di cui al comma 1; c) la logica ed il funzionamento dei sistemi di cui al comma 1; d) le categorie di dati e i parametri principali utilizzati per programmare o addestrare i sistemi di cui al comma 1, inclusi i meccanismi di valutazione delle prestazioni; e) le misure di controllo adottate per le decisioni automatizzate, gli eventuali processi di correzione e il responsabile del sistema di gestione della qualità; f) il livello di accuratezza, robustezza e cybersicurezza dei sistemi di cui al comma 1 e le metriche utilizzate per misurare tali parametri, nonchè gli impatti potenzialmente discriminatori delle metriche stesse"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-3",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
+      "article": "Art. 1-bis",
+      "paragraph": "3",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1-bis, comma 3",
+        "en": "Art. 1-bis(3)"
+      },
+      "excerpt": "Il lavoratore, direttamente o per il tramite delle rappresentanze sindacali aziendali o territoriali, ha diritto di accedere ai dati e di richiedere ulteriori informazioni concernenti gli obblighi di cui al comma 2. Il datore di lavoro o il committente sono tenuti a trasmettere i dati richiesti e a rispondere per iscritto entro trenta giorni"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-4",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
+      "article": "Art. 1-bis",
+      "paragraph": "4",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1-bis, comma 4",
+        "en": "Art. 1-bis(4)"
+      },
+      "excerpt": "Il datore di lavoro o il committente sono tenuti a integrare l'informativa con le istruzioni per il lavoratore in merito alla sicurezza dei dati e l'aggiornamento del registro dei trattamenti riguardanti le attività di cui al comma 1, incluse le attività di sorveglianza e monitoraggio. Al fine di verificare che gli strumenti utilizzati per lo svolgimento della prestazione lavorativa siano conformi alle disposizioni previste dal Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016, il datore di lavoro o il committente effettuano un'analisi dei rischi e una valutazione d'impatto degli stessi trattamenti, procedendo a consultazione preventiva del Garante per la protezione dei dati personali ove sussistano i presupposti di cui all'articolo 36 del Regolamento medesimo"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-5",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
+      "article": "Art. 1-bis",
+      "paragraph": "5",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1-bis, comma 5",
+        "en": "Art. 1-bis(5)"
+      },
+      "excerpt": "I lavoratori, almeno 24 ore prima, devono essere informati per iscritto di ogni modifica incidente sulle informazioni fornite ai sensi del comma 2 che comportino variazioni delle condizioni di svolgimento del lavoro"
     },
     {
       "id": "dlgs-152-1997-1bis-6",
@@ -1654,6 +1723,19 @@
       "excerpt": "La comunicazione delle medesime informazioni e dati deve essere effettuata anche alle rappresentanze sindacali aziendali ovvero alla rappresentanza sindacale unitaria e, in assenza delle predette rappresentanze, alle sedi territoriali delle associazioni sindacali comparativamente più rappresentative sul piano nazionale"
     },
     {
+      "id": "dlgs-152-1997-1bis-6-formato",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
+      "article": "Art. 1-bis",
+      "paragraph": "6",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1-bis, comma 6, primo periodo",
+        "en": "Art. 1-bis(6), first sentence"
+      },
+      "excerpt": "Le informazioni e i dati di cui ai commi da 1 a 5 del presente articolo devono essere comunicati dal datore di lavoro o dal committente ai lavoratori in modo trasparente, in formato strutturato, di uso comune e leggibile da dispositivo automatico"
+    },
+    {
       "id": "dlgs-152-1997-1bis-8",
       "kind": "normattiva",
       "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
@@ -1665,6 +1747,58 @@
         "en": "Art. 1-bis(8)"
       },
       "excerpt": "Gli obblighi informativi di cui al presente articolo non si applicano ai sistemi protetti da segreto industriale e commerciale"
+    },
+    {
+      "id": "legge-300-1970-4-1",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:legge:1970-05-20;300",
+      "article": "Art. 4",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 4, comma 1, primo e secondo periodo",
+        "en": "Art. 4(1), first and second sentences"
+      },
+      "excerpt": "Gli impianti audiovisivi e gli altri strumenti dai quali derivi anche la possibilità di controllo a distanza dell'attività dei lavoratori possono essere impiegati esclusivamente per esigenze organizzative e produttive, per la sicurezza del lavoro e per la tutela del patrimonio aziendale e possono essere installati previo accordo collettivo stipulato dalla rappresentanza sindacale unitaria o dalle rappresentanze sindacali aziendali. In alternativa, nel caso di imprese con unità produttive ubicate in diverse province della stessa regione ovvero in più regioni, tale accordo può essere stipulato dalle associazioni sindacali comparativamente più rappresentative sul piano nazionale"
+    },
+    {
+      "id": "legge-300-1970-4-1-autorizzazione",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:legge:1970-05-20;300",
+      "article": "Art. 4",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 4, comma 1, terzo periodo",
+        "en": "Art. 4(1), third sentence"
+      },
+      "excerpt": "In mancanza di accordo, gli impianti e gli strumenti di cui al primo periodo possono essere installati previa autorizzazione delle sede territoriale dell'Ispettorato nazionale del lavoro o, in alternativa, nel caso di imprese con unità produttive dislocate negli ambiti di competenza di più sedi territoriali, della sede centrale dell'Ispettorato nazionale del lavoro"
+    },
+    {
+      "id": "legge-300-1970-4-2",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:legge:1970-05-20;300",
+      "article": "Art. 4",
+      "paragraph": "2",
+      "lang": "IT",
+      "label": {
+        "it": "art. 4, comma 2",
+        "en": "Art. 4(2)"
+      },
+      "excerpt": "La disposizione di cui al comma 1 non si applica agli strumenti utilizzati dal lavoratore per rendere la prestazione lavorativa e agli strumenti di registrazione degli accessi e delle presenze"
+    },
+    {
+      "id": "legge-300-1970-4-3",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:legge:1970-05-20;300",
+      "article": "Art. 4",
+      "paragraph": "3",
+      "lang": "IT",
+      "label": {
+        "it": "art. 4, comma 3",
+        "en": "Art. 4(3)"
+      },
+      "excerpt": "Le informazioni raccolte ai sensi dei commi 1 e 2 sono utilizzabili a tutti i fini connessi al rapporto di lavoro a condizione che sia data al lavoratore adeguata informazione delle modalità d'uso degli strumenti e di effettuazione dei controlli e nel rispetto di quanto disposto dal decreto legislativo 30 giugno 2003, n. 196"
     },
     {
       "id": "dlgs-208-2026-1-1",

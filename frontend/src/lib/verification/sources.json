@@ -1625,7 +1625,20 @@
         "it": "art. 1-bis, comma 1",
         "en": "Art. 1-bis(1)"
       },
-      "excerpt": "Il datore di lavoro o il committente pubblico e privato e le piattaforme digitali come definite dall'articolo 3, comma 1, lettera a), del decreto legislativo di attuazione dell'articolo 11 della legge 13 giugno 2025, n. 91, sono tenuti a informare il lavoratore dell'utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti ai fini della assunzione o del conferimento dell'incarico, della gestione o della cessazione del rapporto di lavoro"
+      "excerpt": "Il datore di lavoro o il committente pubblico e privato e le piattaforme digitali come definite dall'articolo 3, comma 1, lettera a), del decreto legislativo di attuazione dell'articolo 11 della legge 13 giugno 2025, n. 91, sono tenuti a informare il lavoratore dell'utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti ai fini della assunzione o del conferimento dell'incarico, della gestione o della cessazione del rapporto di lavoro, dell'assegnazione di compiti o mansioni nonchè indicazioni incidenti sulla sorveglianza, la valutazione, le prestazioni e l'adempimento delle obbligazioni contrattuali dei lavoratori"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-2",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
+      "article": "Art. 1-bis",
+      "paragraph": "2",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1-bis, comma 2",
+        "en": "Art. 1-bis(2)"
+      },
+      "excerpt": "Ai fini dell'adempimento degli obblighi di cui al comma 1, il datore di lavoro o il committente è tenuto a fornire al lavoratore, unitamente alle informazioni di cui all' articolo 1, prima dell'inizio dell'attività lavorativa, le seguenti ulteriori informazioni: a) gli aspetti del rapporto di lavoro sui quali incide l'utilizzo dei sistemi di cui al comma 1; b) gli scopi e le finalità dei sistemi di cui al comma 1; c) la logica ed il funzionamento dei sistemi di cui al comma 1; d) le categorie di dati e i parametri principali utilizzati per programmare o addestrare i sistemi di cui al comma 1, inclusi i meccanismi di valutazione delle prestazioni; e) le misure di controllo adottate per le decisioni automatizzate, gli eventuali processi di correzione e il responsabile del sistema di gestione della qualità; f) il livello di accuratezza, robustezza e cybersicurezza dei sistemi di cui al comma 1 e le metriche utilizzate per misurare tali parametri, nonchè gli impatti potenzialmente discriminatori delle metriche stesse"
     },
     {
       "id": "dlgs-152-1997-1bis-6",
@@ -1638,7 +1651,20 @@
         "it": "art. 1-bis, comma 6",
         "en": "Art. 1-bis(6)"
       },
-      "excerpt": "La comunicazione delle medesime informazioni e dati deve essere effettuata anche alle rappresentanze sindacali aziendali ovvero alla rappresentanza sindacale unitaria"
+      "excerpt": "La comunicazione delle medesime informazioni e dati deve essere effettuata anche alle rappresentanze sindacali aziendali ovvero alla rappresentanza sindacale unitaria e, in assenza delle predette rappresentanze, alle sedi territoriali delle associazioni sindacali comparativamente più rappresentative sul piano nazionale"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-8",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
+      "article": "Art. 1-bis",
+      "paragraph": "8",
+      "lang": "IT",
+      "label": {
+        "it": "art. 1-bis, comma 8",
+        "en": "Art. 1-bis(8)"
+      },
+      "excerpt": "Gli obblighi informativi di cui al presente articolo non si applicano ai sistemi protetti da segreto industriale e commerciale"
     },
     {
       "id": "dlgs-208-2026-1-1",

@@ -1088,7 +1088,7 @@
       }
     },
     "text": {
-      "header": "Ambito NormaAI, fonti controllate sul testo ufficiale {date}",
+      "header": "Ambito NormaAI, fonti controllate sul testo ufficiale (ultimo controllo completo: {date})",
       "headerUnchecked": "Ambito NormaAI, fonti indicate ma non ancora verificate sul testo ufficiale",
       "profile": "Profilo: {summary}",
       "disclaimer": "Primo filtro indicativo, non un parere legale.",
@@ -1194,6 +1194,7 @@
         "noneNote": "Se introduci strumenti di IA che incidono su decisioni, organizzazione del lavoro o sicurezza, rifai la verifica: valgono il D.Lgs. 179/2026 (articoli 41 e 42) e l’art. 4 dell’AI Act.",
         "inHeadline": "Le norme sull’IA nei rapporti di lavoro riguardano le situazioni che hai indicato.",
         "inHeadlineProhibited": "Una delle situazioni indicate è una pratica vietata dall’AI Act; le altre comportano obblighi.",
+        "inHeadlineProhibitedOnly": "La situazione indicata è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita.",
         "inFromLabel": "D.Lgs. 179/2026, articoli 41 e 42, in vigore dal {date}",
         "reasons": {
           "dec": "Un sistema di IA contribuisce a decisioni sul rapporto di lavoro: vale l’art. 41 del D.Lgs. 179/2026.",
@@ -1217,8 +1218,12 @@
           },
           "information": {
             "title": "Informativa prima dell’avvio e motivazione su richiesta",
-            "requirement": "Prima dell’avvio del trattamento il datore di lavoro assolve agli obblighi di informativa dell’art. 1-bis del D.Lgs. 152/1997. Il lavoratore può ottenere, a richiesta e con l’intervento di una persona fisica, una motivazione intelligibile della decisione che lo riguarda.",
-            "exception": "L’art. 1-bis riguarda i sistemi decisionali o di monitoraggio integralmente automatizzati; la comunicazione va fatta anche alle rappresentanze sindacali (art. 1-bis, commi 1 e 6). Dal {platforms} l’articolo obbliga espressamente anche le piattaforme di lavoro digitali; per il lavoro tramite piattaforme c’è poi un decreto apposito, il D.Lgs. 208/2026, qui non valutato."
+            "requirement": "Prima dell’avvio del trattamento il datore di lavoro assolve agli obblighi di informativa dell’art. 1-bis del D.Lgs. 152/1997. Il lavoratore può ottenere, a richiesta e con l’intervento di una persona fisica, una motivazione intelligibile della decisione che lo riguarda."
+          },
+          "automatedSystems": {
+            "title": "Sistemi integralmente automatizzati: informare lavoratori e rappresentanze sindacali",
+            "requirement": "Il datore di lavoro o il committente informa il lavoratore dell’utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti per l’assunzione o il conferimento dell’incarico, per la gestione o la cessazione del rapporto di lavoro o per l’assegnazione di compiti o mansioni, nonché indicazioni che incidono su sorveglianza, valutazione, prestazioni e adempimento delle obbligazioni contrattuali dei lavoratori. Prima dell’inizio dell’attività lavorativa gli fornisce anche le ulteriori informazioni elencate al comma 2, tra cui scopi, logica e funzionamento dei sistemi, categorie di dati e parametri principali usati per programmarli o addestrarli, misure di controllo e livello di accuratezza, robustezza e cybersicurezza, con le metriche usate per misurare tali parametri e gli impatti potenzialmente discriminatori delle metriche stesse. Le stesse informazioni vanno comunicate anche alle rappresentanze sindacali aziendali o alla rappresentanza sindacale unitaria e, se mancano, alle sedi territoriali dei sindacati comparativamente più rappresentativi sul piano nazionale (art. 1-bis, commi 1, 2 e 6, del D.Lgs. 152/1997).",
+            "exception": "Gli obblighi informativi dell’art. 1-bis non si applicano ai sistemi protetti da segreto industriale e commerciale (comma 8). Dal {platforms} l’articolo obbliga espressamente anche le piattaforme di lavoro digitali; per il lavoro tramite piattaforme c’è poi un decreto apposito, il D.Lgs. 208/2026, qui non valutato."
           },
           "highRisk": {
             "title": "Sistemi ad alto rischio sul luogo di lavoro: informare lavoratori e rappresentanti",

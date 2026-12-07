@@ -1088,7 +1088,7 @@
       }
     },
     "text": {
-      "header": "NormaAI scope check, sources checked against the official text on {date}",
+      "header": "NormaAI scope check, sources checked against the official text (last full check: {date})",
       "headerUnchecked": "NormaAI scope check, sources indicated but not yet verified against the official text",
       "profile": "Profile: {summary}",
       "disclaimer": "A first indicative filter, not legal advice.",
@@ -1194,6 +1194,7 @@
         "noneNote": "If you introduce AI tools that affect decisions, the organisation of work or safety, run the check again: Legislative Decree 179/2026 (Articles 41 and 42) and Art. 4 of the AI Act apply.",
         "inHeadline": "The rules on AI in the employment relationship cover the situations you indicated.",
         "inHeadlineProhibited": "One of the situations you indicated is a practice prohibited by the AI Act; the others carry obligations.",
+        "inHeadlineProhibitedOnly": "The situation you indicated is a practice prohibited by the AI Act, except where the system is intended to be used for medical or safety reasons; informing workers does not make it lawful.",
         "inFromLabel": "Legislative Decree 179/2026, Articles 41 and 42, in force from {date}",
         "reasons": {
           "dec": "An AI system contributes to decisions on the employment relationship: Art. 41 of Legislative Decree 179/2026 applies.",
@@ -1217,8 +1218,12 @@
           },
           "information": {
             "title": "Information before starting and reasons on request",
-            "requirement": "Before the processing starts the employer fulfils the information duties of Art. 1-bis of Legislative Decree 152/1997. The worker may obtain, on request and through a natural person, intelligible reasons for the decision that concerns them.",
-            "exception": "Art. 1-bis covers fully automated decision-making or monitoring systems; the information must also be given to the trade union representatives (Art. 1-bis(1) and (6)). From {platforms} the Article expressly binds digital labour platforms as well; platform work also has a decree of its own, Legislative Decree 208/2026, not assessed here."
+            "requirement": "Before the processing starts the employer fulfils the information duties of Art. 1-bis of Legislative Decree 152/1997. The worker may obtain, on request and through a natural person, intelligible reasons for the decision that concerns them."
+          },
+          "automatedSystems": {
+            "title": "Fully automated systems: inform workers and trade union representatives",
+            "requirement": "The employer or the principal informs the worker of the use of fully automated decision-making or monitoring systems intended to provide indications relevant to hiring or engagement, to the management or termination of the employment relationship or to the assignment of tasks or duties, as well as indications affecting the surveillance, evaluation, performance and fulfilment of the contractual obligations of workers. Before work starts, they also give the worker the further information listed in paragraph 2, including the purposes, logic and functioning of the systems, the categories of data and main parameters used to program or train them, the control measures and the level of accuracy, robustness and cybersecurity, with the metrics used to measure these parameters and the potentially discriminatory impacts of those metrics. The same information must also be given to the company-level trade union representatives or the unitary trade union representation and, where there are none, to the local offices of the comparatively most representative trade unions at national level (Art. 1-bis(1), (2) and (6) of Legislative Decree 152/1997).",
+            "exception": "The information duties of Art. 1-bis do not apply to systems protected by industrial and commercial secrecy (Art. 1-bis(8)). From {platforms} the Article expressly binds digital labour platforms as well; platform work also has a decree of its own, Legislative Decree 208/2026, not assessed here."
           },
           "highRisk": {
             "title": "High-risk systems in the workplace: inform workers and their representatives",

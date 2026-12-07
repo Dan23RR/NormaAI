@@ -91,7 +91,9 @@ export const RULE_SOURCES = {
   workTraining: 'dlgs-179-2026-42-3',
   workLaw132: 'legge-132-2025-11-2',
   workNotice: 'dlgs-152-1997-1bis-1',
+  workNoticeContents: 'dlgs-152-1997-1bis-2',
   workNoticeUnions: 'dlgs-152-1997-1bis-6',
+  workNoticeTradeSecrets: 'dlgs-152-1997-1bis-8',
   workPlatforms: 'dlgs-208-2026-1-1',
   professionalSupport: 'legge-132-2025-13-1',
   professionalInformation: 'legge-132-2025-13-2',
@@ -666,22 +668,32 @@ function workDuties(keys: WorkKey[], ctx: TextContext): Duty[] {
   if (has('dec')) {
     duties.push(
       { key: 'decisions', who: 'employer', source: 'workDecisions', also: ['workSelection', 'workNullity'] },
-      {
-        key: 'information',
-        who: 'employer',
-        source: 'workInformation',
-        also: ['workNotice', 'workNoticeUnions', 'workPlatforms', 'workLaw132'],
-        values: { platforms: formatDate(SCOPE_DATES.workPlatforms, ctx) },
-      },
-      {
-        key: 'highRisk',
-        who: 'employer',
-        source: 'aiWorkplaceNotice',
-        also: ['aiAnnexIIIEmployment', ...AI_LEGACY_HIGH_RISK],
-        values: { date: formatDate(SCOPE_DATES.aiActHighRiskAnnexIII, ctx) },
-        legacy: highRiskLegacy(ctx),
-      },
+      { key: 'information', who: 'employer', source: 'workInformation', also: ['workNotice', 'workLaw132'] },
     )
+  }
+  // Art. 1-bis of D.Lgs. 152/1997 covers fully automated decision-making or monitoring
+  // systems, also those that assign tasks or bear on surveillance, evaluation and
+  // performance: it concerns decisions and the organisation of work alike, and a system
+  // that infers workers' emotions may be such a system as well. The card states the law's
+  // own conditions; it does not decide whether a given system meets them.
+  if (has('dec') || has('org') || has('emo')) {
+    duties.push({
+      key: 'automatedSystems',
+      who: 'employer',
+      source: 'workNotice',
+      also: ['workNoticeContents', 'workNoticeUnions', 'workNoticeTradeSecrets', 'workPlatforms'],
+      values: { platforms: formatDate(SCOPE_DATES.workPlatforms, ctx) },
+    })
+  }
+  if (has('dec')) {
+    duties.push({
+      key: 'highRisk',
+      who: 'employer',
+      source: 'aiWorkplaceNotice',
+      also: ['aiAnnexIIIEmployment', ...AI_LEGACY_HIGH_RISK],
+      values: { date: formatDate(SCOPE_DATES.aiActHighRiskAnnexIII, ctx) },
+      legacy: highRiskLegacy(ctx),
+    })
   }
   if (has('org')) duties.push({ key: 'riskAssessment', who: 'employer', source: 'workRiskAssessment' })
   if (has('org') || has('uso') || has('dec')) duties.push({ key: 'training', who: 'employer', source: 'workTraining' })
@@ -725,7 +737,15 @@ function assessWork(input: ScopeInput, ctx: TextContext): ScopeResult {
   return {
     framework,
     status: 'in_scope',
-    headline: t(keys.includes('emo') ? 'ambito.rules.work.inHeadlineProhibited' : 'ambito.rules.work.inHeadline'),
+    // With emotions alone there is no other situation: the headline gives the prohibition with the
+    // exception it states, so that the Art. 1-bis card after it is not read as a way to use it.
+    headline: t(
+      keys.includes('emo')
+        ? keys.length === 1
+          ? 'ambito.rules.work.inHeadlineProhibitedOnly'
+          : 'ambito.rules.work.inHeadlineProhibited'
+        : 'ambito.rules.work.inHeadline',
+    ),
     from: decree ? SCOPE_DATES.workDecreeInForce : undefined,
     fromLabel: decree ? t('ambito.rules.work.inFromLabel', { date: inForce }) : undefined,
     reasons: keys.map((k) => t(`ambito.rules.work.reasons.${k}`)),

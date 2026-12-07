@@ -4,10 +4,10 @@
  * `ambito.text` messages; this module only puts them together.
  */
 import type { BadgeTone } from '@/components/ui/Badge'
-import { formatEur, formatInt } from '@/i18n/format'
+import { formatDate, formatEur, formatInt } from '@/i18n/format'
 import type { TextContext, Translate } from '@/i18n/types'
-import { latestVerifiedOn } from '@/lib/verification'
-import { dateWithArticle, sourceLine } from './sources'
+import { LAST_CHECK_ON, latestVerifiedOn } from '@/lib/verification'
+import { sourceLine } from './sources'
 import type { ScopeAssessment, ScopeFramework, ScopeInput, ScopeResult, ScopeStatus } from './types'
 
 export const STATUS_TONE: Record<ScopeStatus, BadgeTone> = {
@@ -91,16 +91,23 @@ function resultToText(r: ScopeResult, ctx: TextContext): string {
   return lines.join('\n')
 }
 
-/** ISO date of the most recent check among the sources an assessment cites. */
+/**
+ * ISO date of the most recent check among the sources an assessment cites; undefined when none is
+ * verified. Not a date for the whole assessment: a source checked again on its own after the full
+ * check (verify_site_sources.py --only) is newer than the others, so the copied text shows
+ * LAST_CHECK_ON and uses this only to know whether any cited source is verified.
+ */
 export function assessmentCheckedOn(a: ScopeAssessment): string | undefined {
   return latestVerifiedOn(a.results.flatMap((r) => r.sources.map((s) => s.id)))
 }
 
 export function assessmentToText(a: ScopeAssessment, ctx: TextContext): string {
   const { t } = ctx
-  const checkedOn = assessmentCheckedOn(a)
+  // The header gives the day of the last full check, as the page does. A source checked
+  // again on its own after it (verify_site_sources.py --only) shows its own date on its
+  // line: the newest of those dates would make every source look checked that day.
   const header = [
-    checkedOn ? t('ambito.text.header', { date: dateWithArticle(checkedOn, ctx) }) : t('ambito.text.headerUnchecked'),
+    assessmentCheckedOn(a) ? t('ambito.text.header', { date: formatDate(LAST_CHECK_ON, ctx) }) : t('ambito.text.headerUnchecked'),
     t('ambito.text.profile', { summary: inputSummary(a.input, ctx) }),
     t('ambito.text.disclaimer'),
   ]

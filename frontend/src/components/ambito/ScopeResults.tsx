@@ -77,6 +77,7 @@ function ResultBlock({ result }: { result: ScopeResult }) {
                   <h4 className="mt-2 font-sans text-body font-medium text-ink">{o.title}</h4>
                   <p className="mt-1 text-small text-ink">{o.requirement}</p>
                   {o.exception && <p className="mt-1.5 text-small text-ink-2">{o.exception}</p>}
+                  {o.legacy && <p className="mt-1.5 text-small text-ink-2">{o.legacy}</p>}
                 </article>
               ))}
             </div>

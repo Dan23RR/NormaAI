@@ -272,6 +272,71 @@ describe('AI Act art. 50 result', () => {
   })
 })
 
+describe('what is already on the market (AI Act, Art. 111)', () => {
+  // The condition, the exception and the systems left out: dropping one changes what the reader does.
+  const said = {
+    it: {
+      cutoff: 'agli operatori dei sistemi immessi sul mercato o messi in servizio prima della data di applicazione del capo III (l’art. 113 ne indica più d’una)',
+      changes: 'solo se da quella data la progettazione subisce modifiche significative',
+      prohibitions: 'i divieti dell’art. 5 valgono comunque',
+      firstUnit: 'Conta quando è stata immessa sul mercato o messa in servizio la prima unità di quel tipo e modello nell’Unione, non quando si compra la propria (considerando 39 del regolamento (UE) 2026/1744)',
+      authorities: 'destinati a essere utilizzati dalle autorità pubbliche, fornitori e deployer si adeguano in ogni caso entro il 2 agosto 2030 (art. 111, par. 2)',
+      others: 'i componenti di sistemi IT su larga scala indicati all’art. 111, par. 1, vale invece quel paragrafo',
+      models: 'dal 2 agosto 2025; per i modelli immessi sul mercato prima di quella data il termine per conformarsi è il 2 agosto 2027 (art. 111, par. 3)',
+    },
+    en: {
+      cutoff: 'to operators of systems placed on the market or put into service before the date of application of Chapter III (Art. 113 gives more than one)',
+      changes: 'only if, as from that date, the design undergoes significant changes',
+      prohibitions: 'the prohibitions of Art. 5 apply regardless',
+      firstUnit: 'What counts is when the first unit of that type and model was placed on the market or put into service in the Union, not when you buy yours (recital 39 of Regulation (EU) 2026/1744)',
+      authorities: 'intended to be used by public authorities, providers and deployers comply in any case by 2 August 2030 (Art. 111(2))',
+      others: 'the components of large-scale IT systems indicated in Art. 111(1), that paragraph applies instead',
+      models: 'from 2 August 2025; for models placed on the market before that date the deadline to comply is 2 August 2027 (Art. 111(3))',
+    },
+  }
+  const high = { it: '2 dicembre 2027', en: '2 December 2027' }
+
+  it('every date of the high-risk rules comes with what Art. 111(2) provides, in the same words', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const none = result(company({ ai: NO_AI }), 'AI_ACT', ctx)
+      const some = result(company({ ai: keysToAi(['chat']) }), 'AI_ACT', ctx)
+      const work = result(company({ work: keysToWork(['dec']) }), 'AI_WORK', ctx)
+      const words = said[language]
+      const rule = none.notes[none.notes.findIndex((n) => n.includes(high[language])) + 1]
+      for (const part of [words.cutoff, words.changes, words.prohibitions, words.firstUnit, words.authorities, words.others]) {
+        expect(rule, language).toContain(part)
+      }
+      expect(some.notes[some.notes.findIndex((n) => n.includes(high[language])) + 1]).toBe(rule)
+      const duty = work.obligations?.find((o) => o.key === 'highRisk')
+      expect(duty?.exception).toContain(high[language])
+      expect(duty?.legacy).toBe(rule)
+      expect(assessmentToText(assessScope(company({ work: keysToWork(['dec']) }), ctx), ctx)).toContain(`${duty?.exception} ${rule}`)
+      // The rule, the unit that counts, the systems it leaves out, and two of the dates Article 113 gives to Chapter III.
+      for (const r of [none, some, work]) {
+        expect(ids(r), r.framework).toEqual(
+          expect.arrayContaining(['ai-act-111-2', 'reg-2026-1744-recital-39', 'ai-act-111-1', 'ai-act-113-b', 'ai-act-113-c-i']),
+        )
+      }
+    }
+  })
+  it('general-purpose models on the market before the date of Chapter V have until 2 August 2027', () => {
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const none = result(company({ ai: NO_AI }), 'AI_ACT', ctx)
+      expect(none.notes.join(' ')).toContain(said[language].models)
+      expect(ids(none)).toContain('ai-act-111-3')
+    }
+  })
+  it('says nothing of it where no high-risk date is stated', () => {
+    for (const r of [
+      result(company({ ai: null }), 'AI_ACT'),
+      result(company({ work: keysToWork(['org', 'uso', 'prof', 'emo']) }), 'AI_WORK'),
+    ]) {
+      expect(ids(r), r.framework).not.toContain('ai-act-111-2')
+      expect(JSON.stringify([r.reasons, r.notes, r.obligations]), r.framework).not.toContain('modifiche significative')
+    }
+  })
+})
+
 describe('AI nei rapporti di lavoro', () => {
   it('domande non risposte: non valutato', () => {
     expect(result(company({}), 'AI_WORK').status).toBe('not_assessed')
@@ -312,6 +377,23 @@ describe('AI nei rapporti di lavoro', () => {
         'ai-act-113-c-i',
       ]),
     )
+  })
+  it('informativa: l’art. 1-bis nel testo in vigore dal 2 dicembre 2026, con le piattaforme digitali e il loro decreto', () => {
+    const r = result(company({ work: keysToWork(['dec']) }), 'AI_WORK')
+    const information = r.obligations?.find((o) => o.key === 'information')
+    expect(information?.exception).toContain('commi 1 e 6')
+    expect(information?.exception).toContain('Dal 2 dicembre 2026 l’articolo obbliga espressamente anche le piattaforme di lavoro digitali')
+    expect(information?.exception).toContain('un decreto apposito, il D.Lgs. 208/2026, qui non valutato')
+    const notice = r.sources.find((s) => s.id === 'dlgs-152-1997-1bis-1')
+    expect(notice?.quote).toContain("e le piattaforme digitali come definite dall'articolo 3, comma 1, lettera a)")
+    expect(notice?.quote).toContain('sono tenuti a informare il lavoratore')
+    const platforms = r.sources.find((s) => s.id === 'dlgs-208-2026-1-1')
+    expect(platforms?.act).toBe('D.Lgs. 2 novembre 2026, n. 208 (lavoro mediante piattaforme digitali)')
+    expect(platforms?.article).toBe('art. 1, comma 1')
+    expect(platforms?.quote).toContain('delle persone fisiche che svolgono un lavoro mediante piattaforme digitali')
+    const english = result(company({ work: keysToWork(['dec']) }), 'AI_WORK', en).obligations?.find((o) => o.key === 'information')
+    expect(english?.exception).toContain('From 2 December 2026 the Article expressly binds digital labour platforms as well')
+    expect(english?.exception).toContain('a decree of its own, Legislative Decree 208/2026, not assessed here')
   })
   it('organizzazione e sicurezza: art. 42, valutazione dei rischi e formazione', () => {
     const r = result(company({ work: keysToWork(['org']) }), 'AI_WORK')

@@ -15,6 +15,9 @@ text and checks the excerpt word for word with the production verifier
 (src.agents.citation_verifier.verify_citation), then writes
 frontend/src/lib/verification/sources.verified.json. The interface shows
 "Verificata il <date>" only for the entries that file marks as verified.
+Its `generated_on` is the day of the last run over the whole registry, which
+the Ambito page shows as the last full check: a run with --only leaves it as is
+(and writes its own day only when the file has none to keep).
 
 Where the texts come from:
 
@@ -675,6 +678,15 @@ def load_previous(path: Path) -> dict[str, dict[str, Any]]:
     return {str(r["id"]): r for r in records or [] if isinstance(r, dict) and r.get("id")}
 
 
+def last_full_check(path: Path) -> str | None:
+    """The day of the last run over the whole registry; None when the file states no day."""
+    try:
+        outcomes = json.loads(path.read_text(encoding="utf-8"))
+        return date.fromisoformat(outcomes["generated_on"]).isoformat()
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Controlla sulle fonti ufficiali i passaggi di legge citati dal sito."
@@ -704,6 +716,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"voci non presenti nel registro: {', '.join(sorted(unknown))}")
 
     previous = load_previous(args.output)
+    generated_on = (last_full_check(args.output) if wanted else None) or on
     reader = Reader(CellarTextSource(args.cache), on)
     records: list[dict[str, Any]] = []
     counts = {STATUS_VERIFIED: 0, STATUS_FAILED: 0, STATUS_UNREACHABLE: 0}
@@ -726,7 +739,11 @@ def main(argv: list[str] | None = None) -> int:
 
     args.output.write_text(
         json.dumps(
-            {"generated_on": on, "tool": "scripts/verify_site_sources.py", "sources": records},
+            {
+                "generated_on": generated_on,
+                "tool": "scripts/verify_site_sources.py",
+                "sources": records,
+            },
             ensure_ascii=False,
             indent=2,
         )

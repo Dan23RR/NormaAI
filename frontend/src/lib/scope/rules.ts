@@ -71,6 +71,10 @@ export const RULE_SOURCES = {
   aiGpai: 'ai-act-53-1',
   aiPenalties: 'ai-act-99-4',
   aiPenaltiesSme: 'ai-act-99-6',
+  aiLegacyLargeScale: 'ai-act-111-1',
+  aiLegacyHighRisk: 'ai-act-111-2',
+  aiLegacyFirstUnit: 'reg-2026-1744-recital-39',
+  aiLegacyGpai: 'ai-act-111-3',
   aiLegacyMarking: 'ai-act-111-4',
   aiApplication: 'ai-act-113-general',
   aiApplicationChapters: 'ai-act-113-a',
@@ -88,6 +92,7 @@ export const RULE_SOURCES = {
   workLaw132: 'legge-132-2025-11-2',
   workNotice: 'dlgs-152-1997-1bis-1',
   workNoticeUnions: 'dlgs-152-1997-1bis-6',
+  workPlatforms: 'dlgs-208-2026-1-1',
   professionalSupport: 'legge-132-2025-13-1',
   professionalInformation: 'legge-132-2025-13-2',
 
@@ -179,12 +184,15 @@ export const SCOPE_DATES = {
   csdddGuidelines: '2027-07-26',
   aiActArt4And5: '2025-02-02',
   aiActGpai: '2025-08-02',
+  aiActGpaiLegacy: '2027-08-02',
   aiActArt50: '2026-08-02',
   aiActLegacyMarking: '2026-12-02',
   aiActNewProhibitions: '2026-12-02',
   aiActHighRiskAnnexIII: '2027-12-02',
   aiActHighRiskAnnexI: '2028-08-02',
+  aiActPublicAuthorities: '2030-08-02',
   workDecreeInForce: '2026-10-23',
+  workPlatforms: '2026-12-02',
   nisIncidents2026: '2027-01-01',
   nisMeasures2026: '2027-07-31',
   machineryApplication: '2027-01-20',
@@ -197,12 +205,15 @@ export const SCOPE_DATE_SOURCES: Record<keyof typeof SCOPE_DATES, RuleSourceKey>
   csdddGuidelines: 'csdddGuidelines',
   aiActArt4And5: 'aiApplicationChapters',
   aiActGpai: 'aiApplicationGpai',
+  aiActGpaiLegacy: 'aiLegacyGpai',
   aiActArt50: 'aiApplication',
   aiActLegacyMarking: 'aiLegacyMarking',
   aiActNewProhibitions: 'aiApplicationChapters',
   aiActHighRiskAnnexIII: 'aiHighRiskAnnexIII',
   aiActHighRiskAnnexI: 'aiHighRiskAnnexI',
+  aiActPublicAuthorities: 'aiLegacyHighRisk',
   workDecreeInForce: 'workDecisions',
+  workPlatforms: 'workNotice',
   nisIncidents2026: 'nisIncidents2026',
   nisMeasures2026: 'nisMeasures2026',
   machineryApplication: 'machineryApplication',
@@ -472,6 +483,23 @@ const AI_SOURCE: Record<AiKey, RuleSourceKey> = { chat: 'ai50_1', gen: 'ai50_2',
 /** What each exception text also relies on. */
 const AI_EXTRA: Record<AiKey, Keys> = { chat: [], gen: ['aiLegacyMarking'], emo: ['aiEmotionsAtWork'], deep: [] }
 
+/**
+ * High-risk systems already on the market: the rule, the unit that counts, the systems the rule leaves out and the
+ * dates of Chapter III it refers to, which Article 113 gives in more than one point.
+ */
+const AI_LEGACY_HIGH_RISK: Keys = [
+  'aiHighRiskAnnexIII',
+  'aiLegacyHighRisk',
+  'aiLegacyFirstUnit',
+  'aiLegacyLargeScale',
+  'aiApplicationGpai',
+]
+
+/** Article 111(2) in the words of the interface: it goes wherever a date of the high-risk rules is stated. */
+function highRiskLegacy(ctx: TextContext): string {
+  return ctx.t('ambito.rules.shared.highRiskLegacy', { authorities: formatDate(SCOPE_DATES.aiActPublicAuthorities, ctx) })
+}
+
 /** The four Article 50 obligations, in the words of the interface. */
 export function aiObligations(ctx: TextContext): Record<AiKey, AiObligation> {
   const out = {} as Record<AiKey, AiObligation>
@@ -522,8 +550,12 @@ function assessAiAct(input: ScopeInput, ctx: TextContext): ScopeResult {
           date: formatDate(SCOPE_DATES.aiActArt4And5, ctx),
           added: formatDate(SCOPE_DATES.aiActNewProhibitions, ctx),
         }),
-        t('ambito.rules.aiAct.noneNote3', { date: formatDate(SCOPE_DATES.aiActGpai, ctx) }),
+        t('ambito.rules.aiAct.noneNote3', {
+          date: formatDate(SCOPE_DATES.aiActGpai, ctx),
+          legacy: formatDate(SCOPE_DATES.aiActGpaiLegacy, ctx),
+        }),
         t('ambito.rules.aiAct.noneNote4', { annexIII, annexI: formatDate(SCOPE_DATES.aiActHighRiskAnnexI, ctx) }),
+        highRiskLegacy(ctx),
       ],
       sources: sourcesOf(
         [
@@ -532,8 +564,10 @@ function assessAiAct(input: ScopeInput, ctx: TextContext): ScopeResult {
           'aiEmotionsAtWork',
           'aiGpai',
           'aiApplicationGpai',
+          'aiLegacyGpai',
           'aiHighRiskAnnexIII',
           'aiHighRiskAnnexI',
+          ...AI_LEGACY_HIGH_RISK,
         ],
         ctx,
       ),
@@ -559,6 +593,7 @@ function assessAiAct(input: ScopeInput, ctx: TextContext): ScopeResult {
       t('ambito.rules.aiAct.inNote1'),
       t('ambito.rules.aiAct.inNote2'),
       t('ambito.rules.aiAct.inNote3', { date: annexIII }),
+      highRiskLegacy(ctx),
     ],
     sources: sourcesOf(
       [
@@ -569,7 +604,7 @@ function assessAiAct(input: ScopeInput, ctx: TextContext): ScopeResult {
         'aiPenalties',
         'aiPenaltiesSme',
         'italyAiAuthorities',
-        'aiHighRiskAnnexIII',
+        ...AI_LEGACY_HIGH_RISK,
       ],
       ctx,
     ),
@@ -592,6 +627,8 @@ interface Duty {
   /** Other provisions the wording of the duty relies on. */
   also?: Keys
   values?: Record<string, string>
+  /** What changes for what was already on the market. */
+  legacy?: string
 }
 
 function obligationOf(set: string, duty: Duty, ctx: TextContext): ScopeObligation {
@@ -604,6 +641,7 @@ function obligationOf(set: string, duty: Duty, ctx: TextContext): ScopeObligatio
     title: ctx.t(`${base}.title`),
     requirement: ctx.t(`${base}.requirement`, duty.values),
     exception: ctx.t.has(`${base}.exception`) ? ctx.t(`${base}.exception`, duty.values) : undefined,
+    legacy: duty.legacy,
     article: source.article ?? '',
     source,
   }
@@ -632,14 +670,16 @@ function workDuties(keys: WorkKey[], ctx: TextContext): Duty[] {
         key: 'information',
         who: 'employer',
         source: 'workInformation',
-        also: ['workNotice', 'workNoticeUnions', 'workLaw132'],
+        also: ['workNotice', 'workNoticeUnions', 'workPlatforms', 'workLaw132'],
+        values: { platforms: formatDate(SCOPE_DATES.workPlatforms, ctx) },
       },
       {
         key: 'highRisk',
         who: 'employer',
         source: 'aiWorkplaceNotice',
-        also: ['aiAnnexIIIEmployment', 'aiHighRiskAnnexIII'],
+        also: ['aiAnnexIIIEmployment', ...AI_LEGACY_HIGH_RISK],
         values: { date: formatDate(SCOPE_DATES.aiActHighRiskAnnexIII, ctx) },
+        legacy: highRiskLegacy(ctx),
       },
     )
   }

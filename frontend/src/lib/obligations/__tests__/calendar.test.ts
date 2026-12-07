@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { CALENDAR_SOURCE_IDS, OBLIGATION_DATA, obligations, upcoming, past, groupByMonth, isPast, verifiedOnly } from '../calendar'
 import { parseIsoDate, toIsoDate } from '../dates'
 import { formatDate, formatMonthHeading } from '@/i18n/format'
-import { hasLegalSource, verifiedOn } from '@/lib/verification'
+import { hasLegalSource, verificationOf, verifiedOn } from '@/lib/verification'
 import { textContextFor } from '@/test/i18n'
 
 const TODAY = new Date(2026, 10, 11) // 11 novembre 2026
@@ -72,7 +72,62 @@ describe('obligations', () => {
     expect(byId['aiact-high-risk-annex-iii']).toBe('2027-12-02')
     expect(byId['cra-full-application']).toBe('2027-12-11')
     expect(byId['csddd-transposition']).toBe('2028-07-26')
+    expect(byId['aiact-high-risk-annex-i']).toBe('2028-08-02')
     expect(byId['csddd-first-compliance']).toBe('2029-07-26')
+    expect(byId['aiact-public-authorities-legacy']).toBe('2030-08-02')
+    expect(byId['aiact-large-scale-it-legacy']).toBe('2030-12-31')
+  })
+
+  it('says next to the high-risk dates what Art. 111 provides for the systems already on the market', () => {
+    // The condition, the exception and the cases left out: dropping one changes what the reader does.
+    const said = {
+      it: {
+        cutoff: 'prima della data di applicazione del capo III (l’art. 113 ne indica più d’una)',
+        changes: 'solo se da quella data la progettazione subisce modifiche significative',
+        until: 'Prima il regolamento si applica solo se, dalla data di applicazione del capo III, la progettazione subisce modifiche significative',
+        prohibitions: 'i divieti dell’art. 5 valgono comunque',
+        firstUnit: 'Conta quando è stata immessa sul mercato o messa in servizio la prima unità di quel tipo e modello nell’Unione, non quando si compra la propria (considerando 39 del regolamento (UE) 2026/1744)',
+        annexX: 'componenti dei sistemi IT su larga scala dell’allegato X immessi sul mercato o messi in servizio prima del 2 agosto 2027 il termine è il 31 dicembre 2030',
+        others: 'diversi dai sistemi dell’art. 111, par. 1, che hanno tempo fino al 31 dicembre 2030',
+      },
+      en: {
+        cutoff: 'before the date of application of Chapter III (Art. 113 gives more than one)',
+        changes: 'only if, as from that date, the design undergoes significant changes',
+        until: 'Until then the Regulation applies only if, as from the date of application of Chapter III, the design undergoes significant changes',
+        prohibitions: 'the prohibitions of Art. 5 apply regardless',
+        firstUnit: 'What counts is when the first unit of that type and model was placed on the market or put into service in the Union, not when you buy yours (recital 39 of Regulation (EU) 2026/1744)',
+        annexX: 'components of the large-scale IT systems of Annex X placed on the market or put into service before 2 August 2027 the deadline is 31 December 2030',
+        others: 'other than the systems of Art. 111(1), which have until 31 December 2030',
+      },
+    }
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const words = said[language]
+      const byId = Object.fromEntries(obligations(ctx).map((o) => [o.id, o]))
+      const authorities = byId['aiact-public-authorities-legacy']
+      expect(authorities.who).toContain(words.cutoff)
+      expect(authorities.who).toContain(words.others)
+      expect(authorities.what).toContain(words.until)
+      expect(authorities.what).toContain(words.prohibitions)
+      const components = byId['aiact-large-scale-it-legacy']
+      expect(components.who).toContain(formatDate('2027-08-02', ctx))
+      expect(components.what).toContain(words.prohibitions)
+      for (const id of ['aiact-high-risk-annex-iii', 'aiact-high-risk-annex-i']) {
+        for (const part of [words.cutoff, words.changes, words.prohibitions, words.firstUnit, words.annexX]) {
+          expect(byId[id].legacy, id).toContain(part)
+        }
+        expect(byId[id].legacy, id).toContain(formatDate(authorities.date, ctx))
+        expect(byId[id].related.map((s) => s.id), id).toEqual(
+          expect.arrayContaining(['ai-act-111-1', 'ai-act-111-2', 'ai-act-113-b', 'reg-2026-1744-recital-39']),
+        )
+      }
+    }
+    // The date of the first unit of the type and model, not of each unit: the recital the note quotes.
+    expect(verificationOf('reg-2026-1744-recital-39')?.official_quote).toMatch(/articolo 111, paragrafo 2, .* la prima unità di quel tipo e modello/)
+    // Article 111(1) covers the components placed before that day, not every component of Annex X.
+    expect(verificationOf('ai-act-111-1')?.official_quote).toContain('prima del 2 agosto 2027')
+    // "More than one" is a fact of the text: two passages the entries cite give Chapter III different dates.
+    expect(verificationOf('ai-act-113-b')?.official_quote).toMatch(/^Il capo III, sezione 4, .*2 agosto 2025/)
+    expect(verificationOf('ai-act-113-c-i')?.official_quote).toMatch(/^Il capo III, sezioni 1, 2 e 3, [^]*2 dicembre 2027/)
   })
 
   it('speaks the language of the interface with the official act names', () => {
@@ -89,7 +144,7 @@ describe('obligations', () => {
   it('shows nothing internal: no guide, no file path, no pending note, in either language', () => {
     for (const ctx of [it_, en]) {
       for (const o of obligations(ctx)) {
-        const text = `${o.title} ${o.who} ${o.what}`
+        const text = `${o.title} ${o.who} ${o.what} ${o.legacy ?? ''}`
         expect(text, o.id).not.toMatch(/\bCodex\b|\bADR-?\d|\bprompts?\b|\.planning|riga \d|\.txt|\.tsx?\b|da confermare|to be confirmed|non confermat|not confirmed/i)
       }
     }

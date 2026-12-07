@@ -434,6 +434,17 @@ describe('AI nei rapporti di lavoro', () => {
     expect(r.obligations?.[0].article).toBe('art. 5, par. 1, lett. f)')
     expect(r.obligations?.[0].exception).toContain('2 febbraio 2025')
   })
+  it('emozioni da sole: il titolo dà il divieto con la sua eccezione e non parla di altre situazioni', () => {
+    const r = result(company({ work: keysToWork(['emo']) }), 'AI_WORK')
+    expect(r.headline).toBe(
+      'La situazione indicata è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita.',
+    )
+    expect(result(company({ work: keysToWork(['emo']) }), 'AI_WORK', en).headline).toBe(
+      'The situation you indicated is a practice prohibited by the AI Act, except where the system is intended to be used for medical or safety reasons; informing workers does not make it lawful.',
+    )
+    // The card on informing workers still comes, after the prohibition.
+    expect(duties(r)).toEqual(['emotions', 'automatedSystems'])
+  })
   it('in English: employer duties with English article labels', () => {
     const r = result(company({ work: keysToWork(['dec']) }), 'AI_WORK', en)
     expect(r.fromLabel).toBe('Legislative Decree 179/2026, Articles 41 and 42, in force from 23 October 2026')
@@ -858,9 +869,16 @@ describe('the remaining branches', () => {
   })
   it('AI at work: emotions with another situation keeps the prohibition in the headline and adds the duties', () => {
     const r = result(company({ work: keysToWork(['emo', 'org']) }), 'AI_WORK')
-    expect(r.headline).toMatch(/pratica vietata/)
+    expect(r.headline).toBe('Una delle situazioni indicate è una pratica vietata dall’AI Act; le altre comportano obblighi.')
     expect(duties(r)).toEqual(['emotions', 'automatedSystems', 'riskAssessment', 'training', 'literacy'])
     expect(r.from).toBe('2026-10-23')
+  })
+  it('AI at work: with emotions and any other situation the headline stays the one for several situations', () => {
+    for (const keys of [['emo', 'org'], ['emo', 'uso'], ['dec', 'emo'], ['emo', 'prof']] as WorkKey[][]) {
+      expect(result(company({ work: keysToWork(keys) }), 'AI_WORK', en).headline, keys.join(',')).toBe(
+        'One of the situations you indicated is a practice prohibited by the AI Act; the others carry obligations.',
+      )
+    }
   })
   it('NIS: in scope whatever the size, the category is the one ACN communicates', () => {
     for (const nisAnswers of [nis('digitale', { anySize: true }), { ...NO_NIS, linked: true }, nis('pa')]) {

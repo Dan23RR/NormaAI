@@ -737,7 +737,15 @@ function assessWork(input: ScopeInput, ctx: TextContext): ScopeResult {
   return {
     framework,
     status: 'in_scope',
-    headline: t(keys.includes('emo') ? 'ambito.rules.work.inHeadlineProhibited' : 'ambito.rules.work.inHeadline'),
+    // With emotions alone there is no other situation: the headline gives the prohibition with the
+    // exception it states, so that the Art. 1-bis card after it is not read as a way to use it.
+    headline: t(
+      keys.includes('emo')
+        ? keys.length === 1
+          ? 'ambito.rules.work.inHeadlineProhibitedOnly'
+          : 'ambito.rules.work.inHeadlineProhibited'
+        : 'ambito.rules.work.inHeadline',
+    ),
     from: decree ? SCOPE_DATES.workDecreeInForce : undefined,
     fromLabel: decree ? t('ambito.rules.work.inFromLabel', { date: inForce }) : undefined,
     reasons: keys.map((k) => t(`ambito.rules.work.reasons.${k}`)),

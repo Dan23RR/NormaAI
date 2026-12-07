@@ -1194,6 +1194,7 @@
         "noneNote": "If you introduce AI tools that affect decisions, the organisation of work or safety, run the check again: Legislative Decree 179/2026 (Articles 41 and 42) and Art. 4 of the AI Act apply.",
         "inHeadline": "The rules on AI in the employment relationship cover the situations you indicated.",
         "inHeadlineProhibited": "One of the situations you indicated is a practice prohibited by the AI Act; the others carry obligations.",
+        "inHeadlineProhibitedOnly": "The situation you indicated is a practice prohibited by the AI Act, except where the system is intended to be used for medical or safety reasons; informing workers does not make it lawful.",
         "inFromLabel": "Legislative Decree 179/2026, Articles 41 and 42, in force from {date}",
         "reasons": {
           "dec": "An AI system contributes to decisions on the employment relationship: Art. 41 of Legislative Decree 179/2026 applies.",

@@ -929,7 +929,7 @@
         "noneHelp": "Senza una risposta, l’AI Act resta non valutato."
       },
       "work": {
-        "legend": "IA nei rapporti di lavoro (D.Lgs. 179/2026, legge 132/2025, AI Act)",
+        "legend": "IA nei rapporti di lavoro (D.Lgs. 179/2026, legge 132/2025, AI Act, D.Lgs. 152/1997, legge 300/1970)",
         "intro": "Spunta ciò che vale per l’impresa come datore di lavoro o come studio professionale.",
         "dec": {
           "label": "Un sistema di IA contribuisce a decisioni sul personale",
@@ -938,6 +938,10 @@
         "org": {
           "label": "Un sistema di IA incide sull’organizzazione del lavoro o sulla sicurezza",
           "description": "Organizzazione, ritmi produttivi, modalità di esecuzione della prestazione, decisioni rilevanti per la sicurezza."
+        },
+        "mon": {
+          "label": "Un sistema integralmente automatizzato monitora o sorveglia i lavoratori",
+          "description": "Indicazioni su sorveglianza, valutazione, prestazioni o adempimento delle obbligazioni contrattuali dei lavoratori."
         },
         "uso": {
           "label": "Il personale usa strumenti di IA nel proprio lavoro",
@@ -1195,10 +1199,12 @@
         "inHeadline": "Le norme sull’IA nei rapporti di lavoro riguardano le situazioni che hai indicato.",
         "inHeadlineProhibited": "Una delle situazioni indicate è una pratica vietata dall’AI Act; le altre comportano obblighi.",
         "inHeadlineProhibitedOnly": "La situazione indicata è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita.",
+        "inHeadlineMonitoring": "Le norme sui sistemi integralmente automatizzati e sul controllo a distanza riguardano la situazione che hai indicato; se il sistema è di IA, anche quelle sull’IA.",
         "inFromLabel": "D.Lgs. 179/2026, articoli 41 e 42, in vigore dal {date}",
         "reasons": {
           "dec": "Un sistema di IA contribuisce a decisioni sul rapporto di lavoro: vale l’art. 41 del D.Lgs. 179/2026.",
           "org": "Un sistema di IA incide su organizzazione, ritmi, esecuzione della prestazione o sicurezza: vale l’art. 42 del D.Lgs. 179/2026.",
+          "mon": "Un sistema integralmente automatizzato monitora o sorveglia i lavoratori: valgono l’art. 1-bis del D.Lgs. 152/1997 e, per il controllo a distanza, l’art. 4 della legge 300/1970; se il sistema è di IA, anche l’AI Act e l’art. 42, comma 3, del D.Lgs. 179/2026.",
           "uso": "Il personale usa strumenti di IA: valgono l’art. 4 dell’AI Act e l’art. 42, comma 3, del D.Lgs. 179/2026.",
           "prof": "Professione intellettuale che usa l’IA: vale l’art. 13 della legge 132/2025.",
           "emo": "Inferire le emozioni dei lavoratori rientra nelle pratiche vietate dall’art. 5 dell’AI Act."
@@ -1222,8 +1228,18 @@
           },
           "automatedSystems": {
             "title": "Sistemi integralmente automatizzati: informare lavoratori e rappresentanze sindacali",
-            "requirement": "Il datore di lavoro o il committente informa il lavoratore dell’utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti per l’assunzione o il conferimento dell’incarico, per la gestione o la cessazione del rapporto di lavoro o per l’assegnazione di compiti o mansioni, nonché indicazioni che incidono su sorveglianza, valutazione, prestazioni e adempimento delle obbligazioni contrattuali dei lavoratori. Prima dell’inizio dell’attività lavorativa gli fornisce anche le ulteriori informazioni elencate al comma 2, tra cui scopi, logica e funzionamento dei sistemi, categorie di dati e parametri principali usati per programmarli o addestrarli, misure di controllo e livello di accuratezza, robustezza e cybersicurezza, con le metriche usate per misurare tali parametri e gli impatti potenzialmente discriminatori delle metriche stesse. Le stesse informazioni vanno comunicate anche alle rappresentanze sindacali aziendali o alla rappresentanza sindacale unitaria e, se mancano, alle sedi territoriali dei sindacati comparativamente più rappresentativi sul piano nazionale (art. 1-bis, commi 1, 2 e 6, del D.Lgs. 152/1997).",
+            "requirement": "Il datore di lavoro o il committente informa il lavoratore dell’utilizzo di sistemi decisionali o di monitoraggio integralmente automatizzati deputati a fornire indicazioni rilevanti per l’assunzione o il conferimento dell’incarico, per la gestione o la cessazione del rapporto di lavoro o per l’assegnazione di compiti o mansioni, nonché indicazioni che incidono su sorveglianza, valutazione, prestazioni e adempimento delle obbligazioni contrattuali dei lavoratori. Prima dell’inizio dell’attività lavorativa gli fornisce anche le ulteriori informazioni elencate al comma 2, tra cui scopi, logica e funzionamento dei sistemi, categorie di dati e parametri principali usati per programmarli o addestrarli, misure di controllo e livello di accuratezza, robustezza e cybersicurezza, con le metriche usate per misurare tali parametri e gli impatti potenzialmente discriminatori delle metriche stesse. Le stesse informazioni vanno comunicate anche alle rappresentanze sindacali aziendali o alla rappresentanza sindacale unitaria e, se mancano, alle sedi territoriali dei sindacati comparativamente più rappresentativi sul piano nazionale (art. 1-bis, commi 1, 2 e 6, del D.Lgs. 152/1997). L’articolo prevede anche: accesso ai dati e richieste di ulteriori informazioni, con risposta scritta entro trenta giorni (comma 3); istruzioni sulla sicurezza dei dati, aggiornamento del registro dei trattamenti, analisi dei rischi e valutazione d’impatto (comma 4); avviso scritto almeno 24 ore prima delle modifiche alle informazioni del comma 2 che cambiano le condizioni di lavoro (comma 5); comunicazione trasparente, in formato strutturato, di uso comune e leggibile da dispositivo automatico (comma 6).",
             "exception": "Gli obblighi informativi dell’art. 1-bis non si applicano ai sistemi protetti da segreto industriale e commerciale (comma 8). Dal {platforms} l’articolo obbliga espressamente anche le piattaforme di lavoro digitali; per il lavoro tramite piattaforme c’è poi un decreto apposito, il D.Lgs. 208/2026, qui non valutato."
+          },
+          "remoteControl": {
+            "title": "Controllo a distanza: accordo sindacale o autorizzazione dell’Ispettorato",
+            "requirement": "L’art. 1-bis del D.Lgs. 152/1997 lascia fermo l’art. 4 dello Statuto dei lavoratori. Gli impianti audiovisivi e gli altri strumenti dai quali derivi anche la possibilità di controllo a distanza dell’attività dei lavoratori possono essere impiegati solo per esigenze organizzative e produttive, per la sicurezza del lavoro e per la tutela del patrimonio aziendale. Possono essere installati previo accordo collettivo stipulato dalla rappresentanza sindacale unitaria o dalle rappresentanze sindacali aziendali (nelle imprese con unità produttive in più province o regioni, in alternativa, dalle associazioni sindacali comparativamente più rappresentative sul piano nazionale) o, in mancanza di accordo, previa autorizzazione dell’Ispettorato nazionale del lavoro.",
+            "exception": "L’art. 4, comma 1, non si applica agli strumenti usati dal lavoratore per rendere la prestazione lavorativa e a quelli di registrazione degli accessi e delle presenze (art. 4, comma 2). Le informazioni raccolte sono utilizzabili a tutti i fini connessi al rapporto di lavoro a condizione che al lavoratore sia data adeguata informazione delle modalità d’uso degli strumenti e di effettuazione dei controlli, nel rispetto del D.Lgs. 196/2003 (art. 4, comma 3)."
+          },
+          "monitoringAi": {
+            "title": "Se il monitoraggio è affidato a un sistema di IA che valuta prestazioni e comportamento: alto rischio, informare lavoratori e rappresentanti",
+            "requirement": "I sistemi di IA destinati a essere utilizzati per monitorare e valutare le prestazioni e il comportamento delle persone nei rapporti di lavoro sono elencati nell’allegato III, punto 4, lett. b), dell’AI Act. Se il sistema di monitoraggio è uno di questi, prima di metterlo in servizio o usarlo sul luogo di lavoro il datore di lavoro informa i rappresentanti dei lavoratori e i lavoratori interessati. Con un sistema di IA valgono anche l’informazione e la formazione dei lavoratori sui rischi specifici e sulle misure di prevenzione e protezione adottate (art. 42, comma 3, del D.Lgs. 179/2026) e le misure per l’alfabetizzazione in materia di IA del personale (art. 4 dell’AI Act).",
+            "exception": "L’informazione prima dell’uso è un obbligo dei deployer di sistemi ad alto rischio: si applica dal {date} (art. 113). L’art. 42, comma 3, del D.Lgs. 179/2026 è già in vigore e l’art. 4 dell’AI Act si applica dal {literacy} (art. 113)."
           },
           "highRisk": {
             "title": "Sistemi ad alto rischio sul luogo di lavoro: informare lavoratori e rappresentanti",

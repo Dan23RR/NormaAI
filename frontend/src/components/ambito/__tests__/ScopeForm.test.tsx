@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { renderWithIntl } from '@/test/i18n'
 import { EMPTY_INPUT, NO_MACHINERY, NO_NIS, keysToWork } from '@/lib/scope/query'
 import type { ScopeInput } from '@/lib/scope/types'
@@ -31,7 +31,7 @@ describe('ScopeForm', () => {
     expect(screen.getByLabelText('Ricavi netti annui')).toBeInTheDocument()
     expect(screen.getByLabelText('Totale di bilancio')).toBeInTheDocument()
     for (const legend of [
-      'IA nei rapporti di lavoro (D.Lgs. 179/2026, legge 132/2025, AI Act)',
+      'IA nei rapporti di lavoro (D.Lgs. 179/2026, legge 132/2025, AI Act, D.Lgs. 152/1997, legge 300/1970)',
       'Cybersicurezza: decreto NIS (D.Lgs. 138/2024)',
       'Macchine: regolamento (UE) 2023/1230',
       'Intelligenza artificiale: trasparenza (AI Act, art. 50)',
@@ -65,6 +65,29 @@ describe('ScopeForm', () => {
 
     fireEvent.click(screen.getByLabelText(/È un’impresa collegata a un soggetto NIS/))
     expect(onChange).toHaveBeenLastCalledWith({ ...EMPTY_INPUT, nis: { ...NO_NIS, linked: true } })
+  })
+
+  it('asks whether a fully automated system monitors workers, right after the organisation of work, in both languages', () => {
+    const { onChange } = renderForm()
+    const group = screen.getByRole('group', { name: 'IA nei rapporti di lavoro (D.Lgs. 179/2026, legge 132/2025, AI Act, D.Lgs. 152/1997, legge 300/1970)' })
+    expect(within(group).getAllByRole('checkbox').map((box) => box.id)).toEqual([
+      'scope-work-dec',
+      'scope-work-org',
+      'scope-work-mon',
+      'scope-work-uso',
+      'scope-work-prof',
+      'scope-work-emo',
+      'scope-work-none',
+    ])
+    fireEvent.click(screen.getByLabelText(/Un sistema integralmente automatizzato monitora o sorveglia i lavoratori/))
+    expect(onChange).toHaveBeenLastCalledWith({ ...EMPTY_INPUT, work: keysToWork(['mon']) })
+    expect(screen.getByText('Indicazioni su sorveglianza, valutazione, prestazioni o adempimento delle obbligazioni contrattuali dei lavoratori.')).toBeInTheDocument()
+    cleanup()
+    renderForm(EMPTY_INPUT, 'en')
+    expect(screen.getByLabelText(/A fully automated system monitors workers or keeps them under surveillance/)).toBeInTheDocument()
+    expect(
+      screen.getByText('Indications on the surveillance, evaluation, performance or fulfilment of the contractual obligations of workers.'),
+    ).toBeInTheDocument()
   })
 
   it('withdraws an answer when "none" is unticked or the sector goes back to unanswered', () => {

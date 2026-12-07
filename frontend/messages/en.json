@@ -929,7 +929,7 @@
         "noneHelp": "Without an answer, the AI Act stays unassessed."
       },
       "work": {
-        "legend": "AI in the employment relationship (Italian Legislative Decree 179/2026, Law 132/2025, AI Act)",
+        "legend": "AI in the employment relationship (Italian Legislative Decree 179/2026, Law 132/2025, AI Act, Legislative Decree 152/1997, Law 300/1970)",
         "intro": "Tick what applies to the company as an employer or as a professional firm.",
         "dec": {
           "label": "An AI system contributes to decisions about staff",
@@ -938,6 +938,10 @@
         "org": {
           "label": "An AI system affects the organisation of work or safety",
           "description": "Organisation, production pace, how work is carried out, decisions relevant to safety."
+        },
+        "mon": {
+          "label": "A fully automated system monitors workers or keeps them under surveillance",
+          "description": "Indications on the surveillance, evaluation, performance or fulfilment of the contractual obligations of workers."
         },
         "uso": {
           "label": "Staff use AI tools in their work",
@@ -1195,10 +1199,12 @@
         "inHeadline": "The rules on AI in the employment relationship cover the situations you indicated.",
         "inHeadlineProhibited": "One of the situations you indicated is a practice prohibited by the AI Act; the others carry obligations.",
         "inHeadlineProhibitedOnly": "The situation you indicated is a practice prohibited by the AI Act, except where the system is intended to be used for medical or safety reasons; informing workers does not make it lawful.",
+        "inHeadlineMonitoring": "The rules on fully automated systems and on remote monitoring cover the situation you indicated; if the system is an AI system, so do the rules on AI.",
         "inFromLabel": "Legislative Decree 179/2026, Articles 41 and 42, in force from {date}",
         "reasons": {
           "dec": "An AI system contributes to decisions on the employment relationship: Art. 41 of Legislative Decree 179/2026 applies.",
           "org": "An AI system affects organisation, pace, how work is carried out or safety: Art. 42 of Legislative Decree 179/2026 applies.",
+          "mon": "A fully automated system monitors workers or keeps them under surveillance: Art. 1-bis of Legislative Decree 152/1997 applies and, for remote monitoring, so does Art. 4 of Law 300/1970; if the system is an AI system, so do the AI Act and Art. 42(3) of Legislative Decree 179/2026.",
           "uso": "Staff use AI tools: Art. 4 of the AI Act and Art. 42(3) of Legislative Decree 179/2026 apply.",
           "prof": "Intellectual profession using AI: Art. 13 of Law 132/2025 applies.",
           "emo": "Inferring the emotions of workers is among the practices prohibited by Art. 5 of the AI Act."
@@ -1222,8 +1228,18 @@
           },
           "automatedSystems": {
             "title": "Fully automated systems: inform workers and trade union representatives",
-            "requirement": "The employer or the principal informs the worker of the use of fully automated decision-making or monitoring systems intended to provide indications relevant to hiring or engagement, to the management or termination of the employment relationship or to the assignment of tasks or duties, as well as indications affecting the surveillance, evaluation, performance and fulfilment of the contractual obligations of workers. Before work starts, they also give the worker the further information listed in paragraph 2, including the purposes, logic and functioning of the systems, the categories of data and main parameters used to program or train them, the control measures and the level of accuracy, robustness and cybersecurity, with the metrics used to measure these parameters and the potentially discriminatory impacts of those metrics. The same information must also be given to the company-level trade union representatives or the unitary trade union representation and, where there are none, to the local offices of the comparatively most representative trade unions at national level (Art. 1-bis(1), (2) and (6) of Legislative Decree 152/1997).",
+            "requirement": "The employer or the principal informs the worker of the use of fully automated decision-making or monitoring systems intended to provide indications relevant to hiring or engagement, to the management or termination of the employment relationship or to the assignment of tasks or duties, as well as indications affecting the surveillance, evaluation, performance and fulfilment of the contractual obligations of workers. Before work starts, they also give the worker the further information listed in paragraph 2, including the purposes, logic and functioning of the systems, the categories of data and main parameters used to program or train them, the control measures and the level of accuracy, robustness and cybersecurity, with the metrics used to measure these parameters and the potentially discriminatory impacts of those metrics. The same information must also be given to the company-level trade union representatives or the unitary trade union representation and, where there are none, to the local offices of the comparatively most representative trade unions at national level (Art. 1-bis(1), (2) and (6) of Legislative Decree 152/1997). The Article also provides for: access to the data and requests for further information, with a written reply within thirty days (paragraph 3); instructions on data security, an updated record of processing activities, a risk analysis and an impact assessment (paragraph 4); written notice at least 24 hours before changes to the information in paragraph 2 that alter working conditions (paragraph 5); transparent communication in a structured, commonly used and machine-readable format (paragraph 6).",
             "exception": "The information duties of Art. 1-bis do not apply to systems protected by industrial and commercial secrecy (Art. 1-bis(8)). From {platforms} the Article expressly binds digital labour platforms as well; platform work also has a decree of its own, Legislative Decree 208/2026, not assessed here."
+          },
+          "remoteControl": {
+            "title": "Remote monitoring: a trade union agreement or the Inspectorate’s authorisation",
+            "requirement": "Art. 1-bis of Legislative Decree 152/1997 leaves Art. 4 of the Workers’ Statute unaffected. Audiovisual equipment and other tools that also make it possible to monitor the workers’ activity remotely may be used only for organisational and production needs, for safety at work and for the protection of company assets. They may be installed after a collective agreement signed by the unitary trade union representation or the company-level trade union representatives (in companies with production units in more than one province or region, alternatively, by the comparatively most representative trade union associations at national level) or, where there is no agreement, after authorisation by the National Labour Inspectorate.",
+            "exception": "Art. 4(1) does not apply to the tools the worker uses to perform their work or to tools that record access and attendance (Art. 4(2)). The information collected may be used for all purposes connected with the employment relationship provided that the worker is given adequate information on how the tools are used and how checks are carried out, in compliance with Legislative Decree 196/2003 (Art. 4(3))."
+          },
+          "monitoringAi": {
+            "title": "If the monitoring is carried out by an AI system that evaluates performance and behaviour: high risk, inform workers and their representatives",
+            "requirement": "AI systems intended to be used to monitor and evaluate the performance and behaviour of persons in work-related relationships are listed in Annex III, point 4(b), of the AI Act. If the monitoring system is one of them, the employer informs the workers’ representatives and the workers concerned before putting it into service or using it in the workplace. With an AI system, the workers are also to be given adequate information and training on the specific risks and on the prevention and protection measures adopted (Art. 42(3) of Legislative Decree 179/2026), and measures are to be taken for the AI literacy of the staff (Art. 4 of the AI Act).",
+            "exception": "Informing before use is an obligation of the deployers of high-risk systems: it applies from {date} (Art. 113). Art. 42(3) of Legislative Decree 179/2026 is already in force, and Art. 4 of the AI Act applies from {literacy} (Art. 113)."
           },
           "highRisk": {
             "title": "High-risk systems in the workplace: inform workers and their representatives",

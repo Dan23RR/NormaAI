@@ -37,7 +37,7 @@ const EXAMPLES: Array<{ employees: number; turnoverEur: number }> = [
 ]
 
 const AI_QUESTIONS: AiKey[] = ['chat', 'gen', 'emo', 'deep']
-const WORK_QUESTIONS: WorkKey[] = ['dec', 'org', 'uso', 'prof', 'emo']
+const WORK_QUESTIONS: WorkKey[] = ['dec', 'org', 'mon', 'uso', 'prof', 'emo']
 const MACHINERY_QUESTIONS: MachineryKey[] = ['fab', 'imp', 'dis', 'mod']
 const GROUP_ROLES: GroupRole[] = ['standalone', 'parent', 'subsidiary']
 const NIS_OTHER: NisSector[] = ['pa', 'altri', 'nessuno']

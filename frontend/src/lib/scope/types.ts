@@ -38,6 +38,8 @@ export interface WorkAiAnswers {
   decisions: boolean
   /** AI affects work organisation, pace, how work is done or safety-relevant decisions. */
   organisation: boolean
+  /** A fully automated system monitors workers or keeps them under surveillance. */
+  monitoring: boolean
   /** Staff use AI tools in their work. */
   staffUse: boolean
   /** An intellectual profession that uses AI for its clients' work. */
@@ -46,11 +48,12 @@ export interface WorkAiAnswers {
   emotions: boolean
 }
 
-export type WorkKey = 'dec' | 'org' | 'uso' | 'prof' | 'emo'
+export type WorkKey = 'dec' | 'org' | 'mon' | 'uso' | 'prof' | 'emo'
 
 export const WORK_KEY_FIELD: Record<WorkKey, keyof WorkAiAnswers> = {
   dec: 'decisions',
   org: 'organisation',
+  mon: 'monitoring',
   uso: 'staffUse',
   prof: 'professional',
   emo: 'emotions',

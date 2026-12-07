@@ -87,6 +87,20 @@
       "fingerprint": "sha256:0c3fe890684b4bda54e7d53a055f86a8de7ab0130bc315a7fdb0541c89807aae"
     },
     {
+      "id": "ai-act-annex-iii-4-b",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "02024R1689-20260727",
+      "version_label": "testo consolidato al 27/07/2026",
+      "consolidated_as_of": "2026-07-27",
+      "in_force_from": null,
+      "official_quote": "b) i sistemi di IA destinati a essere utilizzati per adottare decisioni riguardanti le condizioni dei rapporti di lavoro [...] o per monitorare e valutare le prestazioni e il comportamento delle persone nell'ambito di tali rapporti di lavoro",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727",
+      "detail": null,
+      "fingerprint": "sha256:7eda6b196985f866c04d319745e9f39f11170f8270646a1d45292142612fcc8f"
+    },
+    {
       "id": "ai-act-annex-x",
       "status": "verified",
       "verified_on": "2026-12-02",
@@ -1641,6 +1655,20 @@
       "fingerprint": "sha256:8069619991b9829fc888c3441d11655256884059f243188658951c507c01ed75"
     },
     {
+      "id": "dlgs-152-1997-1bis-1-statuto",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2026-12-02",
+      "official_quote": "Resta fermo quanto disposto dall'articolo 4 della legge 20 maggio 1970, n. 300",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis",
+      "detail": null,
+      "fingerprint": "sha256:ffb50f50522c9ce92b73821e83acc0b1c9088582e898e4cf9c6a50d0a01153d3"
+    },
+    {
       "id": "dlgs-152-1997-1bis-2",
       "status": "verified",
       "verified_on": "2026-12-05",
@@ -1653,6 +1681,48 @@
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis",
       "detail": null,
       "fingerprint": "sha256:dec9f5af3723c5c443949bbd89beea5e91546edae07313f7dd72a98fde5a361b"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-3",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2026-12-02",
+      "official_quote": "Il lavoratore, direttamente o per il tramite delle rappresentanze sindacali aziendali o territoriali, ha diritto di accedere ai dati e di richiedere ulteriori informazioni concernenti gli obblighi di cui al comma 2. Il datore di lavoro o il committente sono tenuti a trasmettere i dati richiesti e a rispondere per iscritto entro trenta giorni",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis",
+      "detail": null,
+      "fingerprint": "sha256:7f57c1bff503ee9dfb2f2bf0f18c61ffb052e40bdea0f6914d5209723234821a"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-4",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2026-12-02",
+      "official_quote": "Il datore di lavoro o il committente sono tenuti a integrare l'informativa con le istruzioni per il lavoratore in merito alla sicurezza dei dati e l'aggiornamento del registro dei trattamenti riguardanti le attività di cui al comma 1, incluse le attività di sorveglianza e monitoraggio. Al fine di verificare che gli strumenti utilizzati per lo svolgimento della prestazione lavorativa siano conformi alle disposizioni previste dal Regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio, del 27 aprile 2016, il datore di lavoro o il committente effettuano un'analisi dei rischi e una valutazione d'impatto degli stessi trattamenti, procedendo a consultazione preventiva del Garante per la protezione dei dati personali ove sussistano i presupposti di cui all'articolo 36 del Regolamento medesimo",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis",
+      "detail": null,
+      "fingerprint": "sha256:b8898695de6c5770d1945d83dac9633abec46117e5b5ac900b4064abfecf4a05"
+    },
+    {
+      "id": "dlgs-152-1997-1bis-5",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2026-12-02",
+      "official_quote": "I lavoratori, almeno 24 ore prima, devono essere informati per iscritto di ogni modifica incidente sulle informazioni fornite ai sensi del comma 2 che comportino variazioni delle condizioni di svolgimento del lavoro",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis",
+      "detail": null,
+      "fingerprint": "sha256:184b839b150a3be48ddbb93bef9631edd479e540c590b8d48d80c36cc8352676"
     },
     {
       "id": "dlgs-152-1997-1bis-6",
@@ -1669,6 +1739,20 @@
       "fingerprint": "sha256:803de664880a83c6bc179c95b3e36a175abfa26dc35f51a41d688825192e4a9c"
     },
     {
+      "id": "dlgs-152-1997-1bis-6-formato",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2026-12-02",
+      "official_quote": "Le informazioni e i dati di cui ai commi da 1 a 5 del presente articolo devono essere comunicati dal datore di lavoro o dal committente ai lavoratori in modo trasparente, in formato strutturato, di uso comune e leggibile da dispositivo automatico",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis",
+      "detail": null,
+      "fingerprint": "sha256:3876fcbe2d2baccb233c26a55d0e09017f89116325f6bf396356da3b19fc61f9"
+    },
+    {
       "id": "dlgs-152-1997-1bis-8",
       "status": "verified",
       "verified_on": "2026-12-05",
@@ -1681,6 +1765,62 @@
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis",
       "detail": null,
       "fingerprint": "sha256:0323d60d8c289f22d77d394cd4ddcb518324319c0a3dfe27b6d31f8397b653c7"
+    },
+    {
+      "id": "legge-300-1970-4-1",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2016-10-08",
+      "official_quote": "Gli impianti audiovisivi e gli altri strumenti dai quali derivi anche la possibilità di controllo a distanza dell'attività dei lavoratori possono essere impiegati esclusivamente per esigenze organizzative e produttive, per la sicurezza del lavoro e per la tutela del patrimonio aziendale e possono essere installati previo accordo collettivo stipulato dalla rappresentanza sindacale unitaria o dalle rappresentanze sindacali aziendali. In alternativa, nel caso di imprese con unità produttive ubicate in diverse province della stessa regione ovvero in più regioni, tale accordo può essere stipulato dalle associazioni sindacali comparativamente più rappresentative sul piano nazionale",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300~art4",
+      "detail": null,
+      "fingerprint": "sha256:1d3f58663767dc821f086856d9c71075167be353a91f3bcb9d0e292b2d081967"
+    },
+    {
+      "id": "legge-300-1970-4-1-autorizzazione",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2016-10-08",
+      "official_quote": "In mancanza di accordo, gli impianti e gli strumenti di cui al primo periodo possono essere installati previa autorizzazione delle sede territoriale dell'Ispettorato nazionale del lavoro o, in alternativa, nel caso di imprese con unità produttive dislocate negli ambiti di competenza di più sedi territoriali, della sede centrale dell'Ispettorato nazionale del lavoro",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300~art4",
+      "detail": null,
+      "fingerprint": "sha256:6e8b815e459078553fe9d2774e72291017bd85f2f77ecd828b49790c9c61b4aa"
+    },
+    {
+      "id": "legge-300-1970-4-2",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2016-10-08",
+      "official_quote": "La disposizione di cui al comma 1 non si applica agli strumenti utilizzati dal lavoratore per rendere la prestazione lavorativa e agli strumenti di registrazione degli accessi e delle presenze",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300~art4",
+      "detail": null,
+      "fingerprint": "sha256:e0a069ddbe63660f531edadd86f6d80a0aec2b54b944261a6dfffbcb525942b4"
+    },
+    {
+      "id": "legge-300-1970-4-3",
+      "status": "verified",
+      "verified_on": "2026-12-07",
+      "checked_on": "2026-12-07",
+      "version": "vigente al 2026-12-07",
+      "version_label": "testo vigente al 2026-12-07 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2016-10-08",
+      "official_quote": "Le informazioni raccolte ai sensi dei commi 1 e 2 sono utilizzabili a tutti i fini connessi al rapporto di lavoro a condizione che sia data al lavoratore adeguata informazione delle modalità d'uso degli strumenti e di effettuazione dei controlli e nel rispetto di quanto disposto dal decreto legislativo 30 giugno 2003, n. 196",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1970-05-20;300~art4",
+      "detail": null,
+      "fingerprint": "sha256:a35060a705aa8a6071efecf80d67cc3234d0281a6eed644ab65b0c80724a6c54"
     },
     {
       "id": "dlgs-208-2026-1-1",

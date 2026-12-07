@@ -1,8 +1,9 @@
 /**
  * Deterministic scope rules: a first indicative filter, not legal advice.
  *
- * Six rule sets: CSRD, CSDDD, AI Act article 50, AI used by an employer with
- * its workers (D.Lgs. 179/2026, Law 132/2025, AI Act), the Italian NIS decree
+ * Six rule sets: CSRD, CSDDD, AI Act article 50, AI and fully automated systems
+ * used by an employer with its workers (D.Lgs. 179/2026, Law 132/2025, AI Act,
+ * D.Lgs. 152/1997, Law 300/1970), the Italian NIS decree
  * (D.Lgs. 138/2024) and the Machinery Regulation ((EU) 2023/1230).
  *
  * Every threshold, date and duty a rule states is carried by a provision of
@@ -63,6 +64,7 @@ export const RULE_SOURCES = {
   aiEmotionsAtWork: 'ai-act-5-1-f',
   aiWorkplaceNotice: 'ai-act-26-7',
   aiAnnexIIIEmployment: 'ai-act-annex-iii-4',
+  aiAnnexIIIMonitoring: 'ai-act-annex-iii-4-b',
   ai50_1: 'ai-act-50-1',
   ai50_2: 'ai-act-50-2',
   ai50_3: 'ai-act-50-3',
@@ -91,10 +93,19 @@ export const RULE_SOURCES = {
   workTraining: 'dlgs-179-2026-42-3',
   workLaw132: 'legge-132-2025-11-2',
   workNotice: 'dlgs-152-1997-1bis-1',
+  workNoticeStatute: 'dlgs-152-1997-1bis-1-statuto',
   workNoticeContents: 'dlgs-152-1997-1bis-2',
+  workNoticeAccess: 'dlgs-152-1997-1bis-3',
+  workNoticeSecurity: 'dlgs-152-1997-1bis-4',
+  workNoticeChanges: 'dlgs-152-1997-1bis-5',
   workNoticeUnions: 'dlgs-152-1997-1bis-6',
+  workNoticeFormat: 'dlgs-152-1997-1bis-6-formato',
   workNoticeTradeSecrets: 'dlgs-152-1997-1bis-8',
   workPlatforms: 'dlgs-208-2026-1-1',
+  remoteControl: 'legge-300-1970-4-1',
+  remoteControlAuthorisation: 'legge-300-1970-4-1-autorizzazione',
+  remoteControlWorkTools: 'legge-300-1970-4-2',
+  remoteControlUse: 'legge-300-1970-4-3',
   professionalSupport: 'legge-132-2025-13-1',
   professionalInformation: 'legge-132-2025-13-2',
 
@@ -616,7 +627,7 @@ function assessAiAct(input: ScopeInput, ctx: TextContext): ScopeResult {
 
 // ─── AI used by an employer with its workers ─────────────────────────
 
-export const WORK_KEYS: WorkKey[] = ['dec', 'org', 'uso', 'prof', 'emo']
+export const WORK_KEYS: WorkKey[] = ['dec', 'org', 'mon', 'uso', 'prof', 'emo']
 
 export function selectedWorkKeys(work: WorkAiAnswers): WorkKey[] {
   return WORK_KEYS.filter((k) => work[WORK_KEY_FIELD[k]])
@@ -673,16 +684,42 @@ function workDuties(keys: WorkKey[], ctx: TextContext): Duty[] {
   }
   // Art. 1-bis of D.Lgs. 152/1997 covers fully automated decision-making or monitoring
   // systems, also those that assign tasks or bear on surveillance, evaluation and
-  // performance: it concerns decisions and the organisation of work alike, and a system
-  // that infers workers' emotions may be such a system as well. The card states the law's
-  // own conditions; it does not decide whether a given system meets them.
-  if (has('dec') || has('org') || has('emo')) {
+  // performance: it concerns decisions, the organisation of work and the monitoring of
+  // workers alike, and a system that infers workers' emotions may be such a system as well.
+  // The card states the law's own conditions; it does not decide whether a given system
+  // meets them. Its last sentence points to the other duties of the Article (paragraphs 3
+  // to 6) without spelling them out.
+  if (has('dec') || has('org') || has('mon') || has('emo')) {
     duties.push({
       key: 'automatedSystems',
       who: 'employer',
       source: 'workNotice',
-      also: ['workNoticeContents', 'workNoticeUnions', 'workNoticeTradeSecrets', 'workPlatforms'],
+      also: [
+        'workNoticeContents',
+        'workNoticeAccess',
+        'workNoticeSecurity',
+        'workNoticeChanges',
+        'workNoticeUnions',
+        'workNoticeFormat',
+        'workNoticeTradeSecrets',
+        'workPlatforms',
+      ],
       values: { platforms: formatDate(SCOPE_DATES.workPlatforms, ctx) },
+    })
+  }
+  // Monitoring: Art. 1-bis(1) leaves Art. 4 of Law 300/1970 unaffected. The card states the
+  // condition of Art. 4 (tools from which the remote control of the workers' activity can
+  // also derive) and the tools it leaves out; it does not decide whether a given system meets
+  // it. The risk assessment of Art. 42(2) of D.Lgs. 179/2026 does not come with monitoring alone:
+  // it concerns AI systems that affect the organisation of work, its pace, how it is done or
+  // decisions relevant to safety, and whoever's system does that also ticks the organisation of
+  // work. What holds if the monitoring system is an AI system has a card of its own, below.
+  if (has('mon')) {
+    duties.push({
+      key: 'remoteControl',
+      who: 'employer',
+      source: 'remoteControl',
+      also: ['remoteControlAuthorisation', 'remoteControlWorkTools', 'remoteControlUse', 'workNoticeStatute'],
     })
   }
   if (has('dec')) {
@@ -693,6 +730,28 @@ function workDuties(keys: WorkKey[], ctx: TextContext): Duty[] {
       also: ['aiAnnexIIIEmployment', ...AI_LEGACY_HIGH_RISK],
       values: { date: formatDate(SCOPE_DATES.aiActHighRiskAnnexIII, ctx) },
       legacy: highRiskLegacy(ctx),
+    })
+  }
+  // Monitoring with AI: a fully automated monitoring system need not be an AI system, so this card
+  // states its duties as conditions, in the title and in the text. AI systems intended to monitor
+  // and evaluate the performance and behaviour of persons in work-related relationships are listed
+  // in Annex III, point 4(b), of the AI Act, and the employer informs before use (Art. 26(7)), as
+  // in the card above. Art. 42(3) of D.Lgs. 179/2026 and Art. 4 of the AI Act concern every AI
+  // system: the card names them, says that they already apply, and their own cards stay with the
+  // situations that say AI.
+  if (has('mon')) {
+    duties.push({
+      key: 'monitoringAi',
+      who: 'employer',
+      source: 'aiWorkplaceNotice',
+      also: ['aiAnnexIIIMonitoring', 'workTraining', 'aiLiteracy', 'aiApplicationChapters', ...AI_LEGACY_HIGH_RISK],
+      values: {
+        date: formatDate(SCOPE_DATES.aiActHighRiskAnnexIII, ctx),
+        literacy: formatDate(SCOPE_DATES.aiActArt4And5, ctx),
+      },
+      // With decisions, the high-risk card just above already gives the note on systems already on
+      // the market: it is not said twice.
+      legacy: has('dec') ? undefined : highRiskLegacy(ctx),
     })
   }
   if (has('org')) duties.push({ key: 'riskAssessment', who: 'employer', source: 'workRiskAssessment' })
@@ -739,12 +798,15 @@ function assessWork(input: ScopeInput, ctx: TextContext): ScopeResult {
     status: 'in_scope',
     // With emotions alone there is no other situation: the headline gives the prohibition with the
     // exception it states, so that the Art. 1-bis card after it is not read as a way to use it.
+    // Monitoring alone may involve no AI system: its headline names the rules that hold in any case.
     headline: t(
       keys.includes('emo')
         ? keys.length === 1
           ? 'ambito.rules.work.inHeadlineProhibitedOnly'
           : 'ambito.rules.work.inHeadlineProhibited'
-        : 'ambito.rules.work.inHeadline',
+        : keys.length === 1 && keys[0] === 'mon'
+          ? 'ambito.rules.work.inHeadlineMonitoring'
+          : 'ambito.rules.work.inHeadline',
     ),
     from: decree ? SCOPE_DATES.workDecreeInForce : undefined,
     fromLabel: decree ? t('ambito.rules.work.inFromLabel', { date: inForce }) : undefined,

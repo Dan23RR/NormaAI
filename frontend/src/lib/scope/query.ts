@@ -46,6 +46,7 @@ export const NO_AI: AiActAnswers = {
 export const NO_WORK_AI: WorkAiAnswers = {
   decisions: false,
   organisation: false,
+  monitoring: false,
   staffUse: false,
   professional: false,
   emotions: false,
@@ -63,7 +64,8 @@ export const NO_NIS: NisAnswers = { sector: 'nessuno', anySize: false, linked: f
 
 const NONE = 'nessuna'
 const AI_KEYS: AiKey[] = ['chat', 'gen', 'emo', 'deep']
-const WORK_KEYS: WorkKey[] = ['dec', 'org', 'uso', 'prof', 'emo']
+// A link made before a key was added still reads the same: a key it lacks is simply not ticked.
+const WORK_KEYS: WorkKey[] = ['dec', 'org', 'mon', 'uso', 'prof', 'emo']
 const MACHINERY_KEYS: MachineryKey[] = ['fab', 'imp', 'dis', 'mod']
 const GROUP_ROLES: GroupRole[] = ['standalone', 'parent', 'subsidiary']
 

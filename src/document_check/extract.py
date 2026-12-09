@@ -1518,8 +1518,8 @@ class Provision:
 
 
 def paragraph_label(paragraph: str) -> str:
-    """ "1bis" as it is written: "1-bis"."""
-    m = re.match(r"^(\d+(?:\.\d+)?)([a-z]+)$", paragraph)
+    """ "1bis" and "1 bis" as they are written: "1-bis"; "1a" (an English one) stays."""
+    m = re.match(rf"^(\d+(?:\.\d+)?)[\s-]?({_LATIN})$", paragraph)
     return f"{m.group(1)}-{m.group(2)}" if m else paragraph
 
 

@@ -8,6 +8,7 @@ annotation on copies and the flag / strict policy.
 """
 
 import json
+import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -27,6 +28,10 @@ from src.agents.citation_verifier import (
     UNVERIFIED_ELSEWHERE_ABSTENTION_IT,
     UNVERIFIED_ELSEWHERE_CAVEAT_EN,
     UNVERIFIED_ELSEWHERE_CAVEAT_IT,
+    UNVERIFIED_UNCHECKED_ABSTENTION_EN,
+    UNVERIFIED_UNCHECKED_ABSTENTION_IT,
+    UNVERIFIED_UNCHECKED_CAVEAT_EN,
+    UNVERIFIED_UNCHECKED_CAVEAT_IT,
     VerificationResult,
     act_name,
     annotate_citations,
@@ -34,6 +39,7 @@ from src.agents.citation_verifier import (
     article_label,
     base_celex,
     citation_counters,
+    cited_paragraphs,
     count_verified,
     eurlex_url,
     normalize,
@@ -43,7 +49,9 @@ from src.agents.citation_verifier import (
     policy_mode,
     policy_requires_review,
     principal_celex,
+    read_numbering,
     same_article,
+    same_part,
     unverified_policy_applies,
     verify_citation,
     verify_citations,
@@ -309,6 +317,7 @@ class TestExactMatch:
             celex="32024R1689",
             article="Art. 50",
             paragraph="2",
+            point=False,
             lang="IT",
             consolidated_as_of="2026-07-27",
             url="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
@@ -810,10 +819,14 @@ class TestParagraph:
         out = verify_citation(_cite("Gli obblighi di cui ai paragrafi 1 e 2 lasciano"), _corpus())
         assert out.paragraph == "3"
 
-    def test_paragraph_field_when_the_text_has_no_numbers(self):
+    def test_the_paragraph_field_alone_is_not_proof(self):
+        # The chunker's field misses the paragraphs it does not read ("1 bis.", "1a.",
+        # a number without the full stop): without a numbered line in the chunk the
+        # paragraph is not told, and the result says why.
         chunk = _chunk("Il fornitore conserva la documentazione tecnica.", paragraph="3-4")
         out = verify_citation(_cite("Il fornitore conserva la documentazione tecnica"), [chunk])
-        assert out.paragraph == "3-4"
+        assert out.verified and out.paragraph is None
+        assert out.numbering_problem == "unnumbered"
 
     def test_no_paragraph_for_a_recital(self):
         chunk = _chunk(
@@ -851,6 +864,8 @@ class TestVerifyCitations:
             "celex",
             "article",
             "paragraph",
+            "point",
+            "numbering_problem",
             "lang",
             "consolidated_as_of",
             "url",
@@ -1266,20 +1281,92 @@ class TestFoundElsewhere:
         assert right["verified"] is True and right["found_elsewhere"] is False
         assert all(right[f] is None for f in ELSEWHERE_FIELDS if f != "found_elsewhere")
 
-    def test_an_unknown_paragraph_is_accepted(self):
-        chunk = _chunk("Il fornitore conserva la documentazione tecnica per dieci anni.")
-        cit = _annotated(
-            _cite("Il fornitore conserva la documentazione tecnica", reference="Art. 50(4)"),
-            [chunk],
-        )["citations"][0]
-        assert cit["verified"] is True and cit["found_elsewhere"] is False
-        # A chunk that covers paragraphs 3-4 holds paragraph 4.
-        chunk = _chunk("Il fornitore conserva la documentazione tecnica.", paragraph="3-4")
-        cit = _annotated(
-            _cite("Il fornitore conserva la documentazione tecnica", reference="Art. 50(4)"),
-            [chunk],
-        )["citations"][0]
-        assert cit["verified"] is True
+    def test_a_paragraph_that_cannot_be_checked_is_not_verified(self):
+        # Never "verified" for a number nobody checked: a part of an article
+        # without numbered lines does not say which paragraph holds the quote,
+        # not even with the chunker's field (paragraphs 3-4 here).
+        quote = "Il fornitore conserva la documentazione tecnica"
+        for chunk in (
+            _chunk("Il fornitore conserva la documentazione tecnica.", paragraph="3-4"),
+            _chunk("Il fornitore conserva la documentazione tecnica.", part="2"),
+        ):
+            cit = _annotated(_cite(quote, reference="Art. 50(4)"), [chunk])["citations"][0]
+            assert cit["verified"] is False and cit["found_elsewhere"] is False
+            assert cit["paragraph_unchecked"] is True and cit["numbering_problem"] == "unnumbered"
+            assert all(cit[f] is None for f in ELSEWHERE_FIELDS if f != "found_elsewhere")
+            # Cited without a paragraph, the same quote is verified.
+            cit = _annotated(_cite(quote, reference="Art. 50"), [chunk])["citations"][0]
+            assert cit["verified"] is True and cit["paragraph_unchecked"] is False
+
+    def test_a_whole_article_without_numbered_paragraphs_is_its_own_paragraph_1(self):
+        # As in the document check. Not a passage of an amending article, which the
+        # chunker cuts at the article it quotes, without a part, nor a piece of an
+        # annex: the same words there do not tell the paragraph.
+        quote = (
+            "La Commissione predispone un apposito portale mediante il quale le imprese "
+            "possono accedere a informazioni"
+        )
+        whole = _chunk(
+            ART_29_SEXIES_IT,
+            chunk_id="02013L0034-20270130.IT.112",
+            article="Art. 29 sexies",
+            framework="CSRD",
+            celex="32013L0034",
+            source_celex="02013L0034-20270130",
+            consolidated_as_of="2027-01-30",
+            title="Portale digitale per la rendicontazione di sostenibilità",
+        )
+        cite_1 = _cite(quote, framework="32013L0034", reference="Art. 29 sexies(1)")
+        out = verify_citation(cite_1, [whole])
+        assert out.verified and out.paragraph == "1" and out.numbering_problem is None
+        cit = _one(cite_1, whole)
+        assert cit["verified"] is True and cit["paragraph_unchecked"] is False
+        cit = _one(_cite(quote, framework="32013L0034", reference="Art. 29 sexies(2)"), whole)
+        assert cit["verified"] is False and cit["paragraph_unchecked"] is False
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "1")
+
+        passage = _chunk(
+            ART_29_SEXIES_IT,
+            chunk_id="32026L0470.IT.83",
+            article="Art. 2",
+            framework="CSRD",
+            frameworks=["CSRD", "CSDDD"],
+            celex="32026L0470",
+            source_celex="32026L0470",
+            consolidated_as_of=None,
+            title="Modifiche della direttiva 2013/34/UE",
+            quoted_article="Art. 29 sexies",
+            amended_celex="32013L0034",
+        )
+        annex = _chunk(
+            ANNEX_I_2013_34_IT_START,
+            chunk_id="02013L0034-20270130.IT.186",
+            article="Annex I",
+            framework="CSRD",
+            celex="32013L0034",
+            source_celex="02013L0034-20270130",
+            consolidated_as_of="2027-01-30",
+            title="TIPOLOGIE DI IMPRESE DI CUI ALL'ARTICOLO 1, PARAGRAFO 1, LETTERA A)",
+        )
+        # The amending title alone, or the quoted article alone, says it is a passage
+        # of the amending article.
+        titled = {**passage, "quoted_article": None, "amended_celex": None}
+        untitled = {**passage, "title": None}
+        cases = {
+            "passage": (passage, "32026L0470", "Art. 2(1)", quote),
+            "title": (titled, "32026L0470", "Art. 2(1)", quote),
+            "quoted article": (untitled, "32026L0470", "Art. 2(1)", quote),
+            "annex": (
+                annex,
+                "32013L0034",
+                "Annex I, point 1",
+                "la société anonyme/de naamloze vennootschap",
+            ),
+        }
+        for name, (chunk, act, reference, words) in cases.items():
+            cit = _one(_cite(words, framework=act, reference=reference), chunk)
+            assert cit["verified"] is False and cit["paragraph_unchecked"] is True, name
+            assert cit["numbering_problem"] == "unnumbered", name
 
     def test_the_cited_paragraph_is_searched_first(self):
         sentence = "Il fornitore conserva la documentazione tecnica per dieci anni."
@@ -1628,3 +1715,987 @@ class TestPolicyHelpers:
     )
     def test_policy_mode(self, settings, mode):
         assert policy_mode(settings) == mode
+
+
+# ─── Paragraph and point numbers, on real texts ──────────────────────
+#
+# The chunk texts below are those of the Q&A corpus: EURLexHTMLChunker on the
+# CELLAR texts (AI Act consolidated at 27 July 2026, in Italian and English;
+# CSRD consolidated at 18 March 2026, in English), with the fields the chunker
+# gives the parts of a unit it splits. The chunker repeats the heading of the
+# unit at the top of each part (for an annex, on one line), and keeps the marks
+# of the consolidated text; the rest of each part is one piece of the text.
+
+# 02024R1689-20260727.IT.30: part 1, chunker field paragraph '1-2'.
+AI_ACT_6_IT_PART_1 = "\n".join(
+    [
+        "Articolo 6",
+        "Regole di classificazione per i sistemi di IA ad alto rischio",
+        "1. A prescindere dal fatto che sia immesso sul mercato o messo in servizio "
+        "indipendentemente dai prodotti di cui alle lettere a) e b), un sistema di IA è "
+        "considerato ad alto rischio se sono soddisfatte entrambe le condizioni seguenti:",
+        "a) il sistema di IA è destinato a essere utilizzato come componente di sicurezza di "
+        "un prodotto, o il sistema di IA è esso stesso un prodotto, disciplinato dalla "
+        "normativa di armonizzazione dell'Unione elencata nell'allegato I;",
+        "b) il prodotto, il cui componente di sicurezza a norma della lettera a) è il "
+        "sistema di IA, o il sistema di IA stesso in quanto prodotto, è soggetto a una "
+        "valutazione della conformità da parte di terzi ai fini dell'immissione sul mercato "
+        "o della messa in servizio di tale prodotto ai sensi della normativa di "
+        "armonizzazione dell'Unione elencata nell'allegato I.",
+        "▼M1",
+        "1 bis.",
+        "Ai fini del presente regolamento, compreso il paragrafo 1 del presente articolo, i "
+        "sistemi di IA utilizzati esclusivamente per aspetti non legati alla sicurezza come "
+        "assistenza agli utenti, ottimizzazione delle prestazioni, efficienza dei servizi, "
+        "automazione o praticità o controllo della qualità non sono considerati componenti "
+        "di sicurezza.",
+        "1 ter.",
+        "In deroga al paragrafo 1 bis, i sistemi di IA il cui guasto o malfunzionamento "
+        "metterebbe a rischio la salute e la sicurezza sono considerati componenti di "
+        "sicurezza.",
+        "1 quater.",
+        "Un prodotto che deve essere sottoposto a una valutazione della conformità da parte "
+        "di terzi esclusivamente a causa di rischi diversi da quelli per la salute e la "
+        "sicurezza, in particolare i rischi relativi alla distribuzione dello spettro radio "
+        "o alle interferenze elettromagnetiche che non incidono sulla salute e sulla "
+        "sicurezza, non è considerato conforme alla condizione di cui al paragrafo 1, "
+        "lettera b).",
+        "▼B",
+        "2. Oltre ai sistemi di IA ad alto rischio di cui al paragrafo 1, sono considerati "
+        "ad alto rischio anche i sistemi di IA di cui all'allegato III.",
+    ]
+)
+
+# 02024R1689-20260727.EN.23: part 4, chunker field paragraph '1'.
+AI_ACT_5_EN_PART_4 = "\n".join(
+    [
+        "Article 5",
+        "Prohibited AI practices",
+        "(a) the placing on the market or putting into service of an AI system that "
+        "generates or manipulates the material or performance referred to in paragraph 1, "
+        "first subparagraph, point (ba) or (bb) is only prohibited where:",
+        "(i) that generation or manipulation is the intended purpose of the AI system; or",
+        "(ii) the system’s design, training, architecture, capabilities or user-facing "
+        "functionalities make that generation or manipulation a reasonably foreseeable and "
+        "reproducible outcome, without requiring significant technical modification, and the "
+        "system does not have reasonable and adequate technical safety measures and other "
+        "safeguards to reliably prevent that generation or manipulation, taking into account "
+        "reasonably foreseeable misuse, and to correct observed or reported misuse;",
+        "(b) the use of an AI system that generates or manipulates the material or "
+        "performance referred to in paragraph 1, first subparagraph, points (ba) and (bb) is "
+        "only prohibited where the deployer uses the system for the purpose of generating or "
+        "manipulating such material or performance.",
+        "1b.",
+        "For the purposes of paragraph 1, first subparagraph, point (ba), an AI system that "
+        "manipulates material in a way that does not increase the exposure of any depicted "
+        "intimate parts or alter the nature of any depicted sexually explicit activities "
+        "shall not constitute manipulation.",
+        "▼B",
+    ]
+)
+
+# 02024R1689-20260727.EN.275: part 2, chunker field paragraph '4-5'.
+ANNEX_III_EN_PART_2 = "\n".join(
+    [
+        "Annex III - High-risk AI systems referred to in Article 6(2)",
+        "4. Employment, workers’ management and access to self-employment:",
+        "(a) AI systems intended to be used for the recruitment or selection of natural "
+        "persons, in particular to place targeted job advertisements, to analyse and filter "
+        "job applications, and to evaluate candidates;",
+        "(b) AI systems intended to be used to make decisions affecting terms of "
+        "work-related relationships, the promotion or termination of work-related "
+        "contractual relationships, to allocate tasks based on individual behaviour or "
+        "personal traits or characteristics or to monitor and evaluate the performance and "
+        "behaviour of persons in such relationships.",
+        "5. Access to and enjoyment of essential private services and essential public "
+        "services and benefits:",
+        "(a) AI systems intended to be used by public authorities or on behalf of public "
+        "authorities to evaluate the eligibility of natural persons for essential public "
+        "assistance benefits and services, including healthcare services, as well as to "
+        "grant, reduce, revoke, or reclaim such benefits and services;",
+        "(b) AI systems intended to be used to evaluate the creditworthiness of natural "
+        "persons or establish their credit score, with the exception of AI systems used for "
+        "the purpose of detecting financial fraud;",
+        "(c) AI systems intended to be used for risk assessment and pricing in relation to "
+        "natural persons in the case of life and health insurance;",
+        "(d) AI systems intended to evaluate and classify emergency calls by natural persons "
+        "or to be used to dispatch, or to establish priority in the dispatching of, "
+        "emergency first response services, including by police, firefighters and medical "
+        "aid, as well as of emergency healthcare patient triage systems.",
+    ]
+)
+
+# 02024R1689-20260727.IT.7: part 2, chunker field paragraph None.
+AI_ACT_3_IT_PART_2 = "\n".join(
+    [
+        "Articolo 3",
+        "Definizioni",
+        "«operatore»: un fornitore, un fabbricante del prodotto, un deployer, un "
+        "rappresentante autorizzato, un importatore o un distributore;",
+        "9)",
+        "«immissione sul mercato»: la prima messa a disposizione di un sistema di IA o di un "
+        "modello di IA per finalità generali sul mercato dell'Unione;",
+        "10)",
+        "«messa a disposizione sul mercato»: la fornitura di un sistema di IA o di un "
+        "modello di IA per finalità generali per la distribuzione o l'uso sul mercato "
+        "dell'Unione nel corso di un'attività commerciale, a titolo oneroso o gratuito;",
+        "11)",
+        "«messa in servizio»: la fornitura di un sistema di IA direttamente al deployer per "
+        "il primo uso o per uso proprio nell'Unione per la finalità prevista;",
+        "12)",
+        "«finalità prevista»: l'uso di un sistema di IA previsto dal fornitore, compresi il "
+        "contesto e le condizioni d'uso specifici, come dettagliati nelle informazioni "
+        "comunicate dal fornitore nelle istruzioni per l'uso, nel materiale promozionale o "
+        "di vendita e nelle dichiarazioni, nonché nella documentazione tecnica;",
+        "13)",
+        "«uso improprio ragionevolmente prevedibile»: l'uso di un sistema di IA in un modo "
+        "non conforme alla sua finalità prevista, ma che può derivare da un comportamento "
+        "umano o da un'interazione con altri sistemi, ivi compresi altri sistemi di IA, "
+        "ragionevolmente prevedibile;",
+        "▼M1",
+        "14)",
+        "«componente di sicurezza»: un componente di un prodotto o di un sistema di IA che "
+        "svolge una funzione di sicurezza per tale prodotto o sistema di IA o il cui guasto "
+        "o malfunzionamento mette in pericolo la salute e la sicurezza di persone o beni; ai "
+        "fini della presente definizione, un componente svolge una funzione di sicurezza se "
+        "la sua finalità prevista è prevenire o attenuare i rischi per la salute e la "
+        "sicurezza di persone o beni;",
+        "▼M1",
+        "14 bis)",
+        "«microimprese, piccole e medie imprese» o «PMI»: microimprese, piccole o medie "
+        "imprese quali definite all'articolo 2 dell'allegato della raccomandazione "
+        "2003/361/CE;",
+        "14 ter)",
+    ]
+)
+
+# 02022L2464-20260318.EN.4: part 4, chunker field paragraph '1'.
+CSRD_1_EN_PART_4 = "\n".join(
+    [
+        "Article 1",
+        "Amendments to Directive 2013/34/EU",
+        "1. Large undertakings, and small and medium-sized undertakings, except micro "
+        "undertakings, which are public-interest entities as defined in point (a) of point "
+        "(1) of Article 2 shall include in the management report information necessary to "
+        "understand the undertaking’s impacts on sustainability matters, and information "
+        "necessary to understand how sustainability matters affect the undertaking’s "
+        "development, performance and position.",
+        "The information referred to in the first subparagraph shall be clearly identifiable "
+        "within the management report, through a dedicated section of the management report.",
+    ]
+)
+# Art. 6 of Directive 2013/34/EU as CELLAR gives it (Italian, consolidated text
+# of 18 March 2026), paragraphs 3 to 5: the number of paragraph 4 stands alone on
+# its line, without the full stop ("4" in the official text, "4." in English).
+ART_6_2013_34_IT = "\n".join(
+    [
+        "Articolo 6",
+        "Principi generali di bilancio",
+        "3. Gli Stati membri possono esentare le imprese dagli obblighi di cui al paragrafo "
+        "1, lettera h).",
+        "4",
+        "Gli Stati membri possono limitare l'ambito di applicazione del paragrafo 1, lettera "
+        "j), alla presentazione e all\N{RIGHT SINGLE QUOTATION MARK}informativa.",
+        "5. Oltre agli importi rilevati in conformità del paragrafo 1, lettera c), punto ii), "
+        "gli Stati membri possono autorizzare o prescrivere che si tenga conto di tutte le "
+        "passività prevedibili e delle potenziali perdite che hanno origine nel corso "
+        "dell'esercizio in questione o nel corso di un esercizio precedente, anche se tali "
+        "passività o perdite sono note solo tra la data di chiusura del bilancio e la data di "
+        "formazione del bilancio stesso.",
+    ]
+)
+
+# Art. 1-bis of D.Lgs. 152/1997 as the Normattiva API serves it (text in force on
+# 7 December 2026), one block a line and without the marks of amended wording
+# ("((" and "))"), as the reader of scripts/verify_site_sources.py lays it out:
+# comma 1 and the start of comma 2. The wording an amending act inserted at the
+# start of comma 1 is a block of its own, so the number "1." stands alone on its line.
+ART_1_BIS_152_1997 = "\n".join(
+    [
+        "Art. 1-bis",
+        "1.",
+        "Il datore di lavoro o il committente pubblico e privato e le piattaforme digitali "
+        "come definite dall'articolo 3, comma 1, lettera a), del decreto legislativo di "
+        "attuazione dell'articolo 11 della legge 13 giugno 2025, n. 91, sono tenuti",
+        "a informare il lavoratore dell'utilizzo di sistemi decisionali o di monitoraggio "
+        "integralmente automatizzati deputati a fornire indicazioni rilevanti ai fini della "
+        "assunzione o del conferimento dell'incarico, della gestione o della cessazione del "
+        "rapporto di lavoro, dell'assegnazione di compiti o mansioni nonchè indicazioni "
+        "incidenti sulla sorveglianza, la valutazione, le prestazioni e l'adempimento delle "
+        "obbligazioni contrattuali dei lavoratori. Resta fermo quanto disposto dall'articolo 4 "
+        "della legge 20 maggio 1970, n. 300",
+        ", e l'adempimento degli obblighi informativi previsti dall'articolo 8 del decreto "
+        "legislativo di attuazione dell'articolo 11 della legge 13 giugno 2025, n. 91, per le "
+        "piattaforme digitali",
+        ".",
+        "2. Ai fini dell'adempimento degli obblighi di cui al comma 1, il datore di lavoro o il "
+        "committente è tenuto a fornire al lavoratore, unitamente alle informazioni di cui "
+        "all' articolo 1, prima dell'inizio dell'attività lavorativa, le seguenti ulteriori "
+        "informazioni:",
+    ]
+)
+
+
+# Article 29 sexies of Directive 2013/34/EU (text in force on 30 January 2027) and
+# the same lines as Article 2 of Directive (EU) 2026/470 inserts them.
+ART_29_SEXIES_IT = "\n".join(
+    [
+        "Articolo 29 sexies",
+        "Portale digitale per la rendicontazione di sostenibilità",
+        "La Commissione predispone un apposito portale mediante il quale le imprese possono "
+        "accedere a informazioni, orientamenti e sostegno, compresi i pertinenti modelli, per "
+        "quanto riguarda il quadro vincolante e il quadro volontario in materia di "
+        "rendicontazione di sostenibilità di cui alla presente direttiva. Detto portale è "
+        "interconnesso con le misure di sostegno online fornite dagli Stati membri, ove "
+        "disponibili, al fine di tenere conto dei contesti nazionali.",
+    ]
+)
+
+# The start of Annex I of Directive 2013/34/EU (text in force on 30 January 2027):
+# the first of the two chunks the chunker cuts it in, neither with a part. The
+# chunker puts the heading on one line.
+ANNEX_I_2013_34_IT_START = "\n".join(
+    [
+        "Annex I - TIPOLOGIE DI IMPRESE DI CUI ALL'ARTICOLO 1, PARAGRAFO 1, LETTERA A)",
+        "— Belgio:",
+        "la société anonyme/de naamloze vennootschap, la société en commandite par actions/de "
+        "commanditaire vennootschap op aandelen, la société privée à responsabilité limitée/de "
+        "besloten vennootschap met beperkte aansprakelijkheid, la société coopérative à "
+        "responsabilité limitée/de coöperatieve vennootschap met beperkte aansprakelijkheid;",
+    ]
+)
+
+# Article 48a of Directive 2013/34/EU (text in force on 18 March 2026), up to the
+# start of paragraph 2: the points of paragraph 1 numbered with a bracket.
+ART_48A_EN = "\n".join(
+    [
+        "Article 48a",
+        "Definitions relating to reporting on income tax information",
+        "1. For the purposes of this Chapter, the following definitions apply:",
+        "(1) \N{LEFT SINGLE QUOTATION MARK}ultimate parent undertaking\N{RIGHT SINGLE QUOTATION MARK} means an undertaking which draws up the "
+        "consolidated financial statements of the largest body of undertakings;",
+        "(2) \N{LEFT SINGLE QUOTATION MARK}consolidated financial statements\N{RIGHT SINGLE QUOTATION MARK} means the financial statements prepared "
+        "by a parent undertaking of a group, in which the assets, liabilities, equity, "
+        "income and expenses are presented as those of a single economic entity;",
+        "(3) \N{LEFT SINGLE QUOTATION MARK}tax jurisdiction\N{RIGHT SINGLE QUOTATION MARK} means a State or non-State jurisdiction which has fiscal "
+        "autonomy in respect of corporate income tax;",
+        "(4) \N{LEFT SINGLE QUOTATION MARK}standalone undertaking\N{RIGHT SINGLE QUOTATION MARK} means an undertaking which is not part of a group "
+        "as defined in Article 2, point (11).",
+        "2. For the purposes of Article 48b of this Directive, \N{LEFT SINGLE QUOTATION MARK}revenue\N{RIGHT SINGLE QUOTATION MARK} has the same "
+        "meaning as:",
+    ]
+)
+
+
+# The start of Article 41 of Directive 2013/34/EU (text in force on 30 January
+# 2027): definitions numbered with the full stop after "si intende per:".
+ART_41_IT_START = "\n".join(
+    [
+        "Articolo 41",
+        "Definizioni relative alle relazioni sui pagamenti a favore dei governi",
+        "Ai fini del presente capo si intende per:",
+        "1. «impresa attiva nell'industria estrattiva»: impresa la cui attività comporta "
+        "la ricerca, la prospezione, la scoperta, la coltivazione e l'estrazione da "
+        "giacimenti di minerali, petrolio, gas naturale o altri materiali nell'ambito "
+        "delle attività economiche di cui alla sezione B - divisioni 05-08, dell'allegato "
+        "I del regolamento (CE) n. 1893/2006 del Parlamento europeo e del Consiglio, del "
+        "20 dicembre 2006, che definisce la classificazione statistica delle attività "
+        "economiche NACE Revisione 2 (33);",
+        "2. «impresa che utilizza aree forestali primarie»: impresa che svolge attività "
+        "di cui alla sezione A - divisione 02, gruppo 02.2, dell'allegato I del "
+        "regolamento (CE) n. 1893/2006, in foreste primarie;",
+        "3. «governo»: qualsiasi autorità nazionale, regionale o locale di uno Stato "
+        "membro o di un paese terzo. Comprende ministeri, organismi governativi o imprese "
+        "figlie dalla suddetta autorità secondo le modalità di cui all'articolo 22, "
+        "paragrafi da 1 a 6, della presente direttiva;",
+    ]
+)
+
+
+# The start of the third chunk of Annex III of Directive 2013/34/EU (text in
+# force on 30 January 2027): the last item of section B and the items of
+# section C, numbered from 1 again. The chunker puts the heading on one line.
+ANNEX_III_2013_34_IT_PART_3 = "\n".join(
+    [
+        "Annex III - STRUTTURA ORIZZONTALE DELLO STATO PATRIMONIALE DI CUI ALL'ARTICOLO 10",
+        "3. Altri fondi.",
+        "C. Debiti",
+        "(Per ciascuna delle voci seguenti e per l'insieme di tali voci, si specifica "
+        "separatamente l'importo dei debiti con durata residua fino ad un anno e "
+        "l'importo dei debiti con durata residua superiore ad un anno)",
+        "1. Prestiti obbligazionari specificando separatamente quelli convertibili.",
+        "2. Debiti verso enti creditizi.",
+        "3. Acconti ricevuti per ordinazioni, a meno che non siano dedotti distintamente "
+        "dalle rimanenze.",
+        "4. Debiti per acquisti e servizi.",
+    ]
+)
+
+
+# A chunk of the consolidated CSRD (text in force on 18 March 2026) that the
+# chunker labels "Art. 25 quinquies", an article the CSRD quotes in the act it
+# amends: the numbered line and the quoted heading are that act's.
+CSRD_25_QUINQUIES_IT_PART_3 = "\n".join(
+    [
+        "Articolo 25 quinquies",
+        "Irregolarità",
+        "b) contribuiscano a un livello elevato di credibilità e di qualità della "
+        "rendicontazione annuale o consolidata di sostenibilità; e",
+        "c) siano nell'interesse generale dell'Unione.»;",
+        "16)",
+        "è inserito l'articolo seguente:",
+        "«Articolo 27 bis",
+        "Attestazione della conformità della rendicontazione consolidata di sostenibilità",
+    ]
+)
+
+
+# Article 37 of Directive 2013/34/EU in Italian (text in force on 18 March
+# 2026): one paragraph, and a list of points "1)" to "7)".
+ART_37_2013_34_IT = "\n".join(
+    [
+        "Articolo 37",
+        "Esenzioni a favore delle imprese figlie",
+        "In deroga alle disposizioni delle direttive 2009/101/CE e 2012/30/UE, gli Stati "
+        "membri non sono obbligati ad applicare alle imprese figlie soggette alla loro "
+        "legislazione nazionale le disposizioni della presente direttiva concernenti il "
+        "contenuto, la revisione legale e la pubblicità dei bilanci d\N{RIGHT SINGLE QUOTATION MARK}esercizio e la "
+        "relazione sulla gestione, se sono soddisfatte le seguenti condizioni:",
+        "1)",
+        "l'impresa madre è soggetta alla legislazione di uno Stato membro;",
+        "2)",
+        "tutti gli azionisti o i soci dell'impresa figlia si sono dichiarati d'accordo "
+        "sull'esenzione di cui sopra per ciascun esercizio finanziario in cui essa si "
+        "applica;",
+        "3)",
+        "l'impresa madre si è dichiarata garante degli impegni assunti dall'impresa figlia;",
+        "4)",
+        "le dichiarazioni di cui ai punti 2 e 3 del presente articolo sono oggetto di una "
+        "pubblicità da parte dell'impresa figlia secondo le modalità previste dalla "
+        "legislazione dello Stato membro conformemente al capo 2 della direttiva "
+        "2009/101/CE;",
+        "5)",
+        "l'impresa figlia è inclusa nel bilancio consolidato redatto dall'impresa madre "
+        "conformemente alla presente direttiva;",
+        "6)",
+        "l'esenzione è menzionata nella nota integrativa consolidata redatta dall'impresa madre; e",
+        "7)",
+        "il bilancio consolidato di cui al punto 5 del presente articolo, la relazione "
+        "sulla gestione consolidata e la relazione di revisione sono oggetto di "
+        "pubblicità da parte dell'impresa figlia secondo le modalità previste dalla "
+        "legislazione dello Stato membro conformemente al capo 2 della direttiva "
+        "2009/101/CE.",
+    ]
+)
+
+
+# Article 26 of Regulation (EU) No 910/2014 (eIDAS) in Italian (text in force
+# on 18 October 2024): a list after "requisiti:", then paragraph "2.".
+ART_26_EIDAS_IT = "\n".join(
+    [
+        "Articolo 26",
+        "Requisiti di una firma elettronica avanzata",
+        "Una firma elettronica avanzata soddisfa i seguenti requisiti:",
+        "a) è connessa unicamente al firmatario;",
+        "b) è idonea a identificare il firmatario;",
+        "c) è creata mediante dati per la creazione di una firma elettronica che il "
+        "firmatario può, con un elevato livello di sicurezza, utilizzare sotto il proprio "
+        "esclusivo controllo; e",
+        "d) è collegata ai dati sottoscritti in modo da consentire l\N{RIGHT SINGLE QUOTATION MARK}identificazione di "
+        "ogni successiva modifica di tali dati.",
+        "2. Entro il 21 maggio 2026 la Commissione valuta la necessità di adottare atti "
+        "di esecuzione per stabilire un elenco di norme di riferimento e, se necessario, "
+        "stabilire specifiche e procedure applicabili alle firme elettroniche avanzate. "
+        "Sulla base di tale valutazione, la Commissione può adottare tali atti di "
+        "esecuzione. Si presume che i requisiti delle firme elettroniche avanzate siano "
+        "stati rispettati ove una firma elettronica avanzata sia conforme a tali norme, "
+        "specifiche e procedure. Tali atti di esecuzione sono adottati secondo la "
+        "procedura d\N{RIGHT SINGLE QUOTATION MARK}esame di cui all\N{RIGHT SINGLE QUOTATION MARK}articolo 48, paragrafo 2.",
+    ]
+)
+
+
+# The start of Article 3 of Delegated Regulation (EU) 2024/1774 in Italian (25
+# June 2024): one paragraph; "(1)" and "(2)" are points of point ii) of letter d).
+ART_3_2024_1774_IT_START = "\n".join(
+    [
+        "Articolo 3",
+        "Gestione dei rischi informatici",
+        "Le entità finanziarie elaborano, documentano e attuano politiche e procedure per "
+        "la gestione dei rischi informatici contenenti tutti gli elementi seguenti:",
+        "a) l\N{RIGHT SINGLE QUOTATION MARK}indicazione dell\N{RIGHT SINGLE QUOTATION MARK}approvazione del livello di tolleranza per i rischi "
+        "informatici stabilito in conformità dell\N{RIGHT SINGLE QUOTATION MARK}articolo 6, paragrafo 8, lettera b), "
+        "del regolamento (UE) 2022/2554;",
+        "b) una procedura e una metodologia per condurre la valutazione dei rischi "
+        "informatici, che identifichino:",
+        "i) le vulnerabilità e le minacce che interessano o potrebbero interessare le "
+        "funzioni commerciali supportate, i sistemi di TIC e le risorse TIC che "
+        "supportano tali funzioni;",
+        "ii) gli indicatori quantitativi o qualitativi per misurare l\N{RIGHT SINGLE QUOTATION MARK}impatto e la "
+        "probabilità delle vulnerabilità e delle minacce di cui al punto i);",
+        "c) la procedura per identificare, attuare e documentare le misure di trattamento "
+        "dei rischi informatici per i rischi identificati e valutati, compresa la "
+        "determinazione delle misure di trattamento dei rischi informatici necessarie per "
+        "far rientrare il rischio informatico nel livello di tolleranza per i rischi di "
+        "cui alla lettera a);",
+        "d) per i rischi informatici residui ancora presenti dopo l\N{RIGHT SINGLE QUOTATION MARK}attuazione delle "
+        "misure di trattamento dei rischi informatici di cui alla lettera c):",
+        "i) disposizioni relative all\N{RIGHT SINGLE QUOTATION MARK}identificazione di tali rischi informatici residui;",
+        "ii) l\N{RIGHT SINGLE QUOTATION MARK}assegnazione di ruoli e responsabilità per quanto riguarda:",
+        "(1) l\N{RIGHT SINGLE QUOTATION MARK}accettazione dei rischi informatici residui che superano il livello di "
+        "tolleranza per i rischi dell\N{RIGHT SINGLE QUOTATION MARK}entità finanziaria di cui alla lettera a);",
+        "(2) il processo di riesame di cui al punto iv) della presente lettera d);",
+    ]
+)
+
+
+# The second part of Article 24 of Delegated Regulation (EU) 2024/1774 in
+# Italian (25 June 2024), as the chunker gives it: points of letter b) of
+# paragraph 1, and "1)", "2)" under its point vi).
+ART_24_2024_1774_IT_PART_2 = "\n".join(
+    [
+        "Articolo 24",
+        "Componenti della politica di continuità operativa delle TIC",
+        "iii) l\N{RIGHT SINGLE QUOTATION MARK}elaborazione di piani di continuità operativa TIC per gravi perturbazioni "
+        "dell\N{RIGHT SINGLE QUOTATION MARK}attività all\N{RIGHT SINGLE QUOTATION MARK}interno di tali piani, e la definizione delle priorità delle "
+        "azioni di continuità operativa delle TIC utilizzando un approccio basato sul "
+        "rischio;",
+        "iv) l\N{RIGHT SINGLE QUOTATION MARK}elaborazione, il test e il riesame dei piani di risposta e ripristino "
+        "relativi alle TIC, conformemente agli articoli 25 e 26 del presente regolamento;",
+        "v) il riesame dell\N{RIGHT SINGLE QUOTATION MARK}efficacia degli accordi, dei piani, delle procedure e dei "
+        "meccanismi di continuità operativa delle TIC attuati, conformemente all\N{RIGHT SINGLE QUOTATION MARK}articolo "
+        "26 del presente regolamento;",
+        "vi) l\N{RIGHT SINGLE QUOTATION MARK}allineamento della politica di continuità operativa delle TIC rispetto a:",
+        "1)",
+        "la politica di comunicazione di cui all\N{RIGHT SINGLE QUOTATION MARK}articolo 14, paragrafo 2, del "
+        "regolamento (UE) 2022/2554;",
+        "2)",
+        "le azioni di comunicazione e gestione delle crisi di cui all\N{RIGHT SINGLE QUOTATION MARK}articolo 11, "
+        "paragrafo 2, lettera e), del regolamento (UE) 2022/2554.",
+    ]
+)
+
+
+def _part(text, article, part, paragraph, *, lang="IT", **overrides):
+    """A part of a unit the chunker split, with the fields it gives it."""
+    return _chunk(
+        text,
+        chunk_id=f"{article}-{lang}-{part}",
+        article=article,
+        part=part,
+        paragraph=paragraph,
+        lang=lang,
+        **overrides,
+    )
+
+
+def _one(citation, chunk):
+    return _annotated(citation, [chunk])["citations"][0]
+
+
+class TestParagraphNumbers:
+    """The paragraph (or point) a quote is in, read from the text: never from a guess."""
+
+    def test_an_inserted_paragraph_alone_on_its_line(self):
+        chunk = _part(AI_ACT_6_IT_PART_1, "Art. 6", "1", "1-2")
+        quote = (
+            "i sistemi di IA utilizzati esclusivamente per aspetti non legati alla sicurezza "
+            "come assistenza agli utenti"
+        )
+        assert verify_citation(_cite(quote, reference="Art. 6"), [chunk]).paragraph == "1 bis"
+        for reference in ("articolo 6, paragrafo 1 bis", "Art. 6(1a)", "art. 6, comma 1-bis"):
+            cit = _one(_cite(quote, reference=reference), chunk)
+            assert cit["verified"] is True and cit["paragraph"] == "1 bis", reference
+        # Read as paragraph 1 before: the chunk's field says "1-2".
+        cit = _one(_cite(quote, reference="Art. 6(1)"), chunk)
+        assert cit["verified"] is False
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "1 bis")
+        assert cit["found_point"] is False
+        guasto = "i sistemi di IA il cui guasto o malfunzionamento metterebbe a rischio la salute"
+        assert verify_citation(_cite(guasto), [chunk]).paragraph == "1 ter"
+        assert _one(_cite(guasto, reference="Art. 6(1b)"), chunk)["verified"] is True
+        first = "è soggetto a una valutazione della conformità da parte di terzi"
+        assert _one(_cite(first, reference="Art. 6(1)"), chunk)["paragraph"] == "1"
+
+    def test_the_start_of_a_part_that_continues_an_article(self):
+        # Part 4 of Art. 5 starts inside paragraph 1a (its point (b)); the chunker's
+        # field says paragraph 1, as it does not read "1a." and "1b.".
+        chunk = _part(AI_ACT_5_EN_PART_4, "Art. 5", "4", "1", lang="EN")
+        lead = (
+            "the use of an AI system that generates or manipulates the material or performance "
+            "referred to in paragraph 1, first subparagraph, points (ba) and (bb) is only "
+            "prohibited where the deployer uses the system"
+        )
+        out = verify_citation(_cite(lead, reference="Art. 5(1)"), [chunk])
+        assert out.verified and out.level == "article"
+        assert out.paragraph is None and out.numbering_problem == "lead"
+        cit = _one(_cite(lead, reference="Art. 5(1)"), chunk)
+        assert cit["verified"] is False and cit["found_elsewhere"] is False
+        assert cit["paragraph_unchecked"] is True and cit["numbering_problem"] == "lead"
+        assert _one(_cite(lead, reference="Art. 5(1a)"), chunk)["verified"] is False
+        assert _one(_cite(lead, reference="Art. 5"), chunk)["verified"] is True
+        # Paragraph 1b, opened in this part, is read.
+        quote = (
+            "an AI system that manipulates material in a way that does not increase the "
+            "exposure of any depicted intimate parts"
+        )
+        cit = _one(_cite(quote, reference="Art. 5(1b)"), chunk)
+        assert cit["verified"] is True and cit["paragraph"] == "1b"
+        cit = _one(_cite(quote, reference="Art. 5(1)"), chunk)
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "1b")
+
+    def test_a_number_without_the_full_stop(self):
+        chunk = _chunk(
+            ART_6_2013_34_IT,
+            chunk_id="acc-6",
+            article="Art. 6",
+            framework="CSRD",
+            celex="32013L0034",
+            source_celex="02013L0034-20260318",
+        )
+        quote = (
+            "Gli Stati membri possono limitare l'ambito di applicazione del paragrafo 1, "
+            "lettera j), alla presentazione"
+        )
+        out = verify_citation(_cite(quote, framework="32013L0034", reference="Art. 6(4)"), [chunk])
+        assert out.verified and out.paragraph is None
+        assert out.numbering_problem == "undotted 4"
+        # Before, the quote was read in paragraph 3: "Art. 6(3)" verified, "Art. 6(4)" not.
+        for reference in ("Art. 6(4)", "Art. 6(3)", "Art. 6(5)"):
+            cit = _one(_cite(quote, framework="32013L0034", reference=reference), chunk)
+            assert cit["verified"] is False and cit["paragraph_unchecked"] is True, reference
+            assert cit["numbering_problem"] == "undotted 4"
+
+    def test_the_points_of_an_annex(self):
+        chunk = _part(ANNEX_III_EN_PART_2, "Annex III", "2", "4-5", lang="EN")
+        quote = "AI systems intended to be used for the recruitment or selection of natural persons"
+        cit = _one(_cite(quote, reference="Annex III, point 4(a)"), chunk)
+        assert cit["verified"] is True and cit["paragraph"] == "4"
+        # Not read before: any point of the annex was verified.
+        cit = _one(_cite(quote, reference="Annex III, point 5"), chunk)
+        assert cit["verified"] is False
+        assert (cit["found_in"], cit["found_article"], cit["found_paragraph"]) == (
+            "paragraph",
+            "Annex III",
+            "4",
+        )
+        assert cit["found_point"] is True
+        out = apply_unverified_policy({"answer": "x", "citations": [cit]}, language="it")
+        assert out["caveats"][0] == (
+            "La citazione [AI_ACT, Annex III, point 5] non è verificata: il testo citato si "
+            "trova in un altro punto dello stesso allegato, Annex III, punto 4."
+        )
+
+    def test_definitions_numbered_with_a_bracket(self):
+        chunk = _part(AI_ACT_3_IT_PART_2, "Art. 3", "2", None)
+        quote = (
+            "microimprese, piccole o medie imprese quali definite all'articolo 2 dell'allegato "
+            "della raccomandazione 2003/361/CE"
+        )
+        for reference in ("Art. 3(14a)", "articolo 3, punto 14 bis"):
+            cit = _one(_cite(quote, reference=reference), chunk)
+            assert cit["verified"] is True and cit["paragraph"] == "14 bis", reference
+            assert cit["point"] is True, reference
+        cit = _one(_cite(quote, reference="Art. 3(14)"), chunk)
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "14 bis")
+        assert cit["found_point"] is True
+        # A point, as the document check says it. Before (main): verified.
+        out = apply_unverified_policy({"answer": "x", "citations": [cit]}, language="it")
+        assert out["caveats"][0] == (
+            "La citazione [AI_ACT, Art. 3(14)] non è verificata: il testo citato si trova "
+            "in un altro punto dello stesso articolo, Art. 3, punto 14 bis."
+        )
+        out = apply_unverified_policy({"answer": "x", "citations": [cit]}, language="en")
+        assert out["caveats"][0] == (
+            "The citation [AI_ACT, Art. 3(14)] is not verified: the quoted text is in "
+            "another point of the same article, Art. 3, point 14 bis."
+        )
+
+    def test_an_article_that_amends_another_act(self):
+        # Paragraph 1 of the Article 19a that Article 1 of the CSRD inserts in
+        # Directive 2013/34/EU: not paragraph 1 of Article 1. Verified before.
+        chunk = _part(
+            CSRD_1_EN_PART_4,
+            "Art. 1",
+            "4",
+            "1",
+            lang="EN",
+            framework="CSRD",
+            celex="32022L2464",
+            source_celex="02022L2464-20260318",
+        )
+        quote = (
+            "information necessary to understand the undertaking\N{RIGHT SINGLE QUOTATION MARK}s "
+            "impacts on sustainability matters"
+        )
+        cit = _one(_cite(quote, framework="CSRD", reference="Art. 1(1)"), chunk)
+        assert cit["verified"] is False and cit["paragraph_unchecked"] is True
+        assert cit["numbering_problem"] == "amending"
+        assert _one(_cite(quote, framework="CSRD", reference="Art. 1"), chunk)["verified"] is True
+
+    def test_a_comma_whose_number_stands_alone(self):
+        numbering = read_numbering(ART_1_BIS_152_1997)
+        assert [number for number, _ in numbering.parts] == ["1", "2"]
+        assert numbering.problem is None
+        chunk = _chunk(
+            ART_1_BIS_152_1997,
+            chunk_id="dlgs-152-1997-1bis",
+            article="Art. 1-bis",
+            framework="D.Lgs. 152/1997",
+            celex=None,
+            source_celex=None,
+            consolidated_as_of=None,
+        )
+        quote = "Resta fermo quanto disposto dall'articolo 4 della legge 20 maggio 1970, n. 300"
+        framework = "D.Lgs. 152/1997"
+        cit = _one(_cite(quote, framework=framework, reference="art. 1-bis, comma 1"), chunk)
+        assert cit["verified"] is True and cit["paragraph"] == "1"
+        cit = _one(_cite(quote, framework=framework, reference="art. 1-bis, comma 2"), chunk)
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "1")
+
+    def test_a_quote_across_two_paragraphs(self):
+        chunk = _part(AI_ACT_6_IT_PART_1, "Art. 6", "1", "1-2")
+        quote = (
+            "sono considerati componenti di sicurezza. [...] Un prodotto che deve essere "
+            "sottoposto a una valutazione della conformità da parte di terzi"
+        )
+        cit = _one(_cite(quote, reference="Art. 6(1 ter)"), chunk)
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "1 ter-1 quater")
+        out = apply_unverified_policy({"answer": "x", "citations": [cit]}, language="en")
+        assert out["caveats"][0] == (
+            "The citation [AI_ACT, Art. 6(1 ter)] is not verified: the quoted text is across "
+            "several paragraphs of the same article, Art. 6, para. 1 ter-1 quater."
+        )
+        cit = _one(_cite(quote, reference="Art. 6(1 ter)-(1 quater)"), chunk)
+        assert cit["verified"] is True and cit["paragraph"] == "1 ter-1 quater"
+
+    def test_a_point_of_an_article_with_paragraphs(self):
+        # "Art. 48a, point (3)": a point of paragraph 1, which the reference does not
+        # name. Not compared with the paragraphs (before: "in another paragraph").
+        chunk = _chunk(
+            ART_48A_EN,
+            chunk_id="02013L0034-20260318.EN.153",
+            article="Art. 48a",
+            framework="CSRD",
+            celex="32013L0034",
+            source_celex="02013L0034-20260318",
+            consolidated_as_of="2026-03-18",
+            lang="EN",
+        )
+        quote = (
+            "means a State or non-State jurisdiction which has fiscal autonomy in respect of "
+            "corporate income tax"
+        )
+        for reference in ("Art. 48a, point (3)", "Art. 48a(1), point (3)"):
+            cit = _one(_cite(quote, framework="32013L0034", reference=reference), chunk)
+            assert cit["verified"] is True and cit["paragraph"] == "1", reference
+        cit = _one(_cite(quote, framework="32013L0034", reference="Art. 48a(2)"), chunk)
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "1")
+
+    def test_the_definitions_of_an_article_numbered_with_the_full_stop(self):
+        # "si intende per:" and "1.", "2.": the points of an article of definitions,
+        # as "(1)" in English. "Art. 41(3)" names its point 3.
+        chunk = _part(
+            ART_41_IT_START,
+            "Art. 41",
+            "1",
+            "1-4",
+            framework="CSRD",
+            celex="32013L0034",
+            source_celex="02013L0034-20270130",
+            consolidated_as_of="2027-01-30",
+        )
+        quote = (
+            "qualsiasi autorità nazionale, regionale o locale di uno Stato membro o di un "
+            "paese terzo"
+        )
+        cit = _one(_cite(quote, framework="32013L0034", reference="Art. 41(3)"), chunk)
+        assert cit["verified"] is True and cit["paragraph"] == "3"
+        cit = _one(_cite(quote, framework="32013L0034", reference="Art. 41(2)"), chunk)
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "3")
+
+    def test_numbers_after_a_colon_outside_definitions(self):
+        # A list after "requisiti:", then "2.": here a paragraph, which the reader
+        # cannot tell from an item of a list, and says so. Main verified it: what
+        # the prudent rule costs here.
+        chunk = _chunk(
+            ART_26_EIDAS_IT,
+            chunk_id="02014R0910-20241018.IT.26",
+            article="Art. 26",
+            framework="EIDAS",
+            celex="32014R0910",
+            source_celex="02014R0910-20241018",
+            consolidated_as_of="2024-10-18",
+        )
+        quote = "Entro il 21 maggio 2026 la Commissione valuta la necessità di adottare atti"
+        cit = _one(_cite(quote, framework="32014R0910", reference="Art. 26(2)"), chunk)
+        assert cit["verified"] is False and cit["paragraph_unchecked"] is True
+        assert cit["numbering_problem"] == "colon"
+
+    def test_the_points_of_a_list_are_not_paragraphs(self):
+        # The article calls them "punti 2 e 3". "Art. 37(3)" may name its point 3, or
+        # nothing; "Art. 37(1)" its only paragraph, or its point 1; "Art. 37(9)"
+        # neither. Before (main): verified, whatever the number.
+        chunk = _chunk(
+            ART_37_2013_34_IT,
+            chunk_id="02013L0034-20260318.IT.134",
+            article="Art. 37",
+            framework="CSRD",
+            celex="32013L0034",
+            source_celex="02013L0034-20260318",
+            consolidated_as_of="2026-03-18",
+        )
+        quote = "l'impresa madre si è dichiarata garante degli impegni assunti dall'impresa figlia"
+        for reference in ("Art. 37(1)", "Art. 37(3)", "Art. 37(9)"):
+            cit = _one(_cite(quote, framework="32013L0034", reference=reference), chunk)
+            assert cit["verified"] is False and cit["paragraph_unchecked"] is True, reference
+            assert cit["numbering_problem"] == "points", reference
+        cit = _one(_cite(quote, framework="32013L0034", reference="Art. 37"), chunk)
+        assert cit["verified"] is True
+        assert cit["paragraph"] is None and cit["point"] is None
+
+    def test_points_under_a_letter_in_a_part_of_an_article(self):
+        # "1)" and "2)" under point vi) of paragraph 1: a part of the article without
+        # a numbered paragraph, which shows nothing. On main the chunk's field "1"
+        # was taken as proof: "Art. 24(1)" verified, "Art. 24(2)" found in paragraph
+        # 1 (what the rule on such parts costs, as in the 61 real citations).
+        chunk = _part(
+            ART_24_2024_1774_IT_PART_2,
+            "Art. 24",
+            "2",
+            "1",
+            framework="DORA",
+            celex="32024R1774",
+            source_celex="02024R1774-20240625",
+            consolidated_as_of="2024-06-25",
+        )
+        quote = (
+            "le azioni di comunicazione e gestione delle crisi di cui all\N{RIGHT SINGLE QUOTATION MARK}articolo "
+            "11, paragrafo 2, lettera e), del regolamento (UE) 2022/2554"
+        )
+        for reference in ("Art. 24(1)", "Art. 24(2)"):
+            cit = _one(_cite(quote, framework="32024R1774", reference=reference), chunk)
+            assert cit["verified"] is False and cit["paragraph_unchecked"] is True, reference
+            assert cit["numbering_problem"] == "unnumbered", reference
+        # The same lines from point vi) on, where a chunk could start: a roman
+        # number of two letters is a letter too.
+        lines = ART_24_2024_1774_IT_PART_2.split("\n")
+        assert lines[5].startswith("vi) ") and lines[6] == "1)"
+        assert read_numbering("\n".join([*lines[:2], *lines[5:]])).problem == "unnumbered"
+
+    def test_points_under_a_letter_in_a_whole_article(self):
+        # "(1)" and "(2)" are points of a letter: the article is one paragraph, as
+        # without them. Before (main): "Art. 3(2)" verified too.
+        assert read_numbering(ART_3_2024_1774_IT_START).problem == "unnumbered"
+        chunk = _chunk(
+            ART_3_2024_1774_IT_START,
+            chunk_id="02024R1774-20240625.IT.3",
+            article="Art. 3",
+            framework="DORA",
+            celex="32024R1774",
+            source_celex="02024R1774-20240625",
+            consolidated_as_of="2024-06-25",
+        )
+        quote = (
+            "la procedura per identificare, attuare e documentare le misure di trattamento dei "
+            "rischi informatici"
+        )
+        cit = _one(_cite(quote, framework="32024R1774", reference="Art. 3(1)"), chunk)
+        assert cit["verified"] is True and cit["paragraph"] == "1"
+        cit = _one(_cite(quote, framework="32024R1774", reference="Art. 3(2)"), chunk)
+        assert (cit["found_in"], cit["found_paragraph"]) == ("paragraph", "1")
+
+    def test_the_title_of_an_article_of_definitions(self):
+        # From the chunk's title when the text does not hold it; without it, the
+        # numbered lines after "si intende per:" may be a list ("colon").
+        lines = ART_41_IT_START.split("\n")
+        assert lines[1].startswith("Definizioni ")
+        body = "\n".join(lines[2:])
+        assert read_numbering(body).problem == "colon"
+        read = read_numbering(body, title=lines[1])
+        assert read.problem is None and read.points is True
+        assert [number for number, _ in read.parts] == ["1", "2", "3"]
+        # Definitions that are the points of a paragraph: the paragraphs are read.
+        read = read_numbering(ART_48A_EN)
+        assert read.problem is None and read.points is False
+        assert [number for number, _ in read.parts] == ["1", "2"]
+        # The points of an annex.
+        assert read_numbering(ANNEX_III_EN_PART_2, annex=True).points is True
+
+    def test_a_number_twice(self):
+        # Two items "3." in the chunk: which one holds the quote is not told by its number.
+        chunk = _part(
+            ANNEX_III_2013_34_IT_PART_3,
+            "Annex III",
+            "3",
+            "3-9",
+            framework="CSRD",
+            celex="32013L0034",
+            source_celex="02013L0034-20270130",
+            consolidated_as_of="2027-01-30",
+        )
+        quote = (
+            "Acconti ricevuti per ordinazioni, a meno che non siano dedotti distintamente "
+            "dalle rimanenze"
+        )
+        cit = _one(_cite(quote, framework="32013L0034", reference="Annex III, point 3"), chunk)
+        assert cit["verified"] is False and cit["paragraph_unchecked"] is True
+        assert cit["numbering_problem"] == "twice 3"
+
+    def test_a_line_that_quotes_an_article(self):
+        chunk = _part(
+            CSRD_25_QUINQUIES_IT_PART_3,
+            "Art. 25 quinquies",
+            "3",
+            "3",
+            framework="CSRD",
+            celex="32022L2464",
+            source_celex="02022L2464-20260318",
+            consolidated_as_of="2026-03-18",
+        )
+        quote = "Attestazione della conformità della rendicontazione consolidata di sostenibilità"
+        cit = _one(_cite(quote, framework="CSRD", reference="Art. 25 quinquies(16)"), chunk)
+        assert cit["verified"] is False and cit["paragraph_unchecked"] is True
+        assert cit["numbering_problem"] == "quoted"
+
+    def test_an_amending_act_cited_for_the_article_it_quotes(self):
+        # Article 29 sexies as Article 2 of Directive (EU) 2026/470 quotes it, presented
+        # as the article quoted (case B of src/agents/quoted_articles.py): cut where the
+        # quotation ends, the whole article, its own paragraph 1. Cited as Article 2 of
+        # the amending act, whose paragraphs are not those of the text it inserts: no.
+        chunk = _chunk(
+            ART_29_SEXIES_IT,
+            chunk_id="32026L0470.IT.83",
+            article="Art. 2",
+            framework="CSRD",
+            frameworks=["CSRD", "CSDDD"],
+            celex="32026L0470",
+            source_celex="32026L0470",
+            consolidated_as_of=None,
+            title="Modifiche della direttiva 2013/34/UE",
+            quoted_article="Art. 29 sexies",
+            amended_celex="32013L0034",
+            citation_celex="32013L0034",
+            citation_article="Art. 29 sexies",
+        )
+        quote = (
+            "La Commissione predispone un apposito portale mediante il quale le imprese "
+            "possono accedere a informazioni"
+        )
+        cit = _one(_cite(quote, framework="32013L0034", reference="Art. 29 sexies(1)"), chunk)
+        assert cit["verified"] is True and cit["paragraph"] == "1"
+        cit = _one(_cite(quote, framework="32026L0470", reference="Art. 2(1)"), chunk)
+        assert cit["verified"] is False and cit["paragraph_unchecked"] is True
+        assert cit["numbering_problem"] == "amending"
+
+    def test_a_number_that_cannot_come_there_opens_no_paragraph(self):
+        # Lines built on purpose, from no act: "10 Euro" cannot be paragraph 10 between
+        # paragraphs 2 and 3. "4" between "3." and "5." can (Article 6 of Directive
+        # 2013/34/EU in Italian; Article 38 of the GDPR in Italian has one too).
+        text = "\n".join(
+            [
+                "Articolo 9",
+                "Tariffe",
+                "1. Testo del paragrafo uno.",
+                "2. Testo del paragrafo due. La tariffa è la seguente.",
+                "10 Euro per pagina.",
+                "3. Testo del paragrafo tre.",
+            ]
+        )
+        read = read_numbering(text)
+        assert read.problem is None
+        assert [number for number, _ in read.parts] == ["1", "2", "3"]
+        assert read_numbering(ART_6_2013_34_IT).problem == "undotted 4"
+
+    def test_cited_numbers(self):
+        assert parse_paragraph("articolo 6, comma 3-bis") == "3 bis"
+        assert parse_paragraph("Art. 6(1 bis)") == "1 bis"
+        assert parse_paragraph("Art. 5(1b)") == "1b"
+        assert parse_paragraph("Art. 29 bis(7 bis)") == "7 bis"
+        assert parse_paragraph("art. 6, par. 1-bis") == "1 bis"
+        assert parse_paragraph("Annex III, point 4(a)") == "4"
+        assert parse_paragraph("allegato III, punto 4, lettera a)") == "4"
+        assert parse_paragraph("Annex III") is None
+        # The point of an article names no paragraph: it stands in one of them.
+        assert parse_paragraph("Art. 3, point (1)") is None
+        assert parse_paragraph("articolo 3, punto 14 bis") is None
+        assert cited_paragraphs("Art. 6(1 ter)-(1 quater)") == "1 ter-1 quater"
+        assert cited_paragraphs("Art. 9(2)-(3)") == "2-3"
+        assert same_part("1 bis", "1a") and same_part("14 bis", "14A")
+        assert not same_part("1", "1a") and not same_part("1 ter", "1a")
+
+    def test_lines_built_on_purpose_are_read_in_linear_time(self):
+        # The texts read are not ours: no line may ask for a time that grows faster
+        # than its length (the CI runs CodeQL).
+        lines = [
+            "Article 1" + " quinquies" * 20_000 + "x",
+            "Articolo 1" + "-bis" * 20_000 + " 1",
+            "1" + " " * 100_000 + "((" + " " * 100_000 + "!",
+            "\N{LEFT SINGLE QUOTATION MARK}" + " " * 100_000 + "1",
+            "1." + " " * 200_000,
+            "Modifiche" + " x" * 100_000,
+            "(1" + "a" * 100_000,
+            "\n".join(f"{n % 999 + 1}. x" for n in range(20_000)),
+        ]
+        started = time.perf_counter()
+        for line in lines:
+            read_numbering(f"Articolo 1\nModifica della direttiva 2013/34/UE\n{line}")
+            read_numbering(line, annex=True, opens_unit=False)
+            parse_paragraph(f"Art. 5({line[:50_000]}")
+        assert time.perf_counter() - started < 5
+
+
+class TestUncheckedPolicy:
+    """A citation whose paragraph number was not checked: named, flagged, never verified."""
+
+    def _lead(self, reference="Art. 5(1)"):
+        quote = (
+            "the use of an AI system that generates or manipulates the material or performance "
+            "referred to in paragraph 1, first subparagraph, points (ba) and (bb) is only "
+            "prohibited where the deployer uses the system"
+        )
+        return _cite(quote, reference=reference)
+
+    def _chunk(self):
+        return _part(AI_ACT_5_EN_PART_4, "Art. 5", "4", "1", lang="EN")
+
+    def test_the_policy_names_it_and_flags_the_answer(self):
+        result = {
+            **annotate_citations({"answer": "x", "citations": [self._lead()]}, [self._chunk()]),
+            "confidence_score": 0.9,
+        }
+        out = apply_unverified_policy(result, mode="flag", language="it")
+        assert out["requires_expert_review"] is True and out["confidence_score"] == 0.6
+        assert out["caveats"] == [
+            "La citazione [AI_ACT, Art. 5(1)] non è verificata: il testo citato è nella "
+            "disposizione indicata, ma il numero del paragrafo o del punto non si può "
+            "controllare sul testo ufficiale letto.",
+            UNVERIFIED_UNCHECKED_CAVEAT_IT,
+        ]
+        again = apply_unverified_policy(json.loads(json.dumps(out)), mode="flag", language="en")
+        assert again["caveats"] == [
+            "The citation [AI_ACT, Art. 5(1)] is not verified: the quoted text is in the "
+            "provision named, but its paragraph or point number cannot be checked on the "
+            "official text read.",
+            UNVERIFIED_UNCHECKED_CAVEAT_EN,
+        ]
+        assert apply_unverified_policy(json.loads(json.dumps(again)), language="en") == again
+
+    def test_next_to_a_verified_citation(self):
+        citations = [self._lead(), self._lead(reference="Art. 5")]
+        result = annotate_citations(
+            {"answer": "x", "citations": citations, "confidence_score": 0.9}, [self._chunk()]
+        )
+        assert (result["verified_citations"], result["citations_total"]) == (1, 2)
+        assert policy_requires_review(result) is True
+        out = apply_unverified_policy(result, language="it")
+        assert out["requires_expert_review"] is True and out["confidence_score"] == 0.9
+        assert len(out["caveats"]) == 1 and "[AI_ACT, Art. 5(1)]" in out["caveats"][0]
+
+    def test_strict_mode_abstains(self):
+        result = annotate_citations({"answer": "x", "citations": [self._lead()]}, [self._chunk()])
+        out = apply_unverified_policy(result, mode="strict", language="it")
+        assert out["abstention_reason"] == "unverified_citations"
+        assert out["answer"] == UNVERIFIED_UNCHECKED_ABSTENTION_IT
+        english = apply_unverified_policy(json.loads(json.dumps(out)), mode="strict", language="en")
+        assert english["answer"] == UNVERIFIED_UNCHECKED_ABSTENTION_EN

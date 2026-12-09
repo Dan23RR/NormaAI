@@ -1197,7 +1197,7 @@
         "noneReason": "Nessuna delle situazioni indicate riguarda l’impresa.",
         "noneNote": "Se introduci strumenti di IA che incidono su decisioni, organizzazione del lavoro o sicurezza, rifai la verifica: valgono il D.Lgs. 179/2026 (articoli 41 e 42) e l’art. 4 dell’AI Act.",
         "inHeadline": "Le norme sull’IA nei rapporti di lavoro riguardano le situazioni che hai indicato.",
-        "inHeadlineProhibited": "Una delle situazioni indicate è una pratica vietata dall’AI Act; le altre comportano obblighi.",
+        "inHeadlineProhibited": "Una delle situazioni indicate è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita. {others, plural, =1 {L’altra comporta obblighi.} other {Le altre comportano obblighi.}}",
         "inHeadlineProhibitedOnly": "La situazione indicata è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita.",
         "inHeadlineMonitoring": "Le norme sui sistemi integralmente automatizzati e sul controllo a distanza riguardano la situazione che hai indicato; se il sistema è di IA, anche quelle sull’IA.",
         "inFromLabel": "D.Lgs. 179/2026, articoli 41 e 42, in vigore dal {date}",

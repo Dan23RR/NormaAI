@@ -1197,7 +1197,7 @@
         "noneReason": "None of the situations listed concerns the company.",
         "noneNote": "If you introduce AI tools that affect decisions, the organisation of work or safety, run the check again: Legislative Decree 179/2026 (Articles 41 and 42) and Art. 4 of the AI Act apply.",
         "inHeadline": "The rules on AI in the employment relationship cover the situations you indicated.",
-        "inHeadlineProhibited": "One of the situations you indicated is a practice prohibited by the AI Act; the others carry obligations.",
+        "inHeadlineProhibited": "One of the situations you indicated is a practice prohibited by the AI Act, except where the system is intended to be used for medical or safety reasons; informing workers does not make it lawful. {others, plural, =1 {The other carries obligations.} other {The others carry obligations.}}",
         "inHeadlineProhibitedOnly": "The situation you indicated is a practice prohibited by the AI Act, except where the system is intended to be used for medical or safety reasons; informing workers does not make it lawful.",
         "inHeadlineMonitoring": "The rules on fully automated systems and on remote monitoring cover the situation you indicated; if the system is an AI system, so do the rules on AI.",
         "inFromLabel": "Legislative Decree 179/2026, Articles 41 and 42, in force from {date}",

@@ -796,18 +796,20 @@ function assessWork(input: ScopeInput, ctx: TextContext): ScopeResult {
   return {
     framework,
     status: 'in_scope',
-    // With emotions alone there is no other situation: the headline gives the prohibition with the
-    // exception it states, so that the Art. 1-bis card after it is not read as a way to use it.
+    // With emotions, alone or not, the headline gives the prohibition with the exception it states
+    // and says that informing workers does not make it lawful, so that the cards on informing workers
+    // after it (Art. 1-bis, and others with other situations) are not read as a way to use it. With
+    // other situations it adds that they carry obligations, in the singular when there is one.
     // Monitoring alone may involve no AI system: its headline names the rules that hold in any case.
-    headline: t(
-      keys.includes('emo')
-        ? keys.length === 1
-          ? 'ambito.rules.work.inHeadlineProhibitedOnly'
-          : 'ambito.rules.work.inHeadlineProhibited'
-        : keys.length === 1 && keys[0] === 'mon'
-          ? 'ambito.rules.work.inHeadlineMonitoring'
-          : 'ambito.rules.work.inHeadline',
-    ),
+    headline: keys.includes('emo')
+      ? keys.length === 1
+        ? t('ambito.rules.work.inHeadlineProhibitedOnly')
+        : t('ambito.rules.work.inHeadlineProhibited', { others: keys.length - 1 })
+      : t(
+          keys.length === 1 && keys[0] === 'mon'
+            ? 'ambito.rules.work.inHeadlineMonitoring'
+            : 'ambito.rules.work.inHeadline',
+        ),
     from: decree ? SCOPE_DATES.workDecreeInForce : undefined,
     fromLabel: decree ? t('ambito.rules.work.inFromLabel', { date: inForce }) : undefined,
     reasons: keys.map((k) => t(`ambito.rules.work.reasons.${k}`)),

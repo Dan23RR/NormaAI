@@ -453,10 +453,10 @@ describe('AI nei rapporti di lavoro', () => {
       'lav=dec,org,uso,prof,emo': ['emotions', 'decisions', 'information', 'automatedSystems', 'highRisk', 'riskAssessment', 'training', 'literacy', 'clients'],
     }
     // Emotions alone have a headline of their own, emotions with other situations the one for
-    // several; every other link the usual one.
+    // several, which counts the others; every other link the usual one.
     const headline: Record<string, string> = {
-      'lav=emo': 'inHeadlineProhibitedOnly',
-      'lav=dec,org,uso,prof,emo': 'inHeadlineProhibited',
+      'lav=emo': it_.t('ambito.rules.work.inHeadlineProhibitedOnly'),
+      'lav=dec,org,uso,prof,emo': it_.t('ambito.rules.work.inHeadlineProhibited', { others: 4 }),
     }
     for (const [query, expected] of Object.entries(before)) {
       const input = queryToInput(query) as ScopeInput
@@ -465,7 +465,7 @@ describe('AI nei rapporti di lavoro', () => {
       const decree = keys.includes('dec') || keys.includes('org')
       const r = result(input, 'AI_WORK')
       expect(duties(r), query).toEqual(expected)
-      expect(r.headline, query).toBe(it_.t(`ambito.rules.work.${headline[query] ?? 'inHeadline'}`))
+      expect(r.headline, query).toBe(headline[query] ?? it_.t('ambito.rules.work.inHeadline'))
       expect(r.from, query).toBe(decree ? '2026-10-23' : undefined)
       expect(r.reasons, query).toEqual(keys.map((k) => it_.t(`ambito.rules.work.reasons.${k}`)))
       expect(r.notes, query).toEqual([
@@ -949,7 +949,7 @@ describe('monitoraggio con un sistema di IA: alto rischio, detto come condizione
       )
     }
     expect(result(company({ work: keysToWork(['mon', 'emo']) }), 'AI_WORK').headline).toBe(
-      'Una delle situazioni indicate è una pratica vietata dall’AI Act; le altre comportano obblighi.',
+      'Una delle situazioni indicate è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita. L’altra comporta obblighi.',
     )
   })
   it('never lists two sources under the same act and label, whatever is ticked', () => {
@@ -1259,15 +1259,48 @@ describe('the remaining branches', () => {
   })
   it('AI at work: emotions with another situation keeps the prohibition in the headline and adds the duties', () => {
     const r = result(company({ work: keysToWork(['emo', 'org']) }), 'AI_WORK')
-    expect(r.headline).toBe('Una delle situazioni indicate è una pratica vietata dall’AI Act; le altre comportano obblighi.')
+    expect(r.headline).toBe(
+      'Una delle situazioni indicate è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita. L’altra comporta obblighi.',
+    )
     expect(duties(r)).toEqual(['emotions', 'automatedSystems', 'riskAssessment', 'training', 'literacy'])
     expect(r.from).toBe('2026-10-23')
   })
-  it('AI at work: with emotions and any other situation the headline stays the one for several situations', () => {
-    for (const keys of [['emo', 'org'], ['emo', 'uso'], ['dec', 'emo'], ['emo', 'prof']] as WorkKey[][]) {
+  it('AI at work: with emotions and one other situation the headline speaks of the other in the singular, with two or more in the plural', () => {
+    const prohibited =
+      'One of the situations you indicated is a practice prohibited by the AI Act, except where the system is intended to be used for medical or safety reasons; informing workers does not make it lawful.'
+    for (const keys of [['emo', 'org'], ['emo', 'uso'], ['dec', 'emo'], ['emo', 'prof'], ['mon', 'emo']] as WorkKey[][]) {
       expect(result(company({ work: keysToWork(keys) }), 'AI_WORK', en).headline, keys.join(',')).toBe(
-        'One of the situations you indicated is a practice prohibited by the AI Act; the others carry obligations.',
+        `${prohibited} The other carries obligations.`,
       )
+    }
+    for (const keys of [['emo', 'org', 'uso'], ['dec', 'mon', 'emo'], ['dec', 'org', 'mon', 'uso', 'prof', 'emo']] as WorkKey[][]) {
+      expect(result(company({ work: keysToWork(keys) }), 'AI_WORK', en).headline, keys.join(',')).toBe(
+        `${prohibited} The others carry obligations.`,
+      )
+    }
+    expect(result(company({ work: keysToWork(['dec', 'emo', 'prof']) }), 'AI_WORK').headline).toBe(
+      'Una delle situazioni indicate è una pratica vietata dall’AI Act, tranne quando il sistema è destinato a essere usato per motivi medici o di sicurezza; informare i lavoratori non la rende lecita. Le altre comportano obblighi.',
+    )
+  })
+  it('AI at work: with emotions, whatever else is ticked, the headline gives the exception and says that informing workers does not make the practice lawful, as with emotions alone', () => {
+    // After the prohibition come cards on informing workers (Art. 1-bis, and others with other
+    // situations): the headline says what it says with emotions alone, then speaks of the others.
+    const words = {
+      it: { alone: 'La situazione indicata', several: 'Una delle situazioni indicate', other: 'L’altra comporta obblighi.', others: 'Le altre comportano obblighi.' },
+      en: { alone: 'The situation you indicated', several: 'One of the situations you indicated', other: 'The other carries obligations.', others: 'The others carry obligations.' },
+    }
+    const OTHERS: WorkKey[] = ['dec', 'org', 'mon', 'uso', 'prof']
+    for (const [language, ctx] of [['it', it_], ['en', en]] as const) {
+      const w = words[language]
+      const alone = result(company({ work: keysToWork(['emo']) }), 'AI_WORK', ctx).headline
+      expect(alone.startsWith(w.alone), language).toBe(true)
+      const prohibition = alone.slice(w.alone.length)
+      for (let mask = 1; mask < 1 << OTHERS.length; mask++) {
+        const others = OTHERS.filter((_, i) => mask & (1 << i))
+        expect(result(company({ work: keysToWork([...others, 'emo']) }), 'AI_WORK', ctx).headline, `${language} ${others.join(',')}`).toBe(
+          `${w.several}${prohibition} ${others.length === 1 ? w.other : w.others}`,
+        )
+      }
     }
   })
   it('NIS: in scope whatever the size, the category is the one ACN communicates', () => {

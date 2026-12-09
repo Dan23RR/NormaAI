@@ -15,6 +15,7 @@ from typing_extensions import TypedDict
 
 from src.agents.ai_marking import mark_ai_generated
 from src.agents.citation_verifier import (
+    PARAGRAPH_UNCHECKED,
     POLICY_STRICT,
     annotate_citations,
     apply_unverified_policy,
@@ -474,10 +475,12 @@ def _apply_citation_verification(
 
     Runs after the grounding guard (``grounded`` stays as it is). Each citation
     gets the deterministic verifier's fields (``verified``, ``match``,
-    ``level``, ``chunk_id``, ``celex``, ``article``, ``paragraph``, ``lang``,
-    ``consolidated_as_of``, ``url``, ``official_quote``, and the ``found_*``
+    ``level``, ``chunk_id``, ``celex``, ``article``, ``paragraph``, ``point``,
+    ``lang``, ``consolidated_as_of``, ``url``, ``official_quote``, and the ``found_*``
     fields of a quote found in another act, article or paragraph, which is
-    not verified) on a COPY, the answer gets ``verified_citations`` /
+    not verified, as one whose paragraph number cannot be checked is not:
+    ``paragraph_unchecked``, ``numbering_problem``) on a COPY, the answer gets
+    ``verified_citations`` /
     ``citations_total``, and an answer with citations but none verified is
     flagged or turned into an abstention according to
     ``Settings.citation_verification``. The answer is then marked as written
@@ -500,6 +503,11 @@ def _apply_citation_verification(
         for cit in result.get("citations") or []
         if isinstance(cit, dict) and cit.get("found_elsewhere") is True
     )
+    paragraph_unchecked = sum(
+        1
+        for cit in result.get("citations") or []
+        if isinstance(cit, dict) and cit.get(PARAGRAPH_UNCHECKED) is True
+    )
     apply_unverified_policy(result, mode=mode, language=language)
     mark_ai_generated(result, settings, generated=True)
     logger.info(
@@ -508,6 +516,7 @@ def _apply_citation_verification(
             "verified_citations": result.get("verified_citations"),
             "citations_total": result.get("citations_total"),
             "found_elsewhere": found_elsewhere,
+            "paragraph_unchecked": paragraph_unchecked,
             "policy": mode,
             "outcome": outcome,
         },

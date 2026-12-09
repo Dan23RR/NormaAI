@@ -77,7 +77,10 @@ class ArticleText:
     key: str  # parse_article key: "art:4", "recital:47", "annex:III"
     label: str  # the chunker's label: "Art. 4", "Recital 47", "Annex III"
     text: str
-    paragraphs: tuple[str, ...]  # numbered paragraphs, in order ("1", "2", ...)
+    # Numbered paragraphs, in order ("1", "2", ...), plain numbers only. The check
+    # reads the numbers of ``text`` with check.numbering instead, which also sees
+    # "1 bis." and the numbers it cannot check (citation_verifier.read_numbering).
+    paragraphs: tuple[str, ...]
 
 
 class TextSource(Protocol):

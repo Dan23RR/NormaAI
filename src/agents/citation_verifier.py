@@ -62,12 +62,26 @@ A literal quote can still leave out context that changes its meaning (the
 skips): the interface shows the official passage so the reader sees it in
 place.
 
-When the citation names a paragraph ("Art. 50(2)"), the article level looks
-in that paragraph first; ``paragraph`` reports where the quote starts.
-``verify_citation`` keeps reporting a quote found at the "framework" or "any"
-level, or in another paragraph, as verified: the document check
-(src/document_check) reads ``level`` and tells "Citazione in un altro
-articolo" itself.
+When the citation names a paragraph ("Art. 50(2)", "art. 6, comma 1-bis",
+"Art. 5(1b)") or the point of an annex ("Annex III, point 4"), the article
+level looks for the WHOLE quote in that paragraph or point first.
+``paragraph`` reports the paragraph (or point) that holds the whole quote, or
+the run of them it crosses ("2-3"), as ``read_numbering`` reads the text: a
+number with its full stop opens a paragraph, an inserted one too ("1 bis.",
+"1a."), with its text on the same line or below; an article of definitions
+without such lines numbers its points with a bracket ("(3)", "3)"), which its
+citations name ("Art. 3(4)"); ``point`` says that ``paragraph`` is a point (of
+an annex, or of an article of definitions). When the numbers of the text cannot
+be checked (no numbered line, a number without the full stop, the points of a
+list in another article, quoted paragraphs of another act, an article that amends
+another act, two paragraphs with the same number...), when the quote is before
+the first numbered line (a heading, a title), or at the start of a chunk that
+continues an article split in parts (the chunk alone does not say which
+paragraph that text belongs to), ``paragraph`` is None and
+``numbering_problem`` says why. ``verify_citation`` keeps reporting a quote
+found at the "framework" or "any" level, or in another paragraph, as verified:
+the document check (src/document_check) reads ``level``, ``paragraph`` and
+``numbering_problem`` and tells "Citazione in un altro articolo" itself.
 
 ``annotate_citations`` (the Q&A path) writes the result on COPIES of the
 citations and adds the ``verified_citations`` / ``citations_total`` counters.
@@ -82,7 +96,18 @@ every citation:
 - ``found_elsewhere``: True for such a citation, False otherwise;
 - ``found_in``: ``"act"``, ``"article"`` or ``"paragraph"``;
 - ``found_celex``, ``found_article``, ``found_paragraph``: where it is;
+  ``found_point``: True when that number is a point (of an annex, or of an
+  article of definitions);
 - ``found_quote``: the official wording there; ``found_url``: its EUR-Lex page.
+
+Nor is a quote found in the article (or annex) cited when the citation names
+a paragraph (or point) whose number could not be checked there
+(``numbering_problem``, above; "amending" for an amending act cited as its own
+article, whose paragraphs are not those of the text it inserts): never
+"verified" for a number nobody checked. Such a citation gets ``verified``
+False with every field of ``verify_citation`` empty but
+``numbering_problem``, the ``found_*`` fields empty too, and
+``paragraph_unchecked`` True (False on every other citation).
 
 ``apply_unverified_policy`` gives each such citation a caveat that names it
 and flags the answer for expert review, flags with a caveat an answer that
@@ -96,6 +121,7 @@ import bisect
 import math
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import asdict, dataclass, fields
 from difflib import SequenceMatcher
 from functools import lru_cache
@@ -183,12 +209,37 @@ UNVERIFIED_ELSEWHERE_ABSTENTION_EN = (
     "the provision the answer names. Please consult the official sources directly or "
     "request an expert review."
 )
+# The same, when no quote was found elsewhere but some was found in the article
+# cited, with a paragraph or point number that cannot be checked.
+UNVERIFIED_UNCHECKED_CAVEAT_IT = (
+    "Nessuna delle citazioni è verificata: dove il passaggio è nella disposizione indicata, "
+    "il numero del paragrafo o del punto non si può controllare sul testo ufficiale letto. "
+    "Verifica le fonti prima di usare la risposta."
+)
+UNVERIFIED_UNCHECKED_CAVEAT_EN = (
+    "None of the citations is verified: where the quoted text is in the provision named, "
+    "the paragraph or point number cannot be checked on the official text read. Check the "
+    "sources before using this answer."
+)
+UNVERIFIED_UNCHECKED_ABSTENTION_IT = (
+    "Non posso fornire una risposta verificata: nessuna delle citazioni è verificata, e dove "
+    "il passaggio è nella disposizione indicata il numero del paragrafo o del punto non si "
+    "può controllare sul testo ufficiale letto. Consulta direttamente le fonti ufficiali "
+    "oppure richiedi una revisione esperta."
+)
+UNVERIFIED_UNCHECKED_ABSTENTION_EN = (
+    "I cannot provide a verified answer: none of the citations is verified, and where the "
+    "quoted text is in the provision named, the paragraph or point number cannot be checked "
+    "on the official text read. Please consult the official sources directly or request an "
+    "expert review."
+)
 # Each of our abstentions, in Italian and English.
 _ABSTENTION_TWINS: dict[str, tuple[str, str]] = {
     text: twins
     for twins in (
         (UNVERIFIED_ABSTENTION_IT, UNVERIFIED_ABSTENTION_EN),
         (UNVERIFIED_ELSEWHERE_ABSTENTION_IT, UNVERIFIED_ELSEWHERE_ABSTENTION_EN),
+        (UNVERIFIED_UNCHECKED_ABSTENTION_IT, UNVERIFIED_UNCHECKED_ABSTENTION_EN),
     )
     for text in twins
 }
@@ -205,9 +256,13 @@ ELSEWHERE_FIELDS: tuple[str, ...] = (
     "found_celex",
     "found_article",
     "found_paragraph",
+    "found_point",
     "found_quote",
     "found_url",
 )
+# Written by annotate_citations on every citation too: True for a quote found in
+# the article (or annex) cited whose paragraph (or point) number could not be checked.
+PARAGRAPH_UNCHECKED = "paragraph_unchecked"
 
 # Framework keys of the seeded registry (src.crawler.eurlex.client.FRAMEWORK_ORDER)
 # and the names a model writes for them. Only used to MATCH a citation to the
@@ -384,12 +439,23 @@ _ANNEX_RE = re.compile(
     re.IGNORECASE,
 )
 _BARE_NUMBER_RE = re.compile(rf"^\s*{_NUMBER}(?![\d/.])", re.IGNORECASE)
-# A numbered paragraph at the start of a line of an article: "2. Providers ...".
-_PARAGRAPH_LINE_RE = re.compile(r"(?m)^[ \t]*(\d{1,3})\.[ \t]+\S")
-# The paragraph a reference names after the article: ", par. 2", "paragrafo 2".
+# The number of a paragraph, a comma or a point, with the Latin adverb or the
+# letter of an inserted one: "2", "3-bis", "2 bis", "2a". The adverb and the
+# letter end where their word ends: a line splits into these pieces in one way
+# only, so a line that is not a number is turned down in a time that grows with
+# its length alone (the texts and the references read are not ours).
+_PART_NUMBER = r"\d{1,3}(?:[ \t-]?(?:bis|ter|quater|[a-z]{3,16}ies)\b|[a-z](?![a-z]))?"
+# The paragraph a reference names after the article, between brackets or after its
+# word: "(2)", "(1b)", "(7 bis)", ", par. 2", "paragrafo 1 bis", "comma 3-bis". Not
+# a point (", point (3)"): it stands in one of the paragraphs, which is not named.
+_BRACKET_REF_RE = re.compile(rf"\s*\(\s*({_PART_NUMBER})\s*\)", re.IGNORECASE)
 _PARAGRAPH_REF_RE = re.compile(
-    r"[\s,;]*\b(?:par(?:agrafo|agraph|a)?|comma)\b\.?\s*(\d{1,3})\b", re.IGNORECASE
+    rf"[\s,;]*\b(?:par(?:agrafo|agraph|a)?|comma)\b\.?\s*\(?({_PART_NUMBER})"
+    r"(?![\d/])",
+    re.IGNORECASE,
 )
+# The point a reference names in an annex: "Annex III, point 4(a)", "punto 4".
+_POINT_REF_RE = re.compile(rf"\b(?:point|punto)\b\.?\s*\(?({_PART_NUMBER})(?![\d/])", re.IGNORECASE)
 
 
 def _article_number(match: re.Match[str]) -> str:
@@ -584,7 +650,16 @@ class VerificationResult:
     chunk_id: str | None = None
     celex: str | None = None
     article: str | None = None
+    # The paragraph (or point) that holds the whole quote, or the run of them it
+    # crosses ("2-3"); None when it cannot be told.
     paragraph: str | None = None
+    # Whether ``paragraph`` numbers points, not paragraphs: those of an annex, or
+    # the definitions of an article ("Art. 3, point 14 bis"); None without it.
+    point: bool | None = None
+    # Why the paragraph (or point) that holds the quote cannot be told, when it
+    # cannot: what read_numbering found ("undotted 4", "quoted", ...), or "lead"
+    # (the start of a chunk that continues a split article).
+    numbering_problem: str | None = None
     lang: str | None = None
     consolidated_as_of: str | None = None
     url: str | None = None
@@ -626,6 +701,8 @@ class _Chunk:
     # amending act and its own article, where the wording stands too.
     source_celex: str | None = None
     source_article_key: str | None = None
+    # Its numbered paragraphs or points (_reading), read the first time they are asked for.
+    reading: _Reading | None = None
 
 
 def _prepare(chunks: Any) -> list[_Chunk]:
@@ -1011,7 +1088,7 @@ def _spans_of(
 def _place(
     parts: list[str],
     chunk: _Chunk,
-    first: tuple[int, int] | None = None,
+    window: tuple[int, int] | None = None,
     *,
     tolerant: bool = False,
     literal: bool = True,
@@ -1021,8 +1098,8 @@ def _place(
 
     Each part stands on word boundaries; part i+1 starts after part i ends, at
     most MAX_OMISSION_CHARS later, or at most MAX_SKIPPED_POINTS_CHARS later
-    when it starts a point or a paragraph. ``first`` bounds where the first
-    part may start (the cited paragraph). A part may occur several times and
+    when it starts a point or a paragraph. ``window`` bounds where every part
+    must be (the cited paragraph or point). A part may occur several times and
     its first occurrence may leave no room for the next parts while a later
     one does, so the first occurrences do not always make a placement. The
     places of each part are listed (_spans_of), then kept, from the last part
@@ -1037,12 +1114,12 @@ def _place(
     """
     cache = {} if cache is None else cache
     lists: list[list[_Span]] = []
-    for i, part in enumerate(parts):
+    for part in parts:
         spans = _spans_of(part, chunk, tolerant, cache)
         if literal:
             spans = [span for span in spans if not span.differences]
-        if i == 0 and first is not None:
-            spans = [span for span in spans if first[0] <= span.start <= first[1]]
+        if window is not None:
+            spans = [span for span in spans if window[0] <= span.start and span.end <= window[1]]
         if not spans:
             return None
         lists.append(spans)
@@ -1109,26 +1186,26 @@ def _search(
 ) -> _Found | None:
     """An exact match, else the best literal fuzzy match, else the best near match.
 
-    With ``windows`` (chunk id -> where the first part may start) only the
+    With ``windows`` (chunk id -> where the whole quote must be) only the
     chunks it lists are searched, each within its window.
     """
     if windows is not None:
         candidates = [c for c in candidates if id(c) in windows]
 
-    def first(chunk: _Chunk) -> tuple[int, int] | None:
+    def window(chunk: _Chunk) -> tuple[int, int] | None:
         return windows[id(chunk)] if windows is not None else None
 
     caches: dict[int, dict[tuple[str, bool], list[_Span]]] = {}
     for chunk in candidates:
         cache = caches.setdefault(id(chunk), {})
-        exact = _place(segments, chunk, first(chunk), cache=cache)
+        exact = _place(segments, chunk, window(chunk), cache=cache)
         if exact:
             return _Found(chunk, [(s.start, s.end) for s in exact], MATCH_EXACT, [])
     literal: tuple[_Found, float] | None = None
     near: tuple[_Found, float] | None = None
     for chunk in candidates:
         cache = caches.setdefault(id(chunk), {})
-        placed = _place(segments, chunk, first(chunk), tolerant=True, cache=cache)
+        placed = _place(segments, chunk, window(chunk), tolerant=True, cache=cache)
         if placed is not None:
             ratio = min(s.ratio for s in placed)
             if literal is None or ratio > literal[1]:
@@ -1137,7 +1214,7 @@ def _search(
             continue
         if literal is not None:
             continue  # a literal match wins over any near one
-        placed = _place(segments, chunk, first(chunk), tolerant=True, literal=False, cache=cache)
+        placed = _place(segments, chunk, window(chunk), tolerant=True, literal=False, cache=cache)
         if placed is None:
             continue
         ratio = min(s.ratio for s in placed)
@@ -1150,114 +1227,515 @@ def _search(
     return near[0] if near is not None else None
 
 
-def parse_paragraph(reference: Any) -> str | None:
-    """Number of the paragraph an article reference names, or None.
+# ─── Paragraph and point numbers ─────────────────────────────────────
 
-    ``"Art. 50(2)"``, ``"art. 50, par. 2"``, ``"articolo 50, paragrafo 2"`` and
-    ``"50(2)"`` give ``"2"``; ``"Art. 6(1)(f)"`` gives ``"1"``. A recital, an
-    annex or an article named without a paragraph gives None.
-    """
-    text = str(reference or "").strip()
-    key = parse_article(text)
-    if not key or not key.startswith("art:"):
-        return None
-    m = _ARTICLE_RE.search(text) or _BARE_NUMBER_RE.match(text)
+# A consolidation mark before the number, on its line: "▼M1 2." (EUR-Lex).
+_LINE_MARK = r"(?:[▼►][A-Z]{1,2}\d{0,3}[ \t]+)?"
+# What follows the number of an opening: its text on the same line, or nothing
+# (the number stands alone on its line, and its text starts below).
+_AFTER_NUMBER = r"(?:[ \t]+(?=\S)|[ \t]*$)"
+# A line that opens a numbered paragraph or point: "2. I fornitori ...", "1 bis."
+# alone on its line (Art. 6 of the AI Act in Italian), "1b." (Art. 5 in English).
+# In the typeset text of an annex "((" before the number marks an inserted point.
+_DOTTED_OPENING = re.compile(rf"[ \t]*{_LINE_MARK}(?:\(\()?({_PART_NUMBER})\.{_AFTER_NUMBER}")
+# A line that opens the point of a letter, or of a roman number: "d) ...",
+# "(a) ...", "ii) ...". Numbers with a bracket below it are its own points.
+_LETTER_OPENING = re.compile(rf"[ \t]*{_LINE_MARK}\(?[a-z]{{1,5}}\){_AFTER_NUMBER}")
+# A line that opens a point numbered with a bracket, as definitions are: "(3)
+# ‘provider’ means ..." (Art. 3 of the AI Act in English), "3)" alone and
+# «fornitore» below it (in Italian).
+_BRACKETED_OPENING = re.compile(
+    rf"[ \t]*{_LINE_MARK}(?:\(\()?(?:\(({_PART_NUMBER})\)|({_PART_NUMBER})\)){_AFTER_NUMBER}"
+)
+# A line that quotes a numbered paragraph or point, or an article: "‘1.", "«14)",
+# "‘Article 19a". An act that amends another one quotes them: the numbered lines
+# around such a line can be the paragraphs of the act it amends.
+_QUOTED_LINE = re.compile(
+    rf"[ \t]*[«‘“\"'][ \t]*(?:(?:\(\()?{_PART_NUMBER}[.)]|\({_PART_NUMBER}\)"
+    r"|(?:art\.|articolo|article)[ \t]+\d)",
+    re.IGNORECASE,
+)
+# A line that may open a paragraph or point with its number and no full stop: the
+# number, an inserted one too, then a word or nothing ("4", then "Gli Stati membri
+# possono ...": Art. 6 of Directive 2013/34/EU in the Italian consolidated text).
+# It counts when that word, or the line below, starts with a capital letter
+# (_undotted): in lower case comes the rest of a number written with its full stop
+# ("1 bis.") or of a sentence ("3 mesi"). As in _DOTTED_OPENING, "((" can stand
+# before the number, and "((" or a quotation mark before the text.
+_UNDOTTED_LINE = re.compile(
+    rf"[ \t]*{_LINE_MARK}(?:\(\()?({_PART_NUMBER})"
+    r"(?:[ \t]+(?:(?:\(\(|[«‘“\"'])[ \t]*)?(\w)|[ \t]*$)"
+)
+# The start of the line below a number alone on its line, up to its first letter.
+_LINE_START = re.compile(r"\s*(?:(?:\(\(|[«‘“\"'])[ \t]*)?(\w)")
+# A line that is only a consolidation mark: "▼B", "▼M1", "►C2", "◄".
+_MARK_LINE = re.compile(r"[ \t]*[▼►◄](?:[A-Z]{1,2}\d{0,3})?[ \t]*")
+# A line that is only the heading of an article: "Art. 1", "Articolo 29 quater
+# bis", "Article 4a". The letters after the number, and each Latin adverb, end
+# where their word ends, and the spaces after the full stop come only after it: a
+# line splits into these pieces in one way only.
+_HEADING_LINE = re.compile(
+    r"[ \t]*(?:art\.|articolo|article)[ \t]+\d{1,4}(?:[a-z]{1,2}\b)?"
+    r"(?:[ \t-]?(?:bis|ter|quater|[a-z]{3,16}ies)\b)*[ \t]*(?:\.[ \t]*)?",
+    re.IGNORECASE,
+)
+# The title of an article that amends another act: "Amendments to Directive
+# 2013/34/EU" (Art. 1 of the CSRD), "Modifiche del regolamento (UE) 2024/1689".
+# Not "Amendments to Annex III" (Art. 7 of the AI Act): a power to amend it.
+_AMENDING_TITLE = re.compile(
+    r"[ \t]*(?:amendments?|modific(?:a|he))\b[^\n]{0,40}?"
+    r"\b(?:directive|regulation|decision|direttiva|regolamento|decisione)\b",
+    re.IGNORECASE,
+)
+# The title of an article of definitions: "Definizioni", "Definitions relating to
+# reporting on payments to governments"; the plural only ("Definizione e
+# mantenimento dei sistemi di dovuta diligenza", Art. 12 of Regulation (EU)
+# 2023/1115, sets up a system). Its points, numbered with a bracket or after a
+# colon, are what its citations name: "Art. 3(4)", "art. 41, par. 2". Paragraphs
+# numbered with the full stop and no colon before them stay paragraphs: Art. 48a
+# of Directive 2013/34/EU, whose definitions are points of its paragraph 1.
+_DEFINITIONS_TITLE = re.compile(r"[ \t]*(?:definizioni|definitions)\b", re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class Numbering:
+    """The numbered paragraphs (or points) of a text, as ``read_numbering`` reads them."""
+
+    # Each one, in order: its number as written ("1 bis", "2") and where the line
+    # that opens it starts in the text.
+    parts: tuple[tuple[str, int], ...] = ()
+    # Why the numbers cannot be checked; None when they can.
+    problem: str | None = None
+    # Whether the parts read are points, not paragraphs: those of an annex, or
+    # the definitions of an article. How a message names them.
+    points: bool = False
+    # With "points": the numbers of the points of the list, as written. "par. 3"
+    # may name one of them; a number that is neither 1 nor one of them names
+    # nothing in the article.
+    listed: tuple[str, ...] = ()
+
+
+def part_key(number: Any) -> str:
+    """One spelling for a number: "3-bis", "3 bis" and "3bis" give "3bis"; "1A" gives "1a"."""
+    return re.sub(r"[\s-]+", "", str(number or "")).lower()
+
+
+def _part_order(key: str) -> tuple[int, int] | None:
+    """Where a numbered part comes: 1 < 1 bis = 1a < 1 ter = 1b < 2; None when not known."""
+    m = re.fullmatch(r"(\d{1,3})([a-z]*)", key)
     if m is None:
         return None
-    rest = text[m.end() :]
-    p = re.match(r"\s*\((\d{1,3})\)", rest) or _PARAGRAPH_REF_RE.match(rest)
-    return p.group(1) if p else None
+    suffix = m.group(2)
+    if not suffix:
+        return int(m.group(1)), 0
+    letter = suffix if len(suffix) == 1 else _LATIN_TO_LETTER.get(suffix)
+    return (int(m.group(1)), ord(letter) - ord("a") + 1) if letter else None
 
 
-# A range of paragraphs after the first one: "(2)-(3)", "(9) - (10)", "par. 2-3".
-_PARAGRAPH_TO_RE = re.compile(r"\s*[-\N{EN DASH}]\s*\(?(\d{1,3})\)?")
+def same_part(a: Any, b: Any) -> bool:
+    """Whether two numbers name the same paragraph or point: "1 bis" = "1-bis" = "1a"."""
+    ka, kb = part_key(a), part_key(b)
+    if not ka or not kb:
+        return False
+    if ka == kb:
+        return True
+    order = _part_order(ka)
+    return order is not None and order == _part_order(kb)
 
 
-def cited_paragraphs(reference: Any) -> str | None:
-    """The paragraph, or range of paragraphs, an article reference names, or None.
+def part_label(number: Any) -> str:
+    """How the verifier writes a number: "1 bis" (a Latin adverb after a space), "1a", "3"."""
+    key = part_key(number)
+    m = re.fullmatch(r"(\d{1,3})([a-z]{2,})", key)
+    return f"{m.group(1)} {m.group(2)}" if m else key
 
-    ``"Art. 50(2)"`` gives ``"2"``, ``"Art. 9(2)-(3)"`` and ``"art. 9, par. 2-3"``
-    give ``"2-3"`` (the form _paragraph_range reads). A quote cited with a range
-    may stand in any paragraph of it.
+
+def _following(lines: list[str]) -> list[int]:
+    """For each line, the first line after it with text, past the lines that are only a
+    consolidation mark; ``len(lines)`` when there is none."""
+    following = [len(lines)] * len(lines)
+    after = len(lines)
+    for index in range(len(lines) - 1, -1, -1):
+        following[index] = after
+        if lines[index].strip() and not _MARK_LINE.fullmatch(lines[index]):
+            after = index
+    return following
+
+
+def _fits_between(number: str, before: str | None, after: str | None) -> bool:
+    """Whether ``number`` can be the paragraph between the numbered ones ``before`` and ``after``.
+
+    After the one before it, by one number at most ("4" after "3.", "3 bis" after
+    "3."), and before the one after it; with none before, the first one or the
+    one right before the next. "10 Euro per pagina" in paragraph 2 is a sentence.
     """
-    first = parse_paragraph(reference)
-    if first is None:
-        return None
-    text = str(reference or "").strip()
-    m = _ARTICLE_RE.search(text) or _BARE_NUMBER_RE.match(text)
-    rest = text[m.end() :] if m is not None else ""
-    p = re.match(r"\s*\((\d{1,3})\)", rest) or _PARAGRAPH_REF_RE.match(rest)
-    to = _PARAGRAPH_TO_RE.match(rest, p.end()) if p is not None else None
-    if to is not None and int(to.group(1)) > int(first):
-        return f"{first}-{to.group(1)}"
-    return first
+    key = _part_order(part_key(number))
+    if key is None:
+        return False
+    low = _part_order(part_key(before)) if before is not None else None
+    high = _part_order(part_key(after)) if after is not None else None
+    if high is not None and not key < high:
+        return False
+    if low is not None:
+        return low < key and key[0] <= low[0] + 1
+    return key[0] >= high[0] - 1 if high is not None else key[0] == 1
 
 
-def _paragraph_range(value: Any) -> tuple[int, int] | None:
-    """``"2"`` -> (2, 2), ``"3-4"`` -> (3, 4); None when the paragraph is not known."""
-    m = re.fullmatch(r"\s*(\d{1,3})\s*(?:-\s*(\d{1,3})\s*)?", str(value or ""))
-    if not m:
-        return None
-    lo, hi = int(m.group(1)), int(m.group(2) or m.group(1))
-    return (lo, hi) if lo <= hi else None
+def _undotted(lines: list[str], following: list[int], dotted: list[tuple[int, str]]) -> str | None:
+    """The number of the first line that may open a part without the full stop.
 
-
-def _covers(value: Any, paragraph: str) -> bool:
-    """True unless ``value`` and ``paragraph`` are known paragraphs (or ranges) that do not meet."""
-    span, wanted = _paragraph_range(value), _paragraph_range(paragraph)
-    return span is None or wanted is None or (span[0] <= wanted[1] and wanted[0] <= span[1])
-
-
-def _paragraph_window(chunk: _Chunk, paragraph: str) -> tuple[int, int] | None:
-    """Where in the chunk the cited paragraph is, as a window for the first part.
-
-    The numbered lines of an article chunk ("2. ...") mark its paragraphs; the
-    text before the first one belongs to the chunk's own ``paragraph`` field.
-    A chunk whose paragraph is not known is searched whole. None when the
-    chunk does not hold the paragraph.
+    A line of _UNDOTTED_LINE, whose text starts with a capital letter, with the
+    number that can come there among the ``dotted`` openings (_fits_between).
     """
-    whole = (0, len(chunk.norm))
-    if not (chunk.article_key and chunk.article_key.startswith("art:")):
-        return whole
-    lines = [
-        (m.group(1), bisect.bisect_left(chunk.starts, m.start(1)))
-        for m in _PARAGRAPH_LINE_RE.finditer(chunk.text)
-    ]
-    own = chunk.data.get("paragraph")
-    if not lines:
-        return whole if _covers(own, paragraph) else None
-    # The numbered lines of the cited paragraph (or of each paragraph of a range).
-    inside = [i for i, (number, _start) in enumerate(lines) if _covers(number, paragraph)]
-    if inside:
-        last = inside[-1]
-        end = lines[last + 1][1] if last + 1 < len(lines) else len(chunk.norm)
-        return (lines[inside[0]][1], end)
-    if lines[0][1] > 0 and _paragraph_range(own) is not None and _covers(own, paragraph):
-        return (0, lines[0][1])
+    for index, line in enumerate(lines):
+        found = _UNDOTTED_LINE.match(line)
+        if found is None:
+            continue
+        after = found.group(2)
+        if after is None:
+            below = following[index]
+            start = _LINE_START.match(lines[below]) if below < len(lines) else None
+            after = start.group(1) if start is not None else ""
+        if not after.isupper():
+            continue
+        before = next((n for i, n in reversed(dotted) if i < index), None)
+        next_one = next((n for i, n in dotted if i > index), None)
+        if _fits_between(found.group(1), before, next_one):
+            return found.group(1)
     return None
 
 
-def _paragraph_windows(chunks: list[_Chunk], paragraph: str) -> dict[int, tuple[int, int]]:
+def _titled(
+    pattern: re.Pattern[str], lines: list[str], following: list[int], title: str | None
+) -> bool:
+    """Whether an article's title matches ``pattern``: ``title``, or the line under its heading."""
+    if title and pattern.match(title):
+        return True
+    for index, line in enumerate(lines):
+        if not line.strip() or _MARK_LINE.fullmatch(line):
+            continue
+        below = following[index]
+        return bool(
+            _HEADING_LINE.fullmatch(line) and below < len(lines) and pattern.match(lines[below])
+        )
+    return False
+
+
+def _colon_before(lines: list[str], numbered: list[int], opens_unit: bool) -> bool:
+    """A line that ends with ":" before the numbered lines of an article (read_numbering)."""
+    if opens_unit:
+        above = [line.strip() for line in lines[: numbered[0]]]
+        heading = next((i for i, line in enumerate(above) if _HEADING_LINE.fullmatch(line)), -1)
+        if any(line.endswith(":") for line in above[heading + 1 :]):
+            return True
+    for index in numbered:
+        before = index - 1
+        while before >= 0 and (not lines[before].strip() or _MARK_LINE.fullmatch(lines[before])):
+            before -= 1
+        if before >= 0 and lines[before].rstrip().endswith(":"):
+            return True
+    return False
+
+
+def read_numbering(
+    text: str, *, annex: bool = False, opens_unit: bool = True, title: str | None = None
+) -> Numbering:
+    """The numbered paragraphs of an article (or points of an annex) and whether they can be checked.
+
+    A paragraph opens on a line with its number and a full stop
+    (_DOTTED_OPENING), an inserted one too ("1 bis.", "1a."), with its text on
+    the same line or below. An annex, or an article of definitions (its title
+    says so: _DEFINITIONS_TITLE), with none of them numbers its points with a
+    bracket (_BRACKETED_OPENING): "Art. 3(4)" names the point (4) of an
+    article of definitions. ``problem`` says why the numbers cannot be
+    checked, in the order of the checks:
+
+    - ``"undotted N"``: a line may open a paragraph with its number N and no
+      full stop (_undotted): the paragraphs read can run on into it;
+    - ``"unnumbered"``: no numbered line at all;
+    - ``"quoted"``: a line quotes a numbered paragraph or point, or an article
+      (_QUOTED_LINE): the numbered lines can belong to the act it amends;
+    - ``"amending"``: an article whose title says it amends another act
+      (_AMENDING_TITLE): the same, where its quotation marks are in another
+      chunk of the article;
+    - ``"points"``: in another article, only lines numbered with a bracket:
+      the points of a list, in the article's only paragraph or in one the
+      text does not show: "par. 2" may name its point 2, or nothing
+      (``listed`` holds their numbers). Under a letter ("d) ...", "ii) ...",
+      "(a) ...") they are the points of that letter, and the text reads as one
+      without numbered lines ("unnumbered");
+    - ``"colon"``: an article with paragraphs numbered with the full stop and a
+      line that ends with ":" right before one of them, or, in a text that
+      ``opens_unit`` (the start of the article), between its heading and its
+      first numbered line: they can be the items of a list ("si intende
+      per:") or the paragraphs of an act the article amends. An annex opens
+      its points with ":" and is read as it is; so is an article of
+      definitions, whose numbered items are the points its citations name;
+    - ``"twice N"``: two parts with the number N (a numbered list inside a
+      point, numbered sections).
+
+    ``points`` says that the parts read are points: those of an annex, or the
+    definitions of an article (with a bracket, or with the full stop after a
+    colon).
+
+    ``title`` is the article's own title, when the text may not hold its heading.
+    """
+    lines = text.split("\n")
+    starts: list[int] = []
+    offset = 0
+    for line in lines:
+        starts.append(offset)
+        offset += len(line) + 1
+    following = _following(lines)
+    dotted = [(i, m.group(1)) for i, line in enumerate(lines) if (m := _DOTTED_OPENING.match(line))]
+    bracketed = [
+        (i, m.group(1) or m.group(2))
+        for i, line in enumerate(lines)
+        if (m := _BRACKETED_OPENING.match(line))
+    ]
+    defines = not annex and _titled(_DEFINITIONS_TITLE, lines, following, title)
+    openings = dotted or (bracketed if annex or defines else [])
+    parts = tuple((number, starts[i]) for i, number in openings)
+    undotted = _undotted(lines, following, dotted)
+    if undotted is not None:
+        return Numbering(parts, f"undotted {undotted}")
+    if not openings and not bracketed:
+        return Numbering(parts, "unnumbered")
+    if any(_QUOTED_LINE.match(line) for line in lines):
+        return Numbering(parts, "quoted")
+    if not annex and _titled(_AMENDING_TITLE, lines, following, title):
+        return Numbering(parts, "amending")
+    if not openings:
+        under = any(_LETTER_OPENING.match(line) for line in lines[: bracketed[0][0]])
+        if under:
+            return Numbering(parts, "unnumbered")
+        return Numbering(parts, "points", listed=tuple(number for _, number in bracketed))
+    colon = not annex and bool(dotted) and _colon_before(lines, [i for i, _ in dotted], opens_unit)
+    if colon and not defines:
+        return Numbering(parts, "colon")
+    keys = Counter(part_key(number) for number, _ in parts)
+    twice = next((number for number, _ in parts if keys[part_key(number)] > 1), None)
+    if twice is not None:
+        return Numbering(parts, f"twice {twice}")
+    return Numbering(parts, points=annex or (defines and (colon or not dotted)))
+
+
+def _cited_number(reference: Any) -> tuple[str, re.Match[str]] | None:
+    """The number of the paragraph (article) or point (annex) a reference names, and its match."""
+    text = str(reference or "").strip()
+    kind = (parse_article(text) or "").partition(":")[0]
+    if kind == "art":
+        m = _ARTICLE_RE.search(text) or _BARE_NUMBER_RE.match(text)
+        if m is None:
+            return None
+        p = _BRACKET_REF_RE.match(text, m.end()) or _PARAGRAPH_REF_RE.match(text, m.end())
+    elif kind == "annex":
+        m = _ANNEX_RE.search(text)
+        if m is None:
+            return None
+        p = _POINT_REF_RE.search(text, m.end()) or _BRACKET_REF_RE.match(text, m.end())
+    else:
+        return None
+    return (part_label(p.group(1)), p) if p is not None else None
+
+
+def parse_paragraph(reference: Any) -> str | None:
+    """Number of the paragraph an article reference names, or of the point of an annex; or None.
+
+    ``"Art. 50(2)"``, ``"art. 50, par. 2"``, ``"articolo 50, paragrafo 2"`` and
+    ``"50(2)"`` give ``"2"``; ``"Art. 6(1)(f)"`` gives ``"1"``. An inserted
+    paragraph keeps its adverb or letter (part_label): ``"art. 6, comma
+    3-bis"`` gives ``"3 bis"``, ``"Art. 5(1b)"`` ``"1b"``. ``"Annex III, point
+    4(a)"`` and ``"allegato III, punto 4"`` give ``"4"``. A recital, or an
+    article or annex named without a number, gives None; so does the point of
+    an article, which stands in one of its paragraphs (``"Art. 48a, point
+    (3)"`` is in paragraph 1).
+    """
+    cited = _cited_number(reference)
+    return cited[0] if cited is not None else None
+
+
+# A range of paragraphs after the first one: "(2)-(3)", "(9) - (10)", "par. 2-3".
+_PARAGRAPH_TO_RE = re.compile(
+    rf"\s*[-\N{{EN DASH}}]\s*\(?({_PART_NUMBER})\)?(?![\d/])", re.IGNORECASE
+)
+
+
+def cited_paragraphs(reference: Any) -> str | None:
+    """The paragraph (or point), or range of them, a reference names, or None.
+
+    ``"Art. 50(2)"`` gives ``"2"``, ``"Art. 9(2)-(3)"`` and ``"art. 9, par. 2-3"``
+    give ``"2-3"``. A quote cited with a range may stand in any paragraph of
+    it, and across them.
+    """
+    cited = _cited_number(reference)
+    if cited is None:
+        return None
+    first, m = cited
+    to = _PARAGRAPH_TO_RE.match(str(reference or "").strip(), m.end())
+    if to is not None:
+        last = part_label(to.group(1))
+        lo, hi = _part_order(part_key(first)), _part_order(part_key(last))
+        if lo is not None and hi is not None and lo < hi:
+            return f"{first}-{last}"
+    return first
+
+
+def _bounds(value: str) -> tuple[tuple[int, int], tuple[int, int]] | None:
+    """Where a part, or a run of parts ("2-3"), begins and ends (_part_order); None if not known."""
+    first, _, last = value.partition("-")
+    lo, hi = _part_order(part_key(first)), _part_order(part_key(last or first))
+    return (lo, hi) if lo is not None and hi is not None and lo <= hi else None
+
+
+def _covers(cited: str, found: str) -> bool:
+    """Whether the paragraph or points ``found`` (one, or a run "2-3") all lie in ``cited``."""
+    if "-" not in cited and "-" not in found:
+        return same_part(cited, found)
+    c, f = _bounds(cited), _bounds(found)
+    return c is not None and f is not None and c[0] <= f[0] and f[1] <= c[1]
+
+
+@dataclass(frozen=True)
+class _Part:
+    """A numbered paragraph or point of a chunk, in normalized positions."""
+
+    number: str  # part_label
+    start: int
+    end: int  # where the next one starts, or the end of the chunk
+
+
+@dataclass(frozen=True)
+class _Reading:
+    """The numbered parts of an article or annex chunk, and why they cannot be checked."""
+
+    parts: tuple[_Part, ...]
+    problem: str | None
+    # The parts are points: of an annex, or of an article of definitions.
+    points: bool = False
+
+
+def _opens_unit(data: dict[str, Any]) -> bool:
+    """Whether a chunk starts where its article starts: a whole unit, or the first part of one.
+
+    The chunker gives the parts of a unit it splits a ``part`` ("1", "2", ...)
+    and a ``paragraph``; a whole unit has neither.
+    """
+    part = str(data.get("part") or "").strip()
+    if part:
+        return part == "1"
+    return data.get("paragraph") in (None, "")
+
+
+def _whole_article(data: dict[str, Any]) -> bool:
+    """Whether an article chunk holds its whole article, by the chunker's fields.
+
+    The chunker gives a ``part`` and a ``paragraph`` to the parts of an article
+    it splits, but neither to the passages of an amending article it cuts at the
+    articles they quote (``quoted_article``), nor to the rest of that article,
+    whose title says it amends another act. A quoted article presented as
+    itself (``citation_celex``, case B of src/agents/quoted_articles.py) is cut
+    where its quotation ends: whole without a part. An annex is never told
+    whole: the chunker may cut it in pieces without a part.
+    """
+    if str(data.get("part") or "").strip() or data.get("paragraph") not in (None, ""):
+        return False
+    if data.get("citation_celex"):
+        return True
+    if data.get("quoted_article"):
+        return False
+    return not _AMENDING_TITLE.match(str(data.get("title") or ""))
+
+
+def _unit_kind(chunk: _Chunk) -> str:
+    """ "art" or "annex" for the chunks whose numbers are read, else "" (a recital, a preamble)."""
+    kind = (chunk.article_key or "").partition(":")[0]
+    return kind if kind in ("art", "annex") else ""
+
+
+def _reading(chunk: _Chunk) -> _Reading:
+    """The numbered parts of an article or annex chunk (read_numbering), read once per chunk."""
+    if chunk.reading is None:
+        numbering = read_numbering(
+            chunk.text,
+            annex=_unit_kind(chunk) == "annex",
+            opens_unit=_opens_unit(chunk.data),
+            title=str(chunk.data.get("title") or "") or None,
+        )
+        starts = [bisect.bisect_left(chunk.starts, offset) for _, offset in numbering.parts]
+        ends = [*starts[1:], len(chunk.norm)] if starts else []
+        parts = tuple(
+            _Part(part_label(number), start, end)
+            for (number, _), start, end in zip(numbering.parts, starts, ends, strict=True)
+        )
+        chunk.reading = _Reading(parts, numbering.problem, numbering.points)
+    return chunk.reading
+
+
+def _part_window(chunk: _Chunk, cited: str) -> tuple[int, int] | None:
+    """Where in the chunk the cited paragraphs or points are: the whole quote must be there.
+
+    None when the chunk does not hold them, or its numbers cannot be checked.
+    """
+    if not _unit_kind(chunk):
+        return None
+    reading = _reading(chunk)
+    if reading.problem is not None:
+        return None
+    inside = [part for part in reading.parts if _covers(cited, part.number)]
+    return (inside[0].start, inside[-1].end) if inside else None
+
+
+def _part_windows(chunks: list[_Chunk], cited: str) -> dict[int, tuple[int, int]]:
     windows: dict[int, tuple[int, int]] = {}
     for chunk in chunks:
-        window = _paragraph_window(chunk, paragraph)
+        window = _part_window(chunk, cited)
         if window is not None:
             windows[id(chunk)] = window
     return windows
 
 
-def _paragraph_at(chunk: _Chunk, position: int) -> str | None:
-    """Paragraph of an article that contains ``position`` of the original text."""
-    if chunk.article_key and chunk.article_key.startswith("art:"):
-        number = None
-        for m in _PARAGRAPH_LINE_RE.finditer(chunk.text):
-            if m.start() > position:
-                break
-            number = m.group(1)
-        if number:
-            return number
-    paragraph = chunk.data.get("paragraph")
-    return str(paragraph) if paragraph not in (None, "") else None
+def _part_at(parts: tuple[_Part, ...], position: int) -> _Part | None:
+    """The numbered part that holds a normalized position; None before the first one."""
+    held = None
+    for part in parts:
+        if part.start > position:
+            break
+        held = part
+    return held
+
+
+def _paragraph_of(chunk: _Chunk, spans: list[tuple[int, int]]) -> tuple[str | None, str | None]:
+    """(paragraph or point that holds the whole quote, why it cannot be told).
+
+    The paragraph is a run ("2-3") when the quote crosses several. Before the
+    first numbered line of a chunk that opens its article it cannot be told
+    ("before": a heading, a title, a text without a number); at the start of a
+    chunk that continues a split article neither ("lead"): the chunker's
+    ``paragraph`` field is not proof, as it misses the paragraphs the chunker
+    does not read ("1 bis.", "1a.", a number without the full stop). A whole
+    article without numbered paragraphs ("unnumbered": no numbered line, or
+    only the points of a letter) is its own paragraph 1, as in the document
+    check (_whole_article); a part of one, or of an annex, tells nothing. A
+    chunk that is neither an article nor an annex keeps that field.
+    """
+    if not _unit_kind(chunk):
+        field = chunk.data.get("paragraph")
+        return (str(field) if field not in (None, "") else None), None
+    reading = _reading(chunk)
+    whole = _unit_kind(chunk) == "art" and _whole_article(chunk.data)
+    if reading.problem == "unnumbered" and whole:
+        return "1", None
+    if reading.problem is not None:
+        return None, reading.problem
+    start, end = spans[0][0], spans[-1][1]
+    first = _part_at(reading.parts, start)
+    last = _part_at(reading.parts, max(start, end - 1))
+    if first is None or last is None:
+        return None, ("before" if _opens_unit(chunk.data) else "lead")
+    if first is last:
+        return first.number, None
+    return f"{first.number}-{last.number}", None
 
 
 def _chunk_id(data: dict[str, Any]) -> str | None:
@@ -1293,6 +1771,10 @@ def _result(
     lang = celex_utils.normalize_lang(data.get("lang"), "") or None
     raw_article = str(data.get("article") or data.get("article_number") or "").strip()
     amending_celex = base_celex(data) if data.get("citation_celex") else None
+    paragraph, problem = _paragraph_of(chunk, spans)
+    point = None
+    if paragraph is not None:
+        point = bool(_unit_kind(chunk)) and _reading(chunk).points
     return VerificationResult(
         verified=True,
         match=match,
@@ -1300,7 +1782,9 @@ def _result(
         chunk_id=_chunk_id(data),
         celex=chunk.celex,
         article=article_label(chunk.article_key) or raw_article or None,
-        paragraph=_paragraph_at(chunk, chunk.starts[spans[0][0]]),
+        paragraph=paragraph,
+        point=point,
+        numbering_problem=problem,
         lang=lang,
         consolidated_as_of=_consolidated_as_of(data),
         url=eurlex_url(amending_celex or chunk.celex, lang),
@@ -1374,7 +1858,7 @@ def _verify(citation: Any, chunks: list[_Chunk]) -> VerificationResult:
         found = None
         if level == LEVEL_ARTICLE and paragraph:
             # The cited paragraph first: the same words may stand in two of them.
-            found = _search(segments, fresh, _paragraph_windows(fresh, paragraph))
+            found = _search(segments, fresh, _part_windows(fresh, paragraph))
         if found is None or found.differences:
             anywhere = _search(segments, fresh)
             if anywhere is not None and (found is None or not anywhere.differences):
@@ -1437,9 +1921,11 @@ def _found_in(citation: dict[str, Any], outcome: VerificationResult) -> str | No
 
     ``"act"``: in another act than the one cited (level "any", or another act
     of the cited framework); ``"article"``: in another article of the act
-    cited, when the citation names one; ``"paragraph"``: in the article cited,
-    but in another paragraph than the one it names, when both are known. None
-    when the quote is where the citation says, or nothing contradicts it.
+    cited, when the citation names one; ``"paragraph"``: in the article (or
+    annex) cited, but not all of it in the paragraph (or point) it names, when
+    the one that holds it is known. None when the quote is where the citation
+    says, or nothing contradicts it (see _unchecked for a number that cannot
+    be checked).
     """
     if not outcome.verified:
         return None
@@ -1452,9 +1938,8 @@ def _found_in(citation: dict[str, Any], outcome: VerificationResult) -> str | No
             # Cited as the amending act's own article, where the wording stands:
             # its paragraphs are not those of the article it replaces.
             return None
-        cited = _paragraph_range(cited_paragraphs(reference))
-        found = _paragraph_range(outcome.paragraph)
-        if cited and found and not (found[0] <= cited[1] and cited[0] <= found[1]):
+        cited = cited_paragraphs(reference)
+        if cited and outcome.paragraph and not _covers(cited, outcome.paragraph):
             return FOUND_IN_PARAGRAPH
         return None
     cited_act = framework if _is_celex(framework) else principal_celex(framework)
@@ -1466,25 +1951,59 @@ def _found_in(citation: dict[str, Any], outcome: VerificationResult) -> str | No
     return FOUND_IN_ARTICLE if parse_article(reference) else None
 
 
+def _unchecked(citation: dict[str, Any], outcome: VerificationResult) -> str | None:
+    """Why the paragraph (or point) a citation names cannot be checked where its quote is.
+
+    Only for a quote found in the article (or annex) cited, when the citation
+    names a paragraph: ``numbering_problem`` when the paragraph that holds the
+    quote cannot be told; "amending" when the article cited is the amending
+    act's own, whose paragraphs are not those of the text it inserts. None when
+    the number can be checked (it may still be wrong: _found_in).
+    """
+    if not outcome.verified or outcome.level != LEVEL_ARTICLE:
+        return None
+    if not cited_paragraphs(_reference_of(citation)):
+        return None
+    framework = normalize_framework(citation.get("framework"))
+    if outcome.amending_celex and framework == outcome.amending_celex:
+        return "amending"
+    if outcome.paragraph is None:
+        return outcome.numbering_problem or "unknown"
+    return None
+
+
 def _annotated(citation: dict[str, Any], outcome: VerificationResult) -> dict[str, Any]:
     where = _found_in(citation, outcome)
-    if where is None:
+    if where is not None:
         return {
             **citation,
-            **outcome.as_fields(),
+            **_UNVERIFIED.as_fields(),
+            "found_elsewhere": True,
+            "found_in": where,
+            "found_celex": outcome.celex,
+            "found_article": outcome.article,
+            "found_paragraph": outcome.paragraph,
+            "found_point": outcome.point,
+            "found_quote": outcome.official_quote,
+            "found_url": outcome.url,
+            PARAGRAPH_UNCHECKED: False,
+        }
+    problem = _unchecked(citation, outcome)
+    if problem is not None:
+        return {
+            **citation,
+            **_UNVERIFIED.as_fields(),
+            "numbering_problem": problem,
             "found_elsewhere": False,
             **dict.fromkeys(ELSEWHERE_FIELDS[1:]),
+            PARAGRAPH_UNCHECKED: True,
         }
     return {
         **citation,
-        **_UNVERIFIED.as_fields(),
-        "found_elsewhere": True,
-        "found_in": where,
-        "found_celex": outcome.celex,
-        "found_article": outcome.article,
-        "found_paragraph": outcome.paragraph,
-        "found_quote": outcome.official_quote,
-        "found_url": outcome.url,
+        **outcome.as_fields(),
+        "found_elsewhere": False,
+        **dict.fromkeys(ELSEWHERE_FIELDS[1:]),
+        PARAGRAPH_UNCHECKED: False,
     }
 
 
@@ -1497,7 +2016,10 @@ def annotate_citations(result: dict[str, Any], chunks: list[Any] | None) -> dict
     points (see ``_found_in``), is not a verified citation: it gets
     ``verified`` False with the other fields of ``verify_citation`` empty, and
     ``found_elsewhere`` True with where the wording really is (module
-    docstring). Sets ``verified_citations`` and ``citations_total``.
+    docstring). Nor is one found in the article cited whose paragraph number
+    cannot be checked there (``_unchecked``): ``paragraph_unchecked`` True and
+    ``numbering_problem`` says why. Sets ``verified_citations`` and
+    ``citations_total``.
     """
     citations = result.get("citations")
     items = citations if isinstance(citations, list) else []
@@ -1544,18 +2066,30 @@ def _elsewhere(result: dict[str, Any]) -> list[dict[str, Any]]:
     return [c for c in items if isinstance(c, dict) and c.get("found_elsewhere") is True]
 
 
+def _unchecked_citations(result: dict[str, Any]) -> list[dict[str, Any]]:
+    citations = result.get("citations")
+    items = citations if isinstance(citations, list) else []
+    return [c for c in items if isinstance(c, dict) and c.get(PARAGRAPH_UNCHECKED) is True]
+
+
 def policy_requires_review(result: Any) -> bool:
     """True when the citation policy flags a real answer for expert review.
 
-    It cites nothing, all its citations are unverified, or one of them was
-    found in another act, article or paragraph than the one cited.
+    It cites nothing, all its citations are unverified, one of them was found
+    in another act, article or paragraph than the one cited, or one names a
+    paragraph whose number could not be checked.
     """
     if not isinstance(result, dict) or result.get("error") or result.get("error_code"):
         return False
     if result.get("abstention_reason"):
         return False
     _, total = citation_counters(result)
-    return total == 0 or unverified_policy_applies(result) or bool(_elsewhere(result))
+    return (
+        total == 0
+        or unverified_policy_applies(result)
+        or bool(_elsewhere(result))
+        or bool(_unchecked_citations(result))
+    )
 
 
 def policy_mode(settings: Any) -> str:
@@ -1617,34 +2151,82 @@ def act_name(celex: str | None, english: bool = False) -> str | None:
     return f"CELEX {celex}"
 
 
-def _elsewhere_caveat(citation: dict[str, Any], english: bool) -> str:
-    """The caveat that names a citation whose wording is in another act, article or paragraph."""
-    label = ", ".join(
+def _citation_label(citation: dict[str, Any]) -> str:
+    return ", ".join(
         part
         for part in (str(citation.get("framework") or "").strip(), _reference_of(citation).strip())
         if part
     )
+
+
+def _elsewhere_caveat(citation: dict[str, Any], english: bool) -> str:
+    """The caveat that names a citation whose wording is in another act, article or paragraph."""
+    label = _citation_label(citation)
     article = str(citation.get("found_article") or "").strip()
     paragraph = str(citation.get("found_paragraph") or "").strip()
+    annex = (parse_article(article) or "").startswith("annex:")
+    # A point of an annex, or of an article of definitions ("Art. 3, punto 14 bis").
+    point = annex or citation.get("found_point") is True
     if article and paragraph:
-        article = f"{article}, {'para.' if english else 'par.'} {paragraph}"
+        word = ("point" if english else "punto") if point else ("para." if english else "par.")
+        article = f"{article}, {word} {paragraph}"
     where = citation.get("found_in")
     places = [article] if article else []
     if where == FOUND_IN_ACT:
         name = act_name(str(citation.get("found_celex") or "") or None, english)
         places = [name, *places] if name else places
     place = f", {', '.join(places)}" if places else ""
+    # A quote that crosses paragraphs ("2-3") is partly in the one cited.
+    across = where == FOUND_IN_PARAGRAPH and "-" in paragraph
     if english:
-        kind = {
-            FOUND_IN_ARTICLE: "in another article of the same act",
-            FOUND_IN_PARAGRAPH: "in another paragraph of the same article",
-        }.get(str(where), "in another act")
+        if where == FOUND_IN_PARAGRAPH:
+            unit = "point" if point else "paragraph"
+            whole = "annex" if annex else "article"
+            kind = (
+                f"across several {unit}s of the same {whole}"
+                if across
+                else f"in another {unit} of the same {whole}"
+            )
+        else:
+            kind = {FOUND_IN_ARTICLE: "in another article of the same act"}.get(
+                str(where), "in another act"
+            )
         return f"The citation [{label}] is not verified: the quoted text is {kind}{place}."
-    kind = {
-        FOUND_IN_ARTICLE: "in un altro articolo dello stesso atto",
-        FOUND_IN_PARAGRAPH: "in un altro paragrafo dello stesso articolo",
-    }.get(str(where), "in un altro atto")
+    if where == FOUND_IN_PARAGRAPH:
+        unit, units = ("punto", "punti") if point else ("paragrafo", "paragrafi")
+        whole = "allegato" if annex else "articolo"
+        kind = (
+            f"in più {units} dello stesso {whole}"
+            if across
+            else f"in un altro {unit} dello stesso {whole}"
+        )
+    else:
+        kind = {FOUND_IN_ARTICLE: "in un altro articolo dello stesso atto"}.get(
+            str(where), "in un altro atto"
+        )
     return f"La citazione [{label}] non è verificata: il testo citato si trova {kind}{place}."
+
+
+def _unchecked_caveat(citation: dict[str, Any], english: bool) -> str:
+    """The caveat that names a citation whose paragraph (or point) number could not be checked."""
+    label = _citation_label(citation)
+    if english:
+        return (
+            f"The citation [{label}] is not verified: the quoted text is in the provision named, "
+            "but its paragraph or point number cannot be checked on the official text read."
+        )
+    return (
+        f"La citazione [{label}] non è verificata: il testo citato è nella disposizione "
+        "indicata, ma il numero del paragrafo o del punto non si può controllare sul testo "
+        "ufficiale letto."
+    )
+
+
+def _citation_caveat(citation: dict[str, Any], english: bool) -> str:
+    """The caveat of a citation found elsewhere, or whose number could not be checked."""
+    if citation.get("found_elsewhere") is True:
+        return _elsewhere_caveat(citation, english)
+    return _unchecked_caveat(citation, english)
 
 
 def _caveat_list(result: dict[str, Any]) -> list[Any]:
@@ -1668,10 +2250,13 @@ def apply_unverified_policy(
       is not turned into an abstention);
     - each citation whose wording was found in another act, article or
       paragraph (``found_elsewhere``) gets a caveat that names it and where
-      the wording is, and the answer ``requires_expert_review = True``;
+      the wording is, each one whose paragraph number could not be checked
+      (``paragraph_unchecked``) one that says so, and the answer
+      ``requires_expert_review = True``;
     - when none of its citations is verified, ``flag`` also caps the
-      confidence at 0.6 and adds the unverified caveat (the "elsewhere"
-      variant when some quote was found elsewhere); ``strict`` turns the
+      confidence at 0.6 and adds the unverified caveat (the "unchecked"
+      variant when some paragraph number could not be checked, else the
+      "elsewhere" one when some quote was found elsewhere); ``strict`` turns the
       answer into an abstention with ``abstention_reason =
       "unverified_citations"``: the text says why, citations and caveats are
       emptied, the counters keep how many citations were rejected.
@@ -1699,28 +2284,41 @@ def apply_unverified_policy(
         result["caveats"] = [*kept, twins[1] if english else twins[0]]
         return result
     elsewhere = _elsewhere(result)
+    unchecked = _unchecked_citations(result)
     unverified = verified == 0
-    if not (elsewhere or unverified):
+    if not (elsewhere or unchecked or unverified):
         return result
 
     result["requires_expert_review"] = True
     if unverified:
         _cap_confidence(result)
         if mode == POLICY_STRICT:
-            twins = (
-                (UNVERIFIED_ELSEWHERE_ABSTENTION_IT, UNVERIFIED_ELSEWHERE_ABSTENTION_EN)
-                if elsewhere
-                else (UNVERIFIED_ABSTENTION_IT, UNVERIFIED_ABSTENTION_EN)
-            )
+            if unchecked:
+                twins = (UNVERIFIED_UNCHECKED_ABSTENTION_IT, UNVERIFIED_UNCHECKED_ABSTENTION_EN)
+            elif elsewhere:
+                twins = (UNVERIFIED_ELSEWHERE_ABSTENTION_IT, UNVERIFIED_ELSEWHERE_ABSTENTION_EN)
+            else:
+                twins = (UNVERIFIED_ABSTENTION_IT, UNVERIFIED_ABSTENTION_EN)
             result["answer"] = twins[1] if english else twins[0]
             result["citations"] = []
             result["caveats"] = []
             result["abstention_reason"] = UNVERIFIED_ABSTENTION_REASON
             return result
 
-    added = [_elsewhere_caveat(c, english) for c in elsewhere]
+    citations = result.get("citations")
+    flagged = [
+        c
+        for c in (citations if isinstance(citations, list) else [])
+        if isinstance(c, dict)
+        and (c.get("found_elsewhere") is True or c.get(PARAGRAPH_UNCHECKED) is True)
+    ]
+    added = [_citation_caveat(c, english) for c in flagged]
     if unverified:
-        if elsewhere:
+        if unchecked:
+            added.append(
+                UNVERIFIED_UNCHECKED_CAVEAT_EN if english else UNVERIFIED_UNCHECKED_CAVEAT_IT
+            )
+        elif elsewhere:
             added.append(
                 UNVERIFIED_ELSEWHERE_CAVEAT_EN if english else UNVERIFIED_ELSEWHERE_CAVEAT_IT
             )
@@ -1731,7 +2329,9 @@ def apply_unverified_policy(
         UNVERIFIED_CAVEAT_EN,
         UNVERIFIED_ELSEWHERE_CAVEAT_IT,
         UNVERIFIED_ELSEWHERE_CAVEAT_EN,
-        *(_elsewhere_caveat(c, lang) for c in elsewhere for lang in (False, True)),
+        UNVERIFIED_UNCHECKED_CAVEAT_IT,
+        UNVERIFIED_UNCHECKED_CAVEAT_EN,
+        *(_citation_caveat(c, lang) for c in flagged for lang in (False, True)),
     }
     kept = [c for c in _caveat_list(result) if c not in ours]
     result["caveats"] = [*kept, *added]

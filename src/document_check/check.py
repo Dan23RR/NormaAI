@@ -75,10 +75,13 @@ from typing import Any
 from src.agents.citation_verifier import (
     MIN_QUOTE_CHARS,
     MIN_QUOTE_WORDS,
+    Numbering,
     VerificationResult,
     normalize,
     parse_article,
+    read_numbering,
     same_article,
+    same_part,
     verify_citation,
 )
 from src.document_check.extract import (
@@ -132,6 +135,11 @@ NOT_FOUND = Status("non_trovata", "Citazione non trovata", "correggere")
 OTHER_PARAGRAPH = Status("altro_paragrafo", "Citazione in un altro paragrafo", "correggere")
 OTHER_COMMA = Status("altro_comma", "Citazione in un altro comma", "correggere")
 ELSEWHERE = Status("altro_articolo", "Citazione in un altro articolo", "controllare")
+# The quote is in the article cited, but the number of the paragraph the reference
+# names cannot be checked on the text read (citation_verifier.read_numbering).
+PARAGRAPH_UNCHECKED = Status(
+    "paragrafo_da_controllare", "Numero del paragrafo da controllare", "controllare"
+)
 UNAVAILABLE = Status("non_disponibile", "Testo ufficiale non raggiungibile", "controllare")
 UNREAD = Status("versione_non_letta", "Versione più recente non leggibile", "controllare")
 NO_ACT = Status("atto_mancante", "Atto non indicato", "controllare")
@@ -163,6 +171,7 @@ _ORDER = (
     OTHER_PARAGRAPH,
     OTHER_COMMA,
     ELSEWHERE,
+    PARAGRAPH_UNCHECKED,
     UNAVAILABLE,
     UNREAD,
     STALE_UNCONFIRMED,
@@ -279,17 +288,80 @@ def _readable_at(
     return None
 
 
-_PARAGRAPH_START = re.compile(r"(?m)^[ \t]*(\d{1,3})\.[ \t]+")
+def numbering(article: ArticleText) -> Numbering:
+    """The numbered paragraphs (or points) of an official text, as the verifier reads them."""
+    return read_numbering(article.text, annex=article.key.startswith("annex:"))
 
 
 def paragraph_text(text: str, number: str) -> str | None:
-    """Numbered paragraph ``number`` of an article, up to the next numbered paragraph."""
-    starts = list(_PARAGRAPH_START.finditer(text))
-    for i, m in enumerate(starts):
-        if m.group(1) == number:
-            end = starts[i + 1].start() if i + 1 < len(starts) else len(text)
-            return text[m.start() : end].strip()
+    """Numbered paragraph ``number`` of an article ("1-bis" too), up to the next one.
+
+    None when the article does not number it, or when its numbers cannot be
+    checked (citation_verifier.read_numbering): a paragraph read there may run on
+    into the next one.
+    """
+    read = read_numbering(text)
+    return _part_text(text, read, number) if read.problem is None else None
+
+
+def _part_text(text: str, read: Numbering, number: str) -> str | None:
+    """The part numbered ``number`` as ``read`` reads it, up to the next one read."""
+    for i, (label, start) in enumerate(read.parts):
+        if same_part(label, number):
+            end = read.parts[i + 1][1] if i + 1 < len(read.parts) else len(text)
+            return text[start:end].strip()
     return None
+
+
+def _paragraph_change(old: ArticleText, new: ArticleText, number: str) -> str:
+    """Whether paragraph ``number`` reads the same in two texts of an article.
+
+    "same", "changed", or why it cannot be told (read_numbering). Where a number
+    without the full stop may open a paragraph ("undotted"), the paragraph read
+    runs on to the next number read, past it: the same text there in both holds
+    the same paragraph. A text without numbered paragraphs did not have it.
+    """
+    then, now = numbering(old), numbering(new)
+    a, b = _part_text(old.text, then, number), _part_text(new.text, now, number)
+    same = a is not None and b is not None and normalize(a) == normalize(b)
+    problem = then.problem or now.problem
+    if problem is None or problem == "unnumbered":
+        return "same" if same and problem is None else "changed"
+    if same and all((r.problem or "undotted").startswith("undotted") for r in (then, now)):
+        return "same"
+    return problem
+
+
+# Why the numbers of an official text cannot be checked (read_numbering), as a
+# message says it.
+_NUMBERING_PROBLEMS = {
+    "unnumbered": "l'articolo non numera i paragrafi",
+    "quoted": "l'articolo riporta il testo di un altro atto, con i suoi paragrafi",
+    "amending": "l'articolo modifica un altro atto e ne riporta i paragrafi",
+    "colon": (
+        "i paragrafi numerati dell'articolo possono essere le voci di un elenco o i "
+        "paragrafi di un altro atto che modifica"
+    ),
+    "before": "la citazione è prima del primo paragrafo numerato",
+    "points": "l'articolo numera i punti di un elenco, non i paragrafi",
+}
+# Numbered lines that may not be the article's paragraphs: the items of a list, the
+# paragraphs of an act it amends. No paragraph cited can be told there.
+_NOT_ITS_PARAGRAPHS = frozenset({"quoted", "amending", "colon"})
+
+
+def _listed(read: Numbering, number: str) -> bool:
+    """Whether ``number`` is one of the points of the list of an article ("points")."""
+    return any(same_part(number, point) for point in read.listed)
+
+
+def _numbering_problem(problem: str | None) -> str:
+    kind, _, number = (problem or "").partition(" ")
+    if kind == "undotted":
+        return f"il testo ufficiale scrive il numero {number} senza il punto"
+    if kind == "twice":
+        return f"il testo ufficiale ha due parti col numero {number}"
+    return _NUMBERING_PROBLEMS.get(kind, "i numeri dei paragrafi del testo non si leggono")
 
 
 def _day_before(iso: str) -> str:
@@ -348,6 +420,9 @@ def _unsearched(what: str) -> str:
 def _verify(
     quote: str, provision: Provision, act: Act, version: Version, articles: list[ArticleText]
 ) -> VerificationResult:
+    # Whole articles, as the official text gives them: without the chunker's
+    # ``part``, ``paragraph`` and ``title``, the verifier reads each one as whole
+    # (citation_verifier._whole_article), one that amends another act too.
     chunks: list[dict[str, Any]] = [
         {
             "text": a.text,
@@ -373,10 +448,14 @@ def _inferred_note(ref: Reference, act: Act) -> str:
     return f"Atto dedotto dal contesto: {act.label}{by}."
 
 
-def _paragraphs_it_has(paragraphs: tuple[str, ...]) -> str:
-    """ "ha i paragrafi da 1 a 6", or the ones it has when some are missing: "1-4 e 6"."""
+def _paragraphs_it_has(paragraphs: tuple[str, ...], points: bool = False) -> str:
+    """ "ha i paragrafi da 1 a 6", or the ones it has when some are missing: "1-4 e 6".
+
+    ``points``: the parts are points (of an annex, definitions): "ha i punti da 1 a 68".
+    """
+    one, many = ("punto", "punti") if points else ("paragrafo", "paragrafi")
     if not paragraphs:
-        return "non ha paragrafi numerati"
+        return f"non ha {many} numerati"
     numbers = sorted({int(p) for p in paragraphs if p.isdigit()})
     runs: list[list[int]] = []
     for n in numbers:
@@ -388,9 +467,9 @@ def _paragraphs_it_has(paragraphs: tuple[str, ...]) -> str:
     parts += [paragraph_label(p) for p in dict.fromkeys(paragraphs) if not p.isdigit()]
     if len(parts) == 1:
         if len(runs) == 1 and len(runs[0]) > 1:
-            return f"ha i paragrafi da {runs[0][0]} a {runs[0][-1]}"
-        return f"ha solo il paragrafo {parts[0]}"
-    return f"ha i paragrafi {', '.join(parts[:-1])} e {parts[-1]}"
+            return f"ha i {many} da {runs[0][0]} a {runs[0][-1]}"
+        return f"ha solo il {one} {parts[0]}"
+    return f"ha i {many} {', '.join(parts[:-1])} e {parts[-1]}"
 
 
 def _is_recital(key: str) -> bool:
@@ -480,19 +559,52 @@ def _check_provision(
         return finding
 
     finding.article = article
-    missing = [p for p in provision.paragraphs if p not in article.paragraphs]
-    if not article.paragraphs:
+    read = numbering(article)
+    has = tuple(dict.fromkeys(label for label, _ in read.parts))
+    missing = [p for p in provision.paragraphs if not any(same_part(p, q) for q in has)]
+    if not has:
         # An article without numbered paragraphs is its own paragraph 1.
         missing = [p for p in missing if p != "1"]
+    # Numbers read where the text may number its paragraphs in a way the check does
+    # not see ("4" without the full stop): a paragraph not read may be there. Where
+    # the numbered lines may not be paragraphs at all, no paragraph cited is sure.
+    # An article that numbers only the points of a list ("2)", "(2)": "points")
+    # is one paragraph: "par. 2" may stand for its point 2, or for nothing; a
+    # number that is neither 1 nor one of its points is not there either way.
+    problem = read.problem
+    unsure: list[str] = []
+    if problem == "points":
+        unsure = [p for p in missing if _listed(read, p)]
+        missing = [p for p in missing if not _listed(read, p)]
+    elif problem in _NOT_ITS_PARAGRAPHS:
+        unsure, missing = list(provision.paragraphs), []
+    elif problem not in (None, "unnumbered"):
+        unsure, missing = missing, []
     if missing:
         finding.status = MISSING
-        word = "Il paragrafo" if len(missing) == 1 else "I paragrafi"
-        verb = "non esiste" if len(missing) == 1 else "non esistono"
+        one = len(missing) == 1
+        if read.points:
+            word = "Il punto" if one else "I punti"
+        else:
+            word = "Il paragrafo" if one else "I paragrafi"
+        verb = "non esiste" if one else "non esistono"
+        it_has = _paragraphs_it_has(has, read.points)
+        if problem == "points":
+            it_has += f", e il suo elenco {_paragraphs_it_has(read.listed, points=True)}"
         finding.messages.append(
-            f"{word} {', '.join(missing)} {verb} nel {current.label}: "
-            f"l'{Provision(provision.key).label} {_paragraphs_it_has(article.paragraphs)}."
+            f"{word} {', '.join(paragraph_label(p) for p in missing)} {verb} nel "
+            f"{current.label}: l'{Provision(provision.key).label} {it_has}."
         )
-    else:
+    if unsure:
+        finding.status = _worse(finding.status, PARAGRAPH_UNCHECKED)
+        labels = ", ".join(paragraph_label(p) for p in unsure)
+        word = "del paragrafo" if len(unsure) == 1 else "dei paragrafi"
+        finding.messages.append(
+            f"L'esistenza {word} {labels} non si può controllare nel {current.label}: "
+            f"{_numbering_problem(problem)}. Controlla il numero a mano sul testo "
+            "ufficiale."
+        )
+    if not missing and not unsure:
         finding.messages.append(f"{_capitalized(provision.label)} esiste nel {current.label}.")
 
     if document_date and not missing:
@@ -528,20 +640,27 @@ def _compare_with_date(
         return
     if normalize(old.text) == normalize(article.text):
         return
-    cited = [p for p in provision.paragraphs if article.paragraphs]
-    changed = [
-        p
-        for p in cited
-        if normalize(paragraph_text(old.text, p) or "")
-        != normalize(paragraph_text(article.text, p) or "")
-    ]
-    if cited and not changed:
+    # The paragraphs cited, one by one where the article numbers its paragraphs,
+    # or the points of a list that "par. 2" may stand for; an article without
+    # numbered lines is compared whole.
+    read = numbering(article)
+    cited = [p for p in provision.paragraphs if read.parts or read.problem == "points"]
+    changes = [_paragraph_change(old, article, p) for p in cited]
+    if cited and all(c == "same" for c in changes):
         finding.messages.append(
             f"{name} è cambiato dopo la data del documento ({day}), ma non nella parte citata."
         )
         return
     finding.status = _worse(finding.status, CHANGED)
     finding.before, finding.before_version = old.text, then
+    unknown = next((c for c in changes if c not in ("same", "changed")), None)
+    if unknown is not None and "changed" not in changes:
+        finding.messages.append(
+            f"{name} è cambiato dopo la data del documento ({day}): il documento si basa "
+            f"sul {then.label}, oggi vale il {current.label}. Non si può controllare se è "
+            f"cambiata la parte citata: {_numbering_problem(unknown)}."
+        )
+        return
     finding.messages.append(
         f"{_capitalized(provision.label)} è cambiato dopo la data del documento ({day}): il "
         f"documento si basa sul {then.label}, oggi vale il {current.label}."
@@ -670,7 +789,28 @@ def _apply(
     result = placement.result
     if placement.kind == "verified" and result is not None and placement.finding is not None:
         found = placement.finding
-        _mark_verified(found, result, _other_paragraph(found.provision, result.paragraph), name)
+        # A provision without numbered paragraphs (no numbered line, or only the
+        # points of a letter) is its own paragraph 1, as in _check_provision. The
+        # verifier says so for the whole articles the check gives it (_verify), one
+        # that amends another act too; in the corpus it does not say so for an
+        # amending article, which the chunker may cut at the articles it quotes,
+        # nor for an annex: it cannot tell a whole one there.
+        read = numbering(found.article) if found.article is not None else None
+        cited = found.provision.paragraphs if found.provision is not None else ()
+        if read is not None and read.problem == "points":
+            # In an article of one paragraph and a list, a number that is neither
+            # 1 nor one of its points is not there (the existence check says so):
+            # only the others may hold the quote.
+            cited = tuple(p for p in cited if p == "1" or _listed(read, p))
+        if cited and not result.paragraph and result.numbering_problem != "unnumbered":
+            _mark_unchecked(found, result, name, cited)
+        else:
+            other = _other_paragraph(found.provision, result.paragraph)
+            if read is not None and read.problem == "unnumbered":
+                # An article without numbered paragraphs: the existence check says
+                # which paragraph cited it does not have, not "in par. 1".
+                other = None
+            _mark_verified(found, result, other, name, points=read is not None and read.points)
     elif placement.kind == "elsewhere" and result is not None:
         first.status = _worse(first.status, ELSEWHERE)
         first.official_quote = result.official_quote
@@ -803,43 +943,102 @@ def _parts(provision: Provision, parts: list[str] | tuple[str, ...]) -> str:
 
 
 def _other_paragraph(provision: Provision | None, found: str | None) -> str | None:
-    """The numbered paragraph a quote was found in, when the reference cites others.
+    """The paragraph a quote was found in, when the reference cites others.
 
-    The verifier tells only plain numbers ("1", not "1-bis"): a paragraph cited
-    as "1-bis" is matched by its number.
+    ``found`` is the verifier's: one paragraph ("1 bis", "1a", "2") or the run
+    the quote crosses ("2-3"), which is cited when both its ends are. "1-bis",
+    "1 bis" and "1a" are the same paragraph (citation_verifier.same_part).
     """
     if provision is None or not provision.paragraphs or not found:
         return None
-    cited = {m.group() for m in (re.match(r"\d+", p) for p in provision.paragraphs) if m}
-    return found if cited and found not in cited else None
+    ends = found.split("-")
+    if all(any(same_part(end, p) for p in provision.paragraphs) for end in ends):
+        return None
+    return found
+
+
+def _words(result: VerificationResult) -> str:
+    """How a quote matches the official text: word for word, or with small differences."""
+    if result.match == "exact":
+        return "parola per parola"
+    return (
+        "con piccole differenze di forma (punteggiatura, accenti, a capo, una lettera mancante "
+        "o in più)"
+    )
+
+
+def _mark_unchecked(
+    finding: Finding,
+    result: VerificationResult,
+    name: str | None = None,
+    cited: tuple[str, ...] | None = None,
+) -> None:
+    """A quote found in the article cited, whose paragraph number cannot be checked there.
+
+    ``cited``: the paragraphs cited that may hold it, when not all of them may (a
+    number the existence check says is not there is left out).
+    """
+    in_name = f" in {name}" if name else ""
+    finding.official_quote = result.official_quote
+    provision = finding.provision
+    if cited is None:
+        cited = provision.paragraphs if provision is not None else ()
+    finding.status = _worse(finding.status, PARAGRAPH_UNCHECKED)
+    where = _parts(provision, cited) if provision is not None else "paragrafo"
+    one = len(cited) == 1
+    finding.messages.append(
+        f"La citazione è nel testo vigente{in_name}, {_words(result)}, ma non si può "
+        f"controllare che sia {'nel' if one else 'nei'} {where} {'citato' if one else 'citati'}: "
+        f"{_numbering_problem(result.numbering_problem)}. Controlla il numero a mano sul testo "
+        "ufficiale."
+    )
 
 
 def _mark_verified(
-    finding: Finding, result: VerificationResult, found_in: str | None, name: str | None = None
+    finding: Finding,
+    result: VerificationResult,
+    found_in: str | None,
+    name: str | None = None,
+    *,
+    points: bool = False,
 ) -> None:
     """A quote found in the article the finding cites: verified, unless in another paragraph.
 
     ``found_in`` is the paragraph or comma that has the quote when the reference
     names others: the quote is right, the reference is to be corrected. ``name``
     is the language of the text that has it, when not the document's.
+    ``points``: the article's numbered parts are points (definitions), and
+    ``found_in`` is named "punto".
     """
     in_name = f" in {name}" if name else ""
     finding.official_quote = result.official_quote
-    words = (
-        "parola per parola"
-        if result.match == "exact"
-        else "con piccole differenze di forma (punteggiatura, accenti, a capo, una lettera mancante o in più)"
-    )
+    words = _words(result)
     provision = finding.provision
     if found_in and provision is not None:
         cited = provision.paragraphs
         finding.status = _worse(finding.status, OTHER_COMMA if provision.commi else OTHER_PARAGRAPH)
-        finding.messages.append(
-            f"La citazione è nel testo vigente{in_name}, {words}, ma nel "
-            f"{_parts(provision, [found_in])}, "
-            f"non {'nel' if len(cited) == 1 else 'nei'} {_parts(provision, cited)} "
-            f"{'citato' if len(cited) == 1 else 'citati'}."
+        one = len(cited) == 1
+        named = (
+            f"{'nel' if one else 'nei'} {_parts(provision, cited)} {'citato' if one else 'citati'}"
         )
+        ends = found_in.split("-")
+        if points:
+            unit, units, short = "punto", "punti", "punti"
+        elif provision.commi:
+            unit, units, short = "comma", "commi", "commi"
+        else:
+            unit, units, short = "par.", "paragrafi", "parr."
+        if len(ends) == 1:
+            where = f"nel {unit} {paragraph_label(ends[0])}, non {named}"
+        else:
+            first, last = paragraph_label(ends[0]), paragraph_label(ends[-1])
+            run = f"{short} da {first} a {last}"
+            if any(same_part(end, p) for end in ends for p in cited):
+                # A quote across paragraphs, partly in the one cited.
+                where = f"in più {units} ({run}), non solo {named}"
+            else:
+                where = f"nei {run}, non {named}"
+        finding.messages.append(f"La citazione è nel testo vigente{in_name}, {words}, ma {where}.")
         return
     if finding.status is VALID:
         finding.status = VERIFIED

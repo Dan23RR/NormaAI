@@ -1,5 +1,9 @@
 # How a logical form is written
 
+> Note added on 11 December 2026: the "different people" below were two AI agents, one for
+> each form (see `../README.md`). This file holds the instructions given to the agent that
+> wrote form B; without this note it is in commit 6e97b03.
+
 A logical form is one Python file in this folder. It states, as z3 formulas, what Article 113
 (when each part of the AI Act applies) and Article 111 (AI systems and models already on the
 market) of Regulation (EU) 2024/1689, as consolidated on 27 July 2026, say. Two forms written

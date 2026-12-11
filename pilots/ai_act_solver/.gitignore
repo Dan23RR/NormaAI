@@ -1,0 +1,2 @@
+# The reports that scripts/check_document.py --ricontrolla writes next to the locked texts.
+*.ricontrollo.html

@@ -1,8 +1,10 @@
 """Read the AI Act provisions of the pilot on CELLAR with NormaAI's own source, and lock them.
 
-Run from the repository root, in NormaAI's environment (it imports ``src``):
+Run from the repository root, in NormaAI's environment (it imports ``src``), with
+all the articles of the pilot, as in README.md: the lock files it writes keep only
+the articles given.
 
-    poetry run python pilots/ai_act_solver/fetch_texts.py 113 111 5 6 50
+    poetry run python pilots/ai_act_solver/fetch_texts.py 113 111 4 4a 5 6 7 10 50 78 101 102 103 104 105 106 107 108 109 110 --modifica 4
 
 The texts are read with ``CellarTextSource`` (src/document_check/official.py),
 the same code the document check uses, into a cache folder of the pilot's own
@@ -12,7 +14,8 @@ on the day. It writes, under ``texts/``:
 - ``ai_act_20260727.norma-lock.json``: the articles asked for, in English and in
   Italian, as consolidated on 27 July 2026 (02024R1689-20260727), in the format of
   the lock file that ``scripts/check_document.py`` writes: ``--ricontrolla`` on it
-  says whether CELLAR still gives the same words. Each entry also carries
+  says whether a newer version in force came out since and, if so, whether these
+  articles changed. Each entry also carries
   ``sha256_testo``, the SHA-256 of the exact text, which the solver side checks
   without NormaAI's code;
 - ``ai_act_original.json``: the same articles as adopted in 2024 (32024R1689),

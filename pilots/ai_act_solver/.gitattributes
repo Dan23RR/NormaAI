@@ -1,0 +1,3 @@
+# receipts/ keeps the SHA-256 of the bytes of each form: every checkout must give the
+# files with LF line ends, also on Windows, or the solver refuses the forms as changed.
+* text=auto eol=lf

@@ -1,0 +1,30 @@
+# Regolamento (UE) 2024/1689 (AI Act), Art. 108
+# version 02024R1689-20260727 (2026-07-27)
+# https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727
+# sha256 of the text below: c1a7d9d13078187896cc1d845c5e8c6a47f35477ce31d8a6d8e47e16290b0a39
+# EUR-Lex/CELLAR text: not authentic, only the Official Journal is.
+
+Article 108
+Amendments to Regulation (EU) 2018/1139
+Regulation (EU) 2018/1139 is amended as follows:
+(1) in Article 17, the following paragraph is added:
+‘3.
+Without prejudice to paragraph 2, when adopting implementing acts pursuant to paragraph 1 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*7), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.
+(2) in Article 19, the following paragraph is added:
+‘4.
+When adopting delegated acts pursuant to paragraphs 1 and 2 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’
+;
+(3) in Article 43, the following paragraph is added:
+‘4.
+When adopting implementing acts pursuant to paragraph 1 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’
+;
+(4) in Article 47, the following paragraph is added:
+‘3.
+When adopting delegated acts pursuant to paragraphs 1 and 2 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’
+;
+(5) in Article 57, the following subparagraph is added:
+‘When adopting those implementing acts concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’
+;
+(6) in Article 58, the following paragraph is added:
+‘3.
+When adopting delegated acts pursuant to paragraphs 1 and 2 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’.

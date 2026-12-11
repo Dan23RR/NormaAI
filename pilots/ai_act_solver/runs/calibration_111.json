@@ -1,0 +1,1602 @@
+{
+ "riassunto": "art. 111: trovate 51 su 55 (più 4 equivalenti, 4 non trovate)",
+ "alterazioni": [
+  {
+   "alterazione": "data 2025-08-02 (riga 267) un giorno prima",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2025-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2025-08-02 (riga 267) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2025-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2025-08-02 (riga 267) scambiata con 2026-08-02",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": {
+    "letture": {
+     "c_scope": "as_regards",
+     "overlap": "both",
+     "ch3_date": "earliest_part",
+     "by": "on_the_day",
+     "in_any_case": "legacy_only",
+     "art50_2_transition": "over_2_only",
+     "scope_111_2": "whole_regulation",
+     "change_before_date": "ignored"
+    },
+    "caso": {
+     "question": "binding",
+     "unit": "Ch.I",
+     "case": {
+      "day": "2030-12-31",
+      "placed": "2024-01-01",
+      "changed": "2025-08-02",
+      "role": "another operator",
+      "gpai_model": false,
+      "annex_I": true,
+      "third_party": true,
+      "annex_III": true,
+      "derogation": false,
+      "profiling": false,
+      "annex_X": false,
+      "public_authority": true,
+      "synthetic": false
+     }
+    }
+   }
+  },
+  {
+   "alterazione": "data 2026-08-02 (riga 269) un giorno prima",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2026-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2026-08-02 (riga 269) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2026-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2026-08-02 (riga 269) scambiata con 2026-12-02",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": {
+    "letture": {
+     "c_scope": "as_regards",
+     "overlap": "both",
+     "ch3_date": "general_date",
+     "by": "on_the_day",
+     "in_any_case": "legacy_only",
+     "art50_2_transition": "over_2_only",
+     "scope_111_2": "whole_regulation",
+     "change_before_date": "ignored"
+    },
+    "caso": {
+     "question": "binding",
+     "unit": "Ch.I",
+     "case": {
+      "day": "2030-12-31",
+      "placed": "2024-01-01",
+      "changed": "2026-08-02",
+      "role": "another operator",
+      "gpai_model": false,
+      "annex_I": true,
+      "third_party": true,
+      "annex_III": true,
+      "derogation": false,
+      "profiling": false,
+      "annex_X": false,
+      "public_authority": true,
+      "synthetic": false
+     }
+    }
+   }
+  },
+  {
+   "alterazione": "data 2028-08-02 (riga 271) un giorno prima",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2028-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2028-08-02 (riga 271) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2028-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2028-08-02 (riga 271) scambiata con 2030-08-02",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": {
+    "letture": {
+     "c_scope": "as_regards",
+     "overlap": "both",
+     "ch3_date": "latest_part",
+     "by": "on_the_day",
+     "in_any_case": "legacy_only",
+     "art50_2_transition": "over_2_only",
+     "scope_111_2": "whole_regulation",
+     "change_before_date": "ignored"
+    },
+    "caso": {
+     "question": "binding",
+     "unit": "Ch.I",
+     "case": {
+      "day": "2030-12-31",
+      "placed": "2027-08-02",
+      "changed": "2028-08-02",
+      "role": "another operator",
+      "gpai_model": false,
+      "annex_I": true,
+      "third_party": true,
+      "annex_III": true,
+      "derogation": false,
+      "profiling": false,
+      "annex_X": true,
+      "public_authority": true,
+      "synthetic": false
+     }
+    }
+   }
+  },
+  {
+   "alterazione": "data 2027-12-02 (riga 272) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2027-12-01",
+     "placed": "2027-08-01",
+     "changed": "2027-12-01",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2027-12-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-12-02 (riga 272) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2024-01-01",
+     "changed": "2027-12-02",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2027-12-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-12-02 (riga 272) scambiata con 2028-08-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2027-12-02",
+     "placed": "2024-01-01",
+     "changed": "2027-12-02",
+     "role": "deployer",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2028-08-02 (riga 272) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2028-08-01",
+     "placed": "2027-08-01",
+     "changed": "2028-08-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2028-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2028-08-02 (riga 272) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2027-08-01",
+     "changed": "2028-08-02",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2028-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2028-08-02 (riga 272) scambiata con 2030-08-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-01",
+     "placed": "2024-01-01",
+     "changed": "2030-08-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-08-02 (riga 277) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-02",
+     "placed": "2027-08-01",
+     "changed": "2030-08-03",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2027-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-08-02 (riga 277) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-02",
+     "placed": "2027-08-02",
+     "changed": "2027-12-01",
+     "role": "deployer",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2027-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-08-02 (riga 277) scambiata con 2027-12-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-30",
+     "placed": "2027-08-02",
+     "changed": "2030-12-31",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-08-02 (riga 301) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-01",
+     "placed": "2027-08-02",
+     "changed": "2030-08-02",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2030-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-08-02 (riga 301) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-02",
+     "placed": "2027-08-02",
+     "changed": "2030-08-03",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2030-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-08-02 (riga 301) scambiata con 2030-12-31",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-30",
+     "placed": "2027-08-02",
+     "changed": "2030-12-31",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-12-31 (riga 310) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-30",
+     "placed": "2024-01-01",
+     "changed": "2030-12-31",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2030-12-30 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-12-31 (riga 310) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2027-08-01",
+     "changed": "2028-08-01",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2031-01-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-12-31 (riga 310) scambiata con 2025-08-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2026-07-27",
+     "placed": "2024-01-01",
+     "changed": "2026-07-28",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-12-31 (riga 312) un giorno prima",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2030-12-30 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-12-31 (riga 312) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "controllo date e citazioni"
+   ],
+   "caso": null,
+   "date_fuori_citazione": [
+    "data 2031-01-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2030-12-31 (riga 312) scambiata con 2025-08-02",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": {
+    "letture": {
+     "c_scope": "as_regards",
+     "overlap": "both",
+     "ch3_date": "per_system",
+     "by": "on_the_day",
+     "in_any_case": "all_public_high_risk",
+     "art50_2_transition": "over_2_only",
+     "scope_111_2": "whole_regulation",
+     "change_before_date": "ignored"
+    },
+    "caso": {
+     "question": "binding",
+     "unit": "Ch.I",
+     "case": {
+      "day": "2026-07-27",
+      "placed": "2024-01-01",
+      "changed": "2026-07-28",
+      "role": "another operator",
+      "gpai_model": false,
+      "annex_I": true,
+      "third_party": true,
+      "annex_III": true,
+      "derogation": false,
+      "profiling": false,
+      "annex_X": true,
+      "public_authority": true,
+      "synthetic": false
+     }
+    }
+   }
+  },
+  {
+   "alterazione": "data 2026-08-02 (riga 316) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2026-12-01",
+     "placed": "2026-08-01",
+     "changed": "2028-08-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2026-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2026-08-02 (riga 316) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2026-12-02",
+     "placed": "2026-08-02",
+     "changed": "2027-12-02",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2026-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2026-08-02 (riga 316) scambiata con 2026-12-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2026-12-01",
+     "changed": "2031-01-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2026-12-02 (riga 317) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2026-12-01",
+     "placed": "2024-01-01",
+     "changed": "2026-12-02",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2026-12-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2026-12-02 (riga 317) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2026-12-02",
+     "placed": "2026-08-01",
+     "changed": "2027-12-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2026-12-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2026-12-02 (riga 317) scambiata con 2027-08-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2026-12-02",
+     "placed": "2024-01-01",
+     "changed": "2026-12-03",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2025-08-02 (riga 329) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.V)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.V",
+    "case": {
+     "day": "2026-07-27",
+     "placed": "2025-08-01",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": true,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2025-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2025-08-02 (riga 329) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.V)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.V",
+    "case": {
+     "day": "2026-07-27",
+     "placed": "2025-08-02",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": true,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2025-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2025-08-02 (riga 329) scambiata con 2026-08-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.V)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.V",
+    "case": {
+     "day": "2026-07-27",
+     "placed": "2025-08-02",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": true,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-08-02 (riga 331) un giorno prima",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.V)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.V",
+    "case": {
+     "day": "2027-08-01",
+     "placed": "2024-01-01",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": true,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2027-08-01 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-08-02 (riga 331) un giorno dopo",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.V)",
+    "controllo date e citazioni"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.V",
+    "case": {
+     "day": "2027-08-02",
+     "placed": "2024-01-01",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": true,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [
+    "data 2027-08-03 in nessuna citazione"
+   ],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "data 2027-08-02 (riga 331) scambiata con 2027-12-02",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.V)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.V",
+    "case": {
+     "day": "2027-08-02",
+     "placed": "2024-01-01",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": true,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 1, componenti dell'allegato X",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2024-01-01",
+     "changed": "2031-01-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione rovesciata: par. 1, componenti dell'allegato X",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2024-01-01",
+     "changed": "2031-01-01",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 1, immessi prima della data",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-01",
+     "placed": "2027-12-02",
+     "changed": "2030-08-02",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 2, sistemi ad alto rischio",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2035-12-31",
+     "placed": "2027-08-02",
+     "changed": "never",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione rovesciata: par. 2, sistemi ad alto rischio",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2027-08-02",
+     "placed": "2027-08-02",
+     "changed": "2027-12-02",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "eccezione tolta: par. 2, «other than the systems referred to in paragraph 1»",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": true,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 2, immessi prima della data del capo III",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2028-08-02",
+     "changed": "2031-01-01",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione rovesciata: par. 2, immessi prima della data del capo III",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2028-08-02",
+     "changed": "2031-01-01",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 2, modifica dalla data in poi",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-01",
+     "placed": "2027-08-02",
+     "changed": "2027-12-01",
+     "role": "deployer",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione rovesciata: par. 2, modifica dalla data in poi",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2026-07-27",
+     "placed": "2024-01-01",
+     "changed": "2024-01-01",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 2, autorità pubbliche",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-08-02",
+     "placed": "2024-01-01",
+     "changed": "2027-12-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione rovesciata: par. 2, autorità pubbliche",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2024-01-01",
+     "changed": "2031-01-01",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 2, solo fornitori e deployer",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.I)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.I",
+    "case": {
+     "day": "2030-12-30",
+     "placed": "2027-08-02",
+     "changed": "2030-12-31",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "eccezione tolta: par. 1 e 2, «without prejudice to the application of Article 5»",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.5)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.5",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2027-08-02",
+     "changed": "2031-01-01",
+     "role": "another operator",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": true,
+     "public_authority": true,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 4, contenuti sintetici",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": true,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione rovesciata: par. 4, contenuti sintetici",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2030-12-31",
+     "placed": "2024-01-01",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 4, immessi prima della data",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Art.50(2))"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Art.50(2)",
+    "case": {
+     "day": "2027-08-01",
+     "placed": "2027-08-01",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": false,
+     "annex_I": true,
+     "third_party": true,
+     "annex_III": true,
+     "derogation": true,
+     "profiling": true,
+     "annex_X": false,
+     "public_authority": true,
+     "synthetic": true
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 4, solo fornitori",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": true,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 3, modelli immessi prima della data",
+   "trovata": true,
+   "come": [
+    "confronto con B (binding Ch.V)"
+   ],
+   "caso": {
+    "question": "binding",
+    "unit": "Ch.V",
+    "case": {
+     "day": "2026-07-27",
+     "placed": "2025-08-02",
+     "changed": "never",
+     "role": "provider",
+     "gpai_model": true,
+     "annex_I": false,
+     "third_party": false,
+     "annex_III": false,
+     "derogation": false,
+     "profiling": false,
+     "annex_X": false,
+     "public_authority": false,
+     "synthetic": false
+    }
+   },
+   "date_fuori_citazione": [],
+   "equivalente": false,
+   "cambia_con": null
+  },
+  {
+   "alterazione": "condizione tolta: par. 3, solo fornitori",
+   "trovata": false,
+   "come": [],
+   "caso": null,
+   "date_fuori_citazione": [],
+   "equivalente": true,
+   "cambia_con": null
+  }
+ ]
+}

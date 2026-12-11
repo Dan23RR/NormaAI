@@ -1,0 +1,10 @@
+# Regolamento (UE) 2024/1689 (AI Act), Art. 104
+# version 02024R1689-20260727 (2026-07-27)
+# https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727
+# sha256 of the text below: 5b7056b8e6a8e5a0d618af4dd25f9135f40f7890377036acaf25108ff35cbc5b
+# EUR-Lex/CELLAR text: not authentic, only the Official Journal is.
+
+Article 104
+Amendment to Regulation (EU) No 168/2013
+In Article 22(5) of Regulation (EU) No 168/2013, the following subparagraph is added:
+‘When adopting delegated acts pursuant to the first subparagraph concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*3), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.

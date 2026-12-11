@@ -1,0 +1,11 @@
+# Regolamento (UE) 2024/1689 (AI Act), Art. 106
+# version 02024R1689-20260727 (2026-07-27)
+# https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727
+# sha256 of the text below: d9d3be3816e857415f2f339c0baabf5ae7ed6f9dbc44b7ddd0e74f1a91bb7910
+# EUR-Lex/CELLAR text: not authentic, only the Official Journal is.
+
+Article 106
+Amendment to Directive (EU) 2016/797
+In Article 5 of Directive (EU) 2016/797, the following paragraph is added:
+‘12.
+When adopting delegated acts pursuant to paragraph 1 and implementing acts pursuant to paragraph 11 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*5), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.

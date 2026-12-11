@@ -1,0 +1,817 @@
+{
+  "documento": "Pilota: gli stessi articoli nel testo adottato (solo per il confronto)",
+  "letto_il": "2026-12-01T21:54:11+00:00",
+  "nota": "I testi di EUR-Lex e CELLAR non fanno fede: fa fede la Gazzetta ufficiale dell'Unione europea. EUR-Lex and CELLAR texts are documentation; only the Official Journal is authentic.",
+  "versioni": [
+    {
+      "celex": "32024R1689",
+      "consolidato_al": null,
+      "testi": {
+        "EN": {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+          "sha256_xhtml": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+          "chars": 1257134
+        },
+        "IT": {
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+          "sha256_xhtml": "ba2ca075faa2ccfc19c57185692771db11319ecc3b4e5bb067a90f63aa8b2c86",
+          "chars": 1313121
+        }
+      }
+    }
+  ],
+  "dipendenze": [
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 113",
+      "chiave": "art:113",
+      "lingua": "EN",
+      "impronta": "sha256:47f241f901b68566084c3e9ff4e48d670d6bba7ee19135f8a53d41918fb515c3",
+      "sha256_testo": "0acae082070a03a197198c2e9c63dff2fdd2135be93cca23a2c740a60616d989",
+      "testo": "Article 113\nEntry into force and application\nThis Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.\nIt shall apply from 2 August 2026.\nHowever:\n(a) Chapters I and II shall apply from 2 February 2025;\n(b) Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;\n(c) Article 6(1) and the corresponding obligations in this Regulation shall apply from 2 August 2027.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 113"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 113",
+      "chiave": "art:113",
+      "lingua": "IT",
+      "impronta": "sha256:f44e23e310cc429e81e0738868d34aa3460d6b8a96dcbb9dcf0e98ecf1235835",
+      "sha256_testo": "c7093c5fdb52388b7dbfa2bd6eb1113fad3599f88a804e0173e4f7ef39e21c87",
+      "testo": "Articolo 113\nEntrata in vigore e applicazione\nIl presente regolamento entra in vigore il ventesimo giorno successivo alla pubblicazione nella Gazzetta ufficiale dell'Unione europea.\nSi applica a decorrere dal 2 agosto 2026.\nTuttavia:\na) I capi I e II si applicano a decorrere dal 2 febbraio 2025;\nb) Il capo III, sezione 4, il capo V, il capo VII, il capo XII e l’articolo 78 si applicano a decorrere dal 2 agosto 2025, ad eccezione dell'articolo 101;\nc) L'articolo 6, paragrafo 1, e i corrispondenti obblighi di cui al presente regolamento si applicano a decorrere dal 2 agosto 2027.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 113"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 111",
+      "chiave": "art:111",
+      "lingua": "EN",
+      "impronta": "sha256:b937300d728c827ffae6175f55c6832a9d45ee05679e924e42f100f8a9dba2c6",
+      "sha256_testo": "1836ef2ac94fac9b8ea45c6b13ebba0e4557abe13a65a44584172b6f9fa14035",
+      "testo": "Article 111\nAI systems already placed on the market or put into service and general-purpose AI models already placed on the marked\n1. Without prejudice to the application of Article 5 as referred to in Article 113(3), point (a), AI systems which are components of the large-scale IT systems established by the legal acts listed in Annex X that have been placed on the market or put into service before 2 August 2027 shall be brought into compliance with this Regulation by 31 December 2030.\nThe requirements laid down in this Regulation shall be taken into account in the evaluation of each large-scale IT system established by the legal acts listed in Annex X to be undertaken as provided for in those legal acts and where those legal acts are replaced or amended.\n2. Without prejudice to the application of Article 5 as referred to in Article 113(3), point (a), this Regulation shall apply to operators of high-risk AI systems, other than the systems referred to in paragraph 1 of this Article, that have been placed on the market or put into service before 2 August 2026, only if, as from that date, those systems are subject to significant changes in their designs. In any case, the providers and deployers of high-risk AI systems intended to be used by public authorities shall take the necessary steps to comply with the requirements and obligations of this Regulation by 2 August 2030.\n3. Providers of general-purpose AI models that have been placed on the market before 2 August 2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation by 2 August 2027.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 111"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 111",
+      "chiave": "art:111",
+      "lingua": "IT",
+      "impronta": "sha256:690bb71def3356b81464a015e5bf1bb0114ed314552584789f6e0dac1be03a6e",
+      "sha256_testo": "c016f95b6da2174b59432da68caa94369207149b4c56857401526564bc9728c5",
+      "testo": "Articolo 111\nSistemi di IA già immessi sul mercato o messi in servizio e modelli di IA per finalità generali già immessi sul mercato\n1. Fatta salva l'applicazione dell'articolo 5 di cui all'articolo 113, paragrafo 3, lettera a), i sistemi di IA che sono componenti di sistemi IT su larga scala istituiti dagli atti giuridici elencati nell'allegato X che sono stati immessi sul mercato o messi in servizio prima del 2 agosto 2027 sono resi conformi al presente regolamento entro il 31 dicembre 2030.\nSi tiene conto dei requisiti di cui al presente regolamento nella valutazione di ciascun sistema IT su larga scala istituito dagli atti giuridici elencati nell'allegato X da effettuare come previsto in tali atti giuridici e ove tali atti giuridici siano sostituiti o modificati.\n2. Fatta salva l'applicazione dell'articolo 5 di cui all'articolo 113, paragrafo 3, lettera a), il presente regolamento si applica agli operatori dei sistemi di IA ad alto rischio, diversi dai sistemi di cui al paragrafo 1 del presente articolo, che sono stati immessi sul mercato o messi in servizio prima del 2 agosto 2026, solo se, a decorrere da tale data, tali sistemi sono soggetti a modifiche significative della loro progettazione. In ogni caso, i fornitori e deployers di sistemi di IA ad alto rischio destinati a essere utilizzati dalle autorità pubbliche adottano le misure necessarie per conformarsi ai requisiti e agli obblighi del presente regolamento entro il 2 agosto 2030.\n3. I fornitori di modelli di IA per finalità generali che sono stati immessi sul mercato prima del 2 agosto 2025 adottano le misure necessarie per conformarsi agli obblighi di cui al presente regolamento entro 2 agosto 2027.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 111"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 4",
+      "chiave": "art:4",
+      "lingua": "EN",
+      "impronta": "sha256:33102101128cad334ccdce96ba2fb2772365f8d02ad04d5537a6e770bc99627e",
+      "sha256_testo": "f567a1729c524fc54dc45793987427b82240c06d7bd8d116a2321708197e71ee",
+      "testo": "Article 4\nAI literacy\nProviders and deployers of AI systems shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge, experience, education and training and the context the AI systems are to be used in, and considering the persons or groups of persons on whom the AI systems are to be used.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 4"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 4",
+      "chiave": "art:4",
+      "lingua": "IT",
+      "impronta": "sha256:f380cbca8da693ba55b51b1cc0353f3913fc61867884841989c5fb86b11079fe",
+      "sha256_testo": "cd1e00c0deea060d18bfda5124080a8ee360c7a441ddf1ee3a843f17c8242c99",
+      "testo": "Articolo 4\nAlfabetizzazione in materia di IA\nI fornitori e i deployer dei sistemi di IA adottano misure per garantire nella misura del possibile un livello sufficiente di alfabetizzazione in materia di IA del loro personale nonché di qualsiasi altra persona che si occupa del funzionamento e dell'utilizzo dei sistemi di IA per loro conto, prendendo in considerazione le loro conoscenze tecniche, la loro esperienza, istruzione e formazione, nonché il contesto in cui i sistemi di IA devono essere utilizzati, e tenendo conto delle persone o dei gruppi di persone su cui i sistemi di IA devono essere utilizzati.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 4"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 5",
+      "chiave": "art:5",
+      "lingua": "EN",
+      "impronta": "sha256:f5d1c1ed485b773fd1eccf7effdb1b7b2ac7c14f0a95d50027edb7af8370e58b",
+      "sha256_testo": "4203dc59f216cf956da9dc7e0a3903a1624c2e794940fc4290f7e517dbfa05f7",
+      "testo": "Article 5\nProhibited AI practices\n1. The following AI practices shall be prohibited:\n(a) the placing on the market, the putting into service or the use of an AI system that deploys subliminal techniques beyond a person’s consciousness or purposefully manipulative or deceptive techniques, with the objective, or the effect of materially distorting the behaviour of a person or a group of persons by appreciably impairing their ability to make an informed decision, thereby causing them to take a decision that they would not have otherwise taken in a manner that causes or is reasonably likely to cause that person, another person or group of persons significant harm;\n(b) the placing on the market, the putting into service or the use of an AI system that exploits any of the vulnerabilities of a natural person or a specific group of persons due to their age, disability or a specific social or economic situation, with the objective, or the effect, of materially distorting the behaviour of that person or a person belonging to that group in a manner that causes or is reasonably likely to cause that person or another person significant harm;\n(c) the placing on the market, the putting into service or the use of AI systems for the evaluation or classification of natural persons or groups of persons over a certain period of time based on their social behaviour or known, inferred or predicted personal or personality characteristics, with the social score leading to either or both of the following:\n(i) detrimental or unfavourable treatment of certain natural persons or groups of persons in social contexts that are unrelated to the contexts in which the data was originally generated or collected;\n(ii) detrimental or unfavourable treatment of certain natural persons or groups of persons that is unjustified or disproportionate to their social behaviour or its gravity;\n(d) the placing on the market, the putting into service for this specific purpose, or the use of an AI system for making risk assessments of natural persons in order to assess or predict the risk of a natural person committing a criminal offence, based solely on the profiling of a natural person or on assessing their personality traits and characteristics; this prohibition shall not apply to AI systems used to support the human assessment of the involvement of a person in a criminal activity, which is already based on objective and verifiable facts directly linked to a criminal activity;\n(e) the placing on the market, the putting into service for this specific purpose, or the use of AI systems that create or expand facial recognition databases through the untargeted scraping of facial images from the internet or CCTV footage;\n(f) the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;\n(g) the placing on the market, the putting into service for this specific purpose, or the use of biometric categorisation systems that categorise individually natural persons based on their biometric data to deduce or infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation; this prohibition does not cover any labelling or filtering of lawfully acquired biometric datasets, such as images, based on biometric data or categorizing of biometric data in the area of law enforcement;\n(h) the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement, unless and in so far as such use is strictly necessary for one of the following objectives:\n(i) the targeted search for specific victims of abduction, trafficking in human beings or sexual exploitation of human beings, as well as the search for missing persons;\n(ii) the prevention of a specific, substantial and imminent threat to the life or physical safety of natural persons or a genuine and present or genuine and foreseeable threat of a terrorist attack;\n(iii) the localisation or identification of a person suspected of having committed a criminal offence, for the purpose of conducting a criminal investigation or prosecution or executing a criminal penalty for offences referred to in Annex II and punishable in the Member State concerned by a custodial sentence or a detention order for a maximum period of at least four years.\nPoint (h) of the first subparagraph is without prejudice to Article 9 of Regulation (EU) 2016/679 for the processing of biometric data for purposes other than law enforcement.\n2. The use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), shall be deployed for the purposes set out in that point only to confirm the identity of the specifically targeted individual, and it shall take into account the following elements:\n(a) the nature of the situation giving rise to the possible use, in particular the seriousness, probability and scale of the harm that would be caused if the system were not used;\n(b) the consequences of the use of the system for the rights and freedoms of all persons concerned, in particular the seriousness, probability and scale of those consequences.\nIn addition, the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement for any of the objectives referred to in paragraph 1, first subparagraph, point (h), of this Article shall comply with necessary and proportionate safeguards and conditions in relation to the use in accordance with the national law authorising the use thereof, in particular as regards the temporal, geographic and personal limitations. The use of the ‘real-time’ remote biometric identification system in publicly accessible spaces shall be authorised only if the law enforcement authority has completed a fundamental rights impact assessment as provided for in Article 27 and has registered the system in the EU database according to Article 49. However, in duly justified cases of urgency, the use of such systems may be commenced without the registration in the EU database, provided that such registration is completed without undue delay.\n3. For the purposes of paragraph 1, first subparagraph, point (h) and paragraph 2, each use for the purposes of law enforcement of a ‘real-time’ remote biometric identification system in publicly accessible spaces shall be subject to a prior authorisation granted by a judicial authority or an independent administrative authority whose decision is binding of the Member State in which the use is to take place, issued upon a reasoned request and in accordance with the detailed rules of national law referred to in paragraph 5. However, in a duly justified situation of urgency, the use of such system may be commenced without an authorisation provided that such authorisation is requested without undue delay, at the latest within 24 hours. If such authorisation is rejected, the use shall be stopped with immediate effect and all the data, as well as the results and outputs of that use shall be immediately discarded and deleted.\nThe competent judicial authority or an independent administrative authority whose decision is binding shall grant the authorisation only where it is satisfied, on the basis of objective evidence or clear indications presented to it, that the use of the ‘real-time’ remote biometric identification system concerned is necessary for, and proportionate to, achieving one of the objectives specified in paragraph 1, first subparagraph, point (h), as identified in the request and, in particular, remains limited to what is strictly necessary concerning the period of time as well as the geographic and personal scope. In deciding on the request, that authority shall take into account the elements referred to in paragraph 2. No decision that produces an adverse legal effect on a person may be taken based solely on the output of the ‘real-time’ remote biometric identification system.\n4. Without prejudice to paragraph 3, each use of a ‘real-time’ remote biometric identification system in publicly accessible spaces for law enforcement purposes shall be notified to the relevant market surveillance authority and the national data protection authority in accordance with the national rules referred to in paragraph 5. The notification shall, as a minimum, contain the information specified under paragraph 6 and shall not include sensitive operational data.\n5. A Member State may decide to provide for the possibility to fully or partially authorise the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for the purposes of law enforcement within the limits and under the conditions listed in paragraph 1, first subparagraph, point (h), and paragraphs 2 and 3. Member States concerned shall lay down in their national law the necessary detailed rules for the request, issuance and exercise of, as well as supervision and reporting relating to, the authorisations referred to in paragraph 3. Those rules shall also specify in respect of which of the objectives listed in paragraph 1, first subparagraph, point (h), including which of the criminal offences referred to in point (h)(iii) thereof, the competent authorities may be authorised to use those systems for the purposes of law enforcement. Member States shall notify those rules to the Commission at the latest 30 days following the adoption thereof. Member States may introduce, in accordance with Union law, more restrictive laws on the use of remote biometric identification systems.\n6. National market surveillance authorities and the national data protection authorities of Member States that have been notified of the use of ‘real-time’ remote biometric identification systems in publicly accessible spaces for law enforcement purposes pursuant to paragraph 4 shall submit to the Commission annual reports on such use. For that purpose, the Commission shall provide Member States and national market surveillance and data protection authorities with a template, including information on the number of the decisions taken by competent judicial authorities or an independent administrative authority whose decision is binding upon requests for authorisations in accordance with paragraph 3 and their result.\n7. The Commission shall publish annual reports on the use of real-time remote biometric identification systems in publicly accessible spaces for law enforcement purposes, based on aggregated data in Member States on the basis of the annual reports referred to in paragraph 6. Those annual reports shall not include sensitive operational data of the related law enforcement activities.\n8. This Article shall not affect the prohibitions that apply where an AI practice infringes other Union law.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 5"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 5",
+      "chiave": "art:5",
+      "lingua": "IT",
+      "impronta": "sha256:c2bf28327be8d0ab4dfe295b28d427eec32ba627320d635a2aaf5d8629d5493a",
+      "sha256_testo": "a08a3e55de887a5002bacbafeb276395268e9462780fc55cd7b9377dde11e52f",
+      "testo": "Articolo 5\nPratiche di IA vietate\n1. Sono vietate le pratiche di IA seguenti:\na) l'immissione sul mercato, la messa in servizio o l'uso di un sistema di IA che utilizza tecniche subliminali che agiscono senza che una persona ne sia consapevole o tecniche volutamente manipolative o ingannevoli aventi lo scopo o l'effetto di distorcere materialmente il comportamento di una persona o di un gruppo di persone, pregiudicando in modo considerevole la loro capacità di prendere una decisione informata, inducendole pertanto a prendere una decisione che non avrebbero altrimenti preso, in un modo che provochi o possa ragionevolmente provocare a tale persona, a un'altra persona o a un gruppo di persone un danno significativo;\nb) l'immissione sul mercato, la messa in servizio o l'uso di un sistema di IA che sfrutta le vulnerabilità di una persona fisica o di uno specifico gruppo di persone, dovute all'età, alla disabilità o a una specifica situazione sociale o economica, con l'obiettivo o l'effetto di distorcere materialmente il comportamento di tale persona o di una persona che appartiene a tale gruppo in un modo che provochi o possa ragionevolmente provocare a tale persona o a un'altra persona un danno significativo;\nc) l'immissione sul mercato, la messa in servizio o l'uso di sistemi di IAper la valutazione o la classificazione delle persone fisiche o di gruppi di persone per un determinato periodo di tempo sulla base del loro comportamento sociale o di caratteristiche personali o della personalità note, inferite o previste, in cui il punteggio sociale così ottenuto comporti il verificarsi di uno o di entrambi gli scenari seguenti:\ni) un trattamento pregiudizievole o sfavorevole di determinate persone fisiche o di gruppi di persone in contesti sociali che non sono collegati ai contesti in cui i dati sono stati originariamente generati o raccolti;\nii) un trattamento pregiudizievole o sfavorevole di determinate persone fisiche o di gruppi di persone che sia ingiustificato o sproporzionato rispetto al loro comportamento sociale o alla sua gravità;\nd) l'immissione sul mercato, la messa in servizio per tale finalità specifica o l'uso di un sistema di IA per effettuare valutazioni del rischio relative a persone fisiche al fine di valutare o prevedere il rischio che una persona fisica commetta un reato, unicamente sulla base della profilazione di una persona fisica o della valutazione dei tratti e delle caratteristiche della personalità; tale divieto non si applica ai sistemi di IA utilizzati a sostegno della valutazione umana del coinvolgimento di una persona in un'attività criminosa, che si basa già su fatti oggettivi e verificabili direttamente connessi a un'attività criminosa;\ne) l'immissione sul mercato, la messa in servizio per tale finalità specifica o l'uso di sistemi di IA che creano o ampliano le banche dati di riconoscimento facciale mediante scraping non mirato di immagini facciali da internet o da filmati di telecamere a circuito chiuso;\nf) l'immissione sul mercato, la messa in servizio per tale finalità specifica o l'uso di sistemi di IA per inferire le emozioni di una persona fisica nell'ambito del luogo di lavoro e degli istituti di istruzione, tranne laddove l'uso del sistema di IA sia destinato a essere messo in funzione o immesso sul mercato per motivi medici o di sicurezza;\ng) l'immissione sul mercato, la messa in servizio per tale finalità specifica o l'uso di sistemi di categorizzazione biometrica che classificano individualmente le persone fisiche sulla base dei loro dati biometrici per trarre deduzioni o inferenze in merito a razza, opinioni politiche, appartenenza sindacale, convinzioni religiose o filosofiche, vita sessuale o orientamento sessuale; tale divieto non riguarda l'etichettatura o il filtraggio di set di dati biometrici acquisiti legalmente, come le immagini, sulla base di dati biometrici o della categorizzazione di dati biometrici nel settore delle attività di contrasto;\nh) l'uso di sistemi di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrastoa meno che, e nella misura in cui, tale uso sia strettamente necessario per uno degli obiettivi seguenti:\ni) la ricerca mirata di specifichevittime di sottrazione, tratta di esseri umani o sfruttamento sessuale di esseri umani, nonché la ricerca di persone scomparse;\nii) la prevenzione di una minaccia specifica, sostanziale e imminente per la vita o l'incolumità fisica delle persone fisiche o di una minaccia reale e attuale o reale e prevedibile di un attacco terroristico;\niii) lalocalizzazione o l'identificazione di una persona sospettata di aver commesso un reato, ai fini dello svolgimento di un'indagine penale, o dell'esercizio di un'azione penale o dell'esecuzione di una sanzione penale per i reati di cui all'allegato II, punibile nello Stato membro interessato con una pena o una misura di sicurezza privativa della libertà della durata massima di almeno quattro anni.\nLa lettera h) del primo comma lascia impregiudicato l'articolo 9 del regolamento (UE) 2016/679 per quanto riguarda il trattamento dei dati biometrici a fini diversi dall'attività di contrasto.\n2. L'uso di sistemi di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrasto per uno qualsiasi degli obiettivi di cui al paragrafo 1, primo comma, lettera h), è applicato ai fini di cui a tale lettera, solo per confermare l'identità della persona specificamente interessata e tiene conto degli elementi seguenti:\na) la natura della situazione che dà luogo al possibile uso, in particolare la gravità, la probabilità e l'entità del danno che sarebbe causato in caso di mancato uso del sistema;\nb) le conseguenze dell'uso del sistema per i diritti e le libertà di tutte le persone interessate, in particolare la gravità, la probabilità e l'entità di tali conseguenze.\nL'uso di sistemi di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrasto per uno qualsiasi degli obiettivi di cui al paragrafo 1, primo comma, lettera h), del presente articolo rispetta inoltre le tutele e le condizioni necessarie e proporzionate in relazione all'uso, conformemente al diritto nazionale che autorizza tale uso, in particolare per quanto riguarda le limitazioni temporali, geografiche e personali. L'uso del sistema di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico è autorizzato solo se l'autorità di contrasto ha completato una valutazione d'impatto sui diritti fondamentali come previsto all'articolo 27 e ha registrato il sistema nella banca dati UE conformemente all'articolo 49. Tuttavia, in situazioni di urgenza debitamente giustificate, è possibile iniziare a usare tali sistemi senza la registrazione nella banca dati dell'UE, a condizione che tale registrazione sia completata senza indebito ritardo.\n3. Ai fini del paragrafo 1, primo comma, lettera h), e del paragrafo 2, ogniuso di un sistema di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrasto è subordinato a un'autorizzazione preventiva rilasciata da un'autorità giudiziaria oda un'autorità amministrativa indipendente, la cui decisione è vincolante, dello Stato membro in cui deve avvenire l'uso, rilasciata su richiesta motivata e in conformità delle regole dettagliate del diritto nazionale di cui al paragrafo 5. Tuttavia, in una situazione di urgenza debitamente giustificata, è possibile iniziare a usare il sistema senza autorizzazione a condizione che tale autorizzazione sia richiesta senza indebito ritardo, al più tardi entro 24 ore. Se tale autorizzazione è respinta, l'uso è interrotto con effetto immediato e tutti i dati nonché i risultati e gli output di tale uso sono immediatamente eliminati e cancellati.\nL'autorità giudiziaria competente o un'autorità amministrativa indipendente la cui decisione è vincolante rilascia l'autorizzazione solo se ha accertato, sulla base di prove oggettive o indicazioni chiare che le sono state presentate, che l'uso del sistema di identificazione biometrica remota «in tempo reale» in questione è necessario e proporzionato al conseguimento di uno degli obiettivi di cui al paragrafo 1, primo comma, lettera h), come indicato nella richiesta e, in particolare, rimane limitato a quanto strettamente necessario per quanto riguarda il periodo di tempo e l'ambito geografico e personale. Nel decidere in merito alla richiesta, tale autorità tiene conto degli elementi di cui al paragrafo 2. Nessuna decisione che produca effetti giuridici negativi su una persona può essere presa unicamente sulla base dell'output del sistema di identificazione biometrica remota «in tempo reale».\n4. Fatto salvo il paragrafo 3, ogni uso di un sistema di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrasto è notificato alla pertinente autorità di vigilanza del mercato e all'autorità nazionale per la protezione dei dati conformemente alle regole nazionali di cui al paragrafo 5. La notifica contiene almeno le informazioni di cui al paragrafo 6 e non include dati operativi sensibili.\n5. Uno Stato membro può decidere di prevedere la possibilità di autorizzare in tutto o in parte l'uso di sistemi di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrasto, entro i limiti e alle condizioni di cui al paragrafo 1, primo comma, lettera h), e ai paragrafi 2 e 3. Gli Stati membri interessati stabiliscono nel proprio diritto nazionale le necessarie regole dettagliate per la richiesta, il rilascio, l'esercizio delle autorizzazioni di cui al paragrafo 3, nonché per le attività di controllo e comunicazione ad esse relative. Tali regole specificano inoltre per quali degli obiettivi elencati al paragrafo 1, primo comma, lettera h), compresi i reati di cui alla lettera h), punto iii), le autorità competenti possono essere autorizzate ad utilizzare tali sistemi a fini di attività di contrasto. Gli Stati membri notificano tali regole alla Commissione al più tardi 30 giorni dopo la loro adozione. Gli Stati membri possono introdurre, in conformità del diritto dell'Unione, disposizioni più restrittive sull'uso dei sistemi di identificazione biometrica remota.\n6. Le autorità nazionali di vigilanza del mercato e le autorità nazionali per la protezione dei dati degli Stati membri cui è stato notificato l'uso di sistemi di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrasto a norma del paragrafo 4, presentano alla Commissione relazioni annuali su tale uso. A tal fine, la Commissione fornisce agli Stati membri e alle autorità nazionali di vigilanza del mercato e di protezione dei dati un modello comprendente informazioni sul numero di decisioni che le autorità giudiziarie competenti, o un'autorità amministrativa indipendente la cui decisione è vincolante, hanno adottato in risposta alle richieste di autorizzazione a norma del paragrafo 3 e il loro esito.\n7. La Commissione pubblica relazioni annuali sull'uso di sistemi di identificazione biometrica remota «in tempo reale» in spazi accessibili al pubblico a fini di attività di contrasto, fondate sui dati aggregati negli Stati membri sulla base delle relazioni annuali di cui al paragrafo 6. Tali relazioni annuali non includono dati operativi sensibili delle relative attività di contrasto.\n8. Il presente articolo lascia impregiudicati i divieti che si applicano qualora una pratica di IA violi altre disposizioni di diritto dell'Unione.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 5"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 6",
+      "chiave": "art:6",
+      "lingua": "EN",
+      "impronta": "sha256:b0bfacd2a973249b9634e88877a75dd888b67f2d20e1cb65cee9f6f0c5741075",
+      "sha256_testo": "f4c59f7768c9f6fd7a2d1f55fe6bd5f6c5705d3a446da39aae45a7ffe284fe43",
+      "testo": "Article 6\nClassification rules for high-risk AI systems\n1. Irrespective of whether an AI system is placed on the market or put into service independently of the products referred to in points (a) and (b), that AI system shall be considered to be high-risk where both of the following conditions are fulfilled:\n(a) the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I;\n(b) the product whose safety component pursuant to point (a) is the AI system, or the AI system itself as a product, is required to undergo a third-party conformity assessment, with a view to the placing on the market or the putting into service of that product pursuant to the Union harmonisation legislation listed in Annex I.\n2. In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.\n3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.\nThe first subparagraph shall apply where any of the following conditions is fulfilled:\n(a) the AI system is intended to perform a narrow procedural task;\n(b) the AI system is intended to improve the result of a previously completed human activity;\n(c) the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or\n(d) the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III.\nNotwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.\n4. A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service. Such provider shall be subject to the registration obligation set out in Article 49(2). Upon request of national competent authorities, the provider shall provide the documentation of the assessment.\n5. The Commission shall, after consulting the European Artificial Intelligence Board (the ‘Board’), and no later than 2 February 2026, provide guidelines specifying the practical implementation of this Article in line with Article 96 together with a comprehensive list of practical examples of use cases of AI systems that are high-risk and not high-risk.\n6. The Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by adding new conditions to those laid down therein, or by modifying them, where there is concrete and reliable evidence of the existence of AI systems that fall under the scope of Annex III, but do not pose a significant risk of harm to the health, safety or fundamental rights of natural persons.\n7. The Commission shall adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by deleting any of the conditions laid down therein, where there is concrete and reliable evidence that this is necessary to maintain the level of protection of health, safety and fundamental rights provided for by this Regulation.\n8. Any amendment to the conditions laid down in paragraph 3, second subparagraph, adopted in accordance with paragraphs 6 and 7 of this Article shall not decrease the overall level of protection of health, safety and fundamental rights provided for by this Regulation and shall ensure consistency with the delegated acts adopted pursuant to Article 7(1), and take account of market and technological developments.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 6"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 6",
+      "chiave": "art:6",
+      "lingua": "IT",
+      "impronta": "sha256:6745f983df8f60ed9ec67eb4c864034b0d81ad7fd35b1553dc8c2f27a8bc7192",
+      "sha256_testo": "82b230a396510b7485a92c3d78a77b41966d2cc96b2d2da09d56f110f617b368",
+      "testo": "Articolo 6\nRegole di classificazione per i sistemi di IA ad alto rischio\n1. A prescindere dal fatto che sia immesso sul mercato o messo in servizio indipendentemente dai prodotti di cui alle lettere a) e b), un sistema di IA è considerato ad alto rischio se sono soddisfatte entrambe le condizioni seguenti:\na) il sistema di IA è destinato a essere utilizzato come componente di sicurezza di un prodotto, o il sistema di IA è esso stesso un prodotto, disciplinato dalla normativa di armonizzazione dell'Unione elencata nell'allegato I;\nb) il prodotto, il cui componente di sicurezza a norma della lettera a) è il sistema di IA, o il sistema di IA stesso in quanto prodotto, è soggetto a una valutazione della conformità da parte di terzi ai fini dell'immissione sul mercato o della messa in servizio di tale prodotto ai sensi della normativa di armonizzazione dell'Unione elencata nell'allegato I.\n2. Oltre ai sistemi di IA ad alto rischio di cui al paragrafo 1, sono considerati ad alto rischio anche i sistemi di IA di cui all'allegato III.\n3. In deroga al paragrafo 2, un sistema di IA di cui all’allegato III non è considerato ad alto rischio se non presenta un rischio significativo di danno per la salute, la sicurezza o i diritti fondamentali delle persone fisiche, anche nel senso di non influenzare materialmente il risultato del processo decisionale.\nIl primo comma si applica quando è soddisfatta almeno una qualsiasi delle condizioni seguenti:\na) il sistema di IA è destinato a eseguire un compito procedurale limitato;\nb) il sistema di IA è destinato a migliorare il risultato di un'attività umana precedentemente completata;\nc) il sistema di IA è destinato a rilevare schemi decisionali o deviazioni da schemi decisionali precedenti e non è finalizzato a sostituire o influenzare la valutazione umana precedentemente completata senza un'adeguata revisione umana; o\nd) il sistema di IA è destinato a eseguire un compito preparatorio per una valutazione pertinente ai fini dei casi d'uso elencati nell'allegato III.\nFatto salvo il primo comma, un sistema di IA di cui all'allegato III è sempre considerato ad alto rischio qualora esso effettui profilazione di persone fisiche.\n4. Un fornitore che ritiene che un sistema di IA di cui all'allegato III non sia ad alto rischio ne documenta la valutazione prima che tale sistema sia immesso sul mercato oppure messo in servizio. Tale fornitore è soggetto all'obbligo di registrazione di cui all'articolo 49, paragrafo 2. Su richiesta delle autorità nazionali competenti, il fornitore mette a disposizione la documentazione relativa alla valutazione.\n5. Dopo aver consultato il consiglio europeo per l'intelligenza artificiale («consiglio per l'IA»), ed entro il 2 febbraio 2026, la Commissione fornisce orientamenti che specificano l'attuazione pratica del presente articolo in linea con l'articolo 96, insieme a un elenco esaustivo di esempi pratici di casi d'uso di sistemi di IA ad alto rischio e non ad alto rischio.\n6. Alla Commissione è conferito il potere di adottare atti delegati in conformità dell'articolo 97 al fine di modificare il paragrafo 3, secondo comma, del presente articolo aggiungendo nuove condizioni a quelle ivi stabilite, oppure modificandole, qualora vi siano prove concrete e affidabili dell'esistenza di sistemi di IA che rientrano nell'ambito di applicazione dell'allegato III ma non presentano un rischio significativo di danno per la salute, la sicurezza o i diritti fondamentali delle persone fisiche.\n7. La Commissione adotta atti delegati in conformità dell'articolo 97 al fine di modificare il paragrafo 3, secondo comma, del presente articolo sopprimendo qualsiasi condizione ivi stabilita, qualora vi siano prove concrete e affidabili che è necessario al fine di mantenere il livello di protezione della salute, della sicurezza e dei diritti fondamentali previsto dal presente regolamento.\n8. Eventuali modifiche alle condizioni di cui al paragrafo 3, secondo comma, adottate in conformità dei paragrafi 6 e 7 del presente articolo non riducono il livello globale di protezione della salute, della sicurezza e dei diritti fondamentali nell'Unione previsto dal presente regolamento e garantiscono la coerenza con gli atti delegati adottati a norma dell'articolo 7, paragrafo 1, e tengono conto degli sviluppi tecnologici e del mercato.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 6"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 7",
+      "chiave": "art:7",
+      "lingua": "EN",
+      "impronta": "sha256:44941a0124b58049f6b142e48ef302c9a1e8bbe77aa2505fc94ab39547b59945",
+      "sha256_testo": "a6f9d9777dfc996b4d6a8af76859139f2101acf7626647c27e78f1da62373cf1",
+      "testo": "Article 7\nAmendments to Annex III\n1. The Commission is empowered to adopt delegated acts in accordance with Article 97 to amend Annex III by adding or modifying use-cases of high-risk AI systems where both of the following conditions are fulfilled:\n(a) the AI systems are intended to be used in any of the areas listed in Annex III;\n(b) the AI systems pose a risk of harm to health and safety, or an adverse impact on fundamental rights, and that risk is equivalent to, or greater than, the risk of harm or of adverse impact posed by the high-risk AI systems already referred to in Annex III.\n2. When assessing the condition under paragraph 1, point (b), the Commission shall take into account the following criteria:\n(a) the intended purpose of the AI system;\n(b) the extent to which an AI system has been used or is likely to be used;\n(c) the nature and amount of the data processed and used by the AI system, in particular whether special categories of personal data are processed;\n(d) the extent to which the AI system acts autonomously and the possibility for a human to override a decision or recommendations that may lead to potential harm;\n(e) the extent to which the use of an AI system has already caused harm to health and safety, has had an adverse impact on fundamental rights or has given rise to significant concerns in relation to the likelihood of such harm or adverse impact, as demonstrated, for example, by reports or documented allegations submitted to national competent authorities or by other reports, as appropriate;\n(f) the potential extent of such harm or such adverse impact, in particular in terms of its intensity and its ability to affect multiple persons or to disproportionately affect a particular group of persons;\n(g) the extent to which persons who are potentially harmed or suffer an adverse impact are dependent on the outcome produced with an AI system, in particular because for practical or legal reasons it is not reasonably possible to opt-out from that outcome;\n(h) the extent to which there is an imbalance of power, or the persons who are potentially harmed or suffer an adverse impact are in a vulnerable position in relation to the deployer of an AI system, in particular due to status, authority, knowledge, economic or social circumstances, or age;\n(i) the extent to which the outcome produced involving an AI system is easily corrigible or reversible, taking into account the technical solutions available to correct or reverse it, whereby outcomes having an adverse impact on health, safety or fundamental rights, shall not be considered to be easily corrigible or reversible;\n(j) the magnitude and likelihood of benefit of the deployment of the AI system for individuals, groups, or society at large, including possible improvements in product safety;\n(k) the extent to which existing Union law provides for:\n(i) effective measures of redress in relation to the risks posed by an AI system, with the exclusion of claims for damages;\n(ii) effective measures to prevent or substantially minimise those risks.\n3. The Commission is empowered to adopt delegated acts in accordance with Article 97 to amend the list in Annex III by removing high-risk AI systems where both of the following conditions are fulfilled:\n(a) the high-risk AI system concerned no longer poses any significant risks to fundamental rights, health or safety, taking into account the criteria listed in paragraph 2;\n(b) the deletion does not decrease the overall level of protection of health, safety and fundamental rights under Union law.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 7"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 7",
+      "chiave": "art:7",
+      "lingua": "IT",
+      "impronta": "sha256:ca1a64a8bb564b4182803e33911c7f8b9cc82a775fc6333931f6cb84b2fe1d20",
+      "sha256_testo": "0b2ee28a0ea784d008339955ad87ca687cb3c2f1832877795286e9299cdd85c4",
+      "testo": "Articolo 7\nModifiche dell'allegato III\n1. Alla Commissione è conferito il potere di adottare atti delegati conformemente all'articolo 97 al fine di modificare l'allegato III aggiungendo o modificando i casi d'uso dei sistemi di IA ad alto rischio se sono soddisfatte entrambe le condizioni seguenti:\na) i sistemi di IA sono destinati a essere usati in uno dei settori elencati nell'allegato III;\nb) i sistemi di IA presentano un rischio di danno per la salute e la sicurezza, o di impatto negativo sui diritti fondamentali, e tale rischio è equivalente o superiore al rischio di danno o di impatto negativo presentato dai sistemi di IA ad alto rischio di cui all'allegato III.\n2. Nel valutare la condizione di cui al paragrafo 1, lettera b), la Commissione tiene conto dei criteri seguenti:\na) la finalità prevista del sistema di IA;\nb) la misura in cui un sistema di IA è stato usato o è probabile che sarà usato;\nc) la natura e la quantità di dati trattati e utilizzati dal sistema di IA, in particolare l'eventualità che siano trattate categorie particolari di dati personali;\nd) la misura in cui il sistema di IA agisce autonomamente e la possibilità che un essere umano annulli una decisione o una raccomandazione che potrebbe causare un danno potenziale;\ne) la misura in cui l'uso di un sistema di IA ha già causato un danno alla salute e alla sicurezza, ha avuto un impatto negativo sui diritti fondamentali o ha suscitato gravi preoccupazioni in relazione alla probabilità di tale danno o impatto negativo, come dimostrato, ad esempio, da relazioni o da prove documentate presentate alle autorità nazionali competenti o da altre relazioni, a seconda dei casi;\nf) la portata potenziale di tale danno o di tale impatto negativo, in particolare in termini di intensità e capacità di incidere su più persone o di incidere in modo sproporzionato su un particolare gruppo di persone;\ng) la misura in cui le persone che potrebbero subire il danno o l'impatto negativo dipendono dal risultato prodotto da un sistema di IA, in particolare in ragione del fatto che per motivi pratici o giuridici non è ragionevolmente possibile sottrarsi a tale risultato;\nh) la misura in cui esiste uno squilibrio di potere o le persone che potrebbero subire il danno o l'impatto negativo si trovano in una posizione vulnerabile rispetto al deployer di un sistema di IA, in particolare a causa della condizione, dell’autorità, della conoscenza, della situazione economica o sociale o dell’età;\ni) la misura in cui il risultato prodotto con il coinvolgimento di un sistema di IA è facilmente correggibile o reversibile, tenendo conto delle soluzioni tecniche disponibili per correggerlo o ribaltarlo, considerando non facilmente correggibili o reversibili i risultati che hanno un impatto negativo sulla salute, sulla sicurezza o sui diritti fondamentali;\nj) l'entità e la probabilità dei benefici derivanti dalla diffusione del sistema di IA per le persone, i gruppi o la società in generale, compresi i possibili miglioramenti della sicurezza del prodotto;\nk) la misura in cui il vigente diritto dell'Unione prevede:\ni) misure di ricorso efficaci in relazione ai rischi presentati da un sistema di IA, ad esclusione delle richieste di risarcimento del danno;\nii) misure efficaci per prevenire o ridurre sostanzialmente tali rischi.\n3. Alla Commissione è conferito il potere di adottare atti delegati conformemente all'articolo 97 al fine di modificare l'elenco di cui all'allegato III rimuovendo sistemi di IA ad alto rischio se sono soddisfatte entrambe le condizioni seguenti:\na) il sistema di IA ad alto rischio interessato non pone più rischi significativi per i diritti fondamentali, la salute o la sicurezza, tenendo conto dei criteri elencati al paragrafo 2;\nb) la soppressione non riduce il livello generale di protezione della salute, della sicurezza e dei diritti fondamentali a norma del diritto dell'Unione.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 7"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 10",
+      "chiave": "art:10",
+      "lingua": "EN",
+      "impronta": "sha256:50aab9c0e03ea66c77ba3c898c0f8dcfdeea0fd90da08ac85bce851e4bc2bbc5",
+      "sha256_testo": "e71f800d65860b8ac5dca2c9e35fea10857f73bc7000a228b9a52bd7e0e1e472",
+      "testo": "Article 10\nData and data governance\n1. High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2 to 5 whenever such data sets are used.\n2. Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system. Those practices shall concern in particular:\n(a) the relevant design choices;\n(b) data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection;\n(c) relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation;\n(d) the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent;\n(e) an assessment of the availability, quantity and suitability of the data sets that are needed;\n(f) examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations;\n(g) appropriate measures to detect, prevent and mitigate possible biases identified according to point (f);\n(h) the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed.\n3. Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose. They shall have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used. Those characteristics of the data sets may be met at the level of individual data sets or at the level of a combination thereof.\n4. Data sets shall take into account, to the extent required by the intended purpose, the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.\n5. To the extent that it is strictly necessary for the purpose of ensuring bias detection and correction in relation to the high-risk AI systems in accordance with paragraph (2), points (f) and (g) of this Article, the providers of such systems may exceptionally process special categories of personal data, subject to appropriate safeguards for the fundamental rights and freedoms of natural persons. In addition to the provisions set out in Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680, all the following conditions must be met in order for such processing to occur:\n(a) the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data;\n(b) the special categories of personal data are subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation;\n(c) the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations;\n(d) the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties;\n(e) the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first;\n(f) the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.\n6. For the development of high-risk AI systems not using techniques involving the training of AI models, paragraphs 2 to 5 apply only to the testing data sets.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 10"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 10",
+      "chiave": "art:10",
+      "lingua": "IT",
+      "impronta": "sha256:9e28aacbe4c5e5d0c8c8304331612b20bed3fa9d225e871280f22ff0c9d57269",
+      "sha256_testo": "11c7f9c031b4258f1bb714f9911e933b48928e268f33e5e0a426dfb3177ff4d0",
+      "testo": "Articolo 10\nDati e governance dei dati\n1. I sistemi di IA ad alto rischio che utilizzano tecniche che prevedono l'uso di dati per l'addestramento di modelli di IA sono sviluppati sulla base di set di dati di addestramento, convalida e prova che soddisfano i criteri di qualità di cui ai paragrafi da 2 a 5 ogniqualvolta siano utilizzati tali set di dati.\n2. I set di dati di addestramento, convalida e prova sono soggetti a pratiche di governance e gestione dei dati adeguate alla finalità prevista del sistema di IA ad alto rischio. Tali pratiche riguardano in particolare:\na) le scelte progettuali pertinenti;\nb) i processi di raccolta dei dati e l'origine dei dati, nonché la finalità originaria della raccolta nel caso di dati personali;\nc) le operazioni di trattamento pertinenti ai fini della preparazione dei dati, quali annotazione, etichettatura, pulizia, aggiornamento, arricchimento e aggregazione;\nd) la formulazione di ipotesi, in particolare per quanto riguarda le informazioni che si presume che i dati misurino e rappresentino;\ne) una valutazione della disponibilità, della quantità e dell'adeguatezza dei set di dati necessari;\nf) un esame atto a valutare le possibili distorsioni suscettibili di incidere sulla salute e sulla sicurezza delle persone, di avere un impatto negativo sui diritti fondamentali o di comportare discriminazioni vietate dal diritto dell'Unione, specie laddove gli output di dati influenzano gli input per operazioni future;\ng) le misure adeguate per individuare, prevenire e attenuare le possibili distorsioni individuate conformemente alla lettera f);\nh) l'individuazione di lacune o carenze pertinenti nei dati tali da pregiudicare il rispetto del presente regolamento e il modo in cui tali lacune e carenze possono essere colmate.\n3. I set di dati di addestramento, convalida e prova sono pertinenti, sufficientemente rappresentativi e, nella misura del possibile, esenti da errori e completi nell'ottica della finalità prevista. Essi possiedono le proprietà statistiche appropriate anche, ove applicabile, per quanto riguarda le persone o i gruppi di persone relativamente ai quali il sistema di IA ad alto rischio è destinato a essere usato. Queste caratteristiche dei set di dati possono essere soddisfatte a livello di singoli set di dati o a livello di una combinazione degli stessi.\n4. I set di dati tengono conto, nella misura necessaria per la finalità prevista, delle caratteristiche o degli elementi particolari dello specifico ambito geografico, contestuale, comportamentale o funzionale all'interno del quale il sistema di IA ad alto rischio è destinato a essere usato.\n5. Nella misura in cui ciò sia strettamente necessario al fine di garantireil rilevamento e la correzione delle distorsioni in relazione ai sistemi di IA ad alto rischio in conformità del paragrafo 2, lettere f) e g), del presente articolo, i fornitori di tali sistemi possono eccezionalmente trattare categorie particolari di dati personali, fatte salve le tutele adeguate per i diritti e le libertà fondamentali delle persone fisiche. Oltre alle disposizioni di cui ai regolamenti (UE) 2016/679 e (UE) 2018/1725 e alla direttiva (UE) 2016/680 devono essere soddisfatte, affinché tale trattamento avvenga, tutte le condizioni seguenti:\na) il rilevamento e la correzione delle distorsioni non possono essere realizzati efficacemente mediante il trattamento di altri dati, compresi i dati sintetici o anonimizzati;\nb) le categorie particolari di dati personali sono soggette a limitazioni tecniche relative al riutilizzo dei dati personali, nonché a misure più avanzate di sicurezza e di tutela della vita privata, compresa la pseudonimizzazione;\nc) le categorie particolari di dati personali sono soggette a misure tese a garantire che i dati personali trattati siano resi sicuri e protetti nonché soggetti a garanzie adeguate, ivi compresi controlli e documentazione rigorosi dell'accesso, al fine di evitare abusi e garantire che solo le persone autorizzate e sottostanti a opportuni obblighi di riservatezza abbiano accesso a tali dati personali;\nd) le categorie particolari di dati personali non devono essere trasmesse, trasferite o altrimenti consultate da terzi;\ne) le categorie particolari di dati personali vengono cancellate dopo che la distorsione è stata corretta oppure i dati personali hanno raggiunto la fine del loro periodo di conservazione, a seconda di quale delle due condizioni si verifica per prima;\nf) i registri delle attività di trattamento a norma dei regolamenti (UE) 2016/679 e (UE) 2018/1725 e della direttiva (UE) 2016/680 comprendono i motivi per cui il trattamento delle categorie particolari di dati personali era strettamente necessario per rilevare e correggere distorsioni e i motivi per cui tale obiettivo non poteva essere raggiunto mediante il trattamento di altri dati.\n6. Per lo sviluppo di sistemi di IA ad alto rischio che non utilizzano tecniche che prevedono l'addestramento di modelli di IA, i paragrafi da 2 a 5 si applicano solo ai set di dati di prova.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 10"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 50",
+      "chiave": "art:50",
+      "lingua": "EN",
+      "impronta": "sha256:b4b10959389f611aed05fcc5f0c7bd41b9d0a431d74e14d4a9c39fa9df9d8b4f",
+      "sha256_testo": "38de5d2d8a1966667fb734cac38ec914fd8ded6e6e3cc2cae5da923961093c48",
+      "testo": "Article 50\nTransparency obligations for providers and deployers of certain AI systems\n1. Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use. This obligation shall not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.\n2. Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated. Providers shall ensure their technical solutions are effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical standards. This obligation shall not apply to the extent the AI systems perform an assistive function for standard editing or do not substantially alter the input data provided by the deployer or the semantics thereof, or where authorised by law to detect, prevent, investigate or prosecute criminal offences.\n3. Deployers of an emotion recognition system or a biometric categorisation system shall inform the natural persons exposed thereto of the operation of the system, and shall process the personal data in accordance with Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680, as applicable. This obligation shall not apply to AI systems used for biometric categorisation and emotion recognition, which are permitted by law to detect, prevent or investigate criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, and in accordance with Union law.\n4. Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated. This obligation shall not apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offence. Where the content forms part of an evidently artistic, creative, satirical, fictional or analogous work or programme, the transparency obligations set out in this paragraph are limited to disclosure of the existence of such generated or manipulated content in an appropriate manner that does not hamper the display or enjoyment of the work.\nDeployers of an AI system that generates or manipulates text which is published with the purpose of informing the public on matters of public interest shall disclose that the text has been artificially generated or manipulated. This obligation shall not apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offences or where the AI-generated content has undergone a process of human review or editorial control and where a natural or legal person holds editorial responsibility for the publication of the content.\n5. The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and distinguishable manner at the latest at the time of the first interaction or exposure. The information shall conform to the applicable accessibility requirements.\n6. Paragraphs 1 to 4 shall not affect the requirements and obligations set out in Chapter III, and shall be without prejudice to other transparency obligations laid down in Union or national law for deployers of AI systems.\n7. The AI Office shall encourage and facilitate the drawing up of codes of practice at Union level to facilitate the effective implementation of the obligations regarding the detection and labelling of artificially generated or manipulated content. The Commission may adopt implementing acts to approve those codes of practice in accordance with the procedure laid down in Article 56 (6). If it deems the code is not adequate, the Commission may adopt an implementing act specifying common rules for the implementation of those obligations in accordance with the examination procedure laid down in Article 98(2).",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 50"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 50",
+      "chiave": "art:50",
+      "lingua": "IT",
+      "impronta": "sha256:97a8ab77d1485175fde5bea57e4559d48081529d5c12d13daaf7d507ba841453",
+      "sha256_testo": "d1391a05f05249d4ed968ca99750dad715cbc8e10e04f639a2fcc853399e07c5",
+      "testo": "Articolo 50\nObblighi di trasparenza per i fornitori e i deployers di determinati sistemi di IA\n1. I fornitori garantiscono che i sistemi di IA destinati a interagire direttamente con le persone fisiche sono progettati e sviluppati in modo tale che le persone fisiche interessate siano informate del fatto di stare interagendo con un sistema di IA, a meno che ciò non risulti evidente dal punto di vista di una persona fisica ragionevolmente informata, attenta e avveduta, tenendo conto delle circostanze e del contesto di utilizzo. Tale obbligo non si applica ai sistemi di IA autorizzati dalla legge per accertare, prevenire, indagare o perseguire reati, fatte salve le tutele adeguate per i diritti e le libertà dei terzi, a meno che tali sistemi non siano a disposizione del pubblico per segnalare un reato.\n2. I fornitori di sistemi di IA, compresi i sistemi di IA per finalità generali, che generano contenuti audio, immagine, video o testuali sintetici, garantiscono che gli output del sistema di IA siano marcati in un formato leggibile meccanicamente e rilevabili come generati o manipolati artificialmente. I fornitori garantiscono che le loro soluzioni tecniche siano efficaci, interoperabili, solide e affidabili nella misura in cui ciò sia tecnicamente possibile, tenendo conto delle specificità e dei limiti dei vari tipi di contenuti, dei costi di attuazione e dello stato dell'arte generalmente riconosciuto, come eventualmente indicato nelle pertinenti norme tecniche. Tale obbligo non si applica se i sistemi di IA svolgono una funzione di assistenza per l'editing standard o non modificano in modo sostanziale i dati di input forniti dal deployer o la rispettiva semantica, o se autorizzati dalla legge ad accertare, prevenire, indagare o perseguire reati.\n3. I deployer di un sistema di riconoscimento delle emozioni o di un sistema di categorizzazione biometrica informano le persone fisiche che vi sono esposte in merito al funzionamento del sistema e trattano i dati personali in conformità dei regolamenti (UE) 2016/679 e (UE) 2018/1725 e della direttiva (UE) 2016/680, a seconda dei casi. Tale obbligo non si applica ai sistemi di IA utilizzati per la categorizzazione biometrica e il riconoscimento delle emozioni autorizzati dalla legge per accertare, prevenire o indagare reati, fatte salve le tutele adeguate per i diritti e le libertà dei terzi e conformemente al diritto dell'Unione.\n4. I deployer di un sistema di IA che genera o manipola immagini o contenuti audio o video che costituiscono un «deep fake» rendono noto che il contenuto è stato generato o manipolato artificialmente. Tale obbligo non si applica se l'uso è autorizzato dalla legge per accertare, prevenire, indagare o perseguire reati. Qualora il contenuto faccia parte di un'analoga opera o di un programma manifestamente artistici, creativi, satirici o fittizi, gli obblighi di trasparenza di cui al presente paragrafo si limitano all'obbligo di rivelare l'esistenza di tali contenuti generati o manipolati in modo adeguato, senza ostacolare l'esposizione o il godimento dell'opera.\nI deployer di un sistema di IA che genera o manipola testo pubblicato allo scopo di informare il pubblico su questioni di interesse pubblico rendono noto che il testo è stato generato o manipolato artificialmente. Tale obbligo non si applica se l'uso è autorizzato dalla legge per accertare, prevenire, indagare o perseguire reati o se il contenuto generato dall'IA è stato sottoposto a un processo di revisione umana o di controllo editoriale e una persona fisica o giuridica detiene la responsabilità editoriale della pubblicazione del contenuto.\n5. Le informazioni di cui ai paragrafi da 1 a 4 sono fornite alle persone fisiche interessate in maniera chiara e distinguibile al più tardi al momento della prima interazione o esposizione. Le informazioni devono essere conformi ai requisiti di accessibilità applicabili.\n6. I paragrafi da 1 a 4 lasciano impregiudicati i requisiti e gli obblighi di cui al capo III, così come gli altri obblighi di trasparenza stabiliti dal diritto dell'Unione o nazionale per i deployer dei sistemi di IA.\n7. L'ufficio per l'IA incoraggia e agevola l'elaborazione di codici di buone pratiche a livello dell'Unione per facilitare l'efficace attuazione degli obblighi relativi alla rilevazione e all'etichettatura dei contenuti generati o manipolati artificialmente. La Commissione può adottare atti di esecuzione per approvare tali codici di buone pratiche secondo la procedura di cui all'articolo 56, paragrafo 6. Se ritiene che il codice non sia adeguato, la Commissione può adottare un atto di esecuzione che specifichi norme comuni per l'attuazione di tali obblighi secondo la procedura d'esame di cui all'articolo 98, paragrafo 2.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 50"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 78",
+      "chiave": "art:78",
+      "lingua": "EN",
+      "impronta": "sha256:a1b00f66d241915162711a1556dca9fce82a1ebe7f58bdf224426ad9aaf23c21",
+      "sha256_testo": "f798b5906540a6f961bcb41f8e0a412318548db765ca5c67f998ad14dd5a62b5",
+      "testo": "Article 78\nConfidentiality\n1. The Commission, market surveillance authorities and notified bodies and any other natural or legal person involved in the application of this Regulation shall, in accordance with Union or national law, respect the confidentiality of information and data obtained in carrying out their tasks and activities in such a manner as to protect, in particular:\n(a) the intellectual property rights and confidential business information or trade secrets of a natural or legal person, including source code, except in the cases referred to in Article 5 of Directive (EU) 2016/943 of the European Parliament and of the Council (57);\n(b) the effective implementation of this Regulation, in particular for the purposes of inspections, investigations or audits;\n(c) public and national security interests;\n(d) the conduct of criminal or administrative proceedings;\n(e) information classified pursuant to Union or national law.\n2. The authorities involved in the application of this Regulation pursuant to paragraph 1 shall request only data that is strictly necessary for the assessment of the risk posed by AI systems and for the exercise of their powers in accordance with this Regulation and with Regulation (EU) 2019/1020. They shall put in place adequate and effective cybersecurity measures to protect the security and confidentiality of the information and data obtained, and shall delete the data collected as soon as it is no longer needed for the purpose for which it was obtained, in accordance with applicable Union or national law.\n3. Without prejudice to paragraphs 1 and 2, information exchanged on a confidential basis between the national competent authorities or between national competent authorities and the Commission shall not be disclosed without prior consultation of the originating national competent authority and the deployer when high-risk AI systems referred to in point 1, 6 or 7 of Annex III are used by law enforcement, border control, immigration or asylum authorities and when such disclosure would jeopardise public and national security interests. This exchange of information shall not cover sensitive operational data in relation to the activities of law enforcement, border control, immigration or asylum authorities.\nWhen the law enforcement, immigration or asylum authorities are providers of high-risk AI systems referred to in point 1, 6 or 7 of Annex III, the technical documentation referred to in Annex IV shall remain within the premises of those authorities. Those authorities shall ensure that the market surveillance authorities referred to in Article 74(8) and (9), as applicable, can, upon request, immediately access the documentation or obtain a copy thereof. Only staff of the market surveillance authority holding the appropriate level of security clearance shall be allowed to access that documentation or any copy thereof.\n4. Paragraphs 1, 2 and 3 shall not affect the rights or obligations of the Commission, Member States and their relevant authorities, as well as those of notified bodies, with regard to the exchange of information and the dissemination of warnings, including in the context of cross-border cooperation, nor shall they affect the obligations of the parties concerned to provide information under criminal law of the Member States.\n5. The Commission and Member States may exchange, where necessary and in accordance with relevant provisions of international and trade agreements, confidential information with regulatory authorities of third countries with which they have concluded bilateral or multilateral confidentiality arrangements guaranteeing an adequate level of confidentiality.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 78"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 78",
+      "chiave": "art:78",
+      "lingua": "IT",
+      "impronta": "sha256:4066061a5304de68606b0ee0fff397d1cefb83dfac494c9d0188c94ae58a4e15",
+      "sha256_testo": "da3af12a789723ec8de797abd542c5b9fe91acf443640fcc9c520b39d9576acb",
+      "testo": "Articolo 78\nRiservatezza\n1. In conformità del diritto dell'Unione o nazionale, la Commissione, le autorità di vigilanza del mercato e gli organismi notificati, nonché le altre persone fisiche o giuridiche che partecipano all'applicazione del presente regolamento, garantiscono la riservatezza delle informazioni e dei dati ottenuti nello svolgimento dei loro compiti e delle loro attività in modo da tutelare, in particolare:\na) i diritti di proprietà intellettuale e le informazioni commerciali riservate o i segreti commerciali di una persona fisica o giuridica, compreso il codice sorgente, tranne nei casi di cui all'articolo 5 della direttiva (UE) 2016/943 del Parlamento europeo e del Consiglio (57);\nb) l'efficace attuazione del presente regolamento, in particolare ai fini delle ispezioni, delle indagini e degli audit;\nc) gli interessi pubblici e di sicurezza nazionale;\nd) lo svolgimento del procedimento penale o amministrativo;\ne) le informazioni classificate a norma del diritto dell'Unione o nazionale.\n2. Le autorità che partecipano all'applicazione del presente regolamento a norma del paragrafo 1 richiedono solo i dati strettamente necessari per la valutazione del rischio posto dai sistemi di IA e per l'esercizio dei loro poteri conformemente al presente regolamento e al regolamento (UE) 2019/1020. Esse pongono in essere misure di cibersicurezza adeguate ed efficaci per proteggere la sicurezza e la riservatezza delle informazioni e dei dati ottenuti e cancellano i dati raccolti non appena non sono più necessari per lo scopo per il quale sono stati ottenuti, conformemente al diritto dell'Unione o nazionale applicabile.\n3. Fatti salvi i paragrafi 1 e 2, nel momento in cui i sistemi di IA ad alto rischio di cui all'allegato III, punti 1, 6 o 7, sono utilizzati dalle autorità competenti in materia di contrasto, di controllo delle frontiere, di immigrazione o di asilo, le informazioni scambiate in via riservata tra le autorità nazionali competenti, o tra le autorità nazionali competenti e la Commissione, non sono divulgate senza previa consultazione dell'autorità nazionale competente e del deployer che hanno prodotto tali informazioni, qualora tale divulgazione rischi di compromettere gli interessi pubblici e di sicurezza nazionale. Tale scambio di informazioni non riguarda i dati operativi sensibili in relazione alle attività delle autorità competenti in materia di contrasto, di controllo delle frontiere, di immigrazione o di asilo.\nQualora le autorità competenti in materia di contrasto, di immigrazione o di asilo siano fornitori di sistemi di IA ad alto rischio di cui all'allegato III, punti 1, 6 o 7, la documentazione tecnica di cui all'allegato IV rimane nei locali di tali autorità. Tali autorità garantiscono che le autorità di vigilanza del mercato di cui all'articolo 74, paragrafi 8 e 9, a seconda dei casi, possano, su richiesta, accedere immediatamente alla documentazione o ottenerne una copia. Solo il personale dell'autorità di vigilanza del mercato in possesso di un nulla osta di sicurezza di livello adeguato è autorizzato ad accedere a tale documentazione o a una copia della stessa.\n4. I paragrafi 1, 2 e 3 non pregiudicano i diritti o gli obblighi della Commissione, degli Stati membri e delle rispettive autorità pertinenti nonché quelli degli organismi notificati in materia di scambio delle informazioni e di diffusione degli avvisi di sicurezza, anche nel contesto della cooperazione transfrontaliera, né pregiudicano gli obblighi delle parti interessate di fornire informazioni a norma del diritto penale degli Stati membri.\n5. La Commissione e gli Stati membri possono scambiare, ove necessario e conformemente alle pertinenti disposizioni degli accordi internazionali e commerciali, informazioni riservate con le autorità di regolamentazione dei paesi terzi con i quali abbiano concluso accordi di riservatezza, bilaterali o multilaterali, che garantiscano un livello di riservatezza adeguato.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 78"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 101",
+      "chiave": "art:101",
+      "lingua": "EN",
+      "impronta": "sha256:6a8bffad218e938e5ddf87e6dec55242aa6fb72c5c5981893f03615a396b8549",
+      "sha256_testo": "cb0da6c88b7188ded976c77a8bc65cf285fd9de8c1e9ea904044bb15ea0a743c",
+      "testo": "Article 101\nFines for providers of general-purpose AI models\n1. The Commission may impose on providers of general-purpose AI models fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000, whichever is higher., when the Commission finds that the provider intentionally or negligently:\n(a) infringed the relevant provisions of this Regulation;\n(b) failed to comply with a request for a document or for information pursuant to Article 91, or supplied incorrect, incomplete or misleading information;\n(c) failed to comply with a measure requested under Article 93;\n(d) failed to make available to the Commission access to the general-purpose AI model or general-purpose AI model with systemic risk with a view to conducting an evaluation pursuant to Article 92.\nIn fixing the amount of the fine or periodic penalty payment, regard shall be had to the nature, gravity and duration of the infringement, taking due account of the principles of proportionality and appropriateness. The Commission shall also into account commitments made in accordance with Article 93(3) or made in relevant codes of practice in accordance with Article 56.\n2. Before adopting the decision pursuant to paragraph 1, the Commission shall communicate its preliminary findings to the provider of the general-purpose AI model and give it an opportunity to be heard.\n3. Fines imposed in accordance with this Article shall be effective, proportionate and dissuasive.\n4. Information on fines imposed under this Article shall also be communicated to the Board as appropriate.\n5. The Court of Justice of the European Union shall have unlimited jurisdiction to review decisions of the Commission fixing a fine under this Article. It may cancel, reduce or increase the fine imposed.\n6. The Commission shall adopt implementing acts containing detailed arrangements and procedural safeguards for proceedings in view of the possible adoption of decisions pursuant to paragraph 1 of this Article. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 98(2).",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 101"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 101",
+      "chiave": "art:101",
+      "lingua": "IT",
+      "impronta": "sha256:b7e205562a1710efe54878db68cfe7747aa9856c53785bba7b6e018d342decf6",
+      "sha256_testo": "6142277dd4bf3819726a94caeb520574fb40d914e76c0834c7adf2c7fcb8ccfc",
+      "testo": "Articolo 101\nSanzioni pecuniarie per i fornitori di modelli di IA per finalità generali\n1. La Commissione può infliggere ai fornitori di modelli di IA per finalità generali sanzioni pecuniarie non superiori al 3 % del fatturato mondiale annuo totale dell'esercizio precedente o a 15 000 000 EUR, se superiore, ove essa rilevi che il fornitore, intenzionalmente o per negligenza:\na) ha violato le pertinenti disposizioni del presente regolamento;\nb) non ha ottemperato a una richiesta di documento o di informazioni a norma dell'articolo 91 o ha fornito informazioni inesatte, incomplete o fuorvianti;\nc) non ha ottemperato a una misura richiesta a norma dell'articolo 93;\nd) non ha messo a disposizione della Commissione l'accesso al modello di IA per finalità generali o al modello di IA per finalità generali con rischio sistemico al fine di effettuare una valutazione a norma dell'articolo 92.\nNel determinare l'importo della sanzione pecuniaria o della penalità di mora, si tengono in considerazione la natura, la gravità e la durata della violazione, tenendo debitamente conto dei principi di proporzionalità e di adeguatezza. La Commissione tiene conto anche degli impegni assunti in conformità dell'articolo 93, paragrafo 3, o assunti nei pertinenti codici di condotta in conformità dell'articolo 56.\n2. Prima di adottare la decisione a norma del paragrafo 1, la Commissione comunica le sue constatazioni preliminari al fornitore del modello di IA per finalità generali o del modello di IA e gli dà l'opportunità di essere ascoltato.\n3. Le sanzioni pecuniarie inflitte in conformità del presente articolo sono effettive, proporzionate e dissuasive.\n4. Le informazioni in merito alle sanzioni pecuniarie inflitte a norma del presente articolo sono altresì comunicate al consiglio per l'IA, se del caso.\n5. La Corte di giustizia dell'Unione europea ha competenza giurisdizionale anche di merito per esaminare le decisioni mediante le quali la Commissione ha fissato una sanzione pecuniaria a norma del presente articolo. Essa può estinguere, ridurre o aumentare la sanzione pecuniaria inflitta.\n6. La Commissione adotta atti di esecuzione contenenti modalità dettagliate per i procedimenti e garanzie procedurali in vista dell'eventuale adozione di decisioni a norma del paragrafo 1 del presente articolo. Tali atti di esecuzione sono adottati secondo la procedura d'esame di cui all'articolo 98, paragrafo 2.",
+      "paragrafi": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 101"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 102",
+      "chiave": "art:102",
+      "lingua": "EN",
+      "impronta": "sha256:32a1321b033ccf5f9d273e91b92665620b0d55ce2cb5cef238794e2c189b86fa",
+      "sha256_testo": "8352e6f27b4ed8a1cc98dde2a05f988280e5aed7935a417921aa722088497663",
+      "testo": "Article 102\nAmendment to Regulation (EC) No 300/2008\nIn Article 4(3) of Regulation (EC) No 300/2008, the following subparagraph is added:\n‘When adopting detailed measures related to technical specifications and procedures for approval and use of security equipment concerning Artificial Intelligence systems within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 102"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 102",
+      "chiave": "art:102",
+      "lingua": "IT",
+      "impronta": "sha256:e7f7b8631e185d8cbc59f5fe3b1c2a318043909fcfdbd7472ac2eeb0ff207f28",
+      "sha256_testo": "2b3b8f05f8b5885d10d06a683a772f68d2595a6d11976c8526a48cb78fb872ad",
+      "testo": "Articolo 102\nModifica del regolamento (CE) n, 300/2008\nAll'articolo 4, paragrafo 3, del regolamento (CE) n, 300/2008 è aggiunto il comma seguente:\n«Nell'adottare misure dettagliate relative alle specifiche tecniche e alle procedure per l'approvazione e l'uso delle attrezzature di sicurezza per quanto concerne i sistemi di intelligenza artificiale ai sensi del regolamento (UE) 2024/1689 o del Parlamento europeo e del Consiglio (*), si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 102"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 103",
+      "chiave": "art:103",
+      "lingua": "EN",
+      "impronta": "sha256:5edf3bfc36b88eb5c0f9be6583f3c1a84282c5f7bf6a1606996fcd370f6adfa6",
+      "sha256_testo": "3e67865413de6cb1e505b2b44e105c3c14b4d56a35e6ea3900e1119a5af8d93a",
+      "testo": "Article 103\nAmendment to Regulation (EU) No 167/2013\nIn Article 17(5) of Regulation (EU) No 167/2013, the following subparagraph is added:\n‘When adopting delegated acts pursuant to the first subparagraph concerning artificial intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 103"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 103",
+      "chiave": "art:103",
+      "lingua": "IT",
+      "impronta": "sha256:28332c1452d698f8daa50829bdbfc4c11c4048d9d1bb34ccca99db49c633d168",
+      "sha256_testo": "7b6612d9be5aadf73515f69e07af46b9b3f71ddd5b35a2f72ed98e7bbe04c422",
+      "testo": "Articolo 103\nModifica del regolamento (UE) n, 167/2013\nAll'articolo 17, paragrafo 5, del regolamento (UE) n, 167/2013 è aggiunto il comma seguente:\n«Nell'adottare atti delegati a norma del primo comma per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (*), si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 103"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 104",
+      "chiave": "art:104",
+      "lingua": "EN",
+      "impronta": "sha256:49754a8f4bed629e8d03a7fbc3be6e82ed4e812d398fd71f91006ee3d9f45119",
+      "sha256_testo": "f4b8e51b48ded52dc0bc20ea200c4f65fa5fc0eeb033ba9c130ccda50529fe61",
+      "testo": "Article 104\nAmendment to Regulation (EU) No 168/2013\nIn Article 22(5) of Regulation (EU) No 168/2013, the following subparagraph is added:\n‘When adopting delegated acts pursuant to the first subparagraph concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 104"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 104",
+      "chiave": "art:104",
+      "lingua": "IT",
+      "impronta": "sha256:df358dfe0e070db7a7b3cd65e07fb5a7591b87a7a90057c82203ad27a18fef44",
+      "sha256_testo": "927f7dd998cfe98f8d8a7bb7a91967bab2ba8965408922273b10746b26baec2a",
+      "testo": "Articolo 104\nModifica del regolamento (UE) n, 168/2013\nAll'articolo 22, paragrafo 5, del regolamento (UE) n, 168/2013 è aggiunto il comma seguente:\n«Nell'adottare atti delegati a norma del primo comma per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (*), si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 104"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 105",
+      "chiave": "art:105",
+      "lingua": "EN",
+      "impronta": "sha256:c0fcfe1901f8d9399c08fa3f67e52a3e4cde1fd6687db53a31edf95feabf6b49",
+      "sha256_testo": "4d00996330dafcdeec9013a026baca4bac886f312a394d788b24dbc70f327e7b",
+      "testo": "Article 105\nAmendment to Directive 2014/90/EU\nIn Article 8 of Directive 2014/90/EU, the following paragraph is added:\n‘5. For Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), when carrying out its activities pursuant to paragraph 1 and when adopting technical specifications and testing standards in accordance with paragraphs 2 and 3, the Commission shall take into account the requirements set out in Chapter III, Section 2, of that Regulation.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 105"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 105",
+      "chiave": "art:105",
+      "lingua": "IT",
+      "impronta": "sha256:59719e291ee32609d3a8664dc2042f4a37209ead95350f215c7c01df8513b9f8",
+      "sha256_testo": "a856225ea2bc2617c81d41476d6477e5091e2f48e52f1c37fdf6a09b160ad340",
+      "testo": "Articolo 105\nModifica della direttiva 2014/90/UE\nAll'articolo 8 della direttiva 2014/90/UE è aggiunto il paragrafo seguente:\n«5. Per i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (*), nello svolgimento delle sue attività a norma del paragrafo 1 e nell'adottare specifiche tecniche e norme di prova conformemente ai paragrafi 2 e 3, la Commissione tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 105"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 106",
+      "chiave": "art:106",
+      "lingua": "EN",
+      "impronta": "sha256:ae27b3822c1813dca2fb04561b0ad7650b54cd69f1d8110eabe69953af4031b8",
+      "sha256_testo": "b5040f2d6dbfeb332167b84d60c47f6656b0eba9c3ec1b16cafc24f8b6d39d92",
+      "testo": "Article 106\nAmendment to Directive (EU) 2016/797\nIn Article 5 of Directive (EU) 2016/797, the following paragraph is added:\n‘12. When adopting delegated acts pursuant to paragraph 1 and implementing acts pursuant to paragraph 11 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 106"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 106",
+      "chiave": "art:106",
+      "lingua": "IT",
+      "impronta": "sha256:2a34fad4bd37c81b631d3bde137cfa676525953bf6ae7d0f826c15f73871ce45",
+      "sha256_testo": "ab693edc3401aad02eefdfa91266431c3b21589665ee7d8b9d0c55d532f8f389",
+      "testo": "Articolo 106\nModifica della direttiva (UE) 2016/797\nAll'articolo 5 della direttiva (UE) 2016/797 è aggiunto il paragrafo seguente:\n«12. Nell'adottare atti delegati a norma del paragrafo 1 e atti di esecuzione a norma del paragrafo 11 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (*), si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 106"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 107",
+      "chiave": "art:107",
+      "lingua": "EN",
+      "impronta": "sha256:c84de350147706a56767fafb4a1162bfc08186af2631ac9305940b6136de29e4",
+      "sha256_testo": "1101f8e32971ffdb55de996cf41b99fb9630a9452dc620b97b7a6f4e3ae14a6d",
+      "testo": "Article 107\nAmendment to Regulation (EU) 2018/858\nIn Article 5 of Regulation (EU) 2018/858 the following paragraph is added:\n‘4. When adopting delegated acts pursuant to paragraph 3 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 107"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 107",
+      "chiave": "art:107",
+      "lingua": "IT",
+      "impronta": "sha256:7d7095c20407f580d88c2fa43948006386fed2e11159f9c92876d4843ca4089b",
+      "sha256_testo": "e5c59bfb5e85796fcb705b5db77ddda81939f2dcaa68bf2a6bf8775fa778e128",
+      "testo": "Articolo 107\nModifica del regolamento (UE) 2018/858\nAll'articolo 5 del regolamento (UE) 2018/858 è aggiunto il paragrafo seguente:\n«4. Nell'adottare atti delegati a norma del paragrafo 3 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (*), si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 107"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 108",
+      "chiave": "art:108",
+      "lingua": "EN",
+      "impronta": "sha256:aabe44dda021cc548041f128985f027be6c5ed373f0b896f78246b7a197ef439",
+      "sha256_testo": "4cea10743969860d3f5f969654c71bd89ab686b01ed79ae7c95e0b59138bcab3",
+      "testo": "Article 108\nAmendments to Regulation (EU) 2018/1139\nRegulation (EU) 2018/1139 is amended as follows:\n(1) in Article 17, the following paragraph is added:\n‘3. Without prejudice to paragraph 2, when adopting implementing acts pursuant to paragraph 1 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.\n(2) in Article 19, the following paragraph is added:\n‘4. When adopting delegated acts pursuant to paragraphs 1 and 2 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’\n;\n(3) in Article 43, the following paragraph is added:\n‘4. When adopting implementing acts pursuant to paragraph 1 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’\n;\n(4) in Article 47, the following paragraph is added:\n‘3. When adopting delegated acts pursuant to paragraphs 1 and 2 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’\n;\n(5) in Article 57, the following subparagraph is added:\n‘When adopting those implementing acts concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’\n;\n(6) in Article 58, the following paragraph is added:\n‘3. When adopting delegated acts pursuant to paragraphs 1 and 2 concerning Artificial Intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689, the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.’.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 108"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 108",
+      "chiave": "art:108",
+      "lingua": "IT",
+      "impronta": "sha256:5ff1d2cb34fd5967d137dd615b255520021ca1f87a9364a2c98ff32f58fe9f4a",
+      "sha256_testo": "0e634c6d186cbfeefa70d2848b449b72b446c435e43c6a4d1e22acc7903558b7",
+      "testo": "Articolo 108\nModifiche del regolamento (UE) 2018/1139\nIl regolamento (UE) 2018/1139 è così modificato:\n1)\nall'articolo 17 è aggiunto il paragrafo seguente:\n«3. Fatto salvo il paragrafo 2, nell'adottare atti di esecuzione a norma del paragrafo 1 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (*), si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.\n2)\nall'articolo 19 è aggiunto il paragrafo seguente:\n«4. Nell'adottare atti delegati a norma dei paragrafi 1 e 2 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689, si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.»\n;\n3)\nall'articolo 43 è aggiunto il paragrafo seguente:\n«4. Nell'adottare atti di esecuzione a norma del paragrafo 1 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689, si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.»\n;\n4)\nall'articolo 47 è aggiunto il paragrafo seguente:\n«3. Nell'adottare atti delegati a norma dei paragrafi 1 e 2 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689, si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.»\n;\n5)\nall'articolo 57 è aggiunto il comma seguente:\n«Nell'adottare tali atti di esecuzione per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689, si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.»\n;\n6)\nall'articolo 58 è aggiunto il paragrafo seguente:\n«3. Nell'adottare atti delegati a norma dei paragrafi 1 e 2 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689, si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.».",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 108"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 109",
+      "chiave": "art:109",
+      "lingua": "EN",
+      "impronta": "sha256:66d3fd76626ade0393cb7ec55a0ff9f8297cd2d033d442b69fe8b5eda73201af",
+      "sha256_testo": "113bcbee26f0a7108fb7dd18c0ad9aa0e030e9d729bf62c7e383647c4dacccb3",
+      "testo": "Article 109\nAmendment to Regulation (EU) 2019/2144\nIn Article 11 of Regulation (EU) 2019/2144, the following paragraph is added:\n‘3. When adopting the implementing acts pursuant to paragraph 2, concerning artificial intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 109"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 109",
+      "chiave": "art:109",
+      "lingua": "IT",
+      "impronta": "sha256:a591792e44a7af68abe8500c6fcf11cbe3b1a09eec469e2f247dfd6ca360e797",
+      "sha256_testo": "0b4b51efc00af874648719b999d82cb418ac8a9521f71799313c1b496ceac36a",
+      "testo": "Articolo 109\nModifica del regolamento (UE) 2019/2144\nAll'articolo 11 del regolamento (UE) 2019/2144 è aggiunto il paragrafo seguente:\n«3. Nell'adottare atti di esecuzione a norma del paragrafo 2 per quanto concerne i sistemi di intelligenza artificiale che sono componenti di sicurezza ai sensi del regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (*), si tiene conto dei requisiti di cui al capo III, sezione 2, di tale regolamento.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 109"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 110",
+      "chiave": "art:110",
+      "lingua": "EN",
+      "impronta": "sha256:2ae6be51bad85c406951b8d0a7d0147396b1fe958047e0690d0568ab2975b53f",
+      "sha256_testo": "9588ff8bf1cbb0a403e8bc2c8f526e42cd8b241eff27482cdb6108dff7db66a8",
+      "testo": "Article 110\nAmendment to Directive (EU) 2020/1828\nIn Annex I to Directive (EU) 2020/1828 of the European Parliament and of the Council (58), the following point is added:\n‘(68)\nRegulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (OJ L, 2024/1689, 12.7.2024, ELI: http://data.europa.eu/eli/reg/2024/1689/oj).’.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 110"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32024R1689",
+      "nome": "Regolamento (UE) 2024/1689 (AI Act)",
+      "versione": "32024R1689",
+      "consolidato_al": null,
+      "articolo": "Art. 110",
+      "chiave": "art:110",
+      "lingua": "IT",
+      "impronta": "sha256:d57b48360613316c4b177085a31b5252801a19eb1c3d35052543f5863b53ae82",
+      "sha256_testo": "b9d9ce7cbdbd782a69fb60144ce6df8431386a1bd2ce68475c2dd2b08a5b37af",
+      "testo": "Articolo 110\nModifica della direttiva (UE) 2020/1828\nAll'allegato I della direttiva (UE) 2020/1828 del Parlamento europeo e del Consiglio (58) è aggiunto il punto seguente:\n«68)\nRegolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio. del 13 giugno 2024. che stabilisce regole armonizzate sull'intelligenza artificiale e modifica i regolamenti (CE) n, 300/2008, (UE) n, 167/2013, (UE) n, 168/2013, (UE) 2018/858, (UE) 2018/1139 e (UE) 2019/2144 e le direttive 2014/90/UE, (UE) 2016/797 e (UE) 2020/1828 (regolamento sull'intelligenza artificiale) (GU L, 2024/1689, 12.7.2024, ELI: http://data.europa.eu/eli/reg/2024/1689/oj).».",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689",
+      "riferimenti": [
+        "Article 110"
+      ]
+    }
+  ]
+}

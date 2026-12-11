@@ -1,0 +1,5815 @@
+{
+ "forma": "agreed.py",
+ "domande_dal": "2026-07-27",
+ "1_2_conflitti_e_lacune": [
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "c_scope": "as_regards",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "c_scope": "as_regards",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "c_scope": "as_regards",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 2,
+   "tipo": "nessuna risposta",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 2,
+   "tipo": "nessuna risposta",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 2,
+   "tipo": "nessuna risposta",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 2,
+   "tipo": "nessuna risposta",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "annex_I_first"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 2,
+   "tipo": "nessuna risposta",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "annex_I_first"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 2,
+   "tipo": "nessuna risposta",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "c_scope": "whole_sections",
+    "overlap": "annex_I_first"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "c_scope": "annex_listed",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "c_scope": "annex_listed",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "due risposte",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "c_scope": "annex_listed",
+    "overlap": "both"
+   },
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ]
+  }
+ ],
+ "1_letture": [
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "whole_sections"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2026-08-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "does not apply yet",
+    "no answer"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "whole_sections"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2026-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "applies",
+    "no answer"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "whole_sections"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2026-08-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "does not apply yet",
+    "no answer"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "whole_sections"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": true,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-08-01",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "annex_listed"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2027-12-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": true,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2027-12-01"
+   ],
+   "risposte": [
+    "applies",
+    "does not apply yet"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "annex_listed"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2027-12-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": true,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2027-12-01"
+   ],
+   "risposte": [
+    "applies",
+    "does not apply yet"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "annex_listed"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2027-12-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": true,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2027-12-01"
+   ],
+   "risposte": [
+    "applies",
+    "does not apply yet"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "annex_listed"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2027-12-01",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": true,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-08-01",
+    "2027-12-01"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "annex_listed"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2028-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": true,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2028-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "c_scope",
+   "valori": [
+    "as_regards",
+    "annex_listed"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2028-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": true,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2028-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2027-12-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "two answers",
+    "does not apply yet"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2027-12-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "two answers",
+    "does not apply yet"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "applies",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2027-12-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "two answers",
+    "does not apply yet"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2028-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2028-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2028-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2028-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2028-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2028-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S5",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2028-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2028-08-01",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "overlap",
+   "valori": [
+    "both",
+    "annex_I_first"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2035-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": true,
+    "third_party": true,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "earliest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2025-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "earliest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2025-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "earliest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2025-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "earliest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2025-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "earliest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S5",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2025-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "earliest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2025-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "earliest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "general_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "general_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "general_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "general_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "general_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S5",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "general_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "general_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "latest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "latest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "latest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "latest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "latest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S5",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2028-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2028-08-01",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "latest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2035-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "ch3_date",
+   "valori": [
+    "per_system",
+    "latest_part"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2027-12-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-12-31",
+    "2030-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-08-02"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-08-02"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-08-02"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S5",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-08-02"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-12-31",
+    "2030-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2026-12-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2026-12-02",
+    "2026-12-02"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "by",
+   "valori": [
+    "on_the_day",
+    "day_after"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.V",
+   "caso": {
+    "day": "2027-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": true,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-08-02",
+    "2027-08-02"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "in_any_case",
+   "valori": [
+    "legacy_only",
+    "all_public_high_risk"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "in_any_case",
+   "valori": [
+    "legacy_only",
+    "all_public_high_risk"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "in_any_case",
+   "valori": [
+    "legacy_only",
+    "all_public_high_risk"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "in_any_case",
+   "valori": [
+    "legacy_only",
+    "all_public_high_risk"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "in_any_case",
+   "valori": [
+    "legacy_only",
+    "all_public_high_risk"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S5",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "in_any_case",
+   "valori": [
+    "legacy_only",
+    "all_public_high_risk"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": true,
+    "synthetic": false
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "in_any_case",
+   "valori": [
+    "legacy_only",
+    "all_public_high_risk"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": true,
+    "synthetic": true
+   },
+   "giorni": [
+    "2030-08-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "art50_2_transition",
+   "valori": [
+    "over_2_only",
+    "over_1_and_2"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2030-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2026-12-02",
+    "2030-12-30"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "art50_2_transition",
+   "valori": [
+    "over_2_only",
+    "yields"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2026-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "obbligo",
+    "nessun obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "scope_111_2",
+   "valori": [
+    "whole_regulation",
+    "chapter_III_only"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "scope_111_2",
+   "valori": [
+    "whole_regulation",
+    "chapter_III_only"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "scope_111_2",
+   "valori": [
+    "whole_regulation",
+    "chapter_III_only"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2026-08-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "change_before_date",
+   "valori": [
+    "ignored",
+    "counts_from_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.I",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "2027-12-01",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "change_before_date",
+   "valori": [
+    "ignored",
+    "counts_from_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S1",
+   "caso": {
+    "day": "2035-12-31",
+    "placed": "2024-01-01",
+    "changed": "2027-12-01",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "change_before_date",
+   "valori": [
+    "ignored",
+    "counts_from_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S2",
+   "caso": {
+    "day": "2035-12-31",
+    "placed": "2024-01-01",
+    "changed": "2027-12-01",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "change_before_date",
+   "valori": [
+    "ignored",
+    "counts_from_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S3",
+   "caso": {
+    "day": "2035-12-31",
+    "placed": "2024-01-01",
+    "changed": "2027-12-01",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "change_before_date",
+   "valori": [
+    "ignored",
+    "counts_from_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.III.S5",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "2027-12-01",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "change_before_date",
+   "valori": [
+    "ignored",
+    "counts_from_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Ch.IV",
+   "caso": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "2027-12-01",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  },
+  {
+   "domanda": 1,
+   "tipo": "dipende dalla lettura",
+   "lettura": "change_before_date",
+   "valori": [
+    "ignored",
+    "counts_from_date"
+   ],
+   "domanda_su": "binding",
+   "unita": "Art.50(2)",
+   "caso": {
+    "day": "2035-12-31",
+    "placed": "2026-08-02",
+    "changed": "2027-12-01",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "giorni": [
+    "2027-12-02",
+    "2035-12-31"
+   ],
+   "risposte": [
+    "nessun obbligo",
+    "obbligo"
+   ]
+  }
+ ],
+ "3_immesso_dopo": [
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2026-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": {
+    "c_scope": "whole_sections"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "c_scope": "whole_sections"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "c_scope": "whole_sections"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "c_scope": "whole_sections"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "c_scope": "whole_sections"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": {
+    "c_scope": "whole_sections"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": {
+    "c_scope": "whole_sections"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2026-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": {
+    "c_scope": "annex_listed"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "c_scope": "annex_listed"
+   },
+   "prima": {
+    "day": "2035-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2035-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "c_scope": "annex_listed"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "c_scope": "annex_listed"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "c_scope": "annex_listed"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": {
+    "c_scope": "annex_listed"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": {
+    "c_scope": "annex_listed"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2026-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": {
+    "overlap": "annex_I_first"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "overlap": "annex_I_first"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "overlap": "annex_I_first"
+   },
+   "prima": {
+    "day": "2035-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2035-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "overlap": "annex_I_first"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "overlap": "annex_I_first"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": {
+    "overlap": "annex_I_first"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": {
+    "overlap": "annex_I_first"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2026-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": {
+    "ch3_date": "latest_part"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "ch3_date": "latest_part"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "ch3_date": "latest_part"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "ch3_date": "latest_part"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "ch3_date": "latest_part"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": {
+    "ch3_date": "latest_part"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": {
+    "ch3_date": "latest_part"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2026-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": {
+    "in_any_case": "all_public_high_risk"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "in_any_case": "all_public_high_risk"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "in_any_case": "all_public_high_risk"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "in_any_case": "all_public_high_risk"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "in_any_case": "all_public_high_risk"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": {
+    "in_any_case": "all_public_high_risk"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": {
+    "in_any_case": "all_public_high_risk"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2026-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": {
+    "art50_2_transition": "over_1_and_2"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "art50_2_transition": "over_1_and_2"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "art50_2_transition": "over_1_and_2"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "art50_2_transition": "over_1_and_2"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "art50_2_transition": "over_1_and_2"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": {
+    "art50_2_transition": "over_1_and_2"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": {
+    "art50_2_transition": "over_1_and_2"
+   },
+   "prima": {
+    "day": "2030-12-30",
+    "placed": "2026-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-30",
+    "placed": "2026-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.I",
+   "letture": {
+    "art50_2_transition": "yields"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "art50_2_transition": "yields"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "art50_2_transition": "yields"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "art50_2_transition": "yields"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "art50_2_transition": "yields"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.IV",
+   "letture": {
+    "art50_2_transition": "yields"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Art.50(2)",
+   "letture": {
+    "art50_2_transition": "yields"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": true
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": true
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S1",
+   "letture": {
+    "scope_111_2": "chapter_III_only"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-12-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S2",
+   "letture": {
+    "scope_111_2": "chapter_III_only"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S3",
+   "letture": {
+    "scope_111_2": "chapter_III_only"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "immesso dopo, trattato meglio",
+   "unita": "Ch.III.S5",
+   "letture": {
+    "scope_111_2": "chapter_III_only"
+   },
+   "prima": {
+    "day": "2030-12-31",
+    "placed": "2027-08-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2030-12-31",
+    "placed": "2027-08-02",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  }
+ ],
+ "3_obbligo_che_si_spegne": [
+  {
+   "domanda": 3,
+   "tipo": "obbligo che si spegne",
+   "unita": "Ch.I",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2026-08-01",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2026-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "obbligo che si spegne",
+   "unita": "Ch.V",
+   "letture": "impostazione di base",
+   "prima": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": true,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2026-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": true,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "obbligo che si spegne",
+   "unita": "Ch.I",
+   "letture": {
+    "scope_111_2": "chapter_III_only"
+   },
+   "prima": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2026-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": true,
+    "public_authority": false,
+    "synthetic": false
+   }
+  },
+  {
+   "domanda": 3,
+   "tipo": "obbligo che si spegne",
+   "unita": "Ch.V",
+   "letture": {
+    "scope_111_2": "chapter_III_only"
+   },
+   "prima": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": true,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "dopo": {
+    "day": "2026-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": true,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   }
+  }
+ ],
+ "4_rinvii_in_avanti": [
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Art.6(5)",
+   "rinvia_a": "Ch.III.S1",
+   "parole": "this Article",
+   "caso": {
+    "day": "2026-08-02",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": true,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-08-02",
+    "2027-12-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Art.78",
+   "rinvia_a": "Ch.IX",
+   "parole": "Article 74(8)",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Art.78",
+   "rinvia_a": "Ch.III.S1",
+   "parole": "high-risk AI systems referred to in ... Annex III",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  },
+  {
+   "domanda": 4,
+   "tipo": "rinvio in avanti",
+   "unita": "Arts.102-110",
+   "rinvia_a": "Ch.III.S2",
+   "parole": "Chapter III, Section 2",
+   "caso": {
+    "day": "2026-07-27",
+    "placed": "2024-01-01",
+    "changed": "never",
+    "role": "provider",
+    "gpai_model": false,
+    "annex_I": false,
+    "third_party": false,
+    "annex_III": false,
+    "derogation": false,
+    "profiling": false,
+    "annex_X": false,
+    "public_authority": false,
+    "synthetic": false
+   },
+   "giorni": [
+    "2026-07-27",
+    "2026-08-01"
+   ]
+  }
+ ],
+ "4_rinvii_letti": [
+  {
+   "da": "Art.6(5)",
+   "testo": "this Article",
+   "articolo": "6",
+   "paragrafo": null,
+   "unita": "Ch.III.S1"
+  },
+  {
+   "da": "Art.6(5)",
+   "testo": "Article 96",
+   "articolo": "96",
+   "paragrafo": null,
+   "unita": "Ch.X"
+  },
+  {
+   "da": "Art.78",
+   "testo": "Article 78",
+   "articolo": "78",
+   "paragrafo": null,
+   "unita": "Art.78"
+  },
+  {
+   "da": "Art.78",
+   "testo": "Article 74(8)",
+   "articolo": "74",
+   "paragrafo": "8",
+   "unita": "Ch.IX"
+  },
+  {
+   "da": "Art.78",
+   "testo": "high-risk AI systems referred to in ... Annex III",
+   "articolo": "6",
+   "paragrafo": "2",
+   "unita": "Ch.III.S1"
+  },
+  {
+   "da": "Art.101",
+   "testo": "Article 101",
+   "articolo": "101",
+   "paragrafo": null,
+   "unita": "Art.101"
+  },
+  {
+   "da": "Art.101",
+   "testo": "Article 91",
+   "articolo": "91",
+   "paragrafo": null,
+   "unita": "Ch.IX"
+  },
+  {
+   "da": "Art.101",
+   "testo": "Article 93",
+   "articolo": "93",
+   "paragrafo": null,
+   "unita": "Ch.IX"
+  },
+  {
+   "da": "Art.101",
+   "testo": "Article 92",
+   "articolo": "92",
+   "paragrafo": null,
+   "unita": "Ch.IX"
+  },
+  {
+   "da": "Art.101",
+   "testo": "Article 93(3)",
+   "articolo": "93",
+   "paragrafo": "3",
+   "unita": "Ch.IX"
+  },
+  {
+   "da": "Art.101",
+   "testo": "Article 56",
+   "articolo": "56",
+   "paragrafo": null,
+   "unita": "Ch.V"
+  },
+  {
+   "da": "Art.101",
+   "testo": "this Article",
+   "articolo": "101",
+   "paragrafo": null,
+   "unita": "Art.101"
+  },
+  {
+   "da": "Art.101",
+   "testo": "this Article",
+   "articolo": "101",
+   "paragrafo": null,
+   "unita": "Art.101"
+  },
+  {
+   "da": "Art.101",
+   "testo": "this Article",
+   "articolo": "101",
+   "paragrafo": null,
+   "unita": "Art.101"
+  },
+  {
+   "da": "Art.101",
+   "testo": "this Article",
+   "articolo": "101",
+   "paragrafo": null,
+   "unita": "Art.101"
+  },
+  {
+   "da": "Art.101",
+   "testo": "Article 98(2)",
+   "articolo": "98",
+   "paragrafo": "2",
+   "unita": "Ch.XI"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  },
+  {
+   "da": "Arts.102-110",
+   "testo": "Chapter III, Section 2",
+   "capo": "Ch.III.S2",
+   "unita": "Ch.III.S2"
+  }
+ ],
+ "5_scadenze": [
+  {
+   "domanda": 5,
+   "tipo": "scadenza prima dell'applicazione",
+   "unita": "Art.6(5)",
+   "parole": "no later than 2 February 2026",
+   "scadenza": "2026-02-02",
+   "si_applica_dal": "2026-08-02"
+  },
+  {
+   "domanda": 5,
+   "tipo": "scadenze lette",
+   "lette": [
+    {
+     "unita": "Art.6(5)",
+     "parole": "no later than 2 February 2026"
+    },
+    {
+     "unita": "Art.111",
+     "parole": "by 31 December 2030"
+    },
+    {
+     "unita": "Art.111",
+     "parole": "by 2 August 2030"
+    },
+    {
+     "unita": "Art.111",
+     "parole": "by 2 August 2027"
+    },
+    {
+     "unita": "Art.111",
+     "parole": "by 2 December 2026"
+    }
+   ]
+  }
+ ],
+ "6_rinvii_mancanti": [
+  {
+   "domanda": 6,
+   "tipo": "paragrafo numerato che non c'è",
+   "da": "Art.111",
+   "testo": "Article 113(3)",
+   "articolo": "113",
+   "paragrafo": "3",
+   "paragrafi_che_ci_sono": []
+  }
+ ]
+}

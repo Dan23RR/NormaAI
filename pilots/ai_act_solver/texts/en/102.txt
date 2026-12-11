@@ -1,0 +1,10 @@
+# Regolamento (UE) 2024/1689 (AI Act), Art. 102
+# version 02024R1689-20260727 (2026-07-27)
+# https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727
+# sha256 of the text below: 8ffa2bcef5b7e9d7a904db4cf95530495679471c4164e5fca1d8a4c5941c5cb8
+# EUR-Lex/CELLAR text: not authentic, only the Official Journal is.
+
+Article 102
+Amendment to Regulation (EC) No 300/2008
+In Article 4(3) of Regulation (EC) No 300/2008, the following subparagraph is added:
+‘When adopting detailed measures related to technical specifications and procedures for approval and use of security equipment concerning Artificial Intelligence systems within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*1), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.

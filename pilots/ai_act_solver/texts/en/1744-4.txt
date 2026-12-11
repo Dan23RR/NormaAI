@@ -1,0 +1,9 @@
+# Regolamento (UE) 2026/1744 (Omnibus digitale sull'IA), Art. 4
+# version 32026R1744 (as adopted)
+# https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744
+# sha256 of the text below: e83d3df6963ee280a36ea662e78739951f5eabe3774be3f9fd8a74aa5666a6c5
+# EUR-Lex/CELLAR text: not authentic, only the Official Journal is.
+
+Article 4
+Entry into force and application
+This Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union.

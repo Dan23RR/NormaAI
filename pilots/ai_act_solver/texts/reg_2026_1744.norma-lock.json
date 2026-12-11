@@ -1,0 +1,64 @@
+{
+  "documento": "Pilota: articoli del regolamento modificativo",
+  "controllato_il": "2026-12-01",
+  "letto_il": "2026-12-01T21:54:11+00:00",
+  "data_documento": null,
+  "lingua": "EN",
+  "nota": "I testi di EUR-Lex e CELLAR non fanno fede: fa fede la Gazzetta ufficiale dell'Unione europea. EUR-Lex and CELLAR texts are documentation; only the Official Journal is authentic.",
+  "versioni": [
+    {
+      "celex": "32026R1744",
+      "consolidato_al": null,
+      "testi": {
+        "EN": {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744",
+          "sha256_xhtml": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db",
+          "chars": 349164
+        },
+        "IT": {
+          "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32026R1744",
+          "sha256_xhtml": "4e9c979cee97597956d8a9bab72c84b1e6c94804461ab43d3e6e47c58fce0fbe",
+          "chars": 365019
+        }
+      }
+    }
+  ],
+  "dipendenze": [
+    {
+      "fonte": "eurlex",
+      "atto": "32026R1744",
+      "nome": "Regolamento (UE) 2026/1744 (Omnibus digitale sull'IA)",
+      "versione": "32026R1744",
+      "consolidato_al": null,
+      "articolo": "Art. 4",
+      "chiave": "art:4",
+      "lingua": "EN",
+      "impronta": "sha256:fbf37e1f819e3c7191ce4a95238ef028206c19cd454c1196ed596ba10ea884e0",
+      "sha256_testo": "e83d3df6963ee280a36ea662e78739951f5eabe3774be3f9fd8a74aa5666a6c5",
+      "testo": "Article 4\nEntry into force and application\nThis Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744",
+      "riferimenti": [
+        "Article 4"
+      ]
+    },
+    {
+      "fonte": "eurlex",
+      "atto": "32026R1744",
+      "nome": "Regolamento (UE) 2026/1744 (Omnibus digitale sull'IA)",
+      "versione": "32026R1744",
+      "consolidato_al": null,
+      "articolo": "Art. 4",
+      "chiave": "art:4",
+      "lingua": "IT",
+      "impronta": "sha256:1f75e51540b9d5ef62d17d72dd3851b894f27dcf6cc618ce57c604ade90b281b",
+      "sha256_testo": "2c987ff72ea8cd283383b6a66e9b0a83cdfc0c6c4bee43cb872291bdf2447b81",
+      "testo": "Articolo 4\nEntrata in vigore e applicazione\nIl presente regolamento entra in vigore il terzo giorno successivo alla pubblicazione nella Gazzetta ufficiale dell'Unione europea.",
+      "paragrafi": [],
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32026R1744",
+      "riferimenti": [
+        "Article 4"
+      ]
+    }
+  ]
+}

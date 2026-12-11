@@ -1,0 +1,65 @@
+{
+ "forma": "original_113.py",
+ "sha256_forma": "b541ce7066516cf4ce437e3120357e1fae30f8506012f0ec389ee1d586d41b8c",
+ "verificato_il": "2026-12-01T22:40:38+00:00",
+ "verificatore": "src.agents.citation_verifier.verify_citation (NormaAI)",
+ "esito": "tutte verificate",
+ "clausole": [
+  {
+   "clausola": "orig.113.p2",
+   "articolo": "Art. 113",
+   "versione": "32024R1689",
+   "impronta_articolo": "sha256:47f241f901b68566084c3e9ff4e48d670d6bba7ee19135f8a53d41918fb515c3",
+   "sha256_citazione": "d84de11a084926a49c435b80c07c303e11fbbcb6114fcbc53ac9b55f8fe1ad8a",
+   "esito": "verificata",
+   "match": "exact",
+   "level": "article",
+   "paragrafo": null,
+   "testo_ufficiale": "It shall apply from 2 August 2026",
+   "quasi": null,
+   "differenze": null
+  },
+  {
+   "clausola": "orig.113.a",
+   "articolo": "Art. 113",
+   "versione": "32024R1689",
+   "impronta_articolo": "sha256:47f241f901b68566084c3e9ff4e48d670d6bba7ee19135f8a53d41918fb515c3",
+   "sha256_citazione": "517fc2646893ba9559cc5c803beaa6a6312568934178ec5bee6d14cd69c43956",
+   "esito": "verificata",
+   "match": "exact",
+   "level": "article",
+   "paragrafo": null,
+   "testo_ufficiale": "(a) Chapters I and II shall apply from 2 February 2025",
+   "quasi": null,
+   "differenze": null
+  },
+  {
+   "clausola": "orig.113.b",
+   "articolo": "Art. 113",
+   "versione": "32024R1689",
+   "impronta_articolo": "sha256:47f241f901b68566084c3e9ff4e48d670d6bba7ee19135f8a53d41918fb515c3",
+   "sha256_citazione": "6af1feb0577c16a384ff9bdbddfc6f9c520923b656c152f23631a3bbbcc1d96b",
+   "esito": "verificata",
+   "match": "exact",
+   "level": "article",
+   "paragrafo": null,
+   "testo_ufficiale": "(b) Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101",
+   "quasi": null,
+   "differenze": null
+  },
+  {
+   "clausola": "orig.113.c",
+   "articolo": "Art. 113",
+   "versione": "32024R1689",
+   "impronta_articolo": "sha256:47f241f901b68566084c3e9ff4e48d670d6bba7ee19135f8a53d41918fb515c3",
+   "sha256_citazione": "b960810469905ac43142ca115cb7baaa9b3ff4453c1426ddf9d215a81034f8f9",
+   "esito": "verificata",
+   "match": "exact",
+   "level": "article",
+   "paragrafo": null,
+   "testo_ufficiale": "(c) Article 6(1) and the corresponding obligations in this Regulation shall apply from 2 August 2027",
+   "quasi": null,
+   "differenze": null
+  }
+ ]
+}

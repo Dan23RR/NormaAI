@@ -1,0 +1,77 @@
+[
+ {
+  "question": "binding",
+  "unit": "Art.50(2)",
+  "case": {
+   "day": "2026-12-01",
+   "placed": "2024-01-01",
+   "changed": "never",
+   "role": "provider",
+   "gpai_model": false,
+   "annex_I": false,
+   "third_party": false,
+   "annex_III": false,
+   "derogation": false,
+   "profiling": false,
+   "annex_X": false,
+   "public_authority": false,
+   "synthetic": true
+  },
+  "days": [
+   "2026-08-02",
+   "2026-12-01"
+  ],
+  "left": "yes",
+  "right": "no"
+ },
+ {
+  "question": "binding",
+  "unit": "Art.50(2)",
+  "case": {
+   "day": "2026-08-02",
+   "placed": "2024-01-01",
+   "changed": "never",
+   "role": "provider",
+   "gpai_model": false,
+   "annex_I": false,
+   "third_party": false,
+   "annex_III": false,
+   "derogation": false,
+   "profiling": false,
+   "annex_X": true,
+   "public_authority": false,
+   "synthetic": true
+  },
+  "days": [
+   "2026-08-02",
+   "2030-12-30"
+  ],
+  "left": "yes",
+  "right": "no"
+ },
+ {
+  "question": "binding",
+  "unit": "Art.50(2)",
+  "case": {
+   "day": "2026-08-02",
+   "placed": "2026-08-01",
+   "changed": "never",
+   "role": "provider",
+   "gpai_model": false,
+   "annex_I": false,
+   "third_party": false,
+   "annex_III": false,
+   "derogation": false,
+   "profiling": false,
+   "annex_X": false,
+   "public_authority": true,
+   "synthetic": true
+  },
+  "days": [
+   "2026-08-02",
+   "2026-12-01"
+  ],
+  "left": "yes",
+  "right": "no"
+ }
+]

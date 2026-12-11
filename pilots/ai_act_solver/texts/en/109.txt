@@ -1,0 +1,11 @@
+# Regolamento (UE) 2024/1689 (AI Act), Art. 109
+# version 02024R1689-20260727 (2026-07-27)
+# https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727
+# sha256 of the text below: 8dd2325eb93a79ce95db0cee146fd1fe6c3bcea7308512132765bbf33ae75986
+# EUR-Lex/CELLAR text: not authentic, only the Official Journal is.
+
+Article 109
+Amendment to Regulation (EU) 2019/2144
+In Article 11 of Regulation (EU) 2019/2144, the following paragraph is added:
+‘3.
+When adopting the implementing acts pursuant to paragraph 2, concerning artificial intelligence systems which are safety components within the meaning of Regulation (EU) 2024/1689 of the European Parliament and of the Council (*8), the requirements set out in Chapter III, Section 2, of that Regulation shall be taken into account.

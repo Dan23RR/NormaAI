@@ -1,0 +1,603 @@
+{
+ "versione": "02024R1689-20260727",
+ "lingua": "EN",
+ "sha256_xhtml": "5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715",
+ "letto_il": "2026-12-01T21:54:11+00:00",
+ "articoli": [
+  {
+   "article": "1",
+   "chapter": "I",
+   "section": null
+  },
+  {
+   "article": "2",
+   "chapter": "I",
+   "section": null
+  },
+  {
+   "article": "3",
+   "chapter": "I",
+   "section": null
+  },
+  {
+   "article": "4",
+   "chapter": "I",
+   "section": null
+  },
+  {
+   "article": "4a",
+   "chapter": "I",
+   "section": null
+  },
+  {
+   "article": "5",
+   "chapter": "II",
+   "section": null
+  },
+  {
+   "article": "6",
+   "chapter": "III",
+   "section": "1"
+  },
+  {
+   "article": "7",
+   "chapter": "III",
+   "section": "1"
+  },
+  {
+   "article": "8",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "9",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "10",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "11",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "12",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "13",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "14",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "15",
+   "chapter": "III",
+   "section": "2"
+  },
+  {
+   "article": "16",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "17",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "18",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "19",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "20",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "21",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "22",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "23",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "24",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "25",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "26",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "27",
+   "chapter": "III",
+   "section": "3"
+  },
+  {
+   "article": "28",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "29",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "30",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "31",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "32",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "33",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "34",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "35",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "36",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "37",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "38",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "39",
+   "chapter": "III",
+   "section": "4"
+  },
+  {
+   "article": "40",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "41",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "42",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "43",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "44",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "45",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "46",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "47",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "48",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "49",
+   "chapter": "III",
+   "section": "5"
+  },
+  {
+   "article": "50",
+   "chapter": "IV",
+   "section": null
+  },
+  {
+   "article": "51",
+   "chapter": "V",
+   "section": "1"
+  },
+  {
+   "article": "52",
+   "chapter": "V",
+   "section": "1"
+  },
+  {
+   "article": "53",
+   "chapter": "V",
+   "section": "2"
+  },
+  {
+   "article": "54",
+   "chapter": "V",
+   "section": "2"
+  },
+  {
+   "article": "55",
+   "chapter": "V",
+   "section": "3"
+  },
+  {
+   "article": "56",
+   "chapter": "V",
+   "section": "4"
+  },
+  {
+   "article": "57",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "58",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "59",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "60",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "60a",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "61",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "62",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "63",
+   "chapter": "VI",
+   "section": null
+  },
+  {
+   "article": "64",
+   "chapter": "VII",
+   "section": "1"
+  },
+  {
+   "article": "65",
+   "chapter": "VII",
+   "section": "1"
+  },
+  {
+   "article": "66",
+   "chapter": "VII",
+   "section": "1"
+  },
+  {
+   "article": "67",
+   "chapter": "VII",
+   "section": "1"
+  },
+  {
+   "article": "68",
+   "chapter": "VII",
+   "section": "1"
+  },
+  {
+   "article": "69",
+   "chapter": "VII",
+   "section": "1"
+  },
+  {
+   "article": "70",
+   "chapter": "VII",
+   "section": "2"
+  },
+  {
+   "article": "71",
+   "chapter": "VIII",
+   "section": null
+  },
+  {
+   "article": "72",
+   "chapter": "IX",
+   "section": "1"
+  },
+  {
+   "article": "73",
+   "chapter": "IX",
+   "section": "2"
+  },
+  {
+   "article": "74",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "75",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "75a",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "75b",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "75c",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "75d",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "76",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "77",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "78",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "79",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "80",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "81",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "82",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "83",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "84",
+   "chapter": "IX",
+   "section": "3"
+  },
+  {
+   "article": "85",
+   "chapter": "IX",
+   "section": "4"
+  },
+  {
+   "article": "86",
+   "chapter": "IX",
+   "section": "4"
+  },
+  {
+   "article": "87",
+   "chapter": "IX",
+   "section": "4"
+  },
+  {
+   "article": "88",
+   "chapter": "IX",
+   "section": "5"
+  },
+  {
+   "article": "89",
+   "chapter": "IX",
+   "section": "5"
+  },
+  {
+   "article": "90",
+   "chapter": "IX",
+   "section": "5"
+  },
+  {
+   "article": "91",
+   "chapter": "IX",
+   "section": "5"
+  },
+  {
+   "article": "92",
+   "chapter": "IX",
+   "section": "5"
+  },
+  {
+   "article": "93",
+   "chapter": "IX",
+   "section": "5"
+  },
+  {
+   "article": "94",
+   "chapter": "IX",
+   "section": "5"
+  },
+  {
+   "article": "95",
+   "chapter": "X",
+   "section": null
+  },
+  {
+   "article": "96",
+   "chapter": "X",
+   "section": null
+  },
+  {
+   "article": "97",
+   "chapter": "XI",
+   "section": null
+  },
+  {
+   "article": "98",
+   "chapter": "XI",
+   "section": null
+  },
+  {
+   "article": "99",
+   "chapter": "XII",
+   "section": null
+  },
+  {
+   "article": "100",
+   "chapter": "XII",
+   "section": null
+  },
+  {
+   "article": "101",
+   "chapter": "XII",
+   "section": null
+  },
+  {
+   "article": "102",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "103",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "104",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "105",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "106",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "107",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "108",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "109",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "110",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "111",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "112",
+   "chapter": "XIII",
+   "section": null
+  },
+  {
+   "article": "113",
+   "chapter": "XIII",
+   "section": null
+  }
+ ]
+}

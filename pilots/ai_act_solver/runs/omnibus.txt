@@ -1,0 +1,6 @@
+Le quattro regole sull'Omnibus (src/document_check/stale_facts.py)
+- R1: alto rischio dell'allegato III, sezione 2: testo 2024 dal 2026-08-02, testo 2026 dal 2027-12-02; ritrovata: giorni 2026-08-02..2027-12-01
+- R2: alto rischio dell'allegato I, sezione 2: testo 2024 dal 2027-08-02, testo 2026 dal 2028-08-02; ritrovata: giorni 2027-08-02..2028-08-01
+- R3: art. 4, impronte 2024 e 2026 diverse: testo cambiato; la data (capo I, 2/2/2025) no
+- R4: art. 10, paragrafi 2024 ['1', '2', '3', '4', '5', '6'], 2026 ['1', '2', '3', '4', '6']; art. 4a nel 2024 no, nel 2026 sì (capo I: si applica dal 2/2/2025, esiste dal 27/7/2026)
+  R3 e R4 dicono che cosa chiedono gli articoli, non da quando: la forma logica di 111 e 113 non le vede.

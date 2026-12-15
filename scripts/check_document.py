@@ -17,7 +17,10 @@ Texts are cached in ~/.cache/normaai/cellar (Italian articles in its
 "normattiva" folder), or in $NORMAAI_TEXT_CACHE. The first check of an EU act
 downloads it (about 5 s); an Italian article takes about half a second.
 
-Formats: .docx, .pdf, .html, .txt, .md.
+Formats: .docx, .pdf, .html, .txt, .md. Of a .docx the check reads also the
+footnotes and endnotes, the headers and footers and the text boxes; a reference
+found there says where it is ("nota a piè di pagina 2"). The report says what was
+not read: comments, images, embedded objects, text deleted with tracked changes.
 """
 
 import argparse
@@ -31,11 +34,16 @@ from typing import NoReturn
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.document_check.check import build_lock, check_text, recheck  # noqa: E402
-from src.document_check.extract import UnsupportedFormatError, load_text  # noqa: E402
+from src.document_check.extract import (  # noqa: E402
+    DocumentTextError,
+    UnsupportedFormatError,
+    load_document,
+)
 from src.document_check.report import (  # noqa: E402
     render_html,
     render_recheck_html,
     summary_lines,
+    where,
 )
 from src.document_check.sources import default_cache_dir, default_source  # noqa: E402
 
@@ -173,22 +181,37 @@ def main(argv: list[str] | None = None) -> int:
     _writable(lock_path, "il file delle disposizioni")
     # The PDF reader logs what it finds wrong before it gives up: the line below says it.
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)
+    suffix = args.documento.suffix.lower()
     try:
-        text = load_text(args.documento)
+        document = load_document(args.documento)
     except UnsupportedFormatError as e:
         _stop(f"{e}. Formati letti: .docx, .pdf, .html, .txt, .md")
+    except DocumentTextError as e:
+        _stop(f"non riesco a leggere {args.documento}: {e}")
     except Exception:  # noqa: BLE001 - whatever the parser raises, the file is not what it says
-        _stop(
-            f"non riesco a leggere {args.documento}: non sembra un file "
-            f"{args.documento.suffix.lower()} valido"
-        )
+        if args.documento.stat().st_size == 0:
+            _stop(f"il documento {args.documento} è vuoto")
+        _stop(f"non riesco a leggere {args.documento}: non sembra un file {suffix} valido")
+    if not document.text.strip():
+        # A Word file that holds nothing, not even a picture, is as empty as one of 0 bytes.
+        if args.documento.stat().st_size == 0 or (suffix == ".docx" and not document.unread):
+            _stop(f"il documento {args.documento} è vuoto")
+        why = ""
+        pictures = any(item.endswith((" immagine", " immagini")) for item in document.unread)
+        if suffix == ".pdf" or pictures:
+            why = ": se è fatto di immagini, come una scansione, va prima convertito in testo"
+        if document.unread:
+            why += f" (non ho letto: {', '.join(document.unread)})"
+        _stop(f"nel documento {args.documento} non c'è testo da leggere{why}")
     check = check_text(
-        text,
+        document.text,
         source,
         document=args.documento.name,
         lang=args.lingua,
         document_date=args.data,
         today=today,
+        parts=document.parts,
+        unread=document.unread,
     )
     lock_path.write_text(
         json.dumps(build_lock(check), ensure_ascii=False, indent=2), encoding="utf-8"
@@ -196,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     report.write_text(render_html(check, lock_path.name), encoding="utf-8")
     print("\n".join(summary_lines(check)))
     if check.own_articles:
-        own = ", ".join(f"{ref.raw} (riga {ref.line})" for ref in check.own_articles)
+        own = ", ".join(f"{ref.raw} ({where(ref)})" for ref in check.own_articles)
         print(f"Articoli del documento, non controllati: {own}")
     print(f"Report: {report}")
     print(f"Disposizioni citate: {lock_path}")

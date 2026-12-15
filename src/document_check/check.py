@@ -76,7 +76,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from src.agents.citation_verifier import (
     MIN_QUOTE_CHARS,
@@ -93,11 +93,15 @@ from src.agents.citation_verifier import (
 from src.document_check.extract import (
     ACT_NAMES,
     Act,
+    Part,
     Provision,
     Reference,
+    body_text,
     detect_language,
     eu_act,
     paragraph_label,
+    part_at,
+    part_references,
     quote_language,
     split_references,
 )
@@ -120,6 +124,9 @@ from src.document_check.official import (
     find_article,
 )
 from src.document_check.stale_facts import Rule, Statement, find_statements, official_passage
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 # ─── Statuses ────────────────────────────────────────────────────────
 
@@ -274,6 +281,8 @@ class DocumentCheck:
     # References to the document's own articles ("art. 12 del presente
     # Contratto"): listed, neither checked nor in the lock file.
     own_articles: list[Reference] = field(default_factory=list)
+    # What the check did not read in the document ("2 immagini", "1 commento").
+    unread: list[str] = field(default_factory=list)
 
     def group(self, name: str) -> list[Finding]:
         return [f for f in self.findings if f.status.group == name]
@@ -2115,12 +2124,15 @@ def _check_statements(
     lang: str,
     document_date: str | None,
     today: str,
+    from_line: int = 1,
 ) -> list[Finding]:
-    """A finding for each sentence of ``text`` that states a rule as it was before it changed."""
+    """A finding for each sentence of ``text`` that states a rule as it was before it changed,
+    from line ``from_line`` on."""
     memo: dict[str, _InForce | str] = {}
     return [
         _check_statement(statement, source, lang, document_date, memo, today)
         for statement in find_statements(text, references)
+        if statement.line >= from_line
     ]
 
 
@@ -2132,17 +2144,42 @@ def check_text(
     lang: str | None = None,
     document_date: str | None = None,
     today: str | None = None,
+    parts: Sequence[Part] = (),
+    unread: Sequence[str] = (),
 ) -> DocumentCheck:
-    """Check every reference and statement in ``text``; ``document_date`` is ISO or None."""
-    lang = (lang or detect_language(text)).upper()
+    """Check every reference and statement in ``text``; ``document_date`` is ISO or None.
+
+    ``parts`` are the parts outside the body (footnotes, headers, text boxes) that
+    ``text`` holds after it, as ``load_document`` gives them. The body is read alone, as
+    if they were not there: what a note or a header names does not change what the body
+    says. The parts are read with the whole document (``part_references``). ``unread``
+    is what was not read, for the report to say it.
+    """
+    body = body_text(text, parts)
+    lang = (lang or detect_language(body if body.strip() else text)).upper()
     today = today or date.today().isoformat()
     findings: list[Finding] = []
     searches = _Searches()
-    references, own = split_references(text)
-    for ref in references:
+    references, own = split_references(body)
+    in_parts, own_in_parts = part_references(text, parts, references)
+    for ref in references + in_parts:
         checked = _check_reference(ref, source, lang, document_date, today, searches)
         findings.extend(_doubt_the_deduced_act(ref, checked))
-    findings.extend(_check_statements(text, references, source, lang, document_date, today))
+    findings.extend(_check_statements(body, references, source, lang, document_date, today))
+    if parts:
+        findings.extend(
+            _check_statements(
+                text,
+                references + in_parts,
+                source,
+                lang,
+                document_date,
+                today,
+                from_line=parts[0].first_line,
+            )
+        )
+        for f in findings:
+            f.reference.part = part_at(parts, f.reference.line)
     findings.sort(key=lambda f: f.reference.start)  # stable: the document's order
     return DocumentCheck(
         document=document,
@@ -2150,7 +2187,8 @@ def check_text(
         document_date=document_date,
         lang=lang,
         findings=findings,
-        own_articles=own,
+        own_articles=own + own_in_parts,
+        unread=list(unread),
     )
 
 

@@ -522,7 +522,9 @@ non si può fermare, quindi è il lavoro stesso a dover finire presto.
 
 - **File e testo.** Il file caricato pesa al massimo 10 MB (`document_check_max_bytes`), il
   suo testo ha al massimo 400.000 caratteri (`document_check_max_chars`) e il documento cita
-  al massimo 300 disposizioni (`document_check_max_references`). Un .docx è un archivio zip:
+  al massimo 300 disposizioni (`document_check_max_references`). Di un .docx contano tutte le
+  parti che il controllo legge, cioè anche note, intestazioni, piè di pagina e caselle di
+  testo. Un .docx è un archivio zip:
   prima di leggerlo, viene rifiutato se le sue parti aperte (testo, stili, immagini) superano
   in tutto 20 MB, o se una parte di più di 1 MB è compressa più di 100 volte (un documento
   vero comprime il testo da 5 a 15 volte, una «bomba zip» migliaia di volte). La risposta è
@@ -538,6 +540,12 @@ non si può fermare, quindi è il lavoro stesso a dover finire presto.
   («di seguito "Regolamento"») indica l'atto della sua ultima definizione che lo precede.
   `tests/test_document_check_scale.py` lo controlla in CI con un limite di 15 secondi per
   testo.
+- **Le parti di un .docx.** Il tempo di lettura cresce con il file, anche con un file fatto
+  per essere lento: 80.000 note in circa 2 secondi, 32.000 note ognuna con un campo mai chiuso
+  in circa un secondo, 32.000 segni di nota personalizzati di seguito in meno di un secondo,
+  8.000 sezioni in un quinto di secondo. Le etichette restano corte: il segno personalizzato di
+  una nota si taglia a 10 caratteri, e le sezioni di un'intestazione si nominano a gruppi e al
+  massimo cinque («sezioni 2-40», «sezioni 1, 3, 5, 7, 9 e altre 6»).
 - **Citazioni.** Una citazione si cerca prima nella disposizione citata, in pochi millesimi
   di secondo. Solo se lì non c'è si cerca nel resto dell'atto e nelle versioni precedenti, e
   ognuna di queste ricerche rilegge l'intero atto (da un decimo a qualche decimo di
@@ -571,7 +579,20 @@ python scripts/check_document.py policy_ia.pdf --data 2026-03-15
 python scripts/check_document.py --ricontrolla informativa.norma-lock.json
 ```
 
-Formats: `.docx` (tables included), `.pdf` (text layer only, no OCR), `.html`, `.txt`, `.md`.
+Formats: `.docx`, `.pdf` (text layer only, no OCR), `.html`, `.txt`, `.md`; the last three in
+UTF-8, UTF-16 with its byte order mark or Windows-1252. Of a `.docx` the check reads, in the
+order of the document, the body with its tables (tables in cells too), footnotes and
+endnotes, headers and footers, text boxes, content controls, the text Word shows of a field,
+text inserted with tracked changes. The body is checked alone, as
+before. A note or a text box is read where the body calls it, so "del medesimo regolamento"
+in a note is the act of the passage that calls it; headers and footers come last. A reference
+outside the body says where it is in Word's words ("nota a piè di pagina 2", "intestazione"),
+instead of a line number, which Word does not have. Comments, text deleted with tracked
+changes, images, charts, embedded objects and equations are not read. The HTML report and the
+command line list what was not read ("Non ho letto: 1 commento, 2 immagini"), with the pages of
+a PDF that have no text and the characters of a text file that could not be decoded. On the
+site the page does not show the place yet, and nothing says what was not read: see «Known
+limits».
 The report (`*.controllo.html`) is in Italian. Texts are cached in `$NORMAAI_TEXT_CACHE`
 when set, otherwise in `~/.cache/normaai/cellar`, or under the system temporary folder when the
 home cache cannot be created (`--cache` to change it); Italian articles go in its `normattiva`
@@ -579,10 +600,11 @@ folder. The list of EU versions is asked again after a day.
 
 When something is wrong the command says what, in one line, and ends with code 2 before
 reading anything on the network: the document or the lock file is not there, the file is not
-what its extension says ("non sembra un file .docx valido"), the folder of `--report` or
-`--lock` does not exist, or the file given to `--ricontrolla` is not a lock file written by
-this command, or `--data` is not a date. A lock file with no provisions is re-checked to
-"niente da ricontrollare".
+what its extension says ("non sembra un file .docx valido"), the document is empty or has no
+text to read (a scan has to be turned into text first), a PDF asks for a password, the folder
+of `--report` or `--lock` does not exist, or the file given to `--ricontrolla` is not a lock
+file written by this command, or `--data` is not a date. A lock file with no provisions is
+re-checked to "niente da ricontrollare".
 
 From Python (the API and the scheduled re-check use the same objects):
 
@@ -598,6 +620,7 @@ changes = recheck(build_lock(check), default_source())
 | Module | Role |
 |---|---|
 | `src/document_check/extract.py` | Acts, provisions, quotes in the document text (no network) |
+| `src/document_check/docx_text.py` | The text of a `.docx`: the body, then its text boxes, notes, headers and footers, each with its place in Word's words; what is not read |
 | `src/document_check/stale_facts.py` | Rules of statements an amendment made untrue; sentences that state them (no network) |
 | `src/document_check/official.py` | Versions and articles from CELLAR: `EurLexClient.list_consolidated_celex`, `download_full_text_html`, the corpus chunker; on-disk cache |
 | `src/document_check/normattiva.py` | Italian articles from the Normattiva open data API: client, HTML parsing, on-disk cache |
@@ -612,6 +635,7 @@ changes = recheck(build_lock(check), default_source())
 | `tests/test_document_check_linking.py` | Whose article is it: the rules of «Di chi è un articolo», each with its examples |
 | `tests/test_document_check_corpus.py` | The extractor measured on forty sample documents with the act of every reference labelled (`tests/fixtures/document_check/linking/`, with a README on how they were made) |
 | `tests/test_document_check_recitals.py`, `tests/test_document_check_output.py` | Recitals read in the act as adopted; what the report and the command line say |
+| `tests/test_document_check_docx_parts.py` | The parts of a `.docx` and where each reference is, what is not read, empty and unreadable files, encodings of text files |
 
 ## Known limits
 
@@ -644,6 +668,12 @@ changes = recheck(build_lock(check), default_source())
 - The web page shows less than the HTML report: the API does not store the document's own
   articles, and the page does not show the name of something the check does not know (the API
   returns it in `act.name`, with no `id`; a treaty has an `id`, "INT:tfue").
+- The site does not say where a reference outside the body of a `.docx` is, nor what was not
+  read. The API returns the place in `part`, with `line` 0, and the page writes "Nel
+  documento" (the HTML and PDF reports the site downloads do show the place). The list of what
+  was not read (comments, deleted text, images, pages of a PDF without text, characters that
+  could not be decoded) is not stored with the check, so neither the page nor those reports say
+  "Non ho letto": only the command line does.
 - Some consolidated versions have no XHTML in CELLAR (the AI Act of 2024-07-12 in Italian):
   the check falls back to the version before, down to the act as adopted.
 - Italian law: only the cited articles of state acts on Normattiva are read; regional
@@ -656,7 +686,7 @@ changes = recheck(build_lock(check), default_source())
   transparency, GPAI, the Omnibus or the new dates is left alone, even when another part of
   it is outdated: the rules prefer missing a statement to flagging a right one.
 - No case law, no authority guidance yet.
-- Scanned PDFs (no text layer) give no text.
+- Scanned PDFs (no text layer) give no text: the command and the API stop and say so.
 
 Measured on 2026-10-28 on a sample AI policy (12 provisions cited, 3 planted errors: an
 outdated quote of AI Act art. 4, a paragraph that does not exist, an invented quote): all

@@ -1,0 +1,38 @@
+{
+ "_source": {
+  "endpoint": "POST https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto-urn",
+  "urn": "urn:nir:stato:legge:1970;300~art28!vig=2000-04-25",
+  "retrieved": "2026-12-15"
+ },
+ "status": 200,
+ "body": {
+  "code": null,
+  "message": null,
+  "data": {
+   "atto": {
+    "titolo": "LEGGE 20 maggio 1970, n. 300",
+    "sottoTitolo": "Norme  sulla  tutela  della liberta' e dignita' dei lavoratori, della\nliberta' sindacale e dell'attivita' sindacale, nei luoghi di lavoro e\nnorme sul collocamento.\n",
+    "articoloHtml": "<div class=\"bodyTesto\">\n        <h2 class=\"preamble-title-akn\"></h2>\n        <h2 class=\"preamble-end-akn\"></h2>\n        <h2 class=\"article-num-akn\" id=\"art_28\">Art. 28</h2>\n        <div class=\"article-heading-akn\">(Repressione della condotta antisindacale)</div>\n        <span class=\"art-just-text-akn\">\n            <br>\n            \n            <br>\n             Qualora il datore di lavoro ponga in essere comportamenti diretti ad impedire o limitare l'esercizio della libert&agrave; e della attivit&agrave; sindacale nonch&egrave; del diritto di sciopero, su ricorso degli organismi locali delle associazioni sindacali nazionali che vi abbiano interesse, il pretore del luogo ove &egrave; posto in essere il comportamento denunziato, nei due giorni successivi, convocate le parti ed assunte sommarie informazioni, qualora ritenga sussistente la violazione di cui al presente comma, ordina al datore di lavoro, con decreto motivato ed immediatamente esecutivo, la cessazione del comportamento illegittimo e la rimozione degli effetti.\n            <br>\n             L'efficacia esecutiva del decreto non pu&ograve; essere revocata fino alla sentenza con cui il pretore in funzione di giudice del lavoro definisce il giudizio instaurato a norma del comma successivo.\n            <br>\n             Contro il decreto che decide sul ricorso &egrave; ammessa, entro 15 giorni dalla comunicazione del decreto alle parti, opposizione davanti al pretore in funzione di giudice del lavoro che decide con sentenza immediatamente esecutiva. Si osservano le disposizioni degli <a href=\"http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:codice.procedura.civile:1940-10-28;1443~art413\" target=\"_blank\">articoli 413 e seguenti del codice di procedura civile</a>.\n            <br>\n             Il datore di lavoro che non ottempera al decreto, di cui al primo comma, o alla sentenza pronunciata nel giudizio di opposizione &egrave; punito ai sensi dell'<a href=\"http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:codice.penale:1930-10-19;1398~art650\" target=\"_blank\">articolo 650 del codice penale</a>.\n            <br>\n             L'autorit&agrave; giudiziaria ordina la pubblicazione della sentenza penale di condanna nei modi stabiliti dall'<a href=\"http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:codice.penale:1930-10-19;1398~art36\" target=\"_blank\">articolo 36 del codice penale</a>.\n            <br>\n             \n            <div class=\"ins-akn\" eId=\"ins_1\">\n                ((Se il comportamento di cui al primo comma &egrave; posto in essere da una amministrazione statale o da un altro ente pubblico non economico, l'azione &egrave; proposta con ricorso davanti al pretore competente per territorio.\n                <br>\n                 Qualora il comportamento antisindacale sia lesivo anche di situazioni soggettive inerenti al rapporto di impiego, le organizzazioni sindacali di cui al primo comma, ove intendano ottenere anche la rimozione dei provvedimenti lesivi delle predette situazioni, propongono il ricorso davanti al tribunale amministrativo regionale competente per territorio, che provvede in via di urgenza con le modalit&agrave; di cui al primo comma. Contro il decreto che decide sul ricorso &egrave; ammessa, entro quindici giorni dalla comunicazione del decreto alle parti, opposizione davanti allo stesso tribunale, che decide con sentenza immediatamente esecutiva))\n            </div>\n            .\n            <br>\n            \n        </span>\n    </div>",
+    "tipoProvvedimentoDescrizione": "LEGGE",
+    "tipoProvvedimentoCodice": "PLE",
+    "annoProvvedimento": 1970,
+    "meseProvvedimento": 5,
+    "giornoProvvedimento": 20,
+    "numeroProvvedimento": 300,
+    "tipoSupplementoCode": "NO",
+    "numeroSupplemento": 0,
+    "annoGU": 1970,
+    "meseGU": 5,
+    "giornoGU": 27,
+    "numeroGU": 131,
+    "dataPubblicazioneInGazzetta": null,
+    "articoloDataInizioVigenza": "19900629",
+    "articoloDataFineVigenza": "20000425",
+    "testoInVigore": null
+   },
+   "lista": null,
+   "message": "ricerca effettuata con successo"
+  },
+  "success": true
+ }
+}

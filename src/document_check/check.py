@@ -41,9 +41,15 @@ Durata" in a contract) are not references to an act: they are listed in
 Italian law. Normattiva gives one article per request, as in force on a day,
 with the days between which that wording holds. The article must exist and be
 in force today, and so must each cited comma; a repealed article is reported
-with its last wording. A quote is verified against the article in force today;
-failing that against its earlier wordings (the one in force on the document's
-date, the ones before today's, the original): found there, it is outdated.
+with its last wording. So is a repealed comma, which Normattiva keeps as a
+note in place of its words ("8. COMMA ABROGATO DAL ..."): the day of its repeal
+and its last words are given when the earlier wordings show them, and the
+document's date changes nothing, as for a repealed article. A quote is verified
+against the article in force today (a quote cited to a repealed comma is never
+verified); failing that against its earlier wordings (the one in force on the
+document's date, the ones before today's, the original): found there, it is
+outdated, or, cited to commi that are all repealed, of the text before their
+repeal, which leaves the reference not in force, as for a repealed article.
 With a document date, a wording that started after that date is compared with
 the one in force then. A wording whose last day is already set (a repeal or an
 amendment published but not yet in force) is reported too. Only the cited
@@ -68,7 +74,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import Any
 
@@ -210,6 +216,10 @@ class Finding:
     official_quote: str | None = None  # the official words a quote matched
     before: str | None = None  # the provision in an earlier version (outdated, changed)
     before_version: Version | None = None
+    # ``before`` when it holds a part of the article only: the last words of the
+    # repealed commi it cites. Shown alone, as the last text of a repealed article
+    # is. A later ``before`` (a quote found in an earlier wording) takes its place.
+    before_part: str | None = None
     shows_quotes: bool = False  # the first finding of a reference shows its quotes
     # An altered quote: the document's words and how they differ from ``official_quote``.
     altered_quote: str | None = None
@@ -239,6 +249,17 @@ class Finding:
         if not self.act.eu and self.version is None:
             return self.act.normattiva_url
         return self.version.url(self.lang) if self.version else None
+
+    @property
+    def after_text(self) -> str | None:
+        """The article in force that ``before`` is compared with, word by word.
+
+        None when there is nothing to compare: no earlier text, no article in force
+        (a repealed article), or ``before`` is a part of the article (``before_part``).
+        """
+        if self.before and self.article and self.before != self.before_part:
+            return self.article.text
+        return None
 
 
 @dataclass
@@ -1473,8 +1494,164 @@ def _earlier_wordings(
     return found
 
 
+def _repealed(provision: Provision | None, article: ItalianArticle) -> list[str]:
+    """The cited commi that the article keeps only as the note of their repeal."""
+    if provision is None:
+        return []
+    gone = article.repealed_commi
+    return [comma for comma in provision.paragraphs if comma in gone]
+
+
+def _all_repealed(provision: Provision | None, article: ItalianArticle) -> bool:
+    """Whether the reference cites commi and the article keeps them all only as a note."""
+    cited = provision.paragraphs if provision is not None else ()
+    return bool(cited) and len(_repealed(provision, article)) == len(cited)
+
+
+def _all_in_words(provision: Provision | None, old: ItalianArticle, now: ItalianArticle) -> bool:
+    """Whether the reference cites commi and the earlier wording has words of law in them all.
+
+    An earlier wording in which a comma repealed today still had its words, not
+    one in which it was already a note. Commi without numbers are counted by
+    their place: when the two wordings do not number them alike, or do not have
+    as many, a comma of one may be another comma of the other (as in
+    _last_wordings_with).
+    """
+    if old.numbered != now.numbered or (not now.numbered and len(old.commi) != len(now.commi)):
+        return False
+    cited = provision.paragraphs if provision is not None else ()
+    gone = old.repealed_commi
+    return bool(cited) and all(c in old.comma_texts and c not in gone for c in cited)
+
+
+def _in_cited_commi(
+    quote: str, act: Act, provision: Provision | None, article: ItalianArticle
+) -> bool:
+    """Whether a quote found in ``article`` is in the commi the reference cites.
+
+    The quote is looked for again in the words of those commi alone, in the
+    order of the article: found there, they hold it, whatever other comma has
+    the same words. The comma the verifier names is not enough: it reads an
+    article whose commi have no numbers as one paragraph, and names no comma
+    when it cannot check the numbers.
+    """
+    cited = provision.paragraphs if provision is not None else ()
+    words = [text for comma, text in article.comma_texts.items() if comma in cited]
+    if not words:
+        return False
+    alone = replace(
+        article.article,
+        text="\n".join(words),
+        paragraphs=tuple(p for p in article.article.paragraphs if p in cited),
+    )
+    return _verify_in(quote, act, alone).verified
+
+
+def _mark_in_repealed(finding: Finding, result: VerificationResult) -> None:
+    """A quote in the article in force, cited to commi that are all repealed.
+
+    It cannot be in them, they hold only Normattiva's note: it is in another
+    comma the check cannot tell (in more than one, or across two), and the
+    reference is to be corrected. The finding stays "not in force".
+    """
+    cited = finding.provision.paragraphs if finding.provision is not None else ()
+    one = len(cited) == 1
+    where = _parts(finding.provision, cited) if finding.provision is not None else "comma"
+    finding.official_quote = result.official_quote
+    finding.messages.append(
+        f"La citazione è nel testo vigente, {_words(result)}, ma non {'nel' if one else 'nei'} "
+        f"{where} {'citato' if one else 'citati'}, che {'non è' if one else 'non sono'} più in "
+        "vigore."
+    )
+
+
+def _mark_before_repeal(finding: Finding, old: ItalianArticle) -> None:
+    """A quote of the words that the commi cited, all repealed today, had in an earlier wording.
+
+    As for a repealed article, the finding stays "not in force": the quote is of
+    the text as it was before the repeal. ``before`` keeps the words the commi had
+    in their last wording (_note_repealed_commi). The message says only that the
+    commi were still in force then: how each one went (repealed, or left out by a
+    converting law) is in Normattiva's note, among the messages before it.
+    """
+    cited = finding.provision.paragraphs if finding.provision is not None else ()
+    one = len(cited) == 1
+    where = _parts(finding.provision, cited) if finding.provision is not None else "comma"
+    finding.messages.append(
+        f"La citazione corrisponde al {old.version().label}, quando {'il' if one else 'i'} "
+        f"{where} {'era' if one else 'erano'} ancora in vigore."
+    )
+
+
+def _last_wordings_with(
+    italian: ItalianTextSource, now: ItalianArticle, commi: list[str]
+) -> dict[str, ItalianArticle]:
+    """For each repealed comma, the last wording in which it still had words of law.
+
+    The walk goes back one wording at a time while the comma holds only the note,
+    at most ``MAX_EARLIER`` wordings. A comma that a wording on the way does not
+    have is left without one. Commi without numbers are counted by their place:
+    when two wordings do not have as many, a comma of one may be another comma of
+    the other, and the walk stops.
+    """
+    found: dict[str, ItalianArticle] = {}
+    waiting = list(commi)
+    later = now
+    for _ in range(MAX_EARLIER):
+        earlier = _wording_before(italian, later)
+        if earlier is None or earlier.numbered != later.numbered:
+            break
+        if not later.numbered and len(earlier.commi) != len(later.commi):
+            break
+        for comma in list(waiting):
+            if comma not in earlier.comma_texts:
+                waiting.remove(comma)
+            elif comma not in earlier.repealed_commi:
+                found[comma] = earlier
+                waiting.remove(comma)
+        if not waiting:
+            break
+        later = earlier
+    return found
+
+
+def _note_repealed_commi(
+    finding: Finding, provision: Provision, now: ItalianArticle, italian: ItalianTextSource
+) -> None:
+    """The cited commi that Normattiva keeps only as the note of their repeal.
+
+    Like a repealed article: not in force, reported with Normattiva's note, with
+    the day of the repeal and the words the comma had in its last wording when
+    the earlier wordings show them. The day is the one after that wording ended,
+    never read from the note (which gives the date of the repealing act).
+    """
+    gone = _repealed(provision, now)
+    if not gone:
+        return
+    label = Provision(provision.key).label
+    notes = now.repealed_commi
+    lasts = _last_wordings_with(italian, now, gone)
+    finding.status = _worse(finding.status, MISSING)
+    for comma in gone:
+        last = lasts.get(comma)
+        since = f" dal {_italian_date(_day_after(last.end))}" if last and last.end else ""
+        word = "soppresso" if "SOPPRESS" in notes[comma] else "abrogato"
+        finding.messages.append(
+            f"{_capitalized(_commi([comma]))} dell'{label} risulta {word}{since}. Normattiva "
+            f"riporta: «{notes[comma]}»."
+        )
+    last = next((lasts[comma] for comma in gone if comma in lasts), None)
+    if last is not None:
+        # The words of the commi only: the rest of the article, which may have changed
+        # many times since, is in the text in force.
+        finding.before = finding.before_part = "\n".join(
+            last.comma_texts[comma] for comma in gone if lasts.get(comma) is last
+        )
+        finding.before_version = last.version()
+
+
 def _check_commi(finding: Finding, provision: Provision, now: ItalianArticle) -> None:
-    """Every cited comma must be in the article in force."""
+    """Every cited comma must be in the article in force (a repealed one: _note_repealed_commi)."""
     label = Provision(provision.key).label
     current = finding.version.label if finding.version else "testo vigente"
     missing = [p for p in provision.paragraphs if p not in now.commi]
@@ -1506,7 +1683,7 @@ def _check_commi(finding: Finding, provision: Provision, now: ItalianArticle) ->
         finding.messages.append(
             f"{_capitalized(_commi(missing))} {verb} nel {current}: l'{label} {have}."
         )
-    elif not unread:
+    elif not unread and not _repealed(provision, now):
         finding.messages.append(
             f"{_capitalized(provision.label)} esiste nel {current} su Normattiva."
         )
@@ -1551,9 +1728,17 @@ def _compare_italian_with_date(
     italian: ItalianTextSource,
     document_date: str,
 ) -> None:
-    """Say whether the cited article changed between the document's date and today."""
+    """Say whether the cited article changed between the document's date and today.
+
+    A cited comma repealed today is left out: it is reported as repealed whatever
+    the document's date, as a repealed article is.
+    """
     if not now.start or now.start <= document_date:
         return  # today's wording was already in force on the document's date
+    gone = _repealed(provision, now)
+    cited = tuple(comma for comma in provision.paragraphs if comma not in gone)
+    if gone and not cited:
+        return
     name = _capitalized(Provision(provision.key).label)
     day = _italian_date(document_date)
     try:
@@ -1573,12 +1758,14 @@ def _compare_italian_with_date(
                 f"l'{Provision(provision.key).label}; il testo è lo stesso."
             )
         return
-    changed, unread = _changed_commi(provision.paragraphs, then, now)
-    if provision.paragraphs and not changed:
-        rest = "; i commi non letti restano da controllare" if unread else ""
-        finding.messages.append(
-            f"{name} è cambiato dopo la data del documento ({day}), ma non nei commi citati{rest}."
-        )
+    changed, unread = _changed_commi(cited, then, now)
+    if cited and not changed:
+        if not gone:  # the repealed commi were not compared: "not in the commi cited" is unsure
+            rest = "; i commi non letti restano da controllare" if unread else ""
+            finding.messages.append(
+                f"{name} è cambiato dopo la data del documento ({day}), ma non nei commi "
+                f"citati{rest}."
+            )
         return
     finding.status = _worse(finding.status, CHANGED)
     finding.before, finding.before_version = then.text, then.version()
@@ -1660,6 +1847,7 @@ def _read_italian(
 
     finding.article = now.article
     _check_commi(finding, provision, now)
+    _note_repealed_commi(finding, provision, now, italian)
     if provision.key == "art:1" and _APPROVAL_RE.search(now.text):
         finding.status = _worse(finding.status, PARTIAL)
         finding.messages.append(
@@ -1697,7 +1885,11 @@ def _check_italian_quotes(
         for finding, now in in_force:
             result = _verify_in(quote, act, now.article)
             if result.verified:
-                _mark_verified(finding, result, _other_comma(finding.provision, now, result))
+                other = _other_comma(finding.provision, now, result)
+                if other is None and _all_repealed(finding.provision, now):
+                    _mark_in_repealed(finding, result)
+                else:
+                    _mark_verified(finding, result, other)
                 done = True
                 break
             if result.differences and near is None:
@@ -1717,8 +1909,17 @@ def _check_italian_quotes(
             continue
         for finding, now in in_force:
             for old in _earlier_wordings(italian, now, document_date):
-                if not _verify_in(quote, act, old.article).verified:
+                earlier = _verify_in(quote, act, old.article)
+                if not earlier.verified:
                     continue
+                if (
+                    _all_repealed(finding.provision, now)
+                    and _all_in_words(finding.provision, old, now)
+                    and _in_cited_commi(quote, act, finding.provision, old)
+                ):
+                    _mark_before_repeal(finding, old)
+                    done = True
+                    break
                 finding.status = _worse(finding.status, OUTDATED)
                 finding.before, finding.before_version = old.text, old.version()
                 finding.messages.append(

@@ -531,16 +531,19 @@ def _card(pdf: _ReportPDF, finding: Finding) -> None:
             finding.altered_quote,
             finding.official_quote,
         )
-    if finding.before and finding.article:
+    text_now = finding.after_text
+    if finding.before and text_now:
         old = finding.before_version.label if finding.before_version else "testo precedente"
         new = finding.version.label if finding.version else "testo vigente"
-        _diff(pdf, f"Differenze tra il {old} e il {new}", finding.before, finding.article.text)
+        _diff(pdf, f"Differenze tra il {old} e il {new}", finding.before, text_now)
     elif finding.before:
-        # A repealed article: there is no text in force to compare with, only the last one.
+        # A repealed article, or the words of a repealed comma: there is no text in
+        # force to compare with, only the last one.
         label = finding.before_version.label if finding.before_version else "testo precedente"
         last = finding.before
         if len(last) > _LAST_TEXT_CHARS:
             last = last[:_LAST_TEXT_CHARS].rsplit(" ", 1)[0] + " [...]"
+        _room(pdf, 16)  # the heading with at least two lines of the text
         _paragraph(pdf, f"Ultimo testo: {label}", style="B", size=9, after=0.8)
         _paragraph(pdf, last, size=9)
     if finding.version:

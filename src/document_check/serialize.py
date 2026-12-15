@@ -24,6 +24,14 @@ provision of ``dependencies`` it relies on, as ``{"source", "act", "key"}``, and
 ``rule``: for a sentence that states a rule as it was before an amendment, the
 ``stale_facts`` rule it matched ("R1"); null for a reference.
 
+``line`` is the line of the body of the document, 0 for a finding outside it: a
+footnote, a header, a text box. ``part`` says where that is, as
+``{"label", "kind", "mark", "page"}``: ``label`` in Word's words ("nota a piè di
+pagina 2", "intestazione, sezioni 2-5"); ``kind`` footnote, endnote, textbox, header
+or footer; ``mark`` a note's number or sign; ``page`` first, even or odd for a header
+or a footer of those pages, "" otherwise. ``part`` is null in the body, and missing
+in a check stored before it was added.
+
 ``act_inferred`` is true when the document does not write the act next to the
 reference and the check deduced it: the reports say so in their tables. ``act.id``
 is null, with the name the document gives in ``act.name``, for an act or a
@@ -41,7 +49,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from src.document_check.check import GROUPS, Change, DocumentCheck, Finding, Status
-from src.document_check.extract import Act, Provision, Reference
+from src.document_check.extract import Act, Part, Provision, Reference
 from src.document_check.official import ArticleText, Version
 
 # Characters of the document kept around a reference.
@@ -191,6 +199,30 @@ def _entry_of(finding: Finding, entries: list[dict[str, Any]]) -> dict[str, Any]
     return same_provision[0] if len(same_provision) == 1 else None
 
 
+def _part_json(part: Part | None) -> dict[str, Any] | None:
+    if part is None:
+        return None
+    return {
+        "label": part.label,
+        "kind": part.kind,
+        "mark": part.mark,
+        "page": part.page,
+    }
+
+
+def _part_from_json(item: Any) -> Part | None:
+    if not isinstance(item, dict) or not item.get("label"):
+        return None
+    return Part(
+        0,
+        0,
+        str(item["label"]),
+        kind=str(item.get("kind") or ""),
+        mark=str(item.get("mark") or ""),
+        page=str(item.get("page") or ""),
+    )
+
+
 def _finding_json(finding: Finding, number: int, entry: dict[str, Any] | None) -> dict[str, Any]:
     ref = finding.reference
     act = finding.act
@@ -209,7 +241,8 @@ def _finding_json(finding: Finding, number: int, entry: dict[str, Any] | None) -
         "id": f"f{number}",
         "group": finding.status.group,
         "status": {"code": finding.status.code, "label": finding.status.label},
-        "line": ref.line,
+        "line": ref.line if ref.part is None else 0,
+        "part": _part_json(ref.part),
         "raw": ref.raw,
         "context": clip_context(ref.context, ref.raw),
         "act": {
@@ -568,6 +601,7 @@ def _finding_from_json(item: dict[str, Any], lang: str) -> Finding:
         raw=str(item.get("raw") or ""),
         line=int(item.get("line") or 0),
         context=str(item.get("context") or ""),
+        part=_part_from_json(item.get("part")),
     )
     after_text = item.get("after_text")
     article: ArticleText | None = None

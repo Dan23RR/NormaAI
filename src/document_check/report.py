@@ -21,6 +21,9 @@ from src.document_check.check import GROUPS, Change, DocumentCheck, Finding
 from src.document_check.extract import Provision
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from src.document_check.extract import Reference
     from src.document_check.official import Version
 
 GROUP_TITLES = {
@@ -56,6 +59,8 @@ h3 { font-size: 1rem; margin: 0; }
 .card-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; }
 .pill { font-size: .85rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
 .where { color: #374151; margin: 8px 0; overflow-wrap: anywhere; }
+.unread { margin: 16px 0 0; padding: 10px 12px; border-radius: 8px; background: #f2f4f7;
+  color: #344054; }
 mark { background: #fff1b8; padding: 0 2px; border-radius: 2px; }
 blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #d0d5dd; color: #374151; }
 .card ul { margin: 8px 0; padding-left: 20px; }
@@ -170,6 +175,35 @@ def _official_label(finding: Finding) -> str:
     return f"Testo vigente dell'{article}{version}"
 
 
+def where(ref: Reference) -> str:
+    """Where a reference is, as the reader of the document finds it: the line of the body,
+    or the part of the document outside it ("nota a piè di pagina 2"), which Word shows
+    without line numbers."""
+    return ref.part.label if ref.part is not None else f"riga {ref.line}"
+
+
+def where_title(ref: Reference) -> str:
+    """``where``, at the start of a sentence: "Riga 4", "Nota a piè di pagina 2"."""
+    text = where(ref)
+    return text[:1].upper() + text[1:]
+
+
+def where_column(findings: Sequence[Finding]) -> tuple[str, list[str]]:
+    """The heading and the cells of the column that says where each finding is: the line
+    numbers alone, unless one of them is outside the body."""
+    if any(f.reference.part is not None for f in findings):
+        return "Dove", [where(f.reference) for f in findings]
+    return "Riga", [str(f.reference.line) for f in findings]
+
+
+def unread_line(unread: Sequence[str]) -> str:
+    """What the check did not read, in one sentence ("" when it read everything)."""
+    return f"Non ho letto: {', '.join(unread)}." if unread else ""
+
+
+UNREAD_ADVICE = "I riferimenti di legge scritti lì non sono controllati."
+
+
 def _card(finding: Finding) -> str:
     ref = finding.reference
     parts = [
@@ -177,7 +211,7 @@ def _card(finding: Finding) -> str:
         '<div class="card-head">',
         f'<span class="pill">{escape(finding.status.label)}</span>',
         f"<h3>{escape(_title(finding))}</h3></div>",
-        f'<p class="where">Riga {ref.line}: {_highlight(ref.context, ref.raw)}</p>',
+        f'<p class="where">{escape(where_title(ref))}: {_highlight(ref.context, ref.raw)}</p>',
     ]
     if finding.shows_quotes:
         for quote in ref.quotes:
@@ -234,33 +268,35 @@ def outcome(finding: Finding) -> str:
 
 
 def _fine_table(findings: list[Finding]) -> str:
+    heading, cells = where_column(findings)
     rows = "".join(
         "<tr>"
-        f"<td>{f.reference.line}</td>"
+        f"<td>{escape(cell)}</td>"
         f"<td>{escape(f.reference.raw)}</td>"
         f"<td>{_linked_title(f)}</td>"
         f"<td>{escape(outcome(f))}</td>"
         "</tr>"
-        for f in findings
+        for f, cell in zip(findings, cells, strict=True)
     )
     return (
-        "<table><thead><tr><th>Riga</th><th>Nel documento</th><th>Norma</th><th>Esito</th>"
+        f"<table><thead><tr><th>{heading}</th><th>Nel documento</th><th>Norma</th><th>Esito</th>"
         f"</tr></thead><tbody>{rows}</tbody></table>"
     )
 
 
 def _not_read_table(findings: list[Finding]) -> str:
+    heading, cells = where_column(findings)
     rows = "".join(
         "<tr>"
-        f"<td>{f.reference.line}</td>"
+        f"<td>{escape(cell)}</td>"
         f"<td>{escape(f.reference.raw)}</td>"
         f"<td>{_linked_title(f)}</td>"
         f"<td>{escape(' '.join(f.messages))}</td>"
         "</tr>"
-        for f in findings
+        for f, cell in zip(findings, cells, strict=True)
     )
     return (
-        "<table><thead><tr><th>Riga</th><th>Nel documento</th><th>Norma</th><th>Perché</th>"
+        f"<table><thead><tr><th>{heading}</th><th>Nel documento</th><th>Norma</th><th>Perché</th>"
         f"</tr></thead><tbody>{rows}</tbody></table>"
     )
 
@@ -313,6 +349,8 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
         f"Data del documento: {_italian_date(check.document_date)}.</p></header>",
         f'<section class="summary" aria-label="Riepilogo">{tiles}</section>',
     ]
+    if check.unread:
+        body.append(f'<p class="unread">{escape(unread_line(check.unread))} {UNREAD_ADVICE}</p>')
     if not check.findings:
         body.append("<p>Nel documento non ho trovato riferimenti ad articoli di legge.</p>")
     for name in ("correggere", "controllare"):
@@ -332,7 +370,7 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
         )
     if check.own_articles:
         items = "".join(
-            f"<li>Riga {ref.line}: {escape(ref.raw)}</li>" for ref in check.own_articles
+            f"<li>{escape(where_title(ref))}: {escape(ref.raw)}</li>" for ref in check.own_articles
         )
         body.append(
             "<section><h2>Articoli del documento, non controllati</h2>"
@@ -437,5 +475,7 @@ def summary_lines(check: DocumentCheck) -> list[str]:
     for f in check.findings:
         if f.status.group in ("correggere", "controllare"):
             words = f" («{f.reference.raw}»)" if f.rule else ""
-            lines.append(f"- riga {f.reference.line}, {_title(f)}: {f.status.label}{words}")
+            lines.append(f"- {where(f.reference)}, {_title(f)}: {f.status.label}{words}")
+    if check.unread:
+        lines.append(unread_line(check.unread))
     return lines

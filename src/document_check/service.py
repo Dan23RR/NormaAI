@@ -7,11 +7,12 @@ either is written in the same way.
 
 What happens to a document
 --------------------------
-The uploaded file is read in memory (``text_from_bytes``) and its text is
-handed to the engine. Neither is written to disk, stored or logged. What is
-stored is listed in ``src/db/models.py``: the name, the SHA-256, the findings
-with at most 160 characters around each reference, and the official text of the
-provisions the document cites.
+The uploaded file is read in memory (``document_from_bytes``) and its text is
+handed to the engine, with the parts of a Word document outside its body
+(footnotes, headers, text boxes) and what was not read. Neither is written to
+disk, stored or logged. What is stored is listed in ``src/db/models.py``: the
+name, the SHA-256, the findings with at most 160 characters around each
+reference, and the official text of the provisions the document cites.
 
 Limits
 ------
@@ -31,7 +32,6 @@ HTTP status and a sentence in Italian the interface shows as it is.
 from __future__ import annotations
 
 import asyncio
-import codecs
 import hashlib
 import io
 import re
@@ -54,7 +54,16 @@ from src.db.models import DocumentCheck as CheckRow
 from src.db.models import DocumentDependency as DependencyRow
 from src.document_check import serialize
 from src.document_check.check import GROUPS, Change, build_lock, check_text, recheck
-from src.document_check.extract import detect_language, extract_references
+from src.document_check.extract import (
+    LOSSY,
+    DocumentText,
+    blank_pages,
+    clean_text,
+    decode_text,
+    detect_language,
+    extract_references,
+    pdf_lines,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -281,24 +290,8 @@ def parse_language(value: Any) -> str | None:
 # ─── The file, in memory ─────────────────────────────────────────────
 
 
-def _clean_text(text: str) -> str:
-    """Text PostgreSQL can store and the engine reads line by line."""
-    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "")
-    # Lone surrogates (a badly decoded PDF) cannot be written as UTF-8.
-    return text.encode("utf-8", "ignore").decode("utf-8")
-
-
-def _decode(data: bytes) -> str:
-    if data.startswith(codecs.BOM_UTF8):
-        return data[len(codecs.BOM_UTF8) :].decode("utf-8", errors="replace")
-    if data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
-        return data.decode("utf-16", errors="replace")
-    try:
-        return data.decode("utf-8")
-    except UnicodeDecodeError:
-        # Notes saved by older Windows programs: accented letters would
-        # otherwise be lost and every quote with one would look altered.
-        return data.decode("cp1252", errors="replace")
+# Text PostgreSQL can store and the engine reads line by line.
+_clean_text = clean_text
 
 
 def _html_text(data: bytes) -> str:
@@ -329,21 +322,14 @@ def _check_zip(data: bytes) -> None:
             raise unreadable_file()
 
 
-def _docx_text(data: bytes) -> str:
-    import docx
+def _docx_document(data: bytes) -> DocumentText:
+    from src.document_check.docx_text import read_docx
 
     _check_zip(data)
     try:
-        document = docx.Document(io.BytesIO(data))
-        parts = [paragraph.text for paragraph in document.paragraphs]
-        for table in document.tables:
-            for row in table.rows:
-                parts.append(" | ".join(cell.text for cell in row.cells))
-    except DocumentCheckError:
-        raise
+        return read_docx(io.BytesIO(data))
     except Exception:  # noqa: BLE001 - whatever the parser raises, the file is not a readable .docx
         raise unreadable_file() from None
-    return "\n".join(parts)
 
 
 def _pdf_pages_pypdf(data: bytes, max_chars: int) -> list[str] | None:
@@ -406,21 +392,21 @@ def _pdf_pages_pdfium(data: bytes, max_chars: int) -> list[str] | None:
     return pages
 
 
-def _pdf_text(data: bytes, max_chars: int) -> str:
+def _pdf_pages(data: bytes, max_chars: int) -> list[str]:
     pages = _pdf_pages_pypdf(data, max_chars)
     if pages is None:
         pages = _pdf_pages_pdfium(data, max_chars)
     if pages is None:
         raise pdf_not_supported()
-    raw = "\n".join(pages).replace("\r\n", "\n").replace("\r", "\n")
-    # PDF lines break mid-sentence: rejoin hyphenated words and wrapped lines
-    # (the same two steps as extract.load_text).
-    raw = re.sub(r"(\w)-\n(\w)", r"\1\2", raw)
-    return re.sub(r"(?<![.:;])\n(?!\n)", " ", raw)
+    return pages
 
 
-def text_from_bytes(filename: str, data: bytes, *, max_chars: int | None = None) -> str:
-    """Plain text of an uploaded .txt, .md, .html, .docx or .pdf, read in memory."""
+def document_from_bytes(
+    filename: str, data: bytes, *, max_chars: int | None = None
+) -> DocumentText:
+    """The text of an uploaded .txt, .md, .html, .docx or .pdf, read in memory, with what
+    was not read: as the command line reads it (``extract.load_document``), except an
+    HTML page, which its parser decodes by the charset the page declares."""
     limit = max_chars if max_chars is not None else get_settings().document_check_max_chars
     suffix = extension_of(filename)
     if suffix not in SUPPORTED_EXTENSIONS:
@@ -428,14 +414,21 @@ def text_from_bytes(filename: str, data: bytes, *, max_chars: int | None = None)
     if not data:
         raise empty_file()
     if suffix in TEXT_EXTENSIONS:
-        text = _decode(data)
-    elif suffix in HTML_EXTENSIONS:
-        text = _html_text(data)
-    elif suffix == ".docx":
-        text = _docx_text(data)
-    else:
-        text = _pdf_text(data, limit)
-    return _clean_text(text)
+        text, lossy = decode_text(data)
+        return DocumentText(_clean_text(text), unread=[LOSSY] if lossy else [])
+    if suffix in HTML_EXTENSIONS:
+        return DocumentText(_clean_text(_html_text(data)))
+    if suffix == ".docx":
+        document = _docx_document(data)
+        # The lines of the parts are counted on this text: cleaning it moves none.
+        return DocumentText(_clean_text(document.text), document.parts, document.unread)
+    pages = _pdf_pages(data, limit)
+    return DocumentText(_clean_text(pdf_lines(pages)), unread=blank_pages(pages))
+
+
+def text_from_bytes(filename: str, data: bytes, *, max_chars: int | None = None) -> str:
+    """Plain text of an uploaded .txt, .md, .html, .docx or .pdf, read in memory."""
+    return document_from_bytes(filename, data, max_chars=max_chars).text
 
 
 # ─── The check itself (blocking: run it through ``run_job``) ─────────
@@ -477,13 +470,14 @@ def check_document(
     settings = get_settings()
     now = now or datetime.now(UTC)
     if data is not None:
-        content = text_from_bytes(filename, data, max_chars=settings.document_check_max_chars)
+        document = document_from_bytes(filename, data, max_chars=settings.document_check_max_chars)
         digest = hashlib.sha256(data).hexdigest()
     elif text is not None:
-        content = _clean_text(text)
+        document = DocumentText(_clean_text(text))
         digest = hashlib.sha256(text.encode("utf-8", "ignore")).hexdigest()
     else:
         raise missing_document()
+    content = document.text
     if not content.strip():
         raise no_text() if data is not None else missing_document()
     if len(content) > settings.document_check_max_chars:
@@ -492,7 +486,8 @@ def check_document(
     if cited > settings.document_check_max_references:
         raise too_many_references(settings.document_check_max_references)
 
-    language = lang or detect_language(content)
+    body = document.body
+    language = lang or detect_language(body if body.strip() else content)
     check = check_text(
         content,
         source,
@@ -500,6 +495,8 @@ def check_document(
         lang=language,
         document_date=document_date.isoformat() if document_date else None,
         today=now.date().isoformat(),
+        parts=document.parts,
+        unread=document.unread,
     )
     lock = build_lock(check)
     findings = serialize.findings_to_json(check, lock)

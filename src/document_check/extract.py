@@ -62,6 +62,7 @@ last one is that act's.
 
 from __future__ import annotations
 
+import codecs
 import math
 import re
 from bisect import bisect_left, bisect_right
@@ -1523,6 +1524,26 @@ def paragraph_label(paragraph: str) -> str:
     return f"{m.group(1)}-{m.group(2)}" if m else paragraph
 
 
+@dataclass(frozen=True)
+class Part:
+    """A part of a document outside its body, where the text of the document holds it.
+
+    A footnote, a header, a text box: ``label`` names it as Word does ("nota a piè di
+    pagina 2", "intestazione della prima pagina"), for a reference found there to say
+    where it is. Word has no line numbers.
+    """
+
+    first_line: int  # the 1-based lines of the text that hold it
+    last_line: int
+    label: str
+    kind: str = ""  # footnote, endnote, textbox, header or footer
+    mark: str = ""  # a note's number or sign, as Word writes it
+    page: str = ""  # a header's or footer's pages: first, even, odd; "" for every page
+    anchor: int = 0  # the line of the body that calls the note or holds the text box
+    # Where in that line: after its first ``column`` characters; None, after the line.
+    column: int | None = None
+
+
 @dataclass
 class Reference:
     """A reference to one or more provisions of an act, as written in the document."""
@@ -1557,6 +1578,7 @@ class Reference:
     # The act named next to the reference that amends ``act``, when the article was
     # given to the act amended: "Article 50(2), as amended by Regulation (EU) 2026/1744".
     amended_by: Act | None = None
+    part: Part | None = None  # where it is, when not in the body: a footnote, a header
 
 
 def _numbers(text: str) -> list[str]:
@@ -4249,6 +4271,109 @@ def split_references(text: str) -> tuple[list[Reference], list[Reference]]:
     )
 
 
+def body_text(text: str, parts: Sequence[Part]) -> str:
+    """The body of a document whose ``text`` holds ``parts`` after it."""
+    if not parts:
+        return text
+    return "\n".join(text.split("\n")[: parts[0].first_line - 2])
+
+
+def part_at(parts: Sequence[Part], line: int) -> Part | None:
+    """The part that holds ``line`` of the text; None for a line of the body."""
+    i = bisect_right(parts, line, key=lambda part: part.first_line) - 1
+    return parts[i] if i >= 0 and line <= parts[i].last_line else None
+
+
+def part_references(
+    text: str, parts: Sequence[Part], body_references: Sequence[Reference] | None = None
+) -> tuple[list[Reference], list[Reference]]:
+    """The references in the ``parts`` of a document, and those to its own articles there.
+
+    ``text`` holds the body, then the parts. They are read with the whole document, as
+    ``split_references`` reads it, but in the order of a reader: each note and text box
+    where the body calls it, so that "art. 13 del medesimo regolamento" in a note called
+    right after "Regolamento (UE) 2016/679" is that regulation, even when the line names
+    another one after the mark; headers and footers at the end. A mark inside a citation
+    of the body ("l'art. 6¹ del GDPR") is read at its end, act included: the note is about
+    the whole citation. ``body_references`` are those of the body, when already found.
+    Positions and lines are those of ``text``; each reference knows its part.
+    """
+    if not parts:
+        return [], []
+    lines = text.split("\n")
+    starts = [0, *(m.end() for m in re.finditer("\n", text))]
+    body_lines = parts[0].first_line - 2
+    called: dict[int, list[Part]] = {}
+    for part in parts:
+        if 0 < part.anchor <= body_lines:
+            called.setdefault(part.anchor, []).append(part)
+    if body_references is None:
+        body_references = split_references(body_text(text, parts))[0] if called else []
+    # Where each citation of a line that calls a part begins and ends, in that line.
+    citations: dict[int, list[tuple[int, int]]] = {}
+    for ref in body_references:
+        if ref.line in called:
+            begin, end = ref.start - starts[ref.line - 1], ref.end - starts[ref.line - 1]
+            if ref.raw and text.startswith(ref.raw, ref.start):
+                end = max(end, begin + len(ref.raw))
+            citations.setdefault(ref.line, []).append((begin, end))
+
+    def mark_at(n: int, part: Part) -> int:
+        """Where line ``n`` calls ``part``: the end of the citation the mark stands in."""
+        line = lines[n - 1]
+        if part.column is None:
+            return len(line)
+        at = min(part.column, len(line))
+        for begin, end in citations.get(n, ()):
+            if begin < at < end:
+                at = min(end, len(line))
+        return at
+
+    # The lines read, and the line of ``text`` each one is: 0 for the empty lines around
+    # a part. A line of the body is cut where it calls a part.
+    read_lines: list[str] = []
+    order: list[int] = []
+
+    def read_part(part: Part) -> None:
+        read_lines.append("")
+        order.append(0)
+        for n in range(part.first_line, part.last_line + 1):
+            read_lines.append(lines[n - 1])
+            order.append(n)
+
+    for n in range(1, body_lines + 1):
+        line, cut = lines[n - 1], 0
+        marks = sorted(((mark_at(n, part), part) for part in called.get(n, [])), key=lambda m: m[0])
+        for at, part in marks:
+            read_lines.append(line[cut:at])
+            order.append(n)
+            cut = at
+            read_part(part)
+            read_lines.append("")
+            order.append(0)
+        read_lines.append(line[cut:])
+        order.append(n)
+    for part in parts:
+        if not 0 < part.anchor <= body_lines:
+            read_part(part)
+    read = "\n".join(read_lines)
+    starts_read = [0, *(m.end() for m in re.finditer("\n", read))]
+    found: tuple[list[Reference], list[Reference]] = ([], [])
+    for refs, kept in zip(split_references(read), found, strict=True):
+        for ref in refs:
+            n = order[ref.line - 1]
+            where = part_at(parts, n)
+            if where is None:
+                continue  # the body's: found by reading the body alone
+            start = starts[n - 1] + ref.start - starts_read[ref.line - 1]
+            ref.start, ref.end = start, start + ref.end - ref.start
+            ref.line, ref.part = n, where
+            kept.append(ref)
+    for kept in found:
+        kept.sort(key=lambda ref: ref.start)
+    return found
+
+
 def extract_references(text: str) -> list[Reference]:
     """Every reference to a provision of an act in ``text``, with its act and quotes.
 
@@ -4324,36 +4449,142 @@ class UnsupportedFormatError(ValueError):
     """A file of a kind the check does not read, told by its extension."""
 
 
-def load_text(path: Path) -> str:
-    """Plain text of a .txt, .md, .html, .docx or .pdf document.
+class DocumentTextError(ValueError):
+    """A file of a kind the check reads, whose text it cannot reach. The message says why,
+    after "non riesco a leggere <file>: "."""
 
-    ``UnsupportedFormatError`` for another extension; whatever the parser raises, when the
-    file is not what its extension says.
+
+@dataclass
+class DocumentText:
+    """The text of a document as the check reads it, and what it did not read.
+
+    The body comes first; the parts outside it (``parts``, in order) follow, each after
+    an empty line. ``unread`` says in a few words what the check did not read ("2
+    immagini", "1 commento"), for the report to say it.
+    """
+
+    text: str
+    parts: list[Part] = field(default_factory=list)
+    unread: list[str] = field(default_factory=list)
+
+    @property
+    def body(self) -> str:
+        return body_text(self.text, self.parts)
+
+
+PASSWORD_PROTECTED = "è protetto da password. Per controllarlo serve una copia senza protezione"
+# A text whose encoding the check does not know: the characters it cannot read are
+# replaced, and the report says so.
+LOSSY = "alcuni caratteri, scritti in una codifica che non riconosco"
+TEXT_SUFFIXES = (".txt", ".md", ".text")
+HTML_SUFFIXES = (".html", ".htm")
+READ_SUFFIXES = (*TEXT_SUFFIXES, *HTML_SUFFIXES, ".docx", ".pdf")
+
+
+def decode_text(data: bytes) -> tuple[str, bool]:
+    """The text of a plain text file, and whether some characters could not be read.
+
+    UTF-8 or UTF-16 with their byte order mark, UTF-8 without, otherwise Windows-1252:
+    the notes older Windows programs save, whose accented letters would be lost. A UTF-8
+    text with a few bytes that are not UTF-8 (a word pasted from an older program) stays
+    UTF-8 when it has at least as many letters of UTF-8 as bytes it loses: read as
+    Windows-1252, every accented letter of it would be wrong ("Ã¨"). A Windows-1252 text
+    has almost none: its accented letters are not UTF-8.
+    """
+    if data.startswith(codecs.BOM_UTF8):
+        data, encoding = data[len(codecs.BOM_UTF8) :], "utf-8"
+    elif data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        encoding = "utf-16"
+    else:
+        try:
+            return data.decode("utf-8"), False
+        except UnicodeDecodeError:
+            encoding = "cp1252"
+        as_utf8 = data.decode("utf-8", errors="replace")
+        lost = as_utf8.count("\ufffd")
+        if sum(1 for char in as_utf8 if ord(char) > 127) - lost >= lost:
+            return as_utf8, True
+    try:
+        return data.decode(encoding), False
+    except UnicodeDecodeError:
+        return data.decode(encoding, errors="replace"), True
+
+
+def clean_text(text: str) -> str:
+    """Text the check reads line by line and a database stores: one kind of line break,
+    no NUL characters, no halves of a character (a badly decoded PDF)."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "")
+    return text.encode("utf-8", "ignore").decode("utf-8")
+
+
+def html_text(markup: str) -> str:
+    """The text of an HTML page, without its scripts and styles."""
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(markup, "html.parser")
+    for tag in soup(["script", "style"]):
+        tag.decompose()
+    return re.sub(r"\n{3,}", "\n\n", soup.get_text("\n"))
+
+
+def blank_pages(pages: Sequence[str]) -> list[str]:
+    """What the report says of the pages of a PDF without text, when some have text."""
+    blank = sum(1 for page in pages if not page.strip())
+    if not blank or blank == len(pages):
+        return []
+    if blank == 1:
+        return ["1 pagina senza testo, forse un'immagine"]
+    return [f"{blank} pagine senza testo, forse immagini"]
+
+
+def pdf_lines(pages: Sequence[str]) -> str:
+    """The text of the pages of a PDF, its lines broken mid-sentence joined again."""
+    raw = "\n".join(pages).replace("\r\n", "\n").replace("\r", "\n")
+    raw = re.sub(r"(\w)-\n(\w)", r"\1\2", raw)  # a word broken with a hyphen
+    return re.sub(r"(?<![.:;])\n(?!\n)", " ", raw)  # a line that wraps
+
+
+def _pdf_document(data: bytes) -> DocumentText:
+    import io
+
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(data))
+    if reader.is_encrypted:
+        # A PDF with permissions only (no printing, no copying) opens with no password.
+        try:
+            opened = bool(reader.decrypt(""))
+        except Exception:  # noqa: BLE001 - e.g. a cipher this install cannot open
+            opened = False
+        if not opened:
+            raise DocumentTextError(PASSWORD_PROTECTED)
+    pages = [page.extract_text() or "" for page in reader.pages]
+    return DocumentText(pdf_lines(pages), unread=blank_pages(pages))
+
+
+def load_document(path: Path) -> DocumentText:
+    """The text of a .txt, .md, .html, .docx or .pdf document, with what it did not read.
+
+    ``UnsupportedFormatError`` for another extension; ``DocumentTextError`` for a PDF
+    protected by a password; whatever the parser raises, when the file is not what its
+    extension says.
     """
     suffix = path.suffix.lower()
-    if suffix in (".txt", ".md", ".text"):
-        return path.read_text(encoding="utf-8", errors="replace")
-    if suffix in (".html", ".htm"):
-        from bs4 import BeautifulSoup
-
-        soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="replace"), "html.parser")
-        for tag in soup(["script", "style"]):
-            tag.decompose()
-        return re.sub(r"\n{3,}", "\n\n", soup.get_text("\n"))
+    if suffix not in READ_SUFFIXES:
+        raise UnsupportedFormatError(f"Formato non supportato: {suffix or 'senza estensione'}")
     if suffix == ".docx":
-        import docx
+        from src.document_check.docx_text import read_docx
 
-        document = docx.Document(str(path))
-        parts = [p.text for p in document.paragraphs]
-        for table in document.tables:
-            for row in table.rows:
-                parts.append(" | ".join(cell.text for cell in row.cells))
-        return "\n".join(parts)
+        return read_docx(str(path))
+    data = path.read_bytes()
     if suffix == ".pdf":
-        from pypdf import PdfReader
+        return _pdf_document(data)
+    text, lossy = decode_text(data)
+    if suffix in HTML_SUFFIXES:
+        text = html_text(text)
+    return DocumentText(clean_text(text), unread=[LOSSY] if lossy else [])
 
-        raw = "\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
-        # PDF lines break mid-sentence: rejoin hyphenated words and wrapped lines.
-        raw = re.sub(r"(\w)-\n(\w)", r"\1\2", raw)
-        return re.sub(r"(?<![.:;])\n(?!\n)", " ", raw)
-    raise UnsupportedFormatError(f"Formato non supportato: {suffix or 'senza estensione'}")
+
+def load_text(path: Path) -> str:
+    """Plain text of a .txt, .md, .html, .docx or .pdf document: see ``load_document``."""
+    return load_document(path).text

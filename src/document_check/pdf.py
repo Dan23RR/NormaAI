@@ -60,11 +60,15 @@ from src.document_check.report import (
     _NORMATTIVA_CREDIT,
     _SUMMARY_LABELS,
     GROUP_TITLES,
+    UNREAD_ADVICE,
     _italian_date,
     _official_label,
     _title,
     checked_line,
     outcome,
+    unread_line,
+    where_column,
+    where_title,
 )
 from src.reports.letterhead import logo_size
 
@@ -499,7 +503,7 @@ def _card(pdf: _ReportPDF, finding: Finding) -> None:
     _runs(
         pdf,
         [
-            (f"Riga {ref.line}: ", "", _SOFT, None),
+            (f"{where_title(ref)}: ", "", _SOFT, None),
             (_squash(before).lstrip(), "", _SOFT, None),
             (_squash(match), "B", _INK, None),
             (_squash(after).rstrip(), "", _SOFT, None),
@@ -595,36 +599,38 @@ def _table(
 
 
 def _fine_table(pdf: _ReportPDF, findings: list[Finding]) -> None:
+    heading, cells = where_column(findings)
     _table(
         pdf,
-        ["Riga", "Nel documento", "Norma", "Esito", COMPARED_WITH],
-        (12, 44, 52, 32, 34),
+        [heading, "Nel documento", "Norma", "Esito", COMPARED_WITH],
+        (12, 44, 52, 32, 34) if heading == "Riga" else (30, 38, 42, 30, 34),
         [
             [
-                (str(f.reference.line), None),
+                (cell, None),
                 (f.reference.raw, None),
                 (_title(f), f.url),
                 (outcome(f), None),
                 (f.version.label if f.version else "", None),
             ]
-            for f in findings
+            for f, cell in zip(findings, cells, strict=True)
         ],
     )
 
 
 def _not_read_table(pdf: _ReportPDF, findings: list[Finding]) -> None:
+    heading, cells = where_column(findings)
     _table(
         pdf,
-        ["Riga", "Nel documento", "Norma", "Perché"],
-        (12, 44, 52, 66),
+        [heading, "Nel documento", "Norma", "Perché"],
+        (12, 44, 52, 66) if heading == "Riga" else (30, 38, 44, 62),
         [
             [
-                (str(f.reference.line), None),
+                (cell, None),
                 (f.reference.raw, None),
                 (_title(f), f.url),
                 (" ".join(f.messages), None),
             ]
-            for f in findings
+            for f, cell in zip(findings, cells, strict=True)
         ],
     )
 
@@ -673,6 +679,8 @@ def render_pdf(
     groups = {name: check.group(name) for name in GROUPS}
     _heading(pdf, check, rechecked_on)
     _summary(pdf, {name: len(found) for name, found in groups.items()})
+    if check.unread:
+        _paragraph(pdf, f"{unread_line(check.unread)} {UNREAD_ADVICE}")
     if any(f.before or (f.altered_quote and f.official_quote) for f in check.findings):
         _paragraph(pdf, DIFF_LEGEND, size=8, color=_MUTED, line=4)
     if not check.findings:
@@ -699,7 +707,7 @@ def render_pdf(
             pdf.multi_cell(
                 pdf.epw - 5,
                 _LINE,
-                f"Riga {ref.line}: {ref.raw}",
+                f"{where_title(ref)}: {ref.raw}",
                 align="L",
                 new_x="LMARGIN",
                 new_y="NEXT",

@@ -7,7 +7,9 @@ before it existed, its repealed article 13 with the last wording, a repealed
 article that Normattiva labels with another Latin form, an article of the
 Codice civile, of law 132/2025, of d.lgs. 138/2024, of the TUIR with its repeal
 already published, of the Statuto dei lavoratori with two rulings of the
-Constitutional Court in the notes, and the four error bodies.
+Constitutional Court in the notes, and the four error bodies. The answers with
+repealed commi, recorded on 15 December 2026, are read by
+tests/test_document_check_repealed_commi.py.
 """
 
 from __future__ import annotations

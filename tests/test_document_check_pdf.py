@@ -372,6 +372,27 @@ class TestReport:
         assert "testo vigente al 24/11/2026" in text
         assert italian["url"] in read.links()
 
+    def test_the_last_text_keeps_its_heading(self):
+        # A card lower and lower on the page: the heading "Ultimo testo" never stays
+        # alone at its foot, with the text on the next page. Written with the core font,
+        # which is quicker: the lines are as high, and fall in the same places.
+        with patch.object(pdf_module, "_FONTS_DIR", pdf_module._FONTS_DIR / "missing"):
+            for lines in range(60):
+                above = _stored(id="f0", messages=[f"Messaggio {n}." for n in range(lines)])
+                repealed = _stored(
+                    id="f1",
+                    line=5,
+                    before={
+                        "version_label": "testo in vigore fino al 31/12/2025",
+                        "text": "Il comma.",
+                    },
+                    messages=["Il comma 2 dell'art. 7 non è più in vigore.", "Atto letto."],
+                )
+                read = _Read(render_pdf(_from_json([above, repealed]), STUDIO))
+                for page in read.pages:
+                    if "Ultimo testo" in page:
+                        assert "Il comma." in page, lines
+
     def test_a_long_check_goes_on_over_the_pages(self):
         check = _check("\n".join([DOCUMENT] * 12))
         read = _Read(render_pdf(check, STUDIO))

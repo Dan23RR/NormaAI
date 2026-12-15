@@ -241,7 +241,7 @@ def _finding_json(finding: Finding, number: int, entry: dict[str, Any] | None) -
         "altered_quote": finding.altered_quote,
         "differences": [dict(difference) for difference in finding.differences],
         "before": before,
-        "after_text": finding.article.text if finding.before and finding.article else None,
+        "after_text": finding.after_text,
         "dependency": (
             {
                 "source": str(entry.get("fonte") or "eurlex"),

@@ -31,6 +31,13 @@ What the API does, as observed on 11 November 2026:
   (code 1003) or 404 "atto non trovato". A repealed article: HTTP 200 with
   "ARTICOLO ABROGATO DAL ..." in place of the text. An article not yet in force
   on the day asked: HTTP 200 with "NON ANCORA ESISTENTE O VIGENTE".
+- A repealed comma keeps its number, with a note in place of its words:
+  "8. COMMA ABROGATO DAL D. LGS. 3 AGOSTO 2009, N. 106", "3. COMMA SOPPRESSO
+  DALLA L. 23 APRILE 2009, N. 38" (a comma of a decree-law left out by the law
+  that converts it), "96. IL DLGS. 19 GIUGNO 2026, N. 117 HA CONFERMATO
+  L'ABROGAZIONE DEL PRESENTE COMMA" (the three forms found on 15 December 2026
+  among 388 answers of the API). Such a comma is not in force:
+  ``comma_repeal_note``.
 - A very long article (art. 1 of a budget law) is served in parts of 100 commi
   and only the first part can be asked by URN.
 - Rulings of the Constitutional Court do not change the text: they are in the
@@ -223,6 +230,12 @@ class ItalianArticle:
         """ "ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 101" for a repealed article."""
         return " ".join(self.text.split("\n")[1:]).strip().rstrip(".")
 
+    @property
+    def repealed_commi(self) -> dict[str, str]:
+        """The commi that hold only Normattiva's note of their repeal, with the note."""
+        notes = {comma: comma_repeal_note(text) for comma, text in self.comma_texts.items()}
+        return {comma: note for comma, note in notes.items() if note}
+
 
 class ItalianTextSource(Protocol):
     """Where ``check`` reads Italian articles (Normattiva, or a fake in tests).
@@ -249,6 +262,8 @@ _NOTE_POINTER_RE = re.compile(r"\(\(\s*\d{1,4}\s*\)\)")
 _OMISSION_RE = re.compile(r"\(\(\s*\.{3}\s*\)\)")
 _LONE_POINTERS_RE = re.compile(r"^(?:\(\s*\d{1,4}\s*\)\s*)+$")
 _EDITORIAL_WORD_RE = re.compile(r"ABROGAT|SOPPRESS")
+# The words of a note that a comma is gone: "ABROGATO", "SOPPRESSO", "L'ABROGAZIONE".
+_REPEAL_WORD_RE = re.compile(r"ABROGA[TZ]|SOPPRESS")
 _LIST_ITEM_RE = re.compile(
     r"^(?:\(?\d{1,3}(?:[-\s]?[a-z]+)?[).°]|[a-z]{1,2}(?:[-\s][a-z]+)?\)|-\s)"
 )
@@ -317,7 +332,8 @@ def _drop_inline_editorial(line: str) -> str:
     comma is Normattiva telling what is no longer there: it is not the law's
     wording and would break a quote that runs across it. A comma or a letter
     that holds nothing but such a note ("1. COMMA ABROGATO DAL ...") keeps it,
-    it is all there is to read.
+    it is all there is to read: ``comma_repeal_note`` reads such a comma as
+    repealed.
     """
     if not _EDITORIAL_WORD_RE.search(line):
         return line
@@ -373,6 +389,26 @@ def _clean_line(line: str, pointers: frozenset[str] = frozenset()) -> str:
 
 def _lines(node: Tag, pointers: frozenset[str] = frozenset()) -> list[str]:
     return [line for line in (_clean_line(raw, pointers) for raw in _raw_lines(node)) if line]
+
+
+def comma_repeal_note(text: str) -> str | None:
+    """Normattiva's note when a comma holds nothing else: "COMMA ABROGATO DAL ...".
+
+    A repealed comma keeps its number in the text in force ("8. COMMA ABROGATO DAL
+    D. LGS. 3 AGOSTO 2009, N. 106"), as does a comma of a decree-law left out by
+    the law that converts it ("COMMA SOPPRESSO DALLA ...") or one whose repeal a
+    later act confirmed ("... HA CONFERMATO L'ABROGAZIONE DEL PRESENTE COMMA"):
+    capital letters only, as for a repealed article. A comma with any word of law
+    in it (a lower-case letter after its number) is in force, whatever note sits
+    inside it ("a) LETTERA SOPPRESSA DAL ..."); a line in capitals without such a
+    word ("CODICE PENALE", before art. 1 of the code) is not a note. None for a
+    comma in force.
+    """
+    flat = " ".join(text.split())
+    body = _COMMA_START_RE.sub("", flat, count=1)
+    if not body or _has_lowercase(body) or not _REPEAL_WORD_RE.search(body):
+        return None
+    return body.rstrip(".").strip()
 
 
 def _comma_id(number: str, suffix: str | None) -> str:

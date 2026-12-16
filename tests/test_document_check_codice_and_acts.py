@@ -85,6 +85,7 @@ CIVIL = "IT:cc"
 HIGHWAY = "IT:dlgs:1992:285"
 CONTRACTS = "IT:dlgs:2023:36"
 CONSUMER = "IT:dlgs:2005:206"
+CRISIS = "IT:dlgs:2019:14"
 WORKERS = "IT:legge:1970:300"
 PUBLIC_EMPLOYMENT = "IT:dlgs:2001:165"
 PROCEDURE = "IT:legge:1990:241"
@@ -1099,6 +1100,16 @@ def test_a_numbered_standard_after_the_regulation_that_replaces_it_names_no_act(
 
 # The title of d.lgs. 206/2005 on Normattiva: it names the law the code comes from.
 CONSUMER_TITLE = "Codice del consumo, a norma dell'articolo 7 della legge 29 luglio 2003, n. 229"
+# The title of d.lgs. 14/2019 on Normattiva: it names the law the code comes from, with no
+# article of it.
+CRISIS_TITLE = (
+    "Codice della crisi d'impresa e dell'insolvenza in attuazione della legge 19 ottobre "
+    "2017, n. 155"
+)
+# A title made up for these tests, with that law before the code's name.
+CRISIS_TITLE_LAW_FIRST = (
+    "Legge 19 ottobre 2017, n. 155: Codice della crisi d'impresa e dell'insolvenza"
+)
 # Titles made up for these tests, that say more than the act's name: the article of the law
 # the consumer code comes from, with the law called "legge delega" or "delega", which the
 # check does not read as an act; directive 95/46/CE, whose year has two digits, in full and
@@ -1257,6 +1268,18 @@ TITLE_25_WORDS = (
             [("art. 33", [CONSUMER_TITLE])],
             id="a title that also names the law it comes from",
         ),
+        pytest.param(
+            "Si applica il d.lgs. 12 gennaio 2019, n. 14, «" + CRISIS_TITLE + "», art. 2.",
+            [("art. 2", [CRISIS_TITLE])],
+            id="a title that also names the law it comes from, with no article of it",
+        ),
+        pytest.param(
+            "Si applica il d.lgs. 12 gennaio 2019, n. 14, «"
+            + CRISIS_TITLE_LAW_FIRST
+            + "», art. 2.",
+            [("art. 2", [CRISIS_TITLE_LAW_FIRST])],
+            id="a title that names another law before the act's name",
+        ),
         # So does a title that says more than the act's name: an article, a recital or an
         # annex, or a word for a kind of act outside that name ("Direttiva", "Dir."), also
         # where it names no act ("legge delega") or begins the title ("Regolamento sulla
@@ -1340,6 +1363,31 @@ def test_whether_a_title_in_quotes_is_a_quote_of_the_article(text, expected):
 def test_the_law_a_title_names_does_not_take_the_articles_after_it(text):
     """As on main: the article goes to the code, not to the law named in its title."""
     assert _acts(text) == [("art. 33", CONSUMER)]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param(
+            "Si applica il d.lgs. 12 gennaio 2019, n. 14, «" + CRISIS_TITLE + "», art. 2.",
+            id="the article after the title",
+        ),
+        pytest.param(
+            "Si veda il d.lgs. 12 gennaio 2019, n. 14, «" + CRISIS_TITLE + "», e l'art. 2 "
+            "dello stesso.",
+            id="the article of the same act",
+        ),
+        pytest.param(
+            "Si applica il d.lgs. 12 gennaio 2019, n. 14, «" + CRISIS_TITLE + "». Si veda "
+            "anche l'art. 2.",
+            id="the article in the next sentence",
+        ),
+    ],
+)
+def test_the_law_a_title_names_with_no_article_does_not_take_the_articles_after_it(text):
+    """As on main: a title that names another act stays a quote also with no article in
+    it, and the article goes to the code, not to the law the title names."""
+    assert _acts(text) == [("art. 2", CRISIS)]
 
 
 def test_a_title_no_reference_takes_gives_its_articles_to_the_document():

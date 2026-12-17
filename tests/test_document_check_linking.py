@@ -941,12 +941,14 @@ def test_decree_231_is_the_decree_of_2001():
 def test_common_words_made_with_a_kind_of_act_name_no_document(line, act):
     # Until the review of 29 November 2026 "codice fiscale" was something else the
     # document called a code, and "dell'art. 2-ter del Codice" was left without act.
+    # The first line introduces the code with its name and its number: since 17 December
+    # 2026 the act deduced so is marked "introduced", no longer "kind".
     text = (
         f"Informativa ai sensi del Codice privacy (d.lgs. 196/2003).\n{line}\n"
         "Il trattamento è lecito ai sensi dell'art. 2-ter del Codice."
     )
     [ref] = extract_references(text)
-    assert ref.act is not None and ref.act.key == act and ref.inferred_by == "kind"
+    assert ref.act is not None and ref.act.key == act and ref.inferred_by == "introduced"
 
 
 @pytest.mark.parametrize(

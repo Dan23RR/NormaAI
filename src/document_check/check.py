@@ -238,6 +238,9 @@ class Finding:
     # The act whose text was read for a reference that ends up without act: the act
     # deduced for it, where the provision turned out not to be.
     read_in: Act | None = None
+    # The official source has no article with this number in the act: not one it gives as
+    # repealed or not yet in force (an Italian act, on Normattiva).
+    not_in_act: bool = False
 
     @property
     def act_name(self) -> str:
@@ -1199,22 +1202,33 @@ def _doubt_the_deduced_act(ref: Reference, findings: list[Finding]) -> list[Find
     Il preavviso è regolato dall'art. 2118"). An act written next to the article, named
     in its sentence before it ("Il GDPR chiede trasparenza: si veda l'art. 114") or meant
     by its kind ("art. 114 del Regolamento") is the document's own word and stays.
+
+    A bare «Codice» after the document introduced a code with its name and its number is
+    that code, but the word does not say which: an article the code never had ("Ai sensi
+    dell'art. 2050 del codice civile il danno va risarcito. L'art. 2059 del Codice prevede
+    il danno non patrimoniale", after the Codice privacy was introduced) may be another
+    code's. An article the code had and repealed stays to be corrected: the Garante cites
+    articles of the Codice privacy repealed in 2018.
     """
-    if ref.inferred_by not in ("only", "list", "after"):
+    if ref.inferred_by not in ("only", "list", "after", "introduced"):
         return findings
     for finding in findings:
         if finding.status is not MISSING or finding.act is None:
+            continue
+        if ref.inferred_by == "introduced" and not finding.not_in_act:
             continue
         found = [m for m in finding.messages if not m.startswith("Atto dedotto dal contesto")]
         where = {
             "only": "nell'unico atto che legge fra quelli che il documento nomina",
             "list": "nell'atto nominato dalla riga che apre l'elenco",
             "after": "nell'atto nominato prima sulla stessa riga",
+            "introduced": "nel codice che il documento ha introdotto",
         }[ref.inferred_by]
+        kind = "codice" if ref.inferred_by == "introduced" else "atto"
         finding.messages = [
-            "Il documento non scrive di quale atto è questo riferimento. Il controllo l'ha "
-            f"cercato {where} ({finding.act_name}), e lì non c'è: può essere di un altro atto, "
-            "oppure il numero è sbagliato.",
+            f"Il documento non scrive di quale {kind} è questo riferimento. Il controllo l'ha "
+            f"cercato {where} ({finding.act_name}), e lì non c'è: può essere di un altro "
+            f"{kind}, oppure il numero è sbagliato.",
             *found,
         ]
         finding.read_in, finding.status, finding.act = finding.act, NO_ACT, None
@@ -1819,7 +1833,7 @@ def _read_italian(
         )
         return None
     except ArticleNotFoundError:
-        finding.status = MISSING
+        finding.status, finding.not_in_act = MISSING, True
         finding.messages.append(
             f"{name} non esiste: {act.label} non ha questo articolo su Normattiva (testo "
             f"vigente al {_italian_date(today)})."

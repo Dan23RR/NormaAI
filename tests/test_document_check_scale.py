@@ -252,6 +252,15 @@ ADVERSARIAL = {
         "art. 6 della Dir. 89/391/CEE.\n" + _repeat("Dir. 89/391/CEE; dir. 2002/21/CE; ")
     )[:SIZE],
     "new words with long runs of blanks": _new_words_and_blanks,
+    # Another code named in the sentence of a bare «Codice», before it, leaves it without act:
+    # a rule that read the sentence back to that code at each reference would read the whole
+    # line again at each one.
+    "another code far back in the sentence of each bare Codice": lambda: (
+        VISTO
+        + "L'art. 13 del Codice regola l'informativa.\n"
+        + "Per le infrazioni previste dal Codice della strada"
+        + _repeat(" e l'art. 142 del Codice")
+    )[:SIZE],
 }
 
 

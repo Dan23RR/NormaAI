@@ -16,11 +16,17 @@ they are:
   cui al", or with its number in brackets on the next line, which do not introduce the
   first one), a code the check does not know ("Codice etico"), an act that is no code
   called «codice» ("Codice Etico (D.Lgs. 231/2001)"), another code named in words without
-  an article before the first bare «Codice», or a code written by its number alone before
-  the reference on its line. Only the codes NormaAI knows as codes are introduced (not yet
-  the d.lgs. 36/2023). A definition that writes the act's name in brackets ("«Codice»
-  indica il D.Lgs. ... n. 196 (Codice in materia ...)") is read as one: the name in
-  brackets is not a second act of a list.
+  an article before the first bare «Codice», or after it in the sentence of the reference,
+  before the reference, also right before it (since 17 December 2026; the sentence ends at
+  a new line or at a full stop, question or exclamation mark before a capital that does not
+  begin the reference, not at a semicolon), or a code written by its number alone before
+  the reference on its line; the articles joined to that reference, the bare ones after it
+  on its line and the same article cited again share its doubt (since 17 December 2026).
+  Only the codes NormaAI knows as codes are introduced (not yet the d.lgs. 36/2023). An
+  article the introduced code never had, not one it repealed, leaves the reference without
+  act, as in the other acts deduced from context (since 17 December 2026). A definition
+  that writes the act's name in brackets ("«Codice» indica il D.Lgs. ... n. 196 (Codice in
+  materia ...)") is read as one: the name in brackets is not a second act of a list.
 - "D.L. ..., convertito dalla L. ...: articolo 10": the article is the decree-law's, as
   "Regolamento ..., come modificato dal Regolamento ..., articolo 50" is the amended
   regulation's. "art. 1" there has no act: the converting law has one article, the
@@ -41,13 +47,14 @@ they are:
   article; a quote followed by "(v., altresì, artt. 113 e 114 del Codice)" belongs to the
   article before it, not to the see-also. "(v. art. 114)" alone still gives the source.
 
-Offline. Every article named here was read on its official source on 15 and 16 December
-2026, in the check's cache: Normattiva for the Italian acts (d.lgs. 196/2003, artt. 2,
-2-ter, 2-octies, 2-undecies, 4, 7, 13 and 53 (the last four repealed), 113, 114, 122, 136,
-154, 167; d.lgs. 285/1992, «Nuovo codice della strada», artt. 82, 85, 86, 87, 142; the
-penal code, artt. 615-bis, 615-ter, 615-quater, 615-quinquies (repealed); the civil code,
-artt. 1341, 1342, 1655, 2043, 2059, 2220; d.lgs. 36/2023, art. 119; d.lgs. 50/2016, art.
-105 (repealed with the whole decree); d.lgs. 206/2005, artt. 33 and 52; l. 229/2003, art.
+Offline. Every article named here was read on its official source on 15, 16 and 17
+December 2026, in the check's cache: Normattiva for the Italian acts (d.lgs. 196/2003, artt.
+2, 2-ter, 2-octies, 2-undecies, 52, 113, 114, 122, 136, 142, 154, 167, and artt. 4, 7, 13
+and 53, repealed; it has no art. 2059 and no art. 300; d.lgs. 285/1992, «Nuovo codice della
+strada», artt. 7, 13, 82, 85, 86, 87, 142; the penal code, artt. 615-bis, 615-ter, 615-quater,
+615-quinquies (repealed); the civil code, artt. 1341, 1342, 1655, 2043, 2050, 2059, 2220;
+d.lgs. 36/2023, art. 119; d.lgs. 50/2016, art.
+105 (repealed with the whole decree); d.lgs. 206/2005, artt. 13, 33 and 52; l. 229/2003, art.
 7; d.lgs. 14/2019, art. 2, and its title; d.lgs. 81/2008, art. 18; d.l. 95/2025, art. 10,
 with its comma 1-bis inserted by the converting law 118/2025, and l. 118/2025, art. 1; d.l.
 18/2020, artt. 1, 2, 17-bis and 83, and l. 27/2020, art. 1, whose comma 2 repeals three
@@ -57,14 +64,15 @@ its title); EUR-Lex for the acts of the Union (directive 2006/43/EC as in force 
 March 2026, artt. 19 bis, 29 bis, 29 ter and 29 quinquies of its Italian text; delegated
 regulation (EU) 2026/1563, recital 2, artt. 1 to 3 and annex I, whose art. 1 replaces annex
 I of 2023/2772; delegated regulations (EU) 2023/2772 and 2019/815; regulation (EU)
-2020/852, art. 3; regulation (EU) 2016/679, artt. 2, 5 (in Italian and in English), 6, 10
-and 12; regulation (EU) 2024/1689 as amended by regulation (EU) 2026/1744, in force on 27
+2020/852, art. 3; regulation (EU) 2016/679, artt. 2, 5 (in Italian and in English), 6, 10,
+12 and 13; regulation (EU) 2024/1689 as amended by regulation (EU) 2026/1744, in force on 27
 July 2026, artt. 1 to 3 and 50 and annex III, and recital 1 of its text of 2024; directive
 89/391/EEC as in force on 11 December 2008, art. 6; directive 2002/21/EC as in force on 19
-December 2009, art. 2).
+December 2009, artt. 2 and 6).
 The lines of the Garante are its own (8 April 2010, doc. web 1712680), with its acute
 accents for apostrophes; the lines of the Codex and of D01 are those of the customer test.
-The other texts are made for the tests, with those articles.
+The other texts are made for the tests, with those articles. The tests of what the check
+says read Normattiva's answers recorded in tests/fixtures/normattiva.
 """
 
 from __future__ import annotations
@@ -72,12 +80,13 @@ from __future__ import annotations
 import pytest
 
 from src.document_check import extract
-from src.document_check.check import NO_ACT, VALID, check_text
+from src.document_check.check import MISSING, NO_ACT, VALID, check_text
 from src.document_check.extract import _act_mentions, split_references
+from src.document_check.normattiva import NormattivaTextSource
 from src.document_check.sources import OfficialSources
 from tests.documents_support import FakeItalian
 from tests.test_document_check_linking import OWN, _acts
-from tests.test_document_check_normattiva import NoEuSource
+from tests.test_document_check_normattiva import NoEuSource, RecordedApi
 
 PRIVACY = "IT:dlgs:2003:196"
 PENAL = "IT:cp"
@@ -432,6 +441,13 @@ def test_a_code_named_by_its_number_alone_before_the_reference_on_its_line_keeps
             [CONSUMER, PRIVACY],
             id="after a code cited with an article",
         ),
+        # Known limit: the reader may mean the highway code.
+        pytest.param(
+            "Normativa: D.Lgs. 285/1992; Codice privacy (D.Lgs. 196/2003).\n"
+            "L'art. 142 del Codice fissa i limiti di velocità.\n",
+            [PRIVACY],
+            id="in a list of the acts, on the line before",
+        ),
     ],
 )
 def test_a_code_named_by_its_number_alone_on_another_line_does_not_stop_the_rule(text, expected):
@@ -475,6 +491,460 @@ def test_the_other_ways_do_not_introduce_the_first_code():
         "L'art. 13 del Codice.\n"
     )
     assert _whose(text) == [PENAL, None]
+
+
+# ─── Another code in the sentence of the reference ───────────────────
+#
+# A code named in words, without an article of its own, in the sentence of a bare «Codice»
+# and before it, leaves the reader a choice: the reference has no act. The sentence ends at a
+# new line or at a full stop (also "!" and "?") before a capital (not after "art.",
+# "d.lgs.", nor before the capital the reference begins with), not at a semicolon or a colon.
+# On #63 these references were the Codice privacy's: art. 142, the highway code's article on
+# the limits of speed, was a valid article of the Codice privacy.
+
+FIRST = "L'art. 13 del Codice regola l'informativa.\n"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada, l'art. 142 del "
+            "Codice fissa i limiti di velocità.",
+            [PRIVACY, None],
+            id="after a comma",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Si applica il Codice della strada: l'art. 142 del Codice fissa i "
+            "limiti di velocità.",
+            [PRIVACY, None],
+            id="after a colon",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Si applica il Codice della strada; l'art. 142 del Codice fissa i "
+            "limiti di velocità.",
+            [PRIVACY, None],
+            id="after a semicolon",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada (v. art. 7), "
+            "l'art. 142 del Codice fissa i limiti di velocità.",
+            [PRIVACY, HIGHWAY, None],
+            id="with an article of that code in between",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per il recesso vale il Codice del consumo, e l'art. 52 del Codice dà "
+            "14 giorni.",
+            [PRIVACY, None],
+            id="the consumer code",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per il Codice della strada e il codice penale, l'art. 142 del "
+            "Codice e l'art. 167 del Codice valgono.",
+            [PRIVACY, None, None],
+            id="two codes, two references",
+        ),
+        # The price: the reader means the Codice privacy, and the reference has no act all
+        # the same.
+        pytest.param(
+            VISTO + FIRST + "Il trattamento dei dati raccolti dalle telecamere previste dal "
+            "Codice della strada è soggetto all'art. 13 del Codice.",
+            [PRIVACY, None],
+            id="the introduced code meant",
+        ),
+        # A full stop right before an abbreviation does not end the sentence, as for the other
+        # rules (see the known limits in docs/DOCUMENT_CHECK.md).
+        pytest.param(
+            VISTO + FIRST + "Si applica il Codice della strada. Cfr. l'art. 142 del Codice.",
+            [PRIVACY, None],
+            id="a full stop before an abbreviation",
+        ),
+        # Nor does one before the capital the reference itself begins with, as for the other
+        # rules, which read the text up to the reference.
+        pytest.param(
+            VISTO + FIRST + "Si applica il Codice della strada. Articolo 142 del Codice: limiti "
+            "di velocità.",
+            [PRIVACY, None],
+            id="a full stop before the reference",
+        ),
+        # Right before the reference, as if the reference were its article.
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada, artt. 7 e 142 "
+            "del Codice.",
+            [PRIVACY, None],
+            id="right before the reference",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Le infrazioni (Codice della strada, art. 142 del Codice) sono punite.",
+            [PRIVACY, None],
+            id="right before the reference, in brackets",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per i contratti vale il d.lgs. 206/2005, art. 33 del Codice.",
+            [PRIVACY, None],
+            id="a code by its number right before the reference",
+        ),
+        # The code that counts is the last one before the reference, not the first.
+        pytest.param(
+            VISTO + FIRST + "Per il recesso vale il Codice del consumo.\nPer le infrazioni "
+            "previste dal Codice della strada, l'art. 142 del Codice fissa i limiti di velocità.",
+            [PRIVACY, None],
+            id="another code in an earlier sentence too",
+        ),
+    ],
+)
+def test_another_code_named_in_the_sentence_before_the_reference_stops_the_rule(text, expected):
+    assert _whose(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        pytest.param(
+            VISTO + FIRST + "Secondo il Codice privacy, l'art. 154 del Codice disciplina i "
+            "compiti del Garante.",
+            [PRIVACY, PRIVACY],
+            id="the introduced code named again",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Il Garante ha i compiti del Codice privacy, art. 154 del Codice.",
+            [PRIVACY, PRIVACY],
+            id="the introduced code named right before",
+        ),
+        # Known limits: the reader may mean the other code.
+        pytest.param(
+            VISTO + FIRST + "Per i casi dell'art. 82 del Codice della strada, l'art. 142 del "
+            "Codice resta applicabile.",
+            [PRIVACY, HIGHWAY, PRIVACY],
+            id="the other code cited with an article of its own",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni si applica il Codice della strada. L'art. 142 del "
+            "Codice fissa i limiti di velocità.",
+            [PRIVACY, PRIVACY],
+            id="in the sentence before",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni si applica il Codice della strada! L'art. 142 del "
+            "Codice fissa i limiti di velocità.",
+            [PRIVACY, PRIVACY],
+            id="in the sentence before, ended by an exclamation mark",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni si applica il Codice della strada? L'art. 142 del "
+            "Codice fissa i limiti di velocità.",
+            [PRIVACY, PRIVACY],
+            id="in the sentence before, ended by a question mark",
+        ),
+        pytest.param(
+            VISTO + FIRST + "L'art. 142 del Codice fissa i limiti previsti dal Codice della "
+            "strada.",
+            [PRIVACY, PRIVACY],
+            id="after the reference, in its sentence",
+        ),
+        pytest.param(
+            VISTO + FIRST + "L'art. 142 del Codice fissa i limiti di velocità.\n"
+            "Per le infrazioni si applica il Codice della strada.",
+            [PRIVACY, PRIVACY],
+            id="on the line after",
+        ),
+        pytest.param(
+            VISTO + "L'art. 33 del Codice del consumo (d.lgs. 206/2005) vieta le clausole "
+            "vessatorie.\nSi veda l'art. 52 del Codice.",
+            [CONSUMER, PRIVACY],
+            id="on the line before",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada\n"
+            "l'art. 142 del Codice fissa i limiti di velocità.",
+            [PRIVACY, PRIVACY],
+            id="a sentence broken over two lines",
+        ),
+        # The sentence of the reference opens with a quote, right before it: the full stop
+        # ends the sentence before all the same.
+        pytest.param(
+            VISTO + FIRST + "Si applica il Codice della strada. «Art. 142 del Codice»: limiti di "
+            "velocità.",
+            [PRIVACY, PRIVACY],
+            id="a sentence that opens with a quote",
+        ),
+    ],
+)
+def test_another_code_outside_the_sentence_or_with_an_article_does_not_stop_the_rule(
+    text, expected
+):
+    """The other side of the rule (see the known limits in docs/DOCUMENT_CHECK.md): the
+    Garante names the highway code in sentences of their own, and means the Codice privacy.
+    A code cited with an article of its own is not the bare «Codice», as in "Si applicano
+    l'art. 615-ter del codice penale e l'art. 167 del Codice"."""
+    assert _whose(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada, l'art. 7 e "
+            "l'art. 142 del Codice si applicano.",
+            [PRIVACY, None, None],
+            id="an article joined to it",
+        ),
+        # The reader means the Codice privacy: the highway code, named last on the line, has
+        # an art. 13 too.
+        pytest.param(
+            VISTO + FIRST + "Il trattamento dei dati raccolti dalle telecamere previste dal "
+            "Codice della strada è soggetto all'art. 13 e all'art. 154 del Codice.",
+            [PRIVACY, None, None],
+            id="an article joined to it, the introduced code meant",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada si applica "
+            "l'art. 142 del Codice, e anche l'art. 7.",
+            [PRIVACY, None, None],
+            id="a bare article after it",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada si applica "
+            "l'art. 142 del Codice, e il medesimo art. 142.",
+            [PRIVACY, None, None],
+            id="the same article again",
+        ),
+        # Cited again, the article shares the doubt: it is not the one cited before it with
+        # that number.
+        pytest.param(
+            VISTO + FIRST + "L'art. 13 del GDPR regola l'informativa.\nPer le infrazioni previste "
+            "dal Codice della strada si applica l'art. 13 del Codice, e il medesimo art. 13.",
+            [PRIVACY, GDPR, None, None],
+            id="the same article again, cited before with another act",
+        ),
+        pytest.param(
+            VISTO + FIRST + "L'art. 13 del GDPR regola l'informativa.\nPer le infrazioni previste "
+            "dal Codice della strada si applica l'art. 13 del Codice.\nLe sanzioni ex art. 13 "
+            "cit. sono gravi.",
+            [PRIVACY, GDPR, None, None],
+            id="the same article cited again on the next line",
+        ),
+        pytest.param(
+            VISTO + FIRST + "L'art. 13 del GDPR regola l'informativa.\nPer i contratti vale il "
+            "d.lgs. 206/2005: si veda l'art. 13 del Codice, e il medesimo art. 13.",
+            [PRIVACY, GDPR, None, None],
+            id="the same article again, after a code by its number",
+        ),
+        # Cited with its act after that, it is that act's again.
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada si applica l'art. "
+            "13 del Codice.\nL'art. 13 del GDPR regola l'informativa.\nIl medesimo art. 13 vale "
+            "qui.",
+            [PRIVACY, None, GDPR, GDPR],
+            id="the same article again, cited since with its act",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada, l'art. 142 del "
+            "Codice dispone:\na) l'art. 7;\nb) l'art. 13.",
+            [PRIVACY, None, None, None],
+            id="the items of a list its line opens",
+        ),
+        pytest.param(
+            VISTO + FIRST + "Per i contratti vale il d.lgs. 206/2005: si veda l'art. 33 e "
+            "l'art. 52 del Codice.",
+            [PRIVACY, None, None],
+            id="after a code by its number",
+        ),
+        # An act named after it is the act of the articles after that.
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada si applica "
+            "l'art. 142 del Codice; per il GDPR si veda l'art. 5.",
+            [PRIVACY, None, GDPR],
+            id="up to another act",
+        ),
+    ],
+)
+def test_the_articles_next_to_a_reference_left_without_act_share_its_doubt(text, expected):
+    """The articles joined to a bare «Codice» the rule leaves without act, the bare ones after
+    it on its line, the items of the list it opens and the same article cited again ("il
+    medesimo art. 13", "art. 13 cit.") have no act either: before, they took the code named
+    last on the line, or the act of the article cited before with that number, which the
+    reader may not mean."""
+    assert _whose(text) == expected
+
+
+def test_a_bare_article_after_it_may_also_be_the_documents():
+    """In a document with articles of its own, "e anche l'art. 7" after a reference the rule
+    left without act may be the code's article 7 or the document's: it has no act, with both
+    doubts, as on #63 after the code's article."""
+    text = (
+        "Art. 1 - Oggetto\nIl presente contratto rispetta il Codice in materia di protezione dei "
+        "dati personali (d.lg. 30 giugno 2003, n. 196).\nL'art. 13 del Codice regola "
+        "l'informativa.\nArt. 2 - Sanzioni\nPer le infrazioni previste dal Codice della strada si "
+        "applica l'art. 142 del Codice, e anche l'art. 7.\nArt. 7 - Durata\nIl contratto dura un "
+        "anno.\n"
+    )
+    refs, own = split_references(text)
+    assert [(r.act.key if r.act else None, r.maybe_own) for r in refs] == [
+        (PRIVACY, False),
+        (None, False),
+        (None, True),
+    ]
+    assert [r.raw for r in own] == ["Art. 1", "Art. 2", "Art. 7"]
+
+
+def test_an_article_given_the_introduced_code_is_cited_with_it():
+    """An article given the introduced code counts as cited with that code, as if written
+    with it: "art. 4 dello Statuto", after art. 4 was cited with the workers' statute and
+    with the Codice privacy, keeps its doubt (the statute or the company's), as on main."""
+    text = (
+        VISTO + "L'art. 4 della legge 20 maggio 1970, n. 300 (Statuto dei lavoratori) regola gli "
+        "impianti audiovisivi.\nL'art. 4 del Codice è abrogato.\nSi veda l'art. 4 dello Statuto."
+    )
+    refs, _ = split_references(text)
+    assert [r.act.key if r.act else None for r in refs] == [WORKERS, PRIVACY, None]
+    assert refs[2].maybe_act is not None and refs[2].maybe_act.key == WORKERS
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # On the Garante's web page its introduction falls on three lines and is not seen:
+        # the code named last on the line takes the reference, as on main.
+        pytest.param(
+            "VISTO il Codice in materia di protezione dei dati personali (\n"
+            "d.lg. 30 giugno 2003, n. 196\n);\n" + GARANTE_329,
+            [None, HIGHWAY],
+            id="the introduction on three lines",
+        ),
+        # Without an introduction, a title in quotes names the highway code: the one code the
+        # document calls «codice».
+        pytest.param(
+            "VISTO il d.lgs. 196/2003;\nL'informativa è quella dell'art. 13 del Codice. Per le "
+            "infrazioni si applica il d.lgs. 30 aprile 1992, n. 285, recante «Nuovo codice della "
+            "strada».",
+            [HIGHWAY],
+            id="a title after the reference",
+        ),
+        pytest.param(
+            "VISTO il d.lgs. 196/2003;\nSi veda l'art. 5 del GDPR. Per le infrazioni si applica il "
+            "d.lgs. 30 aprile 1992, n. 285, recante «Nuovo codice della strada».\n"
+            "Si veda l'art. 7 del Codice.",
+            [GDPR, HIGHWAY],
+            id="a title on the line before",
+        ),
+        pytest.param(
+            "VISTO il Codice in materia di protezione dei dati personali;\nL'informativa è quella "
+            "dell'art. 13 del Codice. Per le infrazioni si applica il d.lgs. 30 aprile 1992, n. "
+            "285, recante «Nuovo codice della strada».",
+            [None],
+            id="a title, and the other code named without its number",
+        ),
+    ],
+)
+def test_the_known_limits_of_a_code_not_introduced(text, expected):
+    """Known limits: a code the check does not see introduced. Where the highway code takes
+    the reference it is checked there, and found valid."""
+    assert _whose(text) == expected
+
+
+# ─── An article the introduced code never had ────────────────────────
+
+
+@pytest.fixture
+def recorded(tmp_path) -> OfficialSources:
+    """Normattiva's answers recorded in tests/fixtures/normattiva: the d.lgs. 196/2003 has
+    art. 2-ter there, in force, and art. 13, repealed; it has no art. 2059 and no art. 300."""
+    italian = NormattivaTextSource(tmp_path, RecordedApi())  # type: ignore[arg-type]
+    return OfficialSources(NoEuSource(), italian)  # type: ignore[arg-type]
+
+
+def test_an_article_the_introduced_code_never_had_has_no_act(recorded):
+    """In the code the document introduced there is no art. 2059: it may be the civil code's,
+    named in the sentence before. On #63, "Non esiste nel testo vigente" in the Codice privacy,
+    to be corrected."""
+    text = (
+        VISTO + "Ai sensi dell'art. 2050 del codice civile il danno va risarcito. L'art. 2059 "
+        "del Codice prevede il danno non patrimoniale."
+    )
+    findings = {f.reference.raw: f for f in check_text(text, recorded, today=TODAY).findings}
+    f = findings["art. 2059 del Codice"]
+    assert f.status == NO_ACT
+    assert f.act is None
+    assert f.read_in is not None and f.read_in.key == PRIVACY
+    assert f.messages == [
+        "Il documento non scrive di quale codice è questo riferimento. Il controllo l'ha cercato "
+        "nel codice che il documento ha introdotto (D.Lgs. 196/2003 (Codice privacy)), e lì non "
+        "c'è: può essere di un altro codice, oppure il numero è sbagliato.",
+        "Art. 2059 non esiste: D.Lgs. 196/2003 (Codice privacy) non ha questo articolo su "
+        "Normattiva (testo vigente al 15/12/2026).",
+    ]
+
+
+def test_an_article_joined_to_one_of_the_introduced_code_is_looked_for_there_too(recorded):
+    """ "l'art. 2059 e l'art. 2-ter del Codice": the first takes the act of the second."""
+    text = VISTO + "Si vedano l'art. 2059 e l'art. 2-ter del Codice."
+    findings = check_text(text, recorded, today=TODAY).findings
+    assert [(f.status, f.act.key if f.act else None) for f in findings] == [
+        (NO_ACT, None),
+        (VALID, PRIVACY),
+    ]
+
+
+def test_a_wrong_number_the_introduced_code_never_had_has_no_act_either(recorded):
+    """The price of the rule above: an error in the number ("art. 300 del Codice", which the
+    Codice privacy never had) is no longer "Non esiste nel testo vigente" in the code, as on
+    #63, but "Atto non indicato", to be checked. The message says the number may be wrong."""
+    text = VISTO + "L'art. 300 del Codice prevede le sanzioni."
+    [f] = check_text(text, recorded, today=TODAY).findings
+    assert f.status == NO_ACT
+    assert f.read_in is not None and f.read_in.key == PRIVACY
+    assert f.messages[0].endswith("oppure il numero è sbagliato.")
+
+
+@pytest.mark.parametrize(
+    ("text", "status", "first_message"),
+    [
+        pytest.param(
+            VISTO + "L'art. 13 del Codice regola l'informativa.",
+            MISSING,
+            "Art. 13, D.Lgs. 196/2003 (Codice privacy), risulta abrogato dal 19/09/2018. "
+            "Normattiva riporta: «ARTICOLO ABROGATO DAL D.LGS. 10 AGOSTO 2018, N. 101».",
+            id="an article it repealed",
+        ),
+        pytest.param(
+            VISTO + "L'art. 2-ter, comma 9, del Codice regola la base giuridica.",
+            MISSING,
+            "Il comma 9 non esiste nel testo vigente al 15/12/2026: l'art. 2 ter ha i commi da 1 "
+            "a 4.",
+            id="a comma of an article it has",
+        ),
+        pytest.param(
+            VISTO + "L'art. 2-ter del Codice regola la base giuridica.",
+            VALID,
+            "Art. 2 ter esiste nel testo vigente al 15/12/2026 su Normattiva.",
+            id="an article in force",
+        ),
+        pytest.param(
+            "Il d.lgs. 196/2003 si applica. L'art. 2059 del Decreto prevede il danno.",
+            MISSING,
+            "Art. 2059 non esiste: D.Lgs. 196/2003 (Codice privacy) non ha questo articolo su "
+            "Normattiva (testo vigente al 15/12/2026).",
+            id="the only decree, meant by its kind",
+        ),
+        pytest.param(
+            "Il trattamento segue il D.Lgs. 30 giugno 2003, n. 196 (di seguito «Codice»).\n"
+            "L'art. 300 del Codice prevede le sanzioni.",
+            MISSING,
+            "Art. 300 non esiste: D.Lgs. 196/2003 (Codice privacy) non ha questo articolo su "
+            "Normattiva (testo vigente al 15/12/2026).",
+            id="a code the document defines as «Codice»",
+        ),
+    ],
+)
+def test_what_the_introduced_code_has_or_had_stays_as_it_was(recorded, text, status, first_message):
+    """An article the Codice privacy repealed is still to be corrected: the Garante cites
+    articles of the code repealed in 2018, and means them. An act meant by its kind, or by a
+    name the document defines, is the document's word, as before."""
+    [f] = check_text(text, recorded, today=TODAY).findings
+    assert f.status == status
+    assert f.act is not None and f.act.key == PRIVACY
+    assert f.messages[0] == first_message
 
 
 @pytest.mark.parametrize(
@@ -1033,6 +1503,23 @@ def test_a_short_act_with_a_two_digit_year_keeps_its_article(text, expected):
     """Not read, as "Direttiva 89/391/CEE" is not: on main the first and the third had no act,
     the second had the d.lgs. 81/2008."""
     assert _whose(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("Si applica l'art. 6, e la Direttiva 2002/21/CE, art. 2.", id="in full"),
+        pytest.param("Si applica l'art. 6, e la dir. 2002/21/CE, art. 2.", id="short"),
+        pytest.param(
+            "Si applicano la direttiva 89/391/CEE, art. 6, e la Dir. 2002/21/CE, art. 2.",
+            id="short, after a directive it does not read",
+        ),
+    ],
+)
+def test_a_short_act_is_read_as_in_full_by_the_article_before_it(text):
+    """Known limit: art. 6 is checked in directive 2002/21/EC, repealed, as main does with the
+    act written in full. On main, written short, it had no act."""
+    assert _whose(text) == [TELECOMS, TELECOMS]
 
 
 def test_d_lgt_is_not_d_lg():

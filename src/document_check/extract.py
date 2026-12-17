@@ -1629,8 +1629,10 @@ class Reference:
     # How the act was deduced, when it was: "line" (the act named earlier on the line),
     # "after" (the act of the article cited before it on the line), "only" (the only act
     # the document names), "kind" ("art. 13 del Regolamento": the only regulation the
-    # document names), "same" (the article already cited with that act), "list" (the act
-    # of the line that opens the list), "amending" (the act amended by the one named).
+    # document names), "introduced" ("art. 13 del Codice": the code the document
+    # introduced with its name and its number), "same" (the article already cited with
+    # that act), "list" (the act of the line that opens the list), "amending" (the act
+    # amended by the one named).
     inferred_by: str = ""
     # The name of the act or document the reference belongs to, when the check does not
     # know it: "art. 8 della Carta dei servizi", "art. 30 c.c.n.l.". ``act`` is None then.
@@ -1977,7 +1979,12 @@ _LIST_GAP_RE = re.compile(
 )
 
 
-_SENTENCE_CROSSED_RE = re.compile(r"[\n;]|[.!?]\s+[A-ZÀ-Ý«“\"]")
+# A full stop, or a question or exclamation mark, that ends a sentence: before a capital or
+# an opening quote, past the abbreviations ("art.", "d.lgs."). A sentence ends at a new line
+# too, and for most rules at a semicolon (see ``_crosses_sentence`` and
+# ``_Doc.in_one_sentence``).
+_FULL_STOP_RE = re.compile(r"[.!?]\s+[A-ZÀ-Ý«“\"]")
+_SENTENCE_CROSSED_RE = re.compile(rf"[\n;]|{_FULL_STOP_RE.pattern}")
 _SPACES_RE = re.compile(r"\s+")
 _ARTICLE_NUMBER_RE = re.compile(r"art:(\d+)")
 
@@ -3005,6 +3012,7 @@ class _Doc:
         self._things: dict[str, tuple[list[_Thing], list[int]]] = {}
         self._named: dict[str, tuple[set[str], list[str]]] = {}
         self._union: dict[str, tuple[list[int], list[Act], set[str]]] = {}
+        self._sentence_ends: tuple[list[int], list[int], list[int]] | None = None
         self._own_names = _NameIndex(self.self_names, lower=True)
         self._intro: dict[int, int] = {}
         # The names in words the document gives an act, cut short: "il Codice delle
@@ -3106,13 +3114,16 @@ class _Doc:
         other ways of ``_ALSO_SIDE_BY_SIDE_RE`` ("d.lgs. ... n. 285, recante «Nuovo codice
         della strada»", which do not introduce the first one), a code the check does not
         know ("Codice Etico"), an act that is no code called "codice", or another code
-        named without an article before the first bare "Codice". Named after that, or cited
-        with an article of its own, another code does not stop the rule: the Garante names
-        the highway code after its first "del Codice", and it is the code of privacy there
-        too. A bare "Codice" meant for such a code is read as the introduced one (see the
-        known limits in docs/DOCUMENT_CHECK.md). A code named by its number alone ("d.lgs.
-        206/2005") introduces none and stops nothing: it leaves the reader a choice only on
-        the line of the reference, before it (see ``meant``).
+        named without an article before the first bare "Codice". Named after that, another
+        code leaves the reader a choice only in the sentence of a reference, before it, also
+        right before it, as if the reference cited an article of its own ("dal Codice della
+        strada, artt. 7 e 142 del Codice", see ``meant``); cited with an article of its own
+        ("l'art. 7 del Codice della strada"), it does not stop the rule: the Garante
+        names the highway code after its first "del Codice", in sentences of its own, and it
+        is the code of privacy there too. A bare "Codice" meant for such a code is read as
+        the introduced one (see the known limits in docs/DOCUMENT_CHECK.md). A code named by
+        its number alone ("d.lgs. 206/2005") introduces none and stops nothing: it leaves
+        the reader a choice only on the line of the reference, before it.
         """
         text, mentions, stands_for = self.text, self.mentions, self.stands_for
         word = _KIND_WORDS["code"]
@@ -3120,8 +3131,12 @@ class _Doc:
         starts = sorted(start for start, _ in refs)
         self._intro_start = self._intro_second = -1
         self._intro_key = ""
-        free: list[tuple[int, str]] = []  # the codes named without an article: (start, act)
+        # The codes named without an article: (start, end, act).
+        free: list[tuple[int, int, str]] = []
         numbered_codes: list[tuple[int, str]] = []  # the same, named by their number alone
+        # The codes named right before a reference, as if it cited an article of theirs:
+        # (start of the reference, act).
+        cited_before: list[tuple[int, str]] = []
 
         def number_of(m: _Mention) -> bool:
             """Whether ``m`` is the act's number, not a name with the word "codice"."""
@@ -3176,11 +3191,12 @@ class _Doc:
                 and starts[r] - end <= 6
                 and _CITED_BEFORE_REFERENCE_RE.fullmatch(text, end, starts[r])
             ):
+                cited_before.append((starts[r], key))
                 continue
             if not worded:
                 numbered_codes.append((start, key))
                 continue
-            free.append((start, key))
+            free.append((start, end, key))
             if not numbered or "code" not in _kinds_of(self.first.get(key) or group[0].act):
                 continue
             if self._intro_start < 0:
@@ -3190,16 +3206,20 @@ class _Doc:
                 self._intro_second = start
         self._intro_blocked = False
         self._numbered_others: list[int] = []
+        self._other_codes: list[int] = []
+        self._named_before: set[int] = set()
         if self._intro_start < 0:
             return
         self._numbered_others = [start for start, key in numbered_codes if key != self._intro_key]
+        self._other_codes = sorted(end for _, end, key in free if key != self._intro_key)
+        self._named_before = {start for start, key in cited_before if key != self._intro_key}
         named, names = self.called("code")
         b = bisect_left(self.bare_codes, self._intro_start)
         first_bare = self.bare_codes[b] if b < len(self.bare_codes) else len(text)
         self._intro_blocked = (
             bool(names)
             or any("code" not in _kinds_of(act) for key in named if (act := self.first.get(key)))
-            or any(start < first_bare and key != self._intro_key for start, key in free)
+            or any(start < first_bare and key != self._intro_key for start, _, key in free)
         )
 
     def introduced(self, start: int) -> str | None:
@@ -3213,6 +3233,30 @@ class _Doc:
         if self._intro_blocked or 0 <= self._intro_second < start:
             return ""
         return self._intro_key
+
+    def in_one_sentence(self, start: int, end: int) -> bool:
+        """Whether no sentence ends between ``start`` and ``end``: no new line, no full stop
+        (nor a question or exclamation mark) before a capital or an opening quote, past the
+        abbreviations (as ``_crosses_sentence`` reads them). As
+        there, a capital at ``end``, where the reference begins, is not read: "Si applica il
+        Codice della strada. Articolo 142 del Codice" is one sentence. Unlike there, a
+        semicolon does not end it: "Si applica il Codice della strada; l'art. 142 del Codice
+        fissa i limiti di velocità" leaves the reader the choice a comma leaves.
+        Where sentences end is read once for the whole text: a rule that asks at each
+        reference does not read the text again each time."""
+        if self._sentence_ends is None:
+            blank = _ABBREVIATIONS.sub(lambda m: " " * len(m.group()), self.text)
+            full = list(_FULL_STOP_RE.finditer(blank))
+            self._sentence_ends = (
+                [m.start() for m in re.finditer("\n", blank)],
+                [m.start() for m in full],
+                [m.end() for m in full],
+            )
+        stops, full_starts, full_ends = self._sentence_ends
+        if bisect_left(stops, start) < bisect_left(stops, end):
+            return False
+        k = bisect_right(full_ends, end) - 1
+        return k < 0 or full_starts[k] < start
 
     def named_before(self, start: int, line_start: int) -> _Thing | None:
         """What the check does not know that is named right before ``start``, on the line.
@@ -3348,15 +3392,20 @@ class _Doc:
     ) -> tuple[str, Act | None, str]:
         """What a bare kind of act stands for in a reference that starts at ``start``.
 
-        ("act", act, ""), ("other", None, name) for a document the check does not know,
-        ("own", None, "") for the document itself, ("none", None, name) when the document
-        gives two things to choose from (``name`` is one of them, if unknown), ("self",
+        ("act", act, ""), ("introduced", act, "") for the code the document introduced,
+        ("other", None, name) for a document the check does not know, ("own", None, "") for
+        the document itself, ("none", None, name) when the document gives two things to
+        choose from (``name`` is one of them, if unknown), ("stopped", None, "") when it
+        gives another code to choose from besides the introduced one (see below), ("self",
         None, "") when one of the two is the document itself, or ("maybe", act, name) when
         they are ``act`` and something the check does not know.
 
         "Codice", with its capital, after the document introduced a code: that code, unless
-        the document gives the reader another to choose from (see ``_introduce``) or names a
-        code by its number alone on the line, before the reference.
+        the document gives the reader another to choose from (see ``_introduce``), names a
+        code by its number alone on the line, before the reference, or another code in the
+        sentence of the reference, before it ("stopped": the articles joined to the
+        reference, the bare ones after it on its line and the same article cited again, "il
+        medesimo art. 13", share the doubt).
 
         The thing of that kind named last on the line; with a word that points back
         ("del medesimo regolamento"), the one named last in the document. Failing that,
@@ -3413,8 +3462,20 @@ class _Doc:
             # the premises of an act that introduced the Codice privacy.
             others = self._numbered_others
             if bisect_left(others, start) > bisect_left(others, line_start):
-                return ("none", None, "")
-            return ("act", self.first.get(intro) or eu_act(intro), "")
+                return ("stopped", None, "")
+            # So does another code named in words, without an article of its own, in the
+            # sentence of the reference, before it: "Per le infrazioni previste dal Codice
+            # della strada, l'art. 142 del Codice fissa i limiti di velocità". In another
+            # sentence it does not: the Garante names the highway code in sentences of their
+            # own (see the known limits in docs/DOCUMENT_CHECK.md).
+            k = bisect_right(self._other_codes, start) - 1
+            if k >= 0 and self.in_one_sentence(self._other_codes[k], start):
+                return ("stopped", None, "")
+            # And another code named right before the reference, which does not cite an
+            # article of its own: "dal Codice della strada, artt. 13 e 14 del Codice".
+            if start in self._named_before:
+                return ("stopped", None, "")
+            return ("introduced", self.first.get(intro) or eu_act(intro), "")
         if (
             j >= 0
             and (said.back or on_line)
@@ -3976,6 +4037,9 @@ def _link_acts(
     # know), "own" (the document's, by its words), "heading" (the document's, by its
     # place), "none" (nothing can be said), or "" while still to deduce.
     state = [""] * count
+    # The references a bare «Codice» leaves without act where the rule of the introduced
+    # code stands back ("stopped", see ``_Doc.meant``), with the ones that share its doubt.
+    stopped: set[int] = set()
     raw_end = [ref.end for ref in refs]
     by_of: list[Act | None] = [None] * count
     converted = [False] * count  # by_of is the law that converts the decree-law
@@ -4014,8 +4078,10 @@ def _link_acts(
         what, meant, name = doc.meant(
             said, ref.start, begins[i], eu=said.eu or union_only[i], articles=articles
         )
-        if what == "act":
-            ref.act, ref.act_inferred, ref.inferred_by = meant, True, "kind"
+        if what in ("act", "introduced"):
+            ref.act, ref.act_inferred = meant, True
+            ref.inferred_by = "introduced" if what == "introduced" else "kind"
+            what = "act"
         elif what == "other":
             ref.other = name
         elif what == "none":
@@ -4026,6 +4092,9 @@ def _link_acts(
         elif what == "maybe":
             # "art. 7 dello Statuto": of the statute the document names, or the company's.
             ref.maybe_act, ref.maybe_other, what = meant, name, "none"
+        elif what == "stopped":
+            stopped.add(i)
+            what = "none"
         said_after[i] = after and what == "own"
         state[i] = what
 
@@ -4266,9 +4335,14 @@ def _link_acts(
             and _COORDINATION_RE.fullmatch(text, tail_end, refs[i + 1].start)
         ):
             # "l'art. 13 e l'art. 14 del GDPR": the article shares what is written after
-            # the next one. Of an act the check does not know it only takes the doubt.
+            # the next one. Of an act the check does not know it only takes the doubt, and
+            # so where the rule of the introduced code stands back ("Per le infrazioni
+            # previste dal Codice della strada, l'art. 13 e l'art. 14 del Codice").
             following = refs[i + 1]
-            if state[i + 1] not in ("act", "other", "own"):
+            if i + 1 in stopped:
+                stopped.add(i)
+                state[i] = "none"
+            elif state[i + 1] not in ("act", "other", "own"):
                 by_of[i], converted[i] = by_of[i + 1], converted[i + 1]
             elif state[i + 1] == "act" and following.act is not None:
                 if union_only[i] and not following.act.eu:
@@ -4334,7 +4408,13 @@ def _link_acts(
                 )
                 if again is not None:
                     source = refs[again]
-                    if state[again] == "act":
+                    if again in stopped:
+                        # "dal Codice della strada si applica l'art. 13 del Codice, e il
+                        # medesimo art. 13": the doubt of the article it repeats, not the act
+                        # of an art. 13 cited before that one.
+                        stopped.add(i)
+                        state[i] = "none"
+                    elif state[again] == "act":
                         ref.act, ref.act_inferred, ref.inferred_by = source.act, True, "same"
                         state[i] = "act"
                     elif state[again] == "other":
@@ -4478,6 +4558,13 @@ def _link_acts(
                 elif near == "other" and previous is not None:
                     ref.maybe_other = refs[previous].other
                     state[i] = "none"
+                elif near == "none" and previous is not None:
+                    # "dal Codice della strada si applica l'art. 2-ter del Codice, e anche
+                    # l'art. 2-sexies": the doubt of the article before (see ``stopped``),
+                    # and the document's own article with that number, if it has one.
+                    ref.maybe_own = own_number
+                    stopped.add(i)
+                    state[i] = "none"
                 elif by and amended(by):
                     ref.act, ref.act_inferred, ref.inferred_by = amended(by), True, "amending"
                     state[i] = "act"
@@ -4543,12 +4630,18 @@ def _link_acts(
                 ref.amended_by = None if conversion else by
         # What this reference tells the ones after it. An article of the document tells
         # nothing: "l'informativa è nell'Allegato 2 ed è resa ai sensi degli artt. 13 e 14".
-        if state[i] in ("act", "other"):
+        # One the rule of the introduced code left without act tells its doubt, to the
+        # articles after it on its line and to the same article cited again.
+        if state[i] in ("act", "other") or i in stopped:
             said_on[line] = i
         for provision in ref.provisions:
-            if state[i] in ("act", "other", "own", "heading"):
+            if state[i] in ("act", "other", "own", "heading") or i in stopped:
                 last_cited[provision.key] = i
-            if state[i] == "act" and ref.act is not None and ref.inferred_by in ("", "kind"):
+            if (
+                state[i] == "act"
+                and ref.act is not None
+                and ref.inferred_by in ("", "kind", "introduced")
+            ):
                 cited.setdefault(provision.key, set()).add(ref.act.key)
             elif state[i] == "other":
                 cited.setdefault(provision.key, set()).add(f"?{ref.other}")

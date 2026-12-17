@@ -298,8 +298,8 @@ citato non fa del documento un regolamento).
    una parola che rimanda indietro («medesimo», «stesso», «citato», «predetto»), è quel codice
    (atto dedotto), anche se il documento cita altri codici con i loro articoli («l'art. 615-ter
    del codice penale») e anche se uno di loro, dopo il primo «Codice» nudo del documento, è
-   nominato prima sulla stessa riga («gli avvisi previsti dal Codice della strada [...]
-   l'informativa di cui all'art. 13 del Codice»). È un'introduzione solo un codice che il
+   nominato prima sulla stessa riga, in un'altra frase («avvisi previsti dal Codice della strada
+   [...]. Pertanto, [...] all'art. 13 del Codice»). È un'introduzione solo un codice che il
    controllo conosce come tale e di cui lega il nome al numero (Codice privacy, del consumo,
    dell'amministrazione digitale, della crisi, della strada; non i codici civile, penale e di
    procedura, di cui il controllo non lega il nome al decreto che li approva) e che nessun
@@ -317,15 +317,27 @@ citato non fa del documento un regolamento).
    il controllo non cerca i nomi dei codici che non conosce, come main); un atto che non è un
    codice chiamato «codice»; un altro codice nominato a parole senza un suo articolo prima del
    primo «Codice» nudo (non una sigla da sola, come «il c.p.», che il controllo non legge come
-   un atto); un codice scritto col solo numero sulla riga del riferimento, prima di questo
-   («Per i contratti vale il d.lgs. 206/2005: si veda l'art. 33 del Codice», dove main dava il
-   Codice del consumo). In questi casi il riferimento resta senza atto anche se prima, sulla
-   sua riga, è nominato un codice, che main gli dava (vedi «Known limits»). Non fermano la
-   regola né un codice scritto col solo numero su un'altra riga («VISTO il d.lgs. 7 marzo 2005,
-   n. 82;» fra le premesse), né un altro codice nominato dopo il primo «Codice» nudo, anche
-   dopo il riferimento, né uno citato con un suo articolo: lì il riferimento va al codice
-   introdotto anche dove il lettore intende l'altro (vedi «Known limits»). Con la minuscola
-   («del codice») vale quanto detto sopra.
+   un atto), o dopo, nella frase del riferimento e prima di questo, anche subito prima, come se
+   il riferimento fosse un suo articolo («Per le infrazioni previste dal Codice della strada,
+   l'art. 142 del Codice fissa i limiti di velocità», «dal Codice della strada, artt. 7 e 142
+   del Codice»: la frase finisce a capo o a un punto, anche esclamativo o interrogativo, seguito
+   da una maiuscola, non al punto e virgola né ai due punti, né a un punto prima di
+   un'abbreviazione come «Cfr.» o della maiuscola con cui comincia il riferimento, «Articolo 142
+   del Codice»); un codice scritto col solo numero sulla riga del riferimento, prima di questo
+   («Per i contratti vale il d.lgs. 206/2005: si veda l'art. 33 del Codice», dove prima della #63
+   andava al Codice del consumo). In questi casi il riferimento resta senza atto anche se prima,
+   sulla sua riga, è nominato un codice, che prima della #63 gli veniva dato (vedi «Known
+   limits»), e con lui gli articoli coordinati («l'art. 7 e l'art. 142 del Codice»), quelli nudi
+   che lo seguono sulla riga fino a un altro atto («e anche l'art. 7»), quelli dell'elenco che la
+   sua riga apre e lo stesso articolo citato di nuovo («il medesimo art. 142», «art. 142 cit.»).
+   Non fermano la regola né un
+   codice scritto col solo numero su un'altra riga («VISTO il d.lgs. 7 marzo 2005, n. 82;» fra le
+   premesse), né un altro codice nominato dopo il primo «Codice» nudo in un'altra frase o dopo il
+   riferimento, né uno citato con un suo articolo, anche nella stessa frase («Si applicano l'art.
+   615-ter del codice penale e l'art. 167 del Codice»): lì il
+   riferimento va al codice introdotto anche dove il lettore intende l'altro (vedi «Known
+   limits»). Un articolo che il codice introdotto non ha mai avuto resta senza atto (vedi sotto,
+   gli atti dedotti). Con la minuscola («del codice») vale quanto detto sopra.
 5. **Non è scritto niente.** In ordine:
    - l'articolo indicato come già citato («il medesimo art. 6», «ex art. 7 cit.»): è dell'atto,
      o del documento, con cui quel numero è stato citato l'ultima volta;
@@ -366,10 +378,19 @@ seguono il calendario dell'art. 113») o in un'altra frase («Il GDPR chiede tra
 preavviso è regolato dall'art. 2118»; anche dopo un punto e virgola). Se la disposizione
 nell'atto dedotto così non esiste, l'esito è «Atto non indicato» e non «Non esiste nel testo
 vigente»: il documento non ha mai scritto che l'articolo è di quell'atto. Il messaggio dice in
-quale atto è stato cercato e che cosa è stato trovato. Resta «Non esiste nel testo vigente»
-quando l'atto è scritto accanto all'articolo, è nominato prima dell'articolo nella sua stessa
-frase senza essere di un altro («Il GDPR chiede trasparenza: si veda l'art. 114») o è
-indicato con il suo tipo («art. 114 del Regolamento»).
+quale atto è stato cercato e che cosa è stato trovato. Così anche il codice introdotto per un
+«Codice» nudo (punto 4), ma solo per un articolo che Normattiva non dà in quel codice, né in
+vigore né abrogato: dopo «VISTO il Codice in materia di protezione dei dati personali (d.lg. 30
+giugno 2003, n. 196)», «L'art. 2059 del Codice prevede il danno non patrimoniale» è «Atto non
+indicato», perché il Codice privacy non ha un art. 2059 (può essere del codice civile); lo
+stesso per un numero sbagliato, che il codice non ha («art. 300 del Codice»), e il messaggio
+dice che il numero può essere sbagliato. Un articolo abrogato del codice introdotto resta «Non
+esiste nel testo vigente», da correggere: il Garante cita articoli del Codice privacy abrogati
+nel 2018 («art. 13 del Codice»). Resta «Non esiste nel testo vigente» quando l'atto è scritto
+accanto all'articolo, anche con un nome che il documento definisce («D.Lgs. 30 giugno 2003, n.
+196 (di seguito «Codice»)»), è nominato prima dell'articolo nella sua stessa frase senza essere
+di un altro («Il GDPR chiede trasparenza: si veda l'art. 114») o è indicato con il suo tipo
+(«art. 114 del Regolamento»).
 
 **Come si riconosce un atto dell'Unione.** «Regolamento (UE) 2016/679», «Regolamento UE
 2016/679», «Regolamento U.E. 2016/679», «Reg. UE 2016/679», «Reg.to UE 2016/679», «Regolamento
@@ -812,42 +833,72 @@ changes = recheck(build_lock(check), default_source())
   number, the same texts leave the bare «Codice» without act (`main`: the Codice privacy, "Non
   esiste nel testo vigente").
 - After a code is introduced, a bare «Codice» is that code also where the reader means another
-  code the document has just named, or names right after: a code named after the first bare
-  «Codice», or cited with an article of its own, does not stop the rule. On the line of that
-  code, where `main` gave the code named last on the line, which was right: "Ai sensi dell'art.
-  2050 del codice civile il danno va risarcito. L'art. 2059 del Codice prevede il danno non
-  patrimoniale" is now checked in the Codice privacy ("Non esiste nel testo vigente"), and,
-  after a first «del Codice» ("L'art. 13 del Codice regola l'informativa."), "Per le infrazioni
-  si applica il Codice della strada. L'art. 142 del Codice fissa i limiti di velocità" gives
-  art. 142 of the Codice privacy, in force ("Riferimento valido", with "Atto dedotto dal
-  contesto"), and so does "Per le infrazioni previste dal Codice della strada, l'art. 142 del
-  Codice fissa i limiti di velocità.", in one sentence. On a later line, where `main` left it
-  without act: "Si veda l'art. 52 del Codice", on the line after "L'art. 33 del Codice del
-  consumo (d.lgs. 206/2005) vieta le clausole vessatorie", gives art. 52 of the Codice privacy,
-  in force; and with the other code named after the reference, "L'art. 142 del Codice fissa i
-  limiti di velocità." followed by "Per le infrazioni si applica il Codice della strada." gives
-  art. 142 of the Codice privacy. It is the other side of the rule: on its line 329 the
-  Garante's provision writes "gli avvisi previsti dal Codice della strada [...] l'informativa di
-  cui all'art. 13 del Codice" and means the Codice privacy, and it names the highway code from
-  its line 95 on, after its first «del Codice»: 64 of the 83 entries of its report that the rule
-  gives to the Codice privacy are on later lines. A rule limited to the sentence, before the
-  reference, would keep them, since no «del Codice» of the provision has the highway or the
-  penal code before it in its sentence, and would spare the examples in one sentence: it is not
-  in this change. A code written by its number alone on another line does not stop the rule
-  either, as on `main`, where a bare «Codice» is the one code the document calls so: after
-  "Normativa: D.Lgs. 285/1992; Codice privacy (D.Lgs. 196/2003).", "L'art. 142 del Codice fissa
-  i limiti di velocità." gives art. 142 of the Codice privacy, here as on `main`. Writing «del
-  codice» or «dello stesso codice» for the code just named is read as before.
+  code the document has just named in another sentence, names right after, or cites with an
+  article of its own: only another code named in words, without an article of its own, in the
+  sentence of the reference and before it stops the rule, also right before it, as if the
+  reference were its article ("dal Codice della strada, artt. 7 e 142 del Codice"). The sentence
+  ends at a new line or at a full stop, question or exclamation mark before a capital, not at a
+  semicolon or a colon; a full stop right before an abbreviation, or before the capital the
+  reference itself begins with, does not end it either, as for the other rules ("Si applica il
+  Codice della strada. Cfr. l'art. 142 del Codice." and "Si applica il Codice della strada.
+  Articolo 142 del Codice: limiti di velocità." leave art. 142 without act). On the line of that
+  code, where `main` gave the code named last on the line, which was right: after a first «del
+  Codice» ("L'art. 13 del Codice regola l'informativa."), "Per le infrazioni si applica il Codice
+  della strada. L'art. 142 del Codice fissa i limiti di velocità" gives art. 142 of the Codice
+  privacy, in force ("Riferimento valido", with "Atto dedotto dal contesto"), and so does "Per i
+  casi dell'art. 82 del Codice della strada, l'art. 142 del Codice resta applicabile.", in one
+  sentence, and "Le infrazioni: Codice della strada, art. 7 e art. 142 del Codice.", where the
+  highway code has its art. 7 (written "dal Codice della strada, artt. 7 e 142 del Codice", it is
+  named right before the reference, and stops the rule); "Ai sensi dell'art. 2050 del codice
+  civile il danno va risarcito. L'art. 2059 del Codice prevede il danno non patrimoniale" is
+  looked for in the Codice privacy, which has no art. 2059, and left without act ("Atto non
+  indicato"). On a later line, where `main` left it without act: "Si veda l'art. 52 del Codice",
+  on the line after "L'art. 33 del Codice del consumo (d.lgs. 206/2005) vieta le clausole
+  vessatorie", gives art. 52 of the Codice privacy, in force; with the other code named after the
+  reference, "L'art. 142 del Codice fissa i limiti di velocità." followed by "Per le infrazioni si
+  applica il Codice della strada." gives art. 142 of the Codice privacy; and so does, after a
+  first «del Codice», a sentence broken over two lines, "Per le infrazioni previste dal Codice
+  della strada" with "l'art. 142 del Codice fissa i limiti di velocità." on the next one. It is
+  the other side of the rule: on its line 329 the Garante's provision writes "gli avvisi previsti
+  dal Codice della strada [...]. Pertanto, [...] l'informativa di cui all'art. 13 del Codice" and
+  means the Codice privacy, and it names the highway code from its line 95 on, after its first
+  «del Codice», in sentences of their own: 64 of the 83 entries of its report that the rule gives
+  to the Codice privacy are on later lines, and the rule of the sentence changes none of them.
+  Stopping also at a code cited with an article of its own changes none of them either, and would
+  leave without act "Si applicano l'art. 615-ter del codice penale e l'art. 167 del Codice", where
+  the reader means the Codice privacy. A code written by its number alone on another line does not
+  stop the rule either, as on `main`, where a bare «Codice» is the one code the document calls so:
+  after "Normativa: D.Lgs. 285/1992; Codice privacy (D.Lgs. 196/2003).", "L'art. 142 del Codice
+  fissa i limiti di velocità." gives art. 142 of the Codice privacy, here as on `main`. Writing
+  «del codice» or «dello stesso codice» for the code just named is read as before.
 - Where the rule stands back, a bare «Codice» stays without act also when a code is named before
   it on its line: `main` gave it that code, and was right: after "VISTO il Codice in materia di
   protezione dei dati personali (d.lg. 30 giugno 2003, n. 196);", the line "Ai sensi del Codice
   civile, l'art. 2059 del Codice prevede il danno non patrimoniale." leaves art. 2059 without
   act (on `main` the civil code's), and so does "Per il recesso vale il Codice del consumo:
   l'art. 52 del Codice dà 14 giorni." after the Codice privacy and the consumer code were both
-  introduced. It is the price of the lines where `main` was wrong: after the same "VISTO", "Gli
-  avvisi previsti dal Codice della strada bastano. Gli avvisi assolvono l'obbligo di informativa
-  di cui all'art. 13 del Codice." gave art. 13 to the highway code on `main`, and leaves it
-  without act now.
+  introduced; after a first «del Codice», so does "Per le infrazioni previste dal Codice della
+  strada, l'art. 142 del Codice fissa i limiti di velocità." (the highway code's before #63, the
+  Codice privacy's with #63). It is the price of the lines where `main` was wrong: after the same
+  "VISTO", "Gli avvisi previsti dal Codice della strada bastano. Gli avvisi assolvono l'obbligo di
+  informativa di cui all'art. 13 del Codice." gave art. 13 to the highway code on `main`, and
+  leaves it without act now. And where the reader means the introduced code, another code named
+  before the reference in its sentence leaves it without act all the same: after a first «del
+  Codice», "Il trattamento dei dati raccolti dalle telecamere previste dal Codice della strada è
+  soggetto all'art. 13 del Codice." (the highway code's before #63, the Codice privacy's with
+  #63). The articles joined to such a reference share its doubt, and so do the bare ones after it
+  on its line, up to another act, the items of a list its line opens and the same article cited
+  again ("il medesimo art. 142", "art. 142 cit."): after a first «del Codice», "Per le infrazioni
+  previste dal Codice della strada, l'art. 7 e l'art. 142 del Codice si applicano." leaves both
+  without act, and so does "Per le infrazioni previste dal Codice della strada si applica l'art.
+  142 del Codice, e anche l'art. 7." (both the highway code's before #63, both the Codice
+  privacy's with #63); after "Per i contratti vale il d.lgs. 206/2005:", "si veda l'art. 33 e
+  l'art. 52 del Codice" leaves art. 33 without act too (before #63 both the consumer code's; with
+  #63 art. 33 the consumer code's, art. 52 without act). These articles would otherwise take the
+  code named last on the line, or the act of an article cited before with their number, and the
+  reader may mean the introduced one: "Il trattamento dei dati raccolti dalle telecamere previste
+  dal Codice della strada è soggetto all'art. 13 e all'art. 154 del Codice." leaves both without
+  act.
 - An act written short and now read («dir. 2002/21/CE», «Reg. 2016/679/UE», «d.lg. 9 aprile
   2008, n. 81») is read as the act written in full, also by the rules that give a bare article
   the act written after it in the sentence: in "Si applica l'art. 6, e la dir. 2002/21/CE, art.

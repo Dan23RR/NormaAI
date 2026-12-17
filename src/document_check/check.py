@@ -1259,6 +1259,13 @@ def _check_reference(
                 f"Il documento nomina «{ref.maybe_other}», che il controllo non legge: il "
                 "riferimento può essere suo."
             )
+        if ref.conversion is not None:
+            # "D.L. 18/2020, convertito dalla L. 27/2020, art. 1": both have an article 1.
+            decree, law = ref.conversion
+            messages.append(
+                f"Scritto dopo la legge di conversione, l'art. 1 può essere del {decree.label} "
+                f"o della {law.label}, che lo converte: il controllo non sceglie."
+            )
         return [Finding(ref, None, None, NO_ACT, messages, lang=lang, shows_quotes=True)]
     if not act.eu:
         italian: ItalianTextSource | None = getattr(source, "italian", None)

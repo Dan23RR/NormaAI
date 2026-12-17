@@ -19,7 +19,19 @@ AI Act", "artt. 15-17", "considerando 47", "Allegato III", "paragrafo 9 dell'art
    article: "Article 50(2), as amended by Regulation (EU) 2026/1744" is checked in the
    consolidated AI Act, and so is an article in a paragraph that names only the Omnibus
    (not an article written as the amending act's own: "Regulation (EU) 2026/1744, Article
-   4").
+   4"). Nor does a law that converts a decree-law: in "D.L. 30 giugno 2025, n. 95,
+   convertito con modificazioni dalla L. 8 agosto 2025, n. 118: articolo 10, comma 1-bis"
+   the article is the decree-law's. "Art. 1" written there has no act, and the message says
+   why: the converting law has an article 1, the one that converts, and the decree-law has
+   one too. The amending or converting act right before the article also wins over an act
+   written after it, when it is nearer: in "Il D.L. n. 18/2020, conv. in l. n. 27/2020, art.
+   83 e la Dir. 2013/34/UE" and in "Il Regolamento (UE) 2024/1689, come modificato dal
+   Regolamento (UE) 2026/1744, art. 50 e la Direttiva (UE) 2022/2464" the article is the
+   decree-law's and the AI Act's (on `main`, the converting law's and the directive's). When
+   an article of its own follows the act after ("... art. 83 e la Direttiva 2013/34/UE, art.
+   19 bis"), the rule for two joined articles (point 2 of «Di chi è un articolo») leaves the
+   first without act, as it may be that act's too; its check ends at a full stop, so with
+   "Dir." it does not apply and art. 83 is the decree-law's.
    Acts named side by side ("Regulation (EU) 2016/679, Regulation (EU) 2018/1725 or
    Directive (EU) 2016/680") are acts to choose from: a bare article further on takes none
    of them, while an article written right after the last one ("del Regolamento (UE)
@@ -120,8 +132,10 @@ per request, as in force on a day (`POST .../atto/dettaglio-atto-urn` with
 is needed; the data are licensed CC BY 4.0. The whole act is never downloaded.
 
 - **Citation forms.** "d.lgs. 196/2003", "D.Lgs. n. 196 del 2003", "decreto legislativo
-  30 giugno 2003, n. 196", "D.Lgs.vo 9 aprile 2008 n. 81", "legge 241/90", "l. 300/1970",
-  "legge n° 300 del 1970", "legge 300 del 1970", "decreto-legge", "D.L.", "D.P.R.", "r.d.",
+  30 giugno 2003, n. 196", "d.lg. 30 giugno 2003, n. 196" (as the Garante writes it; not
+  "d.lgt.", a lieutenant's decree), "D.Lgs.vo 9 aprile 2008 n. 81", "legge 241/90",
+  "l. 300/1970", "legge n° 300 del 1970", "legge 300 del 1970", "decreto-legge", "D.L.",
+  "D.P.R.", "r.d.",
   "legge costituzionale", "Cost.", "Carta costituzionale"; the codes and common names: Codice
   civile (c.c., cod. civ.), Codice penale (c.p.), c.p.c., c.p.p., Codice privacy, Statuto dei
   lavoratori ("Statuto lavoratori", "St. lav.", "Stat. Lav."), Codice del consumo (cod.
@@ -276,6 +290,42 @@ citato non fa del documento un regolamento).
    quando lo stesso numero di articolo è già stato citato con quello («l'art. 7 della legge
    300/1970 (Statuto dei lavoratori)» e poi «a norma dell'art. 7 dello Statuto»). «Dello
    Statuto medesimo» dopo un «dello Statuto» rimasto senza atto resta senza atto anche lui.
+
+   **«Codice» dopo un'introduzione.** Un atto ufficiale scrive di solito il codice per intero
+   una volta, col suo nome e col suo numero uno accanto all'altro, e poi «del Codice»: «VISTO
+   il Codice in materia di protezione dei dati personali (d.lg. 30 giugno 2003, n. 196)» e più
+   avanti «art. 13 del Codice». Da quell'introduzione in poi «Codice» con la maiuscola, senza
+   una parola che rimanda indietro («medesimo», «stesso», «citato», «predetto»), è quel codice
+   (atto dedotto), anche se il documento cita altri codici con i loro articoli («l'art. 615-ter
+   del codice penale») e anche se uno di loro, dopo il primo «Codice» nudo del documento, è
+   nominato prima sulla stessa riga («gli avvisi previsti dal Codice della strada [...]
+   l'informativa di cui all'art. 13 del Codice»). È un'introduzione solo un codice che il
+   controllo conosce come tale e di cui lega il nome al numero (Codice privacy, del consumo,
+   dell'amministrazione digitale, della crisi, della strada; non i codici civile, penale e di
+   procedura, di cui il controllo non lega il nome al decreto che li approva) e che nessun
+   riferimento accanto cita: «artt. 82, 85-87, d.lg. 30 aprile 1992, n. 285, "Nuovo codice
+   della strada"» cita il codice, non lo introduce; «Codice Etico (D.Lgs. 231/2001)» non
+   introduce il decreto; il d.lgs. 36/2023 («Codice dei contratti pubblici») non è ancora fra i
+   codici che il controllo conosce. La regola non vale, e il riferimento resta senza atto,
+   quando il documento dà al lettore un altro codice fra cui scegliere in uno di questi modi:
+   un secondo codice introdotto prima del riferimento, anche nelle altre forme in cui un atto
+   scrive insieme nome e numero («d.lgs. 30 aprile 1992, n. 285, recante «Nuovo codice della
+   strada»», «approvato con», «di cui al», il numero tra parentesi sulla riga dopo: bastano per
+   un secondo codice, non per introdurre il primo); un codice che il controllo non conosce
+   («Codice etico», anche solo nel menu di una pagina web; non quando il nome sta in un passo
+   tra virgolette di 20 caratteri o più, «il «Codice etico e di comportamento aziendale»», dove
+   il controllo non cerca i nomi dei codici che non conosce, come main); un atto che non è un
+   codice chiamato «codice»; un altro codice nominato a parole senza un suo articolo prima del
+   primo «Codice» nudo (non una sigla da sola, come «il c.p.», che il controllo non legge come
+   un atto); un codice scritto col solo numero sulla riga del riferimento, prima di questo
+   («Per i contratti vale il d.lgs. 206/2005: si veda l'art. 33 del Codice», dove main dava il
+   Codice del consumo). In questi casi il riferimento resta senza atto anche se prima, sulla
+   sua riga, è nominato un codice, che main gli dava (vedi «Known limits»). Non fermano la
+   regola né un codice scritto col solo numero su un'altra riga («VISTO il d.lgs. 7 marzo 2005,
+   n. 82;» fra le premesse), né un altro codice nominato dopo il primo «Codice» nudo, anche
+   dopo il riferimento, né uno citato con un suo articolo: lì il riferimento va al codice
+   introdotto anche dove il lettore intende l'altro (vedi «Known limits»). Con la minuscola
+   («del codice») vale quanto detto sopra.
 5. **Non è scritto niente.** In ordine:
    - l'articolo indicato come già citato («il medesimo art. 6», «ex art. 7 cit.»): è dell'atto,
      o del documento, con cui quel numero è stato citato l'ultima volta;
@@ -324,15 +374,28 @@ indicato con il suo tipo («art. 114 del Regolamento»).
 **Come si riconosce un atto dell'Unione.** «Regolamento (UE) 2016/679», «Regolamento UE
 2016/679», «Regolamento U.E. 2016/679», «Reg. UE 2016/679», «Reg.to UE 2016/679», «Regolamento
 europeo n. 679/2016», «Regolamento (UE) n. 679 del 2016», «Regolamento (UE) 27 aprile 2016, n.
-679», «EU Regulation 2016/679», «Regolamento 2016/679/UE», «Direttiva 2013/34/UE»,
-«Regolamento (CE) n. 1907/2006»; in inglese anche con chi ha adottato l'atto e di che tipo è
-(«Commission Implementing Regulation (EU) 2024/2690», «Council Regulation (EC) No 1/2003»); i
+679», «EU Regulation 2016/679», «Regolamento 2016/679/UE», «Direttiva 2013/34/UE», «Dir.
+2006/43/CE», «Reg. 2016/679/UE», «Regolamento (CE) n. 1907/2006»; in inglese anche con chi
+ha adottato l'atto e di che tipo è («Commission Implementing Regulation (EU) 2024/2690»,
+«Council Regulation (EC) No 1/2003»); i
 nomi (GDPR, «G.D.P.R.», RGPD, «Regolamento generale sulla protezione dei dati», «General Data
 Protection Regulation», AI Act, «Artificial Intelligence Act», NIS2, DORA, CSRD e gli altri atti
 che NormaAI segue). L'anno con due cifre («Reg. UE 679/16») si legge solo per gli atti che
 NormaAI segue. Senza l'Unione («Regolamento 2016/679») solo se il numero è quello di un atto
 che NormaAI segue o che il documento nomina per esteso: un «Regolamento n. 5/2019» può essere di
-chiunque. «UK GDPR» non è il regolamento dell'Unione.
+chiunque. «UK GDPR» non è il regolamento dell'Unione. Una direttiva o un regolamento scritti in
+breve con un numero che non si legge come quello di un atto («Dir. 89/391/CEE», con l'anno in
+due cifre) restano, come scritti per esteso («Direttiva 89/391/CEE»), un atto che il controllo
+non legge: l'articolo scritto accanto è il loro, non di un atto nominato dopo nella frase («la
+Dir. 89/391/CEE, art. 6, e la dir. 2002/21/CE, art. 2»).
+
+**I principi ESRS.** «ESRS» è il regolamento delegato (UE) 2023/2772, il cui allegato I
+contiene i principi («ESRS 1», «ESRS 2», «ESRS E1» ...). Il regolamento delegato (UE)
+2026/1563 sostituisce quell'allegato: dopo di lui sulla stessa riga «ESRS 1», «ESRS E1» sono
+principi del suo allegato e non nominano il 2023/2772. In «Regolamento delegato (UE)
+2026/1563: considerando 2, articoli da 1 a 3, allegato I (ESRS 1, punti 2, 11 ...)» gli
+articoli sono del 2026/1563. Da soli, o dopo un altro atto («la CSRD e l'ESRS 1»), restano
+il 2023/2772.
 
 **I nomi che il documento definisce.** Un nome definito vale da lì in poi. Può stare tra
 parentesi dopo l'atto («(di seguito «Regolamento»)», «(nel seguito: Decreto)», anche da solo,
@@ -351,8 +414,13 @@ Agreement [...] (the "DPA")») o che è già scritta prima sulla riga; la sigla 
 un documento («(the "DPIA")», «(di seguito «DPO»)»); una sigla in una parentesi che nomina
 anche una parte («(di seguito «BSP» o «Titolare»)»). Dopo un atto che ne modifica un altro, il
 nome tra parentesi è dell'atto modificato; scritto prima della parentesi è dell'atto che sta
-nella parentesi. Un nome definito vince sul nome d'uso di un altro atto, e seguito da un'altra
-parola è un altro nome («Regolamento interno», «Regolamento DORA»).
+nella parentesi. Dopo la legge che converte un decreto-legge decide la prima parola del nome
+che dice un decreto («Decreto», «D.L.») o una legge («Legge», «conversione»): «(di seguito
+«Decreto Cura Italia»)» è del decreto-legge, «(la «Legge di conversione»)» della legge; un
+nome senza nessuna di queste parole («(di seguito «DCI»)», «(di seguito «Normativa
+Emergenziale»)») non è di nessuno dei due, e l'articolo scritto con quel nome è di un atto
+che il controllo non riconosce. Un nome definito vince sul nome d'uso di un altro atto, e
+seguito da un'altra parola è un altro nome («Regolamento interno», «Regolamento DORA»).
 
 **Elenchi di articoli.** Dopo il plurale («artt.», «articoli», «Articles») l'elenco si legge
 anche oltre una virgola prima dell'ultima «e» («artt. 5, 26, par. 7, e 50») e oltre ciò che sta
@@ -369,10 +437,61 @@ letto.
 doppio): prima uno della stessa frase, poi gli altri. Viene prima di tutti il riferimento che
 le parole danno come fonte: dopo la citazione (««...», come chiede l'art. 5»,
 ««...» (art. 1229 c.c.)», «"..." as required by Article 5») o prima («l'art. 5 dispone che i
-dati sono «...»»). Un nome tra virgolette non è una citazione, per quanto lungo: il nome
-dell'atto da solo tra parentesi («Regolamento (UE) 2016/679 ("Regolamento generale sulla
-protezione dei dati")») e il nome che una clausola definisce («"Normativa Applicabile in
-materia di Protezione dei Dati" indica»).
+dati sono «...»»). Un riferimento dopo la citazione che le parole danno come uno in più da
+vedere, e non come fonte («(v., altresì, artt. 113 e 114 del Codice)», «(cfr. anche art.
+5)», «(see also Article 12)»), viene dopo tutti quelli prima della citazione; «v.» o «cfr.»
+da soli danno ancora la fonte. Un nome tra virgolette, con la maiuscola e fino a 80
+caratteri, non è una citazione: un nome da solo tra parentesi, di otto parole al più e con
+la parentesi chiusa subito dopo le virgolette, anche dopo un articolo e dopo «di seguito»,
+«nel seguito», «in seguito», «d'ora in poi», «d'ora in avanti», «c.d.», «cosiddetto» (e
+«cosiddetta», «cosiddetti», «cosiddette»), «ossia», «cioè», «anche», «congiuntamente»,
+«hereinafter», «collectively» o «together», seguiti al più da una virgola o dai due punti e
+da un articolo («Regolamento (UE) 2016/679 ("Regolamento generale sulla protezione dei
+dati")», «(di seguito, la «Normativa in materia di protezione dei dati»)»), e il nome che
+una clausola definisce («"Normativa Applicabile in materia di Protezione dei Dati"
+indica»). Non è una citazione neppure il titolo dell'atto, con la maiuscola e di 25 parole
+al più, anche oltre gli 80 caratteri, se viene subito dopo un atto che il controllo
+riconosce, sulla stessa riga ed entro 12 caratteri, con in mezzo solo, in quest'ordine e
+ognuno al più una volta, una virgola o i due punti, «recante» e una parentesi aperta, oltre
+agli spazi (quali spazi, lo dice `_QUOTED_TITLE_GAP_RE` in
+`src/document_check/extract.py`), se comincia col nome di un tipo di atto (codice, testo
+unico, regolamento, direttiva, decreto, legge o statuto, tutti anche in inglese tranne il
+testo unico, e anche dopo «Nuovo» o «Nuova») e se il controllo vi legge di nuovo il nome di
+quell'atto e nient'altro: nessun altro atto, nessun articolo, considerando o allegato e,
+fuori dal nome di quell'atto, nessuna parola che nomina un tipo di atto (quelle di prima,
+anche quella con cui il titolo comincia, e «decisione», «decision» e «act», o «Dir.» e
+«Reg.» prima di un numero dell'Unione come «89/391/CEE») («d.lgs. 30 aprile 1992, n. 285,
+"Nuovo codice della strada"», «n. 285, recante «Nuovo codice della strada»»). Se nessuna di
+queste regole vale, resta una citazione, come su main: così dopo parole che il controllo
+non legge come un atto («decr. legisl. ... n. 285, "Nuovo codice della strada"»), quando
+fra l'atto e il titolo ci sono altre parole o un altro ordine («n. 285, recante il «Nuovo
+codice della strada»», «n. 285 (recante «Nuovo codice della strada»)»), dopo altre parole
+tra parentesi («(di seguito denominata «Società Controllante del Gruppo»)»), quando il
+titolo comincia con la minuscola («n. 285, recante «nuovo codice della strada»») o ha più
+di 25 parole, quando le parole non nominano l'atto («l'art. 2 del GDPR, "Regolamento che si
+applica al trattamento [...]"»), quando dicono anche altro (il titolo ufficiale del Codice
+del consumo, che nomina la legge da cui viene: «d.lgs. 6 settembre 2005, n. 206, «Codice
+del consumo, a norma dell'articolo 7 della legge 29 luglio 2003, n. 229»»; lo stesso titolo
+con «della legge delega», parole che il controllo non legge come un atto; anche una sola
+parola che nomina un tipo di atto senza nominare un atto, come in «Codice della crisi
+d'impresa e dell'insolvenza in attuazione della legge delega», o con cui il titolo comincia
+fuori dal nome dell'atto, come in «Regolamento (UE) 2020/852, «Regolamento sulla
+tassonomia»», che non è il titolo del regolamento e dove il nome per il controllo è
+«tassonomia») e quando il controllo non conosce il titolo («D.Lgs. 36/2023, "Codice dei
+contratti pubblici"»). Tra parentesi, invece, un titolo che il controllo non conosce, o che
+segue parole che non legge come un atto, è un nome per la prima regola quando ne ha le
+condizioni («D.Lgs. 36/2023 ("Codice dei contratti pubblici")»). Se un riferimento della
+sua riga lo prende, come detto all'inizio, un titolo che resta una citazione è controllato
+con lui, e gli atti e gli articoli scritti nel titolo restano parole della citazione. Se
+nessuno lo prende, come in una premessa («VISTO il d.lgs. 6 settembre 2005, n. 206, «Codice
+del consumo, a norma dell'articolo 7 della legge 29 luglio 2003, n. 229»;»), gli articoli
+scritti nel titolo si leggono come riferimenti (qui l'art. 7 della legge 229/2003), come su
+main. Letto come nome, invece, un titolo che dice anche altro darebbe al documento i suoi
+atti e i suoi articoli anche quando un riferimento della riga lo prende: un riferimento in
+più, o un atto che prende gli articoli scritti dopo il titolo («e l'art. 13 dello stesso»)
+o li lascia senza atto. Basta una parola sola, anche quando non nomina un atto: su quei
+titoli il controllo fa come main, anche quando segnala «Citazione non trovata» perché
+l'articolo che prende il titolo non lo contiene.
 
 ## Articoli del documento
 
@@ -663,6 +782,79 @@ changes = recheck(build_lock(check), default_source())
   company regulation that has an article 7), is taken for the document's and not checked.
 - "Lo Statuto" alone is left without act wherever the document names the workers' statute:
   the words do not tell it from the statute of the company.
+- A code introduced with its name and its number on two lines, or in the other ways an act
+  writes them ("d.lgs. 30 giugno 2003, n. 196, recante «Codice in materia di protezione dei dati
+  personali»"), is not seen as introduced (see «Codice» dopo un'introduzione: those ways count
+  only for a second code), and without an introduction the code named last on the line still
+  takes a bare «Codice». The HTML reader starts a new line before and after every element: in
+  the Garante's web page of its provision of 8 April 2010 on video surveillance, "VISTO il
+  Codice in materia di protezione dei dati personali (d.lg. 30 giugno 2003, n. 196)" falls on
+  three lines, and "l'informativa di cui all'art. 13 del Codice", after "gli avvisi previsti dal
+  Codice della strada" on its line, is checked in the highway code and found valid, as before.
+  Saved as plain text, the body of the provision alone gives it to the Codice privacy, and the
+  whole page leaves it without act, because the site's menu names a «Codice etico». For the same
+  reason a code written by its number alone in a link of a web page stands on a line of its own
+  and does not count on the line of a reference, which goes to the introduced code, as on
+  `main`; in a text whose lines were merged it counts in the whole paragraph, before the
+  reference.
+- Without an introduction, a code written by its number with its title in quotes now counts
+  among the codes the document calls «codice» in more texts than on `main`: where the check
+  reads the title as a name, and `main` took it for a quote of a reference near it on its line,
+  so that the title named the code nowhere in the document (which titles are names, and how near
+  a quote goes to a reference: «A quale riferimento va una citazione»). After "VISTO il d.lgs.
+  196/2003;", the line "L'informativa è quella dell'art. 13 del Codice. Per le infrazioni si
+  applica il d.lgs. 30 aprile 1992, n. 285, recante «Nuovo codice della strada»." checks art. 13
+  in the highway code ("Riferimento valido"; `main`: an act it does not read), as `main` does
+  with the title on a line of its own; with "Si veda l'art. 5 del GDPR." as the first sentence,
+  "Si veda l'art. 7 del Codice." on another line goes to the highway code too ("Riferimento
+  valido"; `main`: an act it does not read, and the title a quote of art. 5 of the GDPR, not
+  found). After "VISTO il Codice in materia di protezione dei dati personali;", without its
+  number, the same texts leave the bare «Codice» without act (`main`: the Codice privacy, "Non
+  esiste nel testo vigente").
+- After a code is introduced, a bare «Codice» is that code also where the reader means another
+  code the document has just named, or names right after: a code named after the first bare
+  «Codice», or cited with an article of its own, does not stop the rule. On the line of that
+  code, where `main` gave the code named last on the line, which was right: "Ai sensi dell'art.
+  2050 del codice civile il danno va risarcito. L'art. 2059 del Codice prevede il danno non
+  patrimoniale" is now checked in the Codice privacy ("Non esiste nel testo vigente"), and,
+  after a first «del Codice» ("L'art. 13 del Codice regola l'informativa."), "Per le infrazioni
+  si applica il Codice della strada. L'art. 142 del Codice fissa i limiti di velocità" gives
+  art. 142 of the Codice privacy, in force ("Riferimento valido", with "Atto dedotto dal
+  contesto"), and so does "Per le infrazioni previste dal Codice della strada, l'art. 142 del
+  Codice fissa i limiti di velocità.", in one sentence. On a later line, where `main` left it
+  without act: "Si veda l'art. 52 del Codice", on the line after "L'art. 33 del Codice del
+  consumo (d.lgs. 206/2005) vieta le clausole vessatorie", gives art. 52 of the Codice privacy,
+  in force; and with the other code named after the reference, "L'art. 142 del Codice fissa i
+  limiti di velocità." followed by "Per le infrazioni si applica il Codice della strada." gives
+  art. 142 of the Codice privacy. It is the other side of the rule: on its line 329 the
+  Garante's provision writes "gli avvisi previsti dal Codice della strada [...] l'informativa di
+  cui all'art. 13 del Codice" and means the Codice privacy, and it names the highway code from
+  its line 95 on, after its first «del Codice»: 64 of the 83 entries of its report that the rule
+  gives to the Codice privacy are on later lines. A rule limited to the sentence, before the
+  reference, would keep them, since no «del Codice» of the provision has the highway or the
+  penal code before it in its sentence, and would spare the examples in one sentence: it is not
+  in this change. A code written by its number alone on another line does not stop the rule
+  either, as on `main`, where a bare «Codice» is the one code the document calls so: after
+  "Normativa: D.Lgs. 285/1992; Codice privacy (D.Lgs. 196/2003).", "L'art. 142 del Codice fissa
+  i limiti di velocità." gives art. 142 of the Codice privacy, here as on `main`. Writing «del
+  codice» or «dello stesso codice» for the code just named is read as before.
+- Where the rule stands back, a bare «Codice» stays without act also when a code is named before
+  it on its line: `main` gave it that code, and was right: after "VISTO il Codice in materia di
+  protezione dei dati personali (d.lg. 30 giugno 2003, n. 196);", the line "Ai sensi del Codice
+  civile, l'art. 2059 del Codice prevede il danno non patrimoniale." leaves art. 2059 without
+  act (on `main` the civil code's), and so does "Per il recesso vale il Codice del consumo:
+  l'art. 52 del Codice dà 14 giorni." after the Codice privacy and the consumer code were both
+  introduced. It is the price of the lines where `main` was wrong: after the same "VISTO", "Gli
+  avvisi previsti dal Codice della strada bastano. Gli avvisi assolvono l'obbligo di informativa
+  di cui all'art. 13 del Codice." gave art. 13 to the highway code on `main`, and leaves it
+  without act now.
+- An act written short and now read («dir. 2002/21/CE», «Reg. 2016/679/UE», «d.lg. 9 aprile
+  2008, n. 81») is read as the act written in full, also by the rules that give a bare article
+  the act written after it in the sentence: in "Si applica l'art. 6, e la dir. 2002/21/CE, art.
+  2", and in "la direttiva 89/391/CEE, art. 6, e la Dir. 2002/21/CE, art. 2" (a «direttiva» in
+  small letters with the year in two digits is no act the check knows), art. 6 is checked in
+  directive 2002/21/EC, repealed, as `main` does with "Direttiva 2002/21/CE". On `main`, with
+  the short form, it had no act.
 - An article of another contract cited without a name of its own ("l'art. 7 del contratto di
   appalto principale") is listed among the articles of the document.
 - The web page shows less than the HTML report: the API does not store the document's own

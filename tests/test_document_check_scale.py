@@ -107,6 +107,23 @@ def _long_blanks(size: int = SIZE) -> str:
     return text + " " * (size - len(text))
 
 
+def _new_words_and_blanks(size: int = SIZE) -> str:
+    """The words read since 15 December 2026, each before a long run of blanks."""
+    unit = (
+        "art. 5 d.lg. Dir. 2013/34/UE ESRS conv. convertito, con modificazioni, dalla "
+        '(v., altresì, (di seguito «Codice n. 285, "Nuovo codice della strada" Codice '
+    )
+    return _repeat(unit + " ,  " * 400, size)
+
+
+# The rules of 15 December 2026 that say whose a bare «Codice» is, which act an article
+# after a converting law is, and what is a title or a see-also. Each new loop was run with
+# a version that reads the whole text, or the whole line, at each reference or quote: it
+# went over the budget.
+VISTO = (
+    "VISTO il Codice in materia di protezione dei dati personali (d.lg. 30 giugno 2003, n. 196);\n"
+)
+
 ADVERSARIAL = {
     "long runs of blanks": _long_blanks,
     "many definitions": _definitions,
@@ -181,6 +198,60 @@ ADVERSARIAL = {
     "laws in English and a country, on one line": lambda: (
         "Italy\n" + _repeat("Law No. 241/1990 and Article 4 of Law No. 300 of 1970; ")
     )[:SIZE],
+    "a code introduced, then its articles and another code cited": lambda: (
+        VISTO + _repeat("L'art. 13 del Codice e l'art. 615-ter del codice penale.\n")
+    )[:SIZE],
+    "codes introduced again and again": lambda: _numbered(
+        lambda n: (
+            "Il Codice privacy (d.lgs. 196/2003) e il Codice del consumo (d.lgs. 206/2005); "
+            f"art. {n % 99 + 1} del Codice. "
+        )
+    ),
+    "codes the check does not know, after the introduction": lambda: (
+        VISTO + _numbered(lambda n: f"Il Codice Etico {_word(n)} e l'art. 5 del Codice.\n")
+    )[:SIZE],
+    "definitions with the act's own name in brackets": lambda: _numbered(
+        lambda n: (
+            f"«Nome {_word(n)}» indica il D.Lgs. 196/2003 (Codice privacy), come modificato; "
+            f"art. 13 del Nome {_word(n)}. "
+        )
+    ),
+    "decree-laws and the laws that convert them, on one line": lambda: _repeat(
+        "D.L. n. 18/2020, convertito dalla L. n. 27/2020, art. 1; "
+    ),
+    "titles of acts in quotes": lambda: _numbered(
+        lambda n: f'd.lgs. 30 aprile 1992, n. 285, "Nuovo codice della strada", art. {n % 99 + 1}; '
+    ),
+    # A quote right after an act, that begins like a title but does not name that act again,
+    # stays a quote: a rule that looked for the acts a title names among all the acts after
+    # the quote, not only those inside it, would read them all again at each quote. Half the
+    # text is such quotes, the other half acts after them.
+    "titles in quotes that do not name the act before them": lambda: (
+        "art. 2 del GDPR.\n"
+        + _repeat('GDPR, "Codice dei contratti"; ', SIZE // 2)
+        + _repeat("GDPR; ", SIZE // 2)
+    )[:SIZE],
+    "see-also after quotes, on one line": lambda: _numbered(
+        lambda n: (
+            "art. 4 della l. n. 300/1970, «dai quali può derivare anche la possibilità di "
+            f"controllo» (v., altresì, art. {n % 99 + 1} del d.lgs. 196/2003); "
+        )
+    ),
+    "standards after the regulation that replaces them, on one line": lambda: (
+        "Regolamento delegato (UE) 2026/1563: " + _repeat("ESRS 1, punto 2; ESRS E1, art. 3; ")
+    )[:SIZE],
+    # Every standard is kept: a rule that looked back along the line for the regulation
+    # would walk back over all of them, at each one.
+    "standards after another act, on one line": lambda: (
+        "Direttiva (UE) 2022/2464: " + _repeat("ESRS 1, punto 2; ESRS E1, art. 3; ")
+    )[:SIZE],
+    # An act of the Union cut short, with a number the check does not read ("Dir.
+    # 89/391/CEE"), is a document it does not know: a rule that looked for it among all the
+    # acts the check reads would read them all again at each one.
+    "short acts of the Union it does not read, among those it reads": lambda: (
+        "art. 6 della Dir. 89/391/CEE.\n" + _repeat("Dir. 89/391/CEE; dir. 2002/21/CE; ")
+    )[:SIZE],
+    "new words with long runs of blanks": _new_words_and_blanks,
 }
 
 

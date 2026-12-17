@@ -160,10 +160,11 @@ _EU_PREFIXED_RE = re.compile(
 # The Union not said at all: "Regolamento 2016/679", "Regolamento n. 679/2016". Read only
 # for the numbers of acts already known: see ``_act_mentions``.
 _EU_BARE_RE = re.compile(rf"\b{_EU_KIND}\s+{_EU_NUMBER}(?!\s*/)", re.IGNORECASE)
-# The Union last, the older form: "Direttiva 2013/34/UE", "Regolamento 2016/679/UE".
+# The Union last, the older form: "Direttiva 2013/34/UE", "Regolamento 2016/679/UE", and
+# cut short: "Dir. 2006/43/CE", "Reg. 2016/679/UE".
 _EU_DIRECTIVE_RE = re.compile(
-    r"\b(?P<kind>regolamento|direttiva|decisione|regulation|directive|decision)"
-    rf"\s+(?P<a>\d{{4}})/(?P<b>\d{{1,4}})/{_ORG}\b",
+    r"\b(?P<kind>regolamento|reg\.to|reg\.|direttiva|dir\.|decisione|regulation|directive"
+    rf"|decision)\s+(?P<a>\d{{4}})/(?P<b>\d{{1,4}})/{_ORG}\b",
     re.IGNORECASE,
 )
 _SHORT_NAMES: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -204,7 +205,11 @@ _SHORT_NAMES: tuple[tuple[re.Pattern[str], str], ...] = (
 # "d.l.", "legge costituzionale" before "legge"). These are read on Normattiva.
 _IT_READ_KINDS: tuple[tuple[str, str], ...] = (
     ("lcost", r"legge\s+costituzionale|l\.\s?cost\."),
-    ("dlgs", r"decreto\s+legislativo|d\.?\s?lgs\.?\s?vo\.?|d\.?\s?lgs\.?|d\.\s?l\.?\s?vo\.?"),
+    # "d.lg." as the Garante writes it; not "d.lgt.", a lieutenant's decree.
+    (
+        "dlgs",
+        r"decreto\s+legislativo|d\.?\s?lgs\.?\s?vo\.?|d\.?\s?lgs\.?|d\.\s?l\.?\s?vo\.?|d\.\s?lg\.",
+    ),
     # "DL 127/2021" without its full stops, in capitals and before a number only.
     ("dl", r"decreto[\s-]legge|d\.\s?l\.|(?-i:DL)(?=\s*(?:n\.?\s*)?\d)"),
     ("dpr", r"decreto\s+del\s+presidente\s+della\s+repubblica|d\.\s?p\.\s?r\.|dpr"),
@@ -1048,10 +1053,43 @@ def _act_mentions(text: str) -> list[_Mention]:
     mentions = [m for m in mentions if theirs.get((m.start, m.end), m.act.key) == m.act.key]
     # "UK GDPR" is the law of another country, not the regulation of the Union.
     mentions = [m for m in mentions if not _UK_BEFORE_RE.search(text, max(0, m.start - 4), m.start)]
-    return _drop_overlaps(mentions + defined)
+    return _without_replaced_standards(text, _drop_overlaps(mentions + defined))
 
 
 _UK_BEFORE_RE = re.compile(r"\bUK[\s-]$")
+_ESRS = "32023R2772"
+# The delegated regulations whose annex replaces the standards in annex I of 2023/2772:
+# 2026/1563, art. 1, point 1, read on EUR-Lex.
+_ESRS_REPLACED_BY = frozenset({"32026R1563"})
+# The number of a standard: "ESRS 1", "ESRS 2", "ESRS E1" to "E5", "S1" to "S4", "G1".
+_STANDARD_NUMBER_RE = re.compile(r"[^\S\n]?(?:[12]|E[1-5]|S[1-4]|G1)\b")
+
+
+def _without_replaced_standards(text: str, mentions: list[_Mention]) -> list[_Mention]:
+    """``mentions`` without "ESRS 1", "ESRS E1" after a regulation that replaces the ESRS.
+
+    "Regolamento delegato (UE) 2026/1563: considerando 2, articoli da 1 a 3, allegato I
+    (ESRS 1, punto 2)": the standard is one of that regulation's annex, not regulation
+    2023/2772 that it amends. Alone, or after another act, "ESRS 1" stays 2023/2772,
+    whose annex I holds it.
+    """
+    kept: list[_Mention] = []
+    replaced = False  # a regulation that replaces the ESRS named on the line so far
+    last = 0
+    for m in mentions:
+        if text.find("\n", last, m.start) != -1:
+            replaced = False
+        last = m.start
+        if (
+            replaced
+            and m.act.key == _ESRS
+            and m.end - m.start == 4
+            and _STANDARD_NUMBER_RE.match(text, m.end)
+        ):
+            continue
+        replaced = replaced or m.act.key in _ESRS_REPLACED_BY
+        kept.append(m)
+    return kept
 
 
 def _drop_overlaps(mentions: list[_Mention]) -> list[_Mention]:
@@ -1187,17 +1225,39 @@ def _name_before_brackets(text: str, low: int, start: int) -> tuple[str, int] | 
     return (name, english.start("name") + skip) if " " in name else None
 
 
-def _defined_for(text: str, mentions: list[_Mention], i: int) -> Act:
-    """The act that the names in the brackets after mention ``i`` are defined for.
+# The first word of a name that says whose it is, when the name is defined right after the
+# law that converts a decree-law: the decree-law's ("Decreto Cura Italia", "D.L. Rilancio")
+# or the law's ("Legge di conversione", "Conversion Law").
+_DECREE_OR_LAW_RE = re.compile(
+    r"\b(?:(?P<decree>decret[oi]|decree|d\.[^\S\n]?l\.|dl)|legge|law|conversione|conversion)"
+    r"(?!\w)",
+    re.IGNORECASE,
+)
+
+
+def _defined_for(text: str, mentions: list[_Mention], i: int, name: str) -> Act | None:
+    """The act that ``name``, defined in the brackets after mention ``i``, is defined for.
 
     "D.Lgs. 196/2003, come modificato dal D.Lgs. 101/2018 (di seguito «Codice Privacy»)":
-    the name is the amended act's, not the amending one's.
+    the name is the amended act's, not the amending one's. After the law that converts a
+    decree-law the name's words say whose it is: "(di seguito «Decreto Cura Italia»)" is the
+    decree-law's, "(la «Legge di conversione»)" the law's; a name that says neither ("(di
+    seguito «DCI»)") is defined for no act: None.
     """
     mention = mentions[i]
-    if i and _AMENDING_BEFORE_RE.search(text, max(0, mention.start - 120), mention.start):
-        amended = mentions[i - 1]
-        if amended.end >= mention.start - 120 and "\n" not in text[amended.end : mention.start]:
-            return amended.act
+    if not i:
+        return mention.act
+    before = mentions[i - 1]
+    if before.end < mention.start - 120 or "\n" in text[before.end : mention.start]:
+        return mention.act
+    low = max(0, mention.start - 120)
+    if _AMENDING_BEFORE_RE.search(text, low, mention.start):
+        return before.act
+    if _CONVERTING_BEFORE_RE.search(text, low, mention.start):
+        says = _DECREE_OR_LAW_RE.search(name)
+        if says is None:
+            return None
+        return before.act if says.group("decree") else mention.act
     return mention.act
 
 
@@ -1219,9 +1279,18 @@ def _definitions_after(text: str, mentions: list[_Mention], i: int) -> list[tupl
     means = _MEANS_BEFORE_RE.search(before)
     if means and means.group("name")[:1].isupper():
         # '"Data Protection Laws" means the GDPR and the Italian Privacy Code': a name for
-        # the acts of a list is the name of none of them.
-        listed = i + 1 < len(mentions) and bool(
-            _LIST_GAP_RE.fullmatch(text, mention.end, mentions[i + 1].start)
+        # the acts of a list is the name of none of them. The act's own name in brackets
+        # after its number is no second act: "«Codice» indica il D.Lgs. 30 giugno 2003, n.
+        # 196 (Codice in materia di protezione dei dati personali), come modificato ...".
+        k = i + 1
+        if (
+            k < len(mentions)
+            and mentions[k].act.key == mention.act.key
+            and _OWN_NAME_GAP_RE.fullmatch(text, mention.end, mentions[k].start)
+        ):
+            k += 1
+        listed = k < len(mentions) and bool(
+            _LIST_GAP_RE.fullmatch(text, mentions[k - 1].end, mentions[k].start)
         )
         if not listed and _names_an_act(means.group("name").strip(), before[: means.start()]):
             found.append((means.group("name").strip(), low + means.start("name"), mention.end))
@@ -1323,11 +1392,15 @@ def _defined_names(
         names = _definitions_after(text, mentions, i)
         if not names:
             continue
-        amended = _defined_for(text, mentions, i)
         for name, where, end in names:
             # A name written before the act is that act's own: "as amended by the
             # Corporate Sustainability Reporting Directive (Directive (EU) 2022/2464)".
-            act = amended if where >= mentions[i].end else mentions[i].act
+            if where < mentions[i].end:
+                act: Act | None = mentions[i].act
+            else:
+                act = _defined_for(text, mentions, i, name)
+            if act is None:
+                continue  # after a converting law, a name that says neither act
             defined.setdefault(name, []).append((end, act))
             written[(where, where + len(name))] = act.key
     if not defined:
@@ -1579,6 +1652,10 @@ class Reference:
     # given to the act amended: "Article 50(2), as amended by Regulation (EU) 2026/1744".
     amended_by: Act | None = None
     part: Part | None = None  # where it is, when not in the body: a footnote, a header
+    # The decree-law and the law that converts it, when "art. 1" is written after the law
+    # and may be the article of either: "D.L. 18/2020, convertito dalla L. 27/2020, art.
+    # 1". ``act`` is None then.
+    conversion: tuple[Act, Act] | None = None
 
 
 def _numbers(text: str) -> list[str]:
@@ -1741,10 +1818,81 @@ _DEFINES_RE = re.compile(
 )
 
 
-def _is_a_name(text: str, q: re.Match[str]) -> bool:
-    """Whether the words between the marks of ``q`` are a name, not a passage of law."""
+# The title of an act between quotation marks, right after the act or after "recante": 'd.lgs.
+# 30 aprile 1992, n. 285, "Nuovo codice della strada"', 'D.Lgs. 30 giugno 2003, n. 196,
+# recante «Codice in materia di protezione dei dati personali»'. It begins with the name of a
+# kind of act, the act before it is one the check recognises, and the check reads that act's
+# name in the title too ("codice della strada"), and nothing else (see ``_says_more``): after
+# words it does not read ("decr. legisl. ... n. 285, "Nuovo codice della strada""), words that
+# name no act ('l'art. 2 del GDPR, "Regolamento che si applica al trattamento ..."') and a
+# title that says more stay a quote, as on main: checked with the reference of its line that
+# takes it, if one does; if none does, the articles written in it are read as references.
+_TITLE_START_RE = re.compile(
+    r"(?:nuov[oa][^\S\n]+)?(?:codice|code|testo[^\S\n]+unico|regolamento|regulation|direttiva"
+    r"|directive|decreto|decree|legge|law|statuto|statute)\b",
+    re.IGNORECASE,
+)
+_QUOTED_TITLE_GAP_RE = re.compile(r"[^\S\n]?[,:]?[^\S\n]?(?:recante[^\S\n]+)?\(?", re.IGNORECASE)
+
+
+def _says_more(text: str, q: re.Match[str], names: Sequence[_Mention]) -> bool:
+    """Whether the title ``q`` says more than the act's ``names`` written in it.
+
+    A reference ("a norma dell'articolo 7", "considerando 3", "allegato 1"), or a word for
+    a kind of act outside those names ("che richiama la Direttiva 95/46/CE", "Dir.
+    95/46/CE"). Read as a name, a title gives the document all it says, also where a
+    reference on its line would take it as a quote: a reference made of its words, or an
+    act the check does not read, which takes the article written after the title ("e l'art.
+    13 dello stesso") or leaves it without an act. A word alone is enough, also where it
+    names no act ("in attuazione della legge delega") or begins the title ("Regolamento
+    sulla tassonomia", whose name is "tassonomia"): such a title stays a quote, as on main.
+    """
+    start, end = q.start(), q.end()
+    if any(
+        p.search(text, start, end) for p in (_ARTICLE_RE, _ARTICLE_RANGE_RE, _RECITAL_RE, _ANNEX_RE)
+    ):
+        return True
+    words = [(w.start("noun"), w.end("noun")) for w in _KIND_RE.finditer(text, start, end)]
+    words += [(w.start(), w.end()) for w in _SHORT_EU_UNREAD_RE.finditer(text, start, end)]
+    return not all(any(n.start <= a and b <= n.end for n in names) for a, b in words)
+
+
+def _is_a_name(text: str, q: re.Match[str], acts: Sequence[_Mention] = ()) -> bool:
+    """Whether the words between the marks of ``q`` are a name, not a passage of law.
+
+    ``acts`` are the acts the check recognises, in order: a title right after one of them,
+    that names it again and says nothing else, is a name.
+    """
     words = next(g for g in q.groups() if g).strip()
-    if len(words) > 80 or not words[:1].isupper():
+    if not words[:1].isupper():
+        return False
+    k = bisect_right(acts, q.start(), key=lambda m: m.end) - 1
+    if (
+        k >= 0
+        and q.start() - acts[k].end <= 12
+        and _QUOTED_TITLE_GAP_RE.fullmatch(text, acts[k].end, q.start())
+        and _TITLE_START_RE.match(words)
+        and len(words.split()) <= 25
+    ):
+        # The title names the act again ("codice della strada"), and nothing else: a title
+        # that also names the law it comes from ("Codice del consumo, a norma dell'articolo
+        # 7 della legge 29 luglio 2003, n. 229") stays a quote, as on main, or that law
+        # would take the articles written after the title; so does one that cites an
+        # article, or has a word for a kind of act outside the act's name, also where that
+        # word names no act (see ``_says_more``). A few mentions and words to look at, as
+        # the title has a few words.
+        inside = [
+            m
+            for m in acts[k + 1 : bisect_left(acts, q.end(), key=lambda m: m.start)]
+            if m.end <= q.end()
+        ]
+        if (
+            inside
+            and all(m.act.key == acts[k].act.key for m in inside)
+            and not _says_more(text, q, inside)
+        ):
+            return True
+    if len(words) > 80:
         return False
     if _DEFINES_RE.match(text, q.end()):
         return True
@@ -1755,19 +1903,24 @@ def _is_a_name(text: str, q: re.Match[str]) -> bool:
     )
 
 
-def _quotes(text: str) -> Iterator[re.Match[str]]:
-    """The quotes of ``text``: «...», “...”, "...", of twenty characters or more."""
+def _quotes(text: str, acts: Sequence[_Mention] = ()) -> Iterator[re.Match[str]]:
+    """The quotes of ``text``: «...», “...”, "...", of twenty characters or more.
+
+    ``acts``: the acts the check recognises, in order (see ``_is_a_name``).
+    """
     return (
-        q for q in _QUOTE_RE.finditer(text) if q.lastgroup != "short" and not _is_a_name(text, q)
+        q
+        for q in _QUOTE_RE.finditer(text)
+        if q.lastgroup != "short" and not _is_a_name(text, q, acts)
     )
 
 
-def _without_quotes(text: str) -> str:
+def _without_quotes(text: str, acts: Sequence[_Mention] = ()) -> str:
     """``text`` with its quotes blanked: the document's own words, each where it was."""
     return _QUOTE_RE.sub(
         lambda q: (
             q.group()
-            if q.lastgroup == "short" or _is_a_name(text, q)
+            if q.lastgroup == "short" or _is_a_name(text, q, acts)
             else " " * (q.end() - q.start())
         ),
         text,
@@ -1791,6 +1944,19 @@ _AMENDING_BEFORE_RE = re.compile(
     r"(?:\s*[^\s.,;:()]+(?:\s+[^\s.,;:()]+){0,6}\s*[(,])?(?:\s+the)?[\s(]*$",
     re.IGNORECASE,
 )
+# Words right before the law that converts a decree-law: "D.L. 17 marzo 2020, n. 18,
+# convertito, con modificazioni, dalla L. 24 aprile 2020, n. 27", "conv. in l. n. 27/2020",
+# "converted into law by". An article cited after the law is the decree-law's, as after an
+# amending act ("come modificato dal ..."); the law converts it, it does not amend it.
+_CONVERTING_BEFORE_RE = re.compile(
+    r"(?:\b(?:convertit[oa]|conv\.)(?:\s+in\s+legge)?"
+    r"(?:\s*,?\s*(?:con|senza)\s+(?:modificazioni|modifiche|modif\.)\s*,?)?"
+    rf"\s+(?:{_DA}|in|nella|nel)"
+    r"|\bconv\."
+    r"|\bconverted(?:\s*,?\s*with(?:out)?\s+amendments\s*,?)?\s+(?:into\s+law\s+)?(?:by|into)"
+    r"(?:\s+the)?)\s*$",
+    re.IGNORECASE,
+)
 # Words right after an act that say it amends another: "Regulation (EU) 2026/1744
 # amending", "(the Digital Omnibus on AI), which amended", "che modifica".
 _AMENDING_AFTER_RE = re.compile(
@@ -1800,6 +1966,8 @@ _AMENDING_AFTER_RE = re.compile(
 )
 # What stands between acts named side by side: "Regulation (EU) 2016/679 [GDPR],
 # Regulation (EU) 2018/1725, or Directive (EU) 2016/680", "al GDPR e alla Direttiva".
+# Between an act and its own name in brackets: "n. 196 (Codice in materia di ...)".
+_OWN_NAME_GAP_RE = re.compile(r"[^\S\n]*\([^\S\n]*")
 _LIST_GAP_RE = re.compile(
     r"[^\S\n]*(?:[\[\]()][^\S\n]*)*(?:[,;/][^\S\n]*)?"
     r"(?:(?:and/or|e/o|and|or|e|ed|o|od|nonché|as\s+well\s+as)[^\S\n]+)?"
@@ -2038,6 +2206,12 @@ _KIND_ABBR_RE = re.compile(
     # Not the head of longer initials: "l.d.a.".
     rf"(?![^\W\d_]){_OF_THE_UNION}",
     re.IGNORECASE,
+)
+# An act of the Union cut short, with a number the check does not read as an act's: "Dir.
+# 89/391/CEE", the year in two digits. It is a document the check does not know, as
+# "Direttiva 89/391/CEE" is (see ``_Doc._named_things``).
+_SHORT_EU_UNREAD_RE = re.compile(
+    rf"\b(?P<noun>reg\.|dir\.)[^\S\n]*\d{{1,4}}/\d{{1,4}}/{_ORG}\b", re.IGNORECASE
 )
 _KIND_ABBRS = {
     "d.lgs.": "decree",
@@ -2673,10 +2847,51 @@ class _NameIndex:
                 yield written
 
 
+# Between the names of one act written side by side, as a document introduces it: "Codice in
+# materia di protezione dei dati personali (d.lg. 30 giugno 2003, n. 196)", "D.Lgs.
+# 196/2003 (di seguito «Codice privacy»)", 'D.Lgs. 30 giugno 2003, n. 196, "Codice in
+# materia di ..."', "D.Lgs. 30 aprile 1992, n. 285 (Nuovo codice della strada)".
+_SIDE_BY_SIDE_RE = re.compile(
+    r"[^\S\n]*[,:\-–—]?[^\S\n]*\(?[^\S\n]*"
+    r"(?:(?:(?:di|nel|in)[^\S\n]+seguito|d['’]ora[^\S\n]+in[^\S\n]+(?:poi|avanti)|hereinafter"
+    r"|c\.d\.|cosiddett[oaie]|ossia|cioè|anche)[^\S\n]*[,:]?[^\S\n]*)?"
+    r"(?:(?:il|lo|la|the)[^\S\n]+|l['’][^\S\n]?)?[«“\"]?[^\S\n]*(?:nuov[oa][^\S\n]+)?",
+    re.IGNORECASE,
+)
+# Between a code's name and its number in the other ways of writing them together: 'd.lgs.
+# 30 aprile 1992, n. 285, recante «Nuovo codice della strada»', "il Nuovo codice della
+# strada, approvato con d.lgs. ...", "il Codice della strada di cui al d.lgs. ...", the
+# name on one line and the number in brackets on the next (not a line that begins with
+# the number: "D.Lgs. 285/1992, art. 142" is another line of a list). They give the reader
+# one more code to choose from, but do not introduce the first one (see
+# ``_Doc._introduce``).
+_ALSO_SIDE_BY_SIDE_RE = re.compile(
+    r"[^\S\n]*[,:]?[^\S\n]*"
+    r"(?:(?:recante|(?:approvat|emanat|adottat)[oa][^\S\n]+(?:con|da)|di[^\S\n]+cui[^\S\n]+a)"
+    r"(?:l|lo|la|ll['’])?|\n(?=[^\S\n]*\())" + _SIDE_BY_SIDE_RE.pattern,
+    re.IGNORECASE,
+)
+# Between a reference and the act it cites, right after it: "art. 615-ter del codice
+# penale", "artt. 82, 85-87, d.lg. 30 aprile 1992, n. 285".
+_CITED_AFTER_REFERENCE_RE = re.compile(
+    r"[^\S\n]*,?[^\S\n]*(?:dell['’][^\S\n]?|d(?:el|ello|ella|ei|egli|elle)[^\S\n]+"
+    r"|of[^\S\n]+(?:the[^\S\n]+)?)?",
+    re.IGNORECASE,
+)
+# Between an act and the reference right after it: "D.Lgs. 81/2008, art. 18", "(art. 5)".
+_CITED_BEFORE_REFERENCE_RE = re.compile(r"[^\S\n]*,?[^\S\n]*\(?[^\S\n]*")
+
+
 class _Doc:
     """A document's text, its acts and what it calls itself, indexed once for the linking."""
 
-    def __init__(self, text: str, mentions: list[_Mention], lines: _Lines) -> None:
+    def __init__(
+        self,
+        text: str,
+        mentions: list[_Mention],
+        lines: _Lines,
+        refs: Sequence[tuple[int, int]] = (),
+    ) -> None:
         self.text = text
         self.lines = lines
         self.mentions = mentions
@@ -2688,7 +2903,7 @@ class _Doc:
             self.first.setdefault(mention.act.key, mention.act)
         self.stands_for = {key: (self.amended(act) or act).key for key, act in self.first.items()}
         # The document's own words: what stands in a quoted passage of law is the law's.
-        self.plain = _without_quotes(text)
+        self.plain = _without_quotes(text, mentions)
         self._kinds: dict[str, frozenset[str]] = {}
         # The kinds of act in the names an act is written with: "Codice dei contratti
         # pubblici", defined for a decree, is a code.
@@ -2811,8 +3026,10 @@ class _Doc:
                     self.shortened[prefix] = k
                 elif known >= 0 and mentions[known].act.key != mention.act.key:
                     self.shortened[prefix] = -1  # the first words of two acts
+        self.bare_codes: list[int] = []  # where "Codice" stands alone, with its capital
         self.names = self._named_things()
         self.name_ends = [thing.end for thing in self.names]
+        self._introduce(refs)
 
     def _named_things(self) -> list[_Thing]:
         """What the document names that is no act the check knows, in the document's order.
@@ -2850,6 +3067,14 @@ class _Doc:
             ):
                 name, end = self.name_after(m.start())
                 things.append(_Thing(m.start(), end, name=name, kind=kind))
+            elif kind == "code" and noun[:1].isupper():
+                self.bare_codes.append(m.start())
+        # "la Dir. 89/391/CEE, art. 6, e la dir. 2002/21/CE, art. 2": the article is that of
+        # the act written before it, which the check does not read, not of the one after.
+        for m in _SHORT_EU_UNREAD_RE.finditer(self.plain):
+            if not _within(m.start(), self.spans):
+                kind = _KIND_ABBRS[m.group("noun").lower()]
+                things.append(_Thing(m.start(), m.end(), name=m.group(), kind=kind))
         for m in _DOCUMENT_RE.finditer(self.plain):
             if _within(m.start(), self.spans):
                 continue
@@ -2865,6 +3090,129 @@ class _Doc:
             if not kept or thing.start >= kept[-1].end:
                 kept.append(thing)
         return kept
+
+    def _introduce(self, refs: Sequence[tuple[int, int]]) -> None:
+        """Find the code the document introduces with its name and its number.
+
+        "VISTO il Codice in materia di protezione dei dati personali (d.lg. 30 giugno 2003,
+        n. 196)": the names of one act side by side, one with the word "codice", one with
+        its number, not cited by a reference (in "artt. 82, 85-87, d.lg. 30 aprile 1992, n.
+        285, "Nuovo codice della strada"" the code is only cited). Only an act that is a
+        code counts: "Codice Etico (D.Lgs. 231/2001)" introduces the company's code, not
+        the decree.
+
+        After it, a bare "Codice" with its capital is that code (see ``introduced``), unless
+        the reader is given another one to choose from: another code introduced, also in the
+        other ways of ``_ALSO_SIDE_BY_SIDE_RE`` ("d.lgs. ... n. 285, recante «Nuovo codice
+        della strada»", which do not introduce the first one), a code the check does not
+        know ("Codice Etico"), an act that is no code called "codice", or another code
+        named without an article before the first bare "Codice". Named after that, or cited
+        with an article of its own, another code does not stop the rule: the Garante names
+        the highway code after its first "del Codice", and it is the code of privacy there
+        too. A bare "Codice" meant for such a code is read as the introduced one (see the
+        known limits in docs/DOCUMENT_CHECK.md). A code named by its number alone ("d.lgs.
+        206/2005") introduces none and stops nothing: it leaves the reader a choice only on
+        the line of the reference, before it (see ``meant``).
+        """
+        text, mentions, stands_for = self.text, self.mentions, self.stands_for
+        word = _KIND_WORDS["code"]
+        ends = sorted(end for _, end in refs)
+        starts = sorted(start for start, _ in refs)
+        self._intro_start = self._intro_second = -1
+        self._intro_key = ""
+        free: list[tuple[int, str]] = []  # the codes named without an article: (start, act)
+        numbered_codes: list[tuple[int, str]] = []  # the same, named by their number alone
+
+        def number_of(m: _Mention) -> bool:
+            """Whether ``m`` is the act's number, not a name with the word "codice"."""
+            return any(ch.isdigit() for ch in text[m.start : m.end]) and not word.search(
+                text, m.start, m.end
+            )
+
+        k = 0
+        while k < len(mentions):
+            key = stands_for[mentions[k].act.key]
+            j = k
+            while (
+                j + 1 < len(mentions)
+                and stands_for[mentions[j + 1].act.key] == key
+                and mentions[j + 1].start - mentions[j].end <= 60
+                and _SIDE_BY_SIDE_RE.fullmatch(text, mentions[j].end, mentions[j + 1].start)
+            ):
+                j += 1
+            group = mentions[k : j + 1]
+            before, after = k - 1, j + 1
+            k = j + 1
+            start, end = group[0].start, group[-1].end
+            # A code named by its number alone ("d.lgs. 206/2005") introduces none, and it is
+            # another code to choose from only on its line (see ``meant``).
+            worded = any(word.search(text, m.start, m.end) for m in group)
+            if not worded and "code" not in _kinds_of(self.first.get(key) or group[0].act):
+                continue
+            numbered = worded and any(number_of(m) for m in group)
+            loose = False  # the number written next to the name in one of the other ways
+            for n in () if numbered or not worded else (before, after):
+                if not 0 <= n < len(mentions) or stands_for[mentions[n].act.key] != key:
+                    continue
+                gap = (mentions[n].end, start) if n == before else (end, mentions[n].start)
+                if (
+                    gap[1] - gap[0] <= 60
+                    and number_of(mentions[n])
+                    and _ALSO_SIDE_BY_SIDE_RE.fullmatch(text, *gap)
+                ):
+                    start, end = min(start, mentions[n].start), max(end, mentions[n].end)
+                    numbered = loose = True
+                    break
+            r = bisect_right(ends, start) - 1
+            if (
+                r >= 0
+                and start - ends[r] <= 20
+                and _CITED_AFTER_REFERENCE_RE.fullmatch(text, ends[r], start)
+            ):
+                continue
+            r = bisect_left(starts, end)
+            if (
+                r < len(starts)
+                and starts[r] - end <= 6
+                and _CITED_BEFORE_REFERENCE_RE.fullmatch(text, end, starts[r])
+            ):
+                continue
+            if not worded:
+                numbered_codes.append((start, key))
+                continue
+            free.append((start, key))
+            if not numbered or "code" not in _kinds_of(self.first.get(key) or group[0].act):
+                continue
+            if self._intro_start < 0:
+                if not loose:
+                    self._intro_start, self._intro_key = start, key
+            elif key != self._intro_key and self._intro_second < 0:
+                self._intro_second = start
+        self._intro_blocked = False
+        self._numbered_others: list[int] = []
+        if self._intro_start < 0:
+            return
+        self._numbered_others = [start for start, key in numbered_codes if key != self._intro_key]
+        named, names = self.called("code")
+        b = bisect_left(self.bare_codes, self._intro_start)
+        first_bare = self.bare_codes[b] if b < len(self.bare_codes) else len(text)
+        self._intro_blocked = (
+            bool(names)
+            or any("code" not in _kinds_of(act) for key in named if (act := self.first.get(key)))
+            or any(start < first_bare and key != self._intro_key for start, key in free)
+        )
+
+    def introduced(self, start: int) -> str | None:
+        """The code a bare "Codice" at ``start`` stands for, as the document introduced it.
+
+        None when the document introduced no code before ``start``; "" when it introduced
+        one, but gives the reader another to choose from (see ``_introduce``).
+        """
+        if self._intro_start < 0 or self._intro_start >= start:
+            return None
+        if self._intro_blocked or 0 <= self._intro_second < start:
+            return ""
+        return self._intro_key
 
     def named_before(self, start: int, line_start: int) -> _Thing | None:
         """What the check does not know that is named right before ``start``, on the line.
@@ -3006,6 +3354,10 @@ class _Doc:
         None, "") when one of the two is the document itself, or ("maybe", act, name) when
         they are ``act`` and something the check does not know.
 
+        "Codice", with its capital, after the document introduced a code: that code, unless
+        the document gives the reader another to choose from (see ``_introduce``) or names a
+        code by its number alone on the line, before the reference.
+
         The thing of that kind named last on the line; with a word that points back
         ("del medesimo regolamento"), the one named last in the document. Failing that,
         the only act of that kind the document names, unless it also uses the word for
@@ -3046,7 +3398,28 @@ class _Doc:
             return ("own", None, "")
         if not own_kind and not said.back and said.name in self.defined_other:
             return ("other", None, said.name)
-        if j >= 0 and (said.back or on_line):
+        # "del Codice", with its capital, after the document introduced a code: that code.
+        # Another code named on the line no longer takes it ("Gli avvisi previsti dal Codice
+        # della strada bastano. [...] l'art. 13 del Codice").
+        intro = (
+            self.introduced(start)
+            if said.kind == "code" and not said.back and not own_kind and said.name[:1].isupper()
+            else None
+        )
+        if intro:
+            # A code named by its number alone on the line, before the reference, leaves the
+            # reader a choice: "Per i contratti vale il d.lgs. 206/2005: si veda l'art. 33 del
+            # Codice". On another line it does not: "VISTO il d.lgs. 7 marzo 2005, n. 82;" in
+            # the premises of an act that introduced the Codice privacy.
+            others = self._numbered_others
+            if bisect_left(others, start) > bisect_left(others, line_start):
+                return ("none", None, "")
+            return ("act", self.first.get(intro) or eu_act(intro), "")
+        if (
+            j >= 0
+            and (said.back or on_line)
+            and not (intro is not None and things[j].act is not None)
+        ):
             thing = things[j]
             if thing.act is not None:
                 act = self.amended(thing.act) or thing.act
@@ -3507,13 +3880,19 @@ def _link_acts(
     with the references and the mentions, not with their product.
     """
     lines = lines or _Lines(text)
-    doc = _Doc(text, mentions, lines)
+    doc = _Doc(text, mentions, lines, [(ref.start, ref.end) for ref in refs])
     first, amended, stands_for = doc.first, doc.amended, doc.stands_for
     # Acts the words before them say amend another ("as amended by Regulation (EU)
     # 2026/1744"); with the words after them ("amending") and AMENDS, all acts that amend.
     worded = {
         m for m in mentions if _AMENDING_BEFORE_RE.search(text, max(0, m.start - 120), m.start)
     }
+    # The laws that convert a decree-law ("convertito dalla L. 27/2020"): the articles after
+    # them are the decree-law's, as after an amending act.
+    converting = {
+        m for m in mentions if _CONVERTING_BEFORE_RE.search(text, max(0, m.start - 120), m.start)
+    }
+    worded |= converting
     amending = worded | {
         m for m in mentions if m.act.key in AMENDS or _AMENDING_AFTER_RE.match(text, m.end)
     }
@@ -3599,6 +3978,7 @@ def _link_acts(
     state = [""] * count
     raw_end = [ref.end for ref in refs]
     by_of: list[Act | None] = [None] * count
+    converted = [False] * count  # by_of is the law that converts the decree-law
     relative = [0] * count  # "il successivo art. 5": 1; "il precedente art. 3": -1
     possessive = [False] * count  # "al suo art. 1"
     said_after = [False] * count  # "art. 5 del presente Contratto": the words come after it
@@ -3783,7 +4163,19 @@ def _link_acts(
                 k -= 1
         # "Article 50(2), as amended by Regulation (EU) 2026/1744": the words say that
         # act amends the one the article belongs to.
-        by = next((m.act for m in (after, before) if m in worded), None)
+        by_mention = next((m for m in (after, before) if m in worded), None)
+        by = by_mention.act if by_mention else None
+        converted[i] = by_mention in converting
+        if (
+            before in worded
+            and after is not None
+            and after not in worded
+            and ref.start - before.end < after.start - ref.end
+        ):
+            # "il D.L. n. 18/2020, conv. in l. n. 27/2020, art. 83 e la Dir. 2013/34/UE":
+            # the article right after the law that converts or amends is the act's that it
+            # converts or amends, not the one named further on.
+            after = None
         after = None if after in worded else after
         before = None if before in worded else before
         words_before = text[max(line_start, ref.start - 40) : ref.start]
@@ -3877,14 +4269,14 @@ def _link_acts(
             # the next one. Of an act the check does not know it only takes the doubt.
             following = refs[i + 1]
             if state[i + 1] not in ("act", "other", "own"):
-                by_of[i] = by_of[i + 1]
+                by_of[i], converted[i] = by_of[i + 1], converted[i + 1]
             elif state[i + 1] == "act" and following.act is not None:
                 if union_only[i] and not following.act.eu:
                     continue
                 ref.act, ref.act_inferred = following.act, following.act_inferred
                 ref.inferred_by = following.inferred_by
                 set_raw(i, ref.start, raw_end[i + 1])
-                by_of[i] = by_of[i + 1]
+                by_of[i], converted[i] = by_of[i + 1], converted[i + 1]
                 state[i] = "act"
             elif state[i + 1] == "other":
                 ref.maybe_other = following.other
@@ -3930,7 +4322,7 @@ def _link_acts(
             ref.maybe_act, ref.maybe_other = None, ""
             state[i] = "act"
         if not state[i]:
-            by = by_of[i]
+            by, conversion = by_of[i], converted[i]
             previous = said_on.get(line)  # the reference before this one on the line
             words_before = text[max(line_start, ref.start - 40) : ref.start]
             decided = False
@@ -4005,6 +4397,7 @@ def _link_acts(
                 stop = plain[last] if last >= 0 else -1
                 if by is None and last >= 0 and stop < last and ends[last] >= line_start:
                     by = mentions[last].act  # the amending act nearest the reference
+                    conversion = mentions[last] in converting
                 if stop >= 0 and by is not None and by.key in AMENDS:
                     m = mentions[stop]
                     if m not in listed and m.act.key not in AMENDS[by.key]:
@@ -4068,6 +4461,16 @@ def _link_acts(
                         # "Il GDPR si applica. Il danno è risarcibile ex art. 2043 cc e art.
                         # 2050 c.c.": the act written at the article joined to this one may
                         # be its act too, and is not the one named before.
+                        state[i] = "none"
+                    elif (
+                        conversion
+                        and by is not None
+                        and how == "line"
+                        and all(p.key == "art:1" for p in ref.provisions)
+                    ):
+                        # "D.L. 18/2020, convertito dalla L. 27/2020, art. 1": the law has an
+                        # article 1, the one that converts; the decree-law has one too.
+                        ref.conversion = (line_act, by)
                         state[i] = "none"
                     else:
                         ref.act, ref.act_inferred, ref.inferred_by = line_act, True, how
@@ -4136,7 +4539,8 @@ def _link_acts(
                     else:
                         state[i] = "none"
             if ref.act_inferred:
-                ref.amended_by = by
+                # The law that converts a decree-law does not amend it as an act does.
+                ref.amended_by = None if conversion else by
         # What this reference tells the ones after it. An article of the document tells
         # nothing: "l'informativa è nell'Allegato 2 ed è resa ai sensi degli artt. 13 e 14".
         if state[i] in ("act", "other"):
@@ -4174,6 +4578,18 @@ _QUOTE_SOURCE_RE = re.compile(
     r"|the[^\S\n]+)?)",
     re.IGNORECASE,
 )
+# After a quote, the words that give the reference that follows as one more to see, not as
+# the source: "«...» (v., altresì, artt. 113 e 114 del Codice)", "(cfr. anche art. 5)",
+# '"..." (see also Article 12)'. "v." or "cfr." alone still give the source.
+_SEE_ALSO_RE = re.compile(
+    r"[^\S\n]*,?[^\S\n]*\([^\S\n]*(?:v\.|vedi|si[^\S\n]+veda|cfr\.|cf\.|see)[^\S\n]*,?"
+    r"[^\S\n]*(?:anche|altresì|pure|also)[^\S\n]*,?[^\S\n]*"
+    r"(?:l['’][^\S\n]?|gli[^\S\n]+|the[^\S\n]+)?",
+    re.IGNORECASE,
+)
+# More than any distance in the window of a quote: a see-also after the quote comes after
+# every reference before it.
+_SEE_ALSO_DISTANCE = 1000
 # Between a reference and the quote after it, a word that says the quote is its words:
 # "l'art. 5 del GDPR dispone che i dati sono «...»".
 _SAYS_RE = re.compile(
@@ -4186,7 +4602,10 @@ _SAYS_RE = re.compile(
 
 
 def _link_quotes(
-    text: str, refs: list[Reference], lines: _Lines | None = None
+    text: str,
+    refs: list[Reference],
+    lines: _Lines | None = None,
+    acts: Sequence[_Mention] = (),
 ) -> list[tuple[int, int]]:
     """Give each quote to the nearest reference of its line; the spans of the quotes given.
 
@@ -4196,8 +4615,11 @@ def _link_quotes(
     of the quote comes before one in another sentence ("... (art. 2220 c.c.). I
     dati sono «...», come chiede l'art. 5"), and before all comes the one the
     words give as the source of the quote: after it ("come dispone l'art. 1229
-    c.c.", "(art. 5)") or before it ("l'art. 5 dispone che i dati sono «...»").
-    Only the references in those two windows are looked at, found by bisection.
+    c.c.", "(art. 5)") or before it ("l'art. 5 dispone che i dati sono «...»"). A
+    reference after the quote that the words give as one more to see ("(v., altresì, art.
+    114)") comes after all those before it. Only the references in those two windows are
+    looked at, found by bisection. ``acts``: the acts the check recognises, in order, to
+    tell the title of an act from a quote (see ``_is_a_name``).
     """
     lines = lines or _Lines(text)
     order = sorted(range(len(refs)), key=lambda i: refs[i].start)
@@ -4205,7 +4627,7 @@ def _link_quotes(
     by_end = sorted(range(len(refs)), key=lambda i: refs[i].end)
     ends = [refs[i].end for i in by_end]
     given: list[tuple[int, int]] = []
-    for q in _quotes(text):
+    for q in _quotes(text, acts):
         quote = next(g for g in q.groups() if g)
         line = lines.index(q.start())
         # (in another sentence, distance, position in refs)
@@ -4217,6 +4639,9 @@ def _link_quotes(
             said = k == last and not apart and _SAYS_RE.search(gap)
             candidates.append((apart, 0 if said else q.start() - ends[k], by_end[k]))
         for k in range(bisect_left(starts, q.end()), bisect_right(starts, q.end() + 150)):
+            if _SEE_ALSO_RE.fullmatch(text, q.end(), starts[k]):
+                candidates.append((True, _SEE_ALSO_DISTANCE + starts[k] - q.end(), order[k]))
+                continue
             if _QUOTE_SOURCE_RE.fullmatch(text, q.end(), starts[k]):
                 candidates.append((False, 0, order[k]))
                 continue
@@ -4237,9 +4662,12 @@ def _within(position: int, spans: list[tuple[int, int]]) -> bool:
     return i >= 0 and position < spans[i][1]
 
 
-def quote_spans(text: str) -> list[tuple[int, int]]:
-    """Where the quotes of ``text`` are («...», “...”, "..."), quotation marks included."""
-    return [(q.start(), q.end()) for q in _quotes(text)]
+def quote_spans(text: str, acts: Sequence[_Mention] = ()) -> list[tuple[int, int]]:
+    """Where the quotes of ``text`` are («...», “...”, "..."), quotation marks included.
+
+    ``acts``: the acts the check recognises, in order (see ``_is_a_name``).
+    """
+    return [(q.start(), q.end()) for q in _quotes(text, acts)]
 
 
 def split_references(text: str) -> tuple[list[Reference], list[Reference]]:
@@ -4257,9 +4685,11 @@ def split_references(text: str) -> tuple[list[Reference], list[Reference]]:
     lines = _Lines(text)
     named = [(m.start, m.end) for m in mentions]
     refs = [r for r in _references(text, named) if not _within(r.start, named)]
-    quotes = quote_spans(text)
+    # The title of an act right after it is no quote: 'd.lgs. ... n. 285, "Nuovo codice
+    # della strada"'.
+    quotes = quote_spans(text, mentions)
     outside = [r for r in refs if not _within(r.start, quotes)]
-    given = _link_quotes(text, outside, lines)
+    given = _link_quotes(text, outside, lines, mentions)
     refs = [r for r in refs if not _within(r.start, given)]
     own = _link_acts(text, refs, [m for m in mentions if not _within(m.start, given)], lines)
     for ref in refs:

@@ -10,7 +10,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://normaai.org'
  * pages share LEGAL_UPDATED_ON, the date printed on them.
  */
 const HOME_UPDATED_ON = new Date(Date.UTC(2026, 10, 18))
-const METHOD_UPDATED_ON = new Date(Date.UTC(2026, 10, 18))
+const METHOD_UPDATED_ON = new Date(Date.UTC(2026, 11, 17))
 const CHECKERS_UPDATED_ON = new Date(Date.UTC(2026, 11, 16))
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -338,7 +338,7 @@
       "goToLogin": "Sign in"
     },
     "unavailableTitle": "Account sign-in is suspended",
-    "unavailableBody": "We are moving the server that hosts the accounts: until it is back online you cannot sign in or create an account. You can use the demo with sample data; for running pilots write to <mail>info@normaai.org</mail>. This status was last updated on {date}."
+    "unavailableBody": "You cannot sign in or create an account. You can use the demo with sample data; for pilots write to <mail>info@normaai.org</mail>. This status was last updated on {date}."
   },
   "app": {
     "nav": {
@@ -2124,8 +2124,8 @@
   "legal": {
     "lastUpdated": "Last updated: {date}",
     "inCode": "In the code: ",
-    "status": "Accounts are suspended while the application server is being moved. The public site, the two free checkers and the demo with sample data work. This status was last updated on {date}.",
-    "backupOff": "While the production server is off no backup is running: backups will start again when the new server is up.",
+    "status": "Accounts are suspended. The public site, the two free checkers and the demo with sample data work. This status was last updated on {date}.",
+    "backupOff": "No backup is running: backups will start again when the new server is up.",
     "privacy": {
       "title": "Privacy Policy",
       "intro": "How NormaAI handles the personal data of the people who use the application, visit the site or write to us, under Regulation (EU) 2016/679 (GDPR).",

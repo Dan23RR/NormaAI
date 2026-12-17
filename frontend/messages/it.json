@@ -338,7 +338,7 @@
       "goToLogin": "Accedi"
     },
     "unavailableTitle": "Accesso agli account sospeso",
-    "unavailableBody": "Stiamo spostando il server che ospita gli account: finché non torna in linea non si può accedere né creare un account. Puoi usare la demo con dati di esempio; per i pilot in corso scrivi a <mail>info@normaai.org</mail>. Ultimo aggiornamento di questo stato: {date}."
+    "unavailableBody": "Non si può accedere né creare un account. Puoi usare la demo con dati di esempio; per i pilot scrivi a <mail>info@normaai.org</mail>. Ultimo aggiornamento di questo stato: {date}."
   },
   "app": {
     "nav": {
@@ -2124,8 +2124,8 @@
   "legal": {
     "lastUpdated": "Ultimo aggiornamento: {date}",
     "inCode": "Nel codice: ",
-    "status": "Gli account sono sospesi mentre il server dell’applicazione viene spostato. Il sito pubblico, le due verifiche gratuite e la demo con dati di esempio funzionano. Ultimo aggiornamento di questo stato: {date}.",
-    "backupOff": "Finché il server di produzione è spento nessun backup è in corso: riprenderanno quando il nuovo server sarà attivo.",
+    "status": "Gli account sono sospesi. Il sito pubblico, le due verifiche gratuite e la demo con dati di esempio funzionano. Ultimo aggiornamento di questo stato: {date}.",
+    "backupOff": "Nessun backup è in corso: riprenderanno quando il nuovo server sarà attivo.",
     "privacy": {
       "title": "Privacy Policy",
       "intro": "Come NormaAI tratta i dati personali di chi usa l’applicazione, di chi visita il sito e di chi ci scrive, ai sensi del Regolamento (UE) 2016/679 (GDPR).",

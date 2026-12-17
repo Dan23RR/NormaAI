@@ -58,8 +58,8 @@ describe('legal and method pages', () => {
     await show(<SecurityPage />)
     const main = screen.getByRole('main')
     // one dated status line while no backend is configured, and no promise of days
-    expect(main).toHaveTextContent('Gli account sono sospesi mentre il server dell’applicazione viene spostato.')
-    expect(main).toHaveTextContent('Ultimo aggiornamento di questo stato: 11 novembre 2026.')
+    expect(main).toHaveTextContent('Gli account sono sospesi. Il sito pubblico, le due verifiche gratuite e la demo con dati di esempio funzionano.')
+    expect(main).toHaveTextContent('Ultimo aggiornamento di questo stato: 17 dicembre 2026.')
     expect(main).not.toHaveTextContent(/qualche giorno|girano su un server Hetzner/)
     // row level security is on the tenant data tables, not on users
     expect(main).toHaveTextContent('Le tabelle degli utenti e delle organizzazioni non hanno queste policy, per scelta')

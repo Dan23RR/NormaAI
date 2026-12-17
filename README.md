@@ -9,8 +9,8 @@ provision it cites changes.
 > Norme UE e italiane, parola per parola. Con l'avviso quando una norma citata cambia.
 > E chiedi: risposte con il passaggio di legge che le sostiene.
 >
-> Progetto open source (licenza MIT) pensato per consulenti e PMI italiane. Il backend di
-> produzione è fermo e in fase di trasloco: gli account sono sospesi fino al nuovo server.
+> Progetto open source (licenza MIT) pensato per consulenti e PMI italiane. Gli account
+> sono sospesi.
 > Il controllo dei documenti si prova da riga di comando, senza account (sotto). Sito:
 > [normaai.org](https://normaai.org). La documentazione tecnica è in inglese.
 
@@ -312,8 +312,8 @@ and, once configured, the API every 30 minutes.
 
 ## Limits and known gaps
 
-- **No production backend today.** The server was lost in September 2026 and is being
-  rebuilt; accounts are suspended. The public site, the two static scope checkers
+- **No production backend today.** The server was lost in September 2026; accounts are
+  suspended. The public site, the two static scope checkers
   (`frontend/public/scope-csrd.html`, `scope-aiact.html`) and a demo mode with declared sample
   data work. No customer is claimed.
 - **Sessions.** Access and refresh tokens are kept in the browser's `localStorage`

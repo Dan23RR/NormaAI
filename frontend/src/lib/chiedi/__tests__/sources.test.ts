@@ -15,6 +15,10 @@ import {
 import { buildCopyText } from '../copy'
 import type { ChiediCitation } from '../types'
 import { textContextFor } from '@/test/i18n'
+import { consolidatedCelex, eurlexUrl } from '@/lib/sources'
+import { DEMO_ACT_VERSIONS, getMockQAResponse } from '@/lib/mock-data'
+import { SUGGESTED_QUESTIONS_EN } from '@/lib/demo/qa-en'
+import { SUGGESTED_QUESTIONS_IT } from '@/lib/demo/qa-it'
 
 const it_ = textContextFor('it')
 const en = textContextFor('en')
@@ -545,5 +549,114 @@ describe('a quote that differs from the official text', () => {
     expect(text).toContain('2. Regolamento (UE) 2016/679 (GDPR), Art. 34: «testo ufficiale» (verificata)')
     const english = buildCopyText({ answer: 'x', sources: citationsToSources([altered], 'm', en) }, en)
     expect(english).toContain('(unverified; differs from the official text, which says "senza ingiustificato ritardo')
+  })
+})
+
+describe('the link of a passage verified in a consolidated text', () => {
+  // The verifier read the passage in the consolidated text of that date, which
+  // may hold words added after the act was published: art. 111, par. 4, of the
+  // AI Act is not in 32024R1689 as published. The link opens that text
+  // (customer test of 15/12/2026).
+  const read: ChiediCitation = {
+    framework: 'AI_ACT',
+    reference: 'art. 111, par. 4',
+    quote_snippet:
+      "immessi sul mercato prima del 2 agosto 2026, adottano le misure necessarie per conformarsi all'articolo 50, paragrafo 2, entro il 2 dicembre 2026",
+    celex: '32024R1689',
+    verified: true,
+    consolidated_as_of: '2026-07-27',
+  }
+  const ACT = 'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689'
+
+  it('opens the consolidated text in the language of the interface, and names the act', () => {
+    const italian = citationToSource(read, 1, 'a', it_)
+    expect(italian.url).toBe('https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727')
+    expect(italian.celex).toBe('32024R1689')
+    expect(italian.act).toBe('Regolamento (UE) 2024/1689 (AI Act)')
+    expect(citationToSource(read, 1, 'a', en).url).toBe(
+      'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727',
+    )
+    expect(buildCopyText({ answer: 'x [1]', sources: [italian] }, it_)).toContain('CELEX:02024R1689-20260727')
+  })
+
+  it('opens the consolidated text when the backend gives an empty EUR-Lex link', () => {
+    for (const url of ['https://eur-lex.europa.eu/eli/', 'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:']) {
+      expect(citationToSource({ ...read, url }, 1, 'a', it_).url).toBe(
+        'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727',
+      )
+    }
+  })
+
+  it('links the act of the framework, with no date, when the citation has no CELEX of its own', () => {
+    // A framework may cover more than one act (CSRD: 32013L0034 and 32022L2464):
+    // the date of one must never end up on the other.
+    expect(citationToSource({ ...read, celex: undefined }, 1, 'a', it_).url).toBe(ACT)
+    expect(
+      citationToSource({ ...read, framework: 'CSRD', celex: undefined, consolidated_as_of: '2026-03-18' }, 1, 'a', it_).url,
+    ).toBe('https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32022L2464')
+  })
+
+  it.each([
+    ['not verified', { verified: false }],
+    ['without a date', { consolidated_as_of: undefined }],
+    ['with a date of another shape', { consolidated_as_of: '27/07/2026' }],
+    ['with a date that is not a day', { consolidated_as_of: '2026-02-30' }],
+    ['verified in the amending act', { amending_celex: '32026R1744', amending_article: 'art. 1' }],
+  ])('links the act when the passage is %s', (_, change) => {
+    expect(citationToSource({ ...read, ...change }, 1, 'a', it_).url).toBe(ACT)
+  })
+
+  it.each([20260727, { date: '2026-07-27' }, ['2026-07-27'], true])(
+    'links the act, with no error, when the date is not text (%j)',
+    (date) => {
+      // An answer kept in the tab is read back with no check of its citations.
+      const kept = { ...read, consolidated_as_of: date } as unknown as ChiediCitation
+      expect(citationToSource(kept, 1, 'a', it_).url).toBe(ACT)
+    },
+  )
+
+  it('keeps a link the backend gives', () => {
+    const url = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024;125'
+    expect(citationToSource({ ...read, url }, 1, 'a', it_).url).toBe(url)
+  })
+})
+
+describe('the sources of the demo answers', () => {
+  // Every verified passage of an amended act in the demo was checked on the
+  // consolidated text of DEMO_ACT_VERSIONS (scripts/check_demo_quotes.py):
+  // each one opens that text, and the questions reach all four acts.
+  const QUESTIONS = {
+    it: [
+      ...SUGGESTED_QUESTIONS_IT,
+      'Cosa prevede la CSDDD sul dovere di diligenza?',
+      'Un cliente può mandarci questionari sulla catena del valore?',
+      'Quali sono gli obblighi per i sistemi ad alto rischio?',
+      "Che cosa chiede l'art. 9 dell'AI Act?",
+      "L'AI Act e il GDPR si applicano insieme al credit scoring?",
+    ],
+    en: [
+      ...SUGGESTED_QUESTIONS_EN,
+      'What does the CSDDD require on due diligence?',
+      'Can a customer send us value chain questionnaires?',
+      'What are the obligations for high-risk systems?',
+      'What does Article 9 of the AI Act require?',
+      'Do the AI Act and the GDPR both apply to credit scoring?',
+    ],
+  }
+
+  it.each(['it', 'en'] as const)('open the consolidated text each passage was read in (%s)', (language) => {
+    const seen = new Set<string>()
+    for (const question of QUESTIONS[language]) {
+      const { citations } = getMockQAResponse(question, language)
+      for (const s of citationsToSources(citations, 'demo', textContextFor(language))) {
+        const asOf = s.celex ? DEMO_ACT_VERSIONS[s.celex] : undefined
+        if (s.status !== 'verified' || !s.celex || !asOf) continue
+        expect(s.url, `${question}: ${s.article}`).toBe(
+          eurlexUrl(consolidatedCelex(s.celex, asOf) ?? '', language === 'en' ? 'EN' : 'IT'),
+        )
+        seen.add(s.celex)
+      }
+    }
+    expect([...seen].sort()).toEqual(Object.keys(DEMO_ACT_VERSIONS).sort())
   })
 })

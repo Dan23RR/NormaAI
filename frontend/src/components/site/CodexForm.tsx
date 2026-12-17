@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { useTranslations } from 'next-intl'
 import { CheckCircle2, FileText } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -20,6 +20,9 @@ const ROLES = [
   { value: 'Altro', key: 'other' },
 ] as const
 
+// Nothing to subscribe to: the value changes once, when React takes the page.
+const noSubscription = () => () => {}
+
 type FormStatus =
   | { kind: 'idle' }
   | { kind: 'submitting' }
@@ -34,6 +37,10 @@ export function CodexForm() {
   // sends nothing that identifies the person, so the email is needed only
   // when the box is ticked.
   const [consent, setConsent] = useState(false)
+  // False in the page the server sends and while React takes it, true after:
+  // until then nothing can be typed, ticked or sent (customer test of
+  // 15/12/2026: sent by the browser, a form puts its fields in the address).
+  const ready = useSyncExternalStore(noSubscription, () => true, () => false)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -132,7 +139,7 @@ export function CodexForm() {
   const busy = status.kind === 'submitting'
 
   return (
-    <form className="rounded-lg border border-rule bg-surface p-6" onSubmit={handleSubmit} noValidate>
+    <form method="post" className="rounded-lg border border-rule bg-surface p-6" onSubmit={handleSubmit} noValidate>
       {/* Honeypot: invisible to humans, bots fill it and get silently dropped.
           The field name matches no browser autofill category. */}
       <input
@@ -143,45 +150,47 @@ export function CodexForm() {
         aria-hidden="true"
         className="absolute -left-[9999px] h-0 w-0 opacity-0"
       />
-      <div className="space-y-4">
-        <Field label={t('email')} htmlFor="codex-email" required={consent} help={t('emailHelp')}>
-          <Input
-            id="codex-email"
-            name="email"
-            type="email"
-            required={consent}
-            autoComplete="email"
-            inputMode="email"
-            placeholder={t('emailPlaceholder')}
-            aria-describedby={describedBy('codex-email', { help: t('emailHelp') })}
+      <fieldset disabled={!ready} className="m-0 min-w-0 border-0 p-0">
+        <div className="space-y-4">
+          <Field label={t('email')} htmlFor="codex-email" required={consent} help={t('emailHelp')}>
+            <Input
+              id="codex-email"
+              name="email"
+              type="email"
+              required={consent}
+              autoComplete="email"
+              inputMode="email"
+              placeholder={t('emailPlaceholder')}
+              aria-describedby={describedBy('codex-email', { help: t('emailHelp') })}
+              disabled={busy}
+            />
+          </Field>
+          <Field label={t('org')} htmlFor="codex-org">
+            <Input id="codex-org" name="org" autoComplete="organization" placeholder={t('orgPlaceholder')} disabled={busy} />
+          </Field>
+          <Field label={t('role')} htmlFor="codex-role">
+            <Select id="codex-role" name="role" defaultValue={ROLES[0].value} disabled={busy}>
+              {ROLES.map((role) => (
+                <option key={role.key} value={role.value}>
+                  {t(`roles.${role.key}`)}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Checkbox
+            id="codex-consent"
+            name="marketing_consent"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
             disabled={busy}
+            label={t('consent')}
+            description={t('consentHelp')}
           />
-        </Field>
-        <Field label={t('org')} htmlFor="codex-org">
-          <Input id="codex-org" name="org" autoComplete="organization" placeholder={t('orgPlaceholder')} disabled={busy} />
-        </Field>
-        <Field label={t('role')} htmlFor="codex-role">
-          <Select id="codex-role" name="role" defaultValue={ROLES[0].value} disabled={busy}>
-            {ROLES.map((role) => (
-              <option key={role.key} value={role.value}>
-                {t(`roles.${role.key}`)}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Checkbox
-          id="codex-consent"
-          name="marketing_consent"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          disabled={busy}
-          label={t('consent')}
-          description={t('consentHelp')}
-        />
-      </div>
-      <Button type="submit" loading={busy} className="mt-5 w-full" size="lg">
-        {t('submit')}
-      </Button>
+        </div>
+        <Button type="submit" loading={busy} className="mt-5 w-full" size="lg">
+          {t('submit')}
+        </Button>
+      </fieldset>
       {status.kind === 'error' && (
         <p role="alert" className="mt-3 rounded-md border border-bad/30 bg-bad/5 px-3 py-2 text-small text-bad">
           {status.message}

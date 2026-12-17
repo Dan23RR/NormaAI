@@ -189,7 +189,7 @@ export function ChiediPage() {
           generator: stats.generator,
         }
         const corpusAsOf = stats.corpus_as_of ?? m.corpusAsOf
-        return { ...m, status: 'done', content: data.answer, data, corpusAsOf, phase: undefined, streamCitations: undefined }
+        return { ...m, status: 'done', content: data.answer, data, corpusAsOf, demo: false, phase: undefined, streamCitations: undefined }
       })
     },
     [patch, t],
@@ -209,6 +209,9 @@ export function ChiediPage() {
   const runPost = useCallback(
     async (id: string, body: QABody) => {
       try {
+        // Who answers is decided at the call (api.ts): the demo may have been turned on or
+        // off in another tab since this page opened.
+        const sample = isDemoMode()
         const res = await api.post<ApiResponse<ChiediResponse>>('/api/v1/qa', body)
         const data = res?.data
         if (!data || typeof data.answer !== 'string') {
@@ -221,6 +224,7 @@ export function ChiediPage() {
           content: data.answer,
           data: { ...data, citations: Array.isArray(data.citations) ? data.citations : [] },
           corpusAsOf,
+          demo: sample,
           phase: undefined,
           streamCitations: undefined,
         }))
@@ -404,11 +408,13 @@ export function ChiediPage() {
     () => (marginMessage ? citationsToSources(citationsOf(marginMessage), marginMessage.id, ctx) : []),
     [ctx, marginMessage],
   )
-  const corpusAsOf = useMemo(() => {
-    for (let i = answers.length - 1; i >= 0; i--) if (answers[i].corpusAsOf) return answers[i].corpusAsOf
+  // The date of the corpus, and whether it is the demo's, come from the same answer.
+  const corpusFrom = useMemo(() => {
+    for (let i = answers.length - 1; i >= 0; i--) if (answers[i].corpusAsOf) return answers[i]
     return undefined
   }, [answers])
-  const corpusLabel = formatCorpusDate(corpusAsOf ?? statsCorpus, ctx.locale)
+  const corpusLabel = formatCorpusDate(corpusFrom?.corpusAsOf ?? statsCorpus, ctx.locale)
+  const corpusDemo = corpusFrom ? (corpusFrom.demo ?? demo) : demo
   const last = answers[answers.length - 1]
   const liveText = !last
     ? ''
@@ -429,7 +435,7 @@ export function ChiediPage() {
       <PageHeader
         title={t('title')}
         description={t('description')}
-        meta={corpusLabel ? t(demo ? 'corpusMetaDemo' : 'corpusMeta', { date: corpusLabel }) : undefined}
+        meta={corpusLabel ? t(corpusDemo ? 'corpusMetaDemo' : 'corpusMeta', { date: corpusLabel }) : undefined}
         actions={
           <>
             <div className="w-32">

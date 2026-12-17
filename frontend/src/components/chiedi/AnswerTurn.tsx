@@ -62,6 +62,11 @@ export function AnswerTurn({
   const mobileSources = useMemo(() => citationsToSources(citations, `m-${message.id}`, ctx), [citations, message.id, ctx])
   const data = message.data
   const abstention = useMemo(() => detectAbstention(data), [data])
+  // A demo answer is a sample prepared in advance: the demo looks at a few
+  // words of the question only, and may answer something else (customer test
+  // of 15/12/2026). It says so, and shows no reliability label, which would
+  // vouch for an answer that may not answer the question.
+  const sample = message.demo ?? demo
 
   const label = <p className="text-small text-ink-3">{t('answerLabel')}</p>
 
@@ -108,14 +113,14 @@ export function AnswerTurn({
             suggestions={data.suggested_questions}
             onSuggestion={onAsk}
             corpusAsOf={message.corpusAsOf}
-            demo={demo}
+            demo={sample}
           />
         </div>
       </div>
     )
   }
 
-  const confidence = getConfidenceLabel(data.confidence_score ?? 0, ctx.t)
+  const confidence = sample ? null : getConfidenceLabel(data.confidence_score ?? 0, ctx.t)
   const caveats = [...(data.caveats ?? [])]
   if (data.grounding_warning) caveats.push(t('answer.groundingCaveat'))
   // Only frameworks the interface knows become follow-up chips: the model sometimes lists
@@ -125,7 +130,7 @@ export function AnswerTurn({
   )
 
   const copy = () =>
-    onCopy(buildCopyText({ answer: message.content, sources, corpusAsOf: message.corpusAsOf, demo }, ctx))
+    onCopy(buildCopyText({ answer: message.content, sources, corpusAsOf: message.corpusAsOf, demo: sample }, ctx))
 
   // The answer as the backend marks it (AI Act, Art. 50(2)): text written by a language model.
   const model = data.generator?.model?.trim()
@@ -133,6 +138,11 @@ export function AnswerTurn({
   return (
     <div>
       {label}
+      {sample && (
+        <p role="note" className="mt-2 rounded-md border border-warn/40 bg-warn/5 px-3 py-2 text-small text-ink-2">
+          <strong className="font-semibold text-ink">{t('answer.demoTitle')}</strong> {t('answer.demoNotice')}
+        </p>
+      )}
       {data.ai_generated === true && (
         <p className="mt-1 text-caption text-ink-3" title={model ? t('marking.model', { model }) : undefined}>
           {t('marking.label')}
@@ -142,21 +152,25 @@ export function AnswerTurn({
         <AnswerBody text={message.content} citations={citations} messageId={message.id} activeIndex={activeIndex} onMarkerClick={onMarkerClick} />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span
-          className={cn('inline-flex items-center rounded-sm border px-2 py-0.5 text-caption font-medium', confidence.color, confidence.bg, confidence.border)}
-          title={confidence.sublabel}
-        >
-          {confidence.label}
-        </span>
-        {data.requires_expert_review && (
-          <span className="inline-flex items-center gap-1.5 text-small text-warn">
-            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {t('answer.expertReview')}
-          </span>
-        )}
-        {data.cove_applied === true && <span className="text-caption text-ink-3">{t('answer.coveApplied')}</span>}
-      </div>
+      {(confidence || data.requires_expert_review || data.cove_applied === true) && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          {confidence && (
+            <span
+              className={cn('inline-flex items-center rounded-sm border px-2 py-0.5 text-caption font-medium', confidence.color, confidence.bg, confidence.border)}
+              title={confidence.sublabel}
+            >
+              {confidence.label}
+            </span>
+          )}
+          {data.requires_expert_review && (
+            <span className="inline-flex items-center gap-1.5 text-small text-warn">
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {t('answer.expertReview')}
+            </span>
+          )}
+          {data.cove_applied === true && <span className="text-caption text-ink-3">{t('answer.coveApplied')}</span>}
+        </div>
+      )}
 
       {caveats.length > 0 && (
         <ul className="mt-3 space-y-1.5 border-l-2 border-warn/50 pl-3" aria-label={t('answer.caveats')}>
@@ -212,7 +226,7 @@ export function AnswerTurn({
         </Button>
       </div>
 
-      <AiNotice corpusAsOf={message.corpusAsOf} demo={demo} className="mt-3" />
+      <AiNotice corpusAsOf={message.corpusAsOf} demo={sample} className="mt-3" />
     </div>
   )
 }

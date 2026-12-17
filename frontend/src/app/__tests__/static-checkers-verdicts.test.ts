@@ -33,6 +33,21 @@ function tick(id: string, checked = true): void {
   box.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
+/** The lead form of the verdict on the page, filled in and sent. */
+function sendLead(): void {
+  $<HTMLInputElement>('#lead #email').value = 'ada@example.test'
+  $<HTMLFormElement>('#lead').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+}
+
+const codex = () => new Response(JSON.stringify({ download_url: '/codex-post-omnibus-2025-2029.pdf' }))
+
+/** A request on its way: fetch answers only when the test says so. */
+function holdFetch(): (response: Response) => void {
+  let answer: (response: Response) => void = () => {}
+  fetchSpy.mockReturnValue(new Promise<Response>((resolve) => (answer = resolve)))
+  return (response) => answer(response)
+}
+
 let fetchSpy: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
@@ -134,6 +149,58 @@ describe('AI Act checker verdicts', () => {
     $<HTMLInputElement>('#lead #marketing_consent').checked = true
     send()
     expect(JSON.parse(fetchSpy.mock.calls[1][1].body)).toMatchObject({ marketing_consent: true })
+  })
+
+  // A verdict answers the boxes ticked when it was given: at the first change
+  // the verdict and its form go, so that the form cannot send old answers
+  // (customer test of 15/12/2026).
+  describe('answers changed after a verdict', () => {
+    it('takes the verdict and its form away when a box changes, and sends only the new answers', () => {
+      fetchSpy.mockResolvedValue(codex())
+      $('.chip[data-set="chat"]').click()
+      expect(all('#result .ob')).toHaveLength(1)
+      tick('q-chat', false)
+      expect(badge()).toBe('Risposte cambiate')
+      expect(resultText()).toBe('Risposte cambiateHai cambiato le risposte: premi Verifica gli obblighi per vedere il risultato aggiornato.')
+      expect($('#lead')).toBeNull()
+      expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
+      tick('q-emo')
+      expect($('#q-emo').closest('label')?.className).toBe('chk on')
+      expect(badge()).toBe('Risposte cambiate')
+      submit()
+      expect($('#result .ob .badge').textContent).toBe('Obbligo del deployer')
+      sendLead()
+      expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({ source: 'aiact_checker:in:emo' })
+    })
+
+    it('reacts to the input event as well', () => {
+      $('.chip[data-set="chat,gen"]').click()
+      $('#q-deep').dispatchEvent(new Event('input', { bubbles: true }))
+      expect(badge()).toBe('Risposte cambiate')
+    })
+
+    it('leaves the request for an answer while the boxes are ticked', () => {
+      submit()
+      tick('q-chat')
+      expect(badge()).toBe('Nessuna risposta')
+    })
+
+    it('does not put the old answers in the email when a request on its way fails', async () => {
+      const answer = holdFetch()
+      $('.chip[data-set="chat"]').click()
+      sendLead()
+      tick('q-emo')
+      expect(badge()).toBe('Risposte cambiate')
+      expect($('#result #cta.sending')).not.toBeNull()
+      answer(new Response('', { status: 503 }))
+      await vi.waitFor(() => expect($('#lead-msg').className).toBe('fine err'))
+      expect($('#lead-msg').textContent).toBe(
+        'Invio non riuscito. Scrivimi a info@normaai.org, oppure premi Verifica gli obblighi e invia la richiesta dal risultato aggiornato.',
+      )
+      expect($('#lead-msg a').getAttribute('href')).toBe('mailto:info@normaai.org')
+      expect($<HTMLButtonElement>('#lead button').disabled).toBe(true)
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    })
   })
 })
 
@@ -240,5 +307,420 @@ describe('CSRD checker verdicts', () => {
     expect($<HTMLInputElement>('#lead #contact_time').name).toBe('contact_time')
     expect(resultText()).toContain('30 minuti')
     expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  // A number is read only when its form is clear. When it may mean different
+  // things the page gives no verdict: it lists the readings, each with the
+  // number to write (customer test of 15/12/2026: "380.000.000" in the field
+  // of millions gave "In ambito").
+  const NEAR = 'Fuori ambito oggi, vicino al confine'
+
+  describe('reading the numbers', () => {
+    const VERDICTS = ['In ambito', NEAR, 'Fuori ambito']
+    const lines = () => all('#result .v-body').map((el) => el.textContent ?? '')
+    const shown = () => all('#result .axis .val').map((el) => el.textContent?.trim())
+    const proposals = () => all('#result .v-body strong').map((el) => el.textContent ?? '')
+
+    const BILLIONS_OR_MILLIONS = 'Se sono 380 miliardi di euro, scrivi 380.000 milioni; se sono 380 milioni di euro, scrivi 380.'
+    it.each([
+      ['1200', '380.000.000', BILLIONS_OR_MILLIONS],
+      ['1200', '380000000', BILLIONS_OR_MILLIONS],
+      ['1200', '380 000 000', BILLIONS_OR_MILLIONS],
+      ['1200', '380\u00a0000\u00a0000', BILLIONS_OR_MILLIONS],
+      ['1200', '380\u2009000\u2009000', BILLIONS_OR_MILLIONS],
+      ['1200', '380\u2007000\u2007000', BILLIONS_OR_MILLIONS],
+      ['1200', '380\u202f000\u202f000', BILLIONS_OR_MILLIONS],
+      ['1200', '380.000.000,00', BILLIONS_OR_MILLIONS],
+      ['1200', '380,000,000', BILLIONS_OR_MILLIONS],
+      ['1200', '€ 380.000.000', 'Se sono 380 milioni di euro, scrivi 380.'],
+      ['1200', '380.000.000 euro', 'Se sono 380 milioni di euro, scrivi 380.'],
+      ['1500', '1,200,000,000', 'Se sono 1,2 miliardi di euro, scrivi 1.200 milioni.'],
+      ['20', '2.500.000', 'Se sono 2,5 miliardi di euro, scrivi 2.500 milioni; se sono 2,5 milioni di euro, scrivi 2,5.'],
+      [
+        '20',
+        '450.000',
+        'Se sono 450 miliardi di euro, scrivi 450.000 milioni; se sono 450 milioni di euro, scrivi 450; se sono 450.000 euro, scrivi 0,45.',
+      ],
+      [
+        '1500',
+        '620.000',
+        'Se sono 620 miliardi di euro, scrivi 620.000 milioni; se sono 620 milioni di euro, scrivi 620; se sono 620.000 euro, scrivi 0,62.',
+      ],
+      ['1500', '450.040.000', 'Se sono 450,04 miliardi di euro, scrivi 450.040 milioni; se sono 450,04 milioni di euro, scrivi 450,04.'],
+      ['1500', '45.000.000.000', 'Se sono 45 miliardi di euro, scrivi 45.000 milioni.'],
+      ['20', '450.000 euro', 'Se sono 450.000 euro, scrivi 0,45.'],
+      ['1500', '1.234.000', 'Se sono 1.234 milioni di euro, scrivi 1.234 milioni; se sono 1.234.000 euro, scrivi 1,2340.'],
+      [
+        '1500',
+        '10.000',
+        'Se sono 10 miliardi di euro, scrivi 10.000 milioni; se sono 10 milioni di euro, scrivi 10; se sono 10.000 euro, scrivi 0,01.',
+      ],
+      ['1500', '1.000.000', 'Se sono 1 miliardo di euro, scrivi 1.000 milioni; se sono 1 milione di euro, scrivi 1.'],
+      ['1500', '1,200', 'Se sono 1,2 miliardi di euro, scrivi 1.200 milioni; se sono 1,2 milioni di euro, scrivi 1,2.'],
+      [
+        '20',
+        '1,200',
+        'Se sono 1,2 miliardi di euro, scrivi 1.200 milioni; se sono 1,2 milioni di euro, scrivi 1,2; se sono 1.200 euro, scrivi 0,0012.',
+      ],
+      [
+        '1500',
+        '380,000',
+        'Se sono 380 miliardi di euro, scrivi 380.000 milioni; se sono 380 milioni di euro, scrivi 380; se sono 380.000 euro, scrivi 0,38.',
+      ],
+      ['1500', '1,200 mln', 'Se sono 1,2 miliardi di euro, scrivi 1.200 milioni; se sono 1,2 milioni di euro, scrivi 1,2.'],
+      ['1500', '450,000 mila', 'Se sono 450 milioni di euro, scrivi 450; se sono 450.000 euro, scrivi 0,45.'],
+      // From a thousand to ten thousand, for a company of up to 1,000 employees
+      // or with "euro" written: the accounts may be in thousands of euros.
+      ['600', '5.000', 'Se sono 5 miliardi di euro, scrivi 5.000 milioni; se sono 5 milioni di euro, scrivi 5; se sono 5.000 euro, scrivi 0,005.'],
+      ['600', '5.000 euro', 'Se sono 5 miliardi di euro, scrivi 5.000 milioni; se sono 5 milioni di euro, scrivi 5; se sono 5.000 euro, scrivi 0,005.'],
+      ['1500', '5.000 euro', 'Se sono 5 miliardi di euro, scrivi 5.000 milioni; se sono 5 milioni di euro, scrivi 5; se sono 5.000 euro, scrivi 0,005.'],
+      ['1500', '5.000 €', 'Se sono 5 miliardi di euro, scrivi 5.000 milioni; se sono 5 milioni di euro, scrivi 5; se sono 5.000 euro, scrivi 0,005.'],
+      // A reading with more than nine decimals is left out; an amount is said
+      // in billions only when no decimal is lost.
+      ['600', '12.345,6789', 'Se sono 12,3456789 miliardi di euro, scrivi 12.345,6789 milioni; se sono 12,3456789 milioni di euro, scrivi 12,3456789.'],
+      ['600', '1.500,0000001', 'Se sono 1.500,0000001 milioni di euro, scrivi 1.500,0000001 milioni.'],
+      // The euros with no error of the product: 8.326.000, not 8.326.000,000000001.
+      ['600', '8,326 milioni', 'Se sono 8.326 milioni di euro, scrivi 8.326 milioni; se sono 8.326.000 euro, scrivi 8,3260.'],
+      [
+        '600',
+        '1.200',
+        'Se sono 1,2 miliardi di euro, scrivi 1.200 milioni; se sono 1,2 milioni di euro, scrivi 1,2; se sono 1.200 euro, scrivi 0,0012.',
+      ],
+    ])('asks how to read %s employees and revenue of %s', (employees, revenue, readings) => {
+      check(employees, revenue)
+      expect(badge()).toBe('Numeri da controllare')
+      expect(lines()).toEqual([`Ricavi: non so come leggere «${revenue}» nel campo dei milioni di euro. ${readings}`])
+      expect($('#result .axis')).toBeNull()
+      expect($('#lead')).toBeNull()
+    })
+
+    it.each(['1.200 miliardi', '2.000.000 milioni', '1.000.000 milioni', '12345678901234567890', '1.000.000.000.000,0001'])(
+      'says that %s would be a thousand billion euros or more',
+      (revenue) => {
+        check('1500', revenue)
+        expect(badge()).toBe('Numeri da controllare')
+        expect(lines()).toEqual([
+          `Ricavi: «${revenue}» vorrebbe dire almeno mille miliardi di euro. Controlla il numero e l'unità: il campo vuole i milioni di euro.`,
+        ])
+      },
+    )
+
+    // The page shows every decimal it reads, and compares with the thresholds
+    // the number it shows: nine decimals at most (third review of 16/12/2026).
+    it.each([
+      ['1500', '450,0000000001'],
+      ['1500', '450.000.000,0004 euro'],
+      ['600', '12.345,6789 euro'],
+      ['1500', '0,0000000001'],
+      // Read as written it is too big; in thousands of euros or in euros, too fine.
+      ['600', '12.345.678,0000001'],
+      // Just below the limit: too many decimals, not too big (fifth review),
+      // also in thousands and in billions (sixth review).
+      ['1500', '999.999,9999999999 milioni'],
+      ['600', '999.999.999.999,9999'],
+      ['1500', '999.999.999,9999999 mila'],
+      ['1500', '999,9999999999999 miliardi'],
+    ])('asks for fewer decimals than %s employees and revenue of %s', (employees, revenue) => {
+      check(employees, revenue)
+      expect(badge()).toBe('Numeri da controllare')
+      expect(lines()).toEqual([
+        `Ricavi: «${revenue}» ha troppi decimali. Scrivi i milioni di euro con al massimo sei decimali: per esempio 380 oppure 380,5.`,
+      ])
+      expect($('#result .axis')).toBeNull()
+      expect($('#lead')).toBeNull()
+    })
+
+    it.each(['850,0000000001', '999.999,9999999999', '999,9999999999999 mila'])('asks for fewer decimals in the employees %s', (employees) => {
+      check(employees, '620')
+      expect(badge()).toBe('Numeri da controllare')
+      expect(lines()).toEqual([
+        `Dipendenti: «${employees}» ha troppi decimali. Scrivi il numero medio dei dipendenti con al massimo due decimali: per esempio 850 oppure 850,5.`,
+      ])
+    })
+
+    it.each(['-620', '6e2', '380 mln 500', '1 miliardo 200 milioni', 'ricavi 380'])('does not guess revenue of %s', (revenue) => {
+      check('1500', revenue)
+      expect(badge()).toBe('Numeri da controllare')
+      expect(lines()).toEqual([
+        `Ricavi: non riesco a leggere «${revenue}» come numero. Scrivi i milioni di euro in cifre, con la virgola per i decimali: per esempio 380 oppure 380,5.`,
+      ])
+      expect($('#lead')).toBeNull()
+    })
+
+    it.each([
+      ['1,200', 'Scrivi 1.200 oppure 1,2.'],
+      ['12,345', 'Scrivi 12.345 oppure 12,3450.'],
+    ])('asks which comma the employees %s were written with', (employees, write) => {
+      check(employees, '620')
+      expect(badge()).toBe('Numeri da controllare')
+      expect(lines()).toEqual([
+        `Dipendenti: non so come leggere «${employees}»: la virgola separa le migliaia, come in inglese, o i decimali, come in italiano? ${write}`,
+      ])
+    })
+
+    it.each(['-1200', '1200.500', '1.200 euro'])('does not guess %s employees', (employees) => {
+      check(employees, '620')
+      expect(lines()).toEqual([
+        `Dipendenti: non riesco a leggere «${employees}» come numero. Scrivi il numero medio dei dipendenti in cifre, con il punto per le migliaia: per esempio 850 oppure 1.200.`,
+      ])
+    })
+
+    it.each(['380.000.000', '5.000.000', '1.000.000', '1.000.000,0000000001'])('asks about %s employees, more than any company has', (employees) => {
+      check(employees, '30')
+      expect(lines()).toEqual([
+        `Dipendenti: «${employees}» sarebbero almeno un milione di persone. Scrivi il numero medio dei dipendenti, per esempio 850; se hai scambiato i campi, i ricavi vanno nel secondo.`,
+      ])
+    })
+
+    it.each([
+      ['1500', '90.000 milioni', 'In ambito', '1.500', '90.000'],
+      ['1500', '1,2 miliardi', 'In ambito', '1.500', '1.200'],
+      ['1500', '1,2mld', 'In ambito', '1.500', '1.200'],
+      ['1500', '1.2 mld', 'In ambito', '1.500', '1.200'],
+      ['1500', '1,2 mld.', 'In ambito', '1.500', '1.200'],
+      ['1500', '1.2bn', 'In ambito', '1.500', '1.200'],
+      ['1500', '0,62 miliardi', 'In ambito', '1.500', '620'],
+      ['1500', '1,200 miliardi', 'In ambito', '1.500', '1.200'],
+      ['20', '450 mila', 'Fuori ambito', '20', '0,45'],
+      ['20', '450mila', 'Fuori ambito', '20', '0,45'],
+      ['1200', '380 mln', NEAR, '1.200', '380'],
+      ['1200', '380mln', NEAR, '1.200', '380'],
+      ['1200', '380 mln.', NEAR, '1.200', '380'],
+      ['1200', '380 milioni di euro', NEAR, '1.200', '380'],
+      ['1200', '380 m', NEAR, '1.200', '380'],
+      ['1500', '620 M€', 'In ambito', '1.500', '620'],
+      ['1500', '620 meur', 'In ambito', '1.500', '620'],
+      ['1500', '620k', NEAR, '1.500', '0,62'],
+      ['1500', '620 k€', NEAR, '1.500', '0,62'],
+      ['1500', '0.450', NEAR, '1.500', '0,45'],
+      ['1500', '0.620', NEAR, '1.500', '0,62'],
+      ['1500', '0,450', NEAR, '1.500', '0,45'],
+      ['1500', "1'200", 'In ambito', '1.500', '1.200'],
+      ['1500', '1\u2019200,5', 'In ambito', '1.500', '1.200,5'],
+      ['1500', '380.', NEAR, '1.500', '380'],
+      ['1500', '9.999', 'In ambito', '1.500', '9.999'],
+      ['1500', '5.000', 'In ambito', '1.500', '5.000'],
+      ['1500', '450,000000001', 'In ambito', '1.500', '450,000000001'],
+      ['1200', '0,000000001', NEAR, '1.200', '0,000000001'],
+      ['600', '5.000 milioni', NEAR, '600', '5.000'],
+      ['1500', '620.5', 'In ambito', '1.500', '620,5'],
+      ['1500', '620.50', 'In ambito', '1.500', '620,5'],
+      ['1500', '1.20', NEAR, '1.500', '1,2'],
+      ['1200', '450,04', 'In ambito', '1.200', '450,04'],
+      ['1,5 mila', '620', 'In ambito', '1.500', '620'],
+      ['1,500 mila', '620', 'In ambito', '1.500', '620'],
+      ['1.2k', '620', 'In ambito', '1.200', '620'],
+      ['999.999', '620', 'In ambito', '999.999', '620'],
+      ['1200 dipendenti', '620', 'In ambito', '1.200', '620'],
+      ['circa 1.200', '620', 'In ambito', '1.200', '620'],
+      ['ca. 1.200', '620', 'In ambito', '1.200', '620'],
+      ['1.200 addetti', '620', 'In ambito', '1.200', '620'],
+      ['1.200 ULA', '620', 'In ambito', '1.200', '620'],
+      ['1.200 dip.', '620', 'In ambito', '1.200', '620'],
+      ["1'200", '620', 'In ambito', '1.200', '620'],
+      ['1.000,4', '300', NEAR, '1.000,4', '300'],
+      // A unit moves the decimals: «miliardi» takes three off the revenue and «mila» three off the
+      // employees. Ten written, seven read: the limit of nine counts them in the unit read.
+      ['1500', '0,1234567891 miliardi', NEAR, '1.500', '123,4567891'],
+      ['0,1234567891 mila', '620', NEAR, '123,4567891', '620'],
+    ])('reads %s employees and revenue of %s', (employees, revenue, verdict, emp, rev) => {
+      check(employees, revenue)
+      expect(badge()).toBe(verdict)
+      expect(shown()).toEqual([emp, `${rev} milioni di euro`])
+    })
+
+    it('reads back every number it proposes with no other question, whatever the employees', () => {
+      const asked = [
+        ['1500', '380.000.000'],
+        ['20', '450.000'],
+        ['20', '2.500.000'],
+        ['1500', '1.234.000'],
+        ['1500', '450.040.000'],
+        ['1500', '45.000.000.000'],
+        ['1500', '10.000'],
+        ['1500', '1.000.000'],
+        ['20', '1,200'],
+        ['1500', '380,000'],
+        ['1500', '450,000 mila'],
+        ['20', '450.000 euro'],
+        ['1500', '1,200,000,000'],
+        ['600', '5.000'],
+        ['600', '9.999'],
+        ['1500', '5.000 euro'],
+        ['600', '12.345,6789'],
+        ['600', '1.500,0000001'],
+        ['1,200', '620'],
+        ['12,345', '620'],
+      ]
+      for (const [employees, revenue] of asked) {
+        check(employees, revenue)
+        const revenueAsked = !employees.includes(',')
+        const tries = proposals()
+        expect(tries.length, `${employees} | ${revenue}`).toBeGreaterThan(0)
+        for (const p of tries) {
+          // The number as the page shows it: no unit, no trailing zero.
+          const value = p.replace(/ milioni$/, '').replace(/(,\d*?)0+$/, '$1')
+          for (const other of revenueAsked ? ['600', '1500'] : ['620']) {
+            if (revenueAsked) check(other, p)
+            else check(p, other)
+            expect(VERDICTS, `${employees} | ${revenue}: ${p} with ${other}`).toContain(badge())
+            expect(shown()[revenueAsked ? 1 : 0]).toBe(revenueAsked ? `${value} milioni di euro` : value)
+          }
+        }
+      }
+    })
+
+    it('lists every number to check, and the one missing', () => {
+      check('380.000.000', '1,200')
+      expect(badge()).toBe('Numeri da controllare')
+      expect(lines()).toHaveLength(2)
+      expect(lines()[0]).toContain('Dipendenti: «380.000.000» sarebbero almeno un milione di persone.')
+      expect(lines()[1]).toContain('Ricavi: non so come leggere «1,200» nel campo dei milioni di euro.')
+      check('1,200', '')
+      expect(badge()).toBe('Numeri da controllare')
+      expect(lines()).toEqual([
+        'Dipendenti: non so come leggere «1,200»: la virgola separa le migliaia, come in inglese, o i decimali, come in italiano? Scrivi 1.200 oppure 1,2.',
+        "Inserisci il numero di dipendenti e i ricavi netti (in milioni di euro) per calcolare l'ambito.",
+      ])
+      check('', '5.000')
+      expect(lines()).toHaveLength(2)
+      expect(lines()[0]).toContain('Ricavi: non so come leggere «5.000»')
+    })
+
+    it('shows what was written as text, never as markup', () => {
+      check('1500', '<b>1</b>')
+      expect(lines()).toEqual([
+        'Ricavi: non riesco a leggere «<b>1</b>» come numero. Scrivi i milioni di euro in cifre, con la virgola per i decimali: per esempio 380 oppure 380,5.',
+      ])
+      expect($('#result .v-body b')).toBeNull()
+    })
+  })
+
+  // A verdict answers the numbers it was given: at the first change the
+  // verdict and its form go, so that the form cannot send old answers
+  // (customer test of 15/12/2026).
+  describe('answers changed after a verdict', () => {
+    function type(id: string, value: string, inputType = 'insertText'): void {
+      const field = $<HTMLInputElement>(`#${id}`)
+      field.value = value
+      field.dispatchEvent(new InputEvent('input', { bubbles: true, inputType }))
+    }
+    const CHANGED = "Risposte cambiateHai cambiato le risposte: premi Verifica l'ambito per vedere il risultato aggiornato."
+
+    it.each(['insertText', 'insertFromPaste', 'historyUndo'])('takes the verdict and its form away at the first change (%s)', (inputType) => {
+      $('.chip[data-e="1500"]').click()
+      expect(badge()).toBe('In ambito')
+      type('emp', '30', inputType)
+      expect(resultText()).toBe(CHANGED)
+      expect($('#lead')).toBeNull()
+      expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
+      type('emp', '300')
+      expect(resultText()).toBe(CHANGED)
+    })
+
+    it('reacts to the two boxes, not to the email form', () => {
+      check('1500', '620')
+      const email = $<HTMLInputElement>('#lead #email')
+      email.value = 'ada'
+      email.dispatchEvent(new Event('input', { bubbles: true }))
+      expect(badge()).toBe('In ambito')
+      tick('wave1')
+      expect(badge()).toBe('Risposte cambiate')
+      check('1500', '620')
+      tick('listed')
+      expect(badge()).toBe('Risposte cambiate')
+    })
+
+    it('gives the new verdict on request, and its form sends the new answers', () => {
+      fetchSpy.mockResolvedValue(codex())
+      $('.chip[data-e="1500"]').click()
+      type('emp', '30')
+      submit()
+      expect(badge()).toBe(NEAR)
+      sendLead()
+      expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({ source: 'scope_checker:filo' })
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('goes back to the same answers only on request', () => {
+      $('.chip[data-e="1500"]').click()
+      type('emp', '30')
+      type('emp', '1500')
+      expect(badge()).toBe('Risposte cambiate')
+      submit()
+      expect(badge()).toBe('In ambito')
+    })
+
+    it('leaves a box with no verdict while the numbers are being fixed', () => {
+      check('1200', '380.000.000')
+      type('rev', '380')
+      expect(badge()).toBe('Numeri da controllare')
+      submit()
+      expect(badge()).toBe(NEAR)
+      check('', '')
+      type('emp', '1')
+      expect(badge()).toBe('Dati mancanti')
+    })
+
+    it('drops the form of a request that failed before the change', async () => {
+      fetchSpy.mockResolvedValue(new Response('', { status: 503 }))
+      $('.chip[data-e="1500"]').click()
+      sendLead()
+      await vi.waitFor(() => expect($<HTMLButtonElement>('#lead button').disabled).toBe(false))
+      type('emp', '30')
+      expect($('#lead')).toBeNull()
+    })
+
+    it('keeps a request that arrived, with the link to the Codex', async () => {
+      fetchSpy.mockResolvedValue(codex())
+      $('.chip[data-e="1500"]').click()
+      sendLead()
+      await vi.waitFor(() => expect($('#cta').classList.contains('done')).toBe(true))
+      type('emp', '30')
+      expect(badge()).toBe('Risposte cambiate')
+      expect($('#result #cta.done #dl')).not.toBeNull()
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('keeps a request on its way, and shows how it ends', async () => {
+      const answer = holdFetch()
+      $('.chip[data-e="1500"]').click()
+      sendLead()
+      type('emp', '30')
+      expect(badge()).toBe('Risposte cambiate')
+      expect($('#result #cta.sending')).not.toBeNull()
+      answer(codex())
+      await vi.waitFor(() => expect($('#result #cta.old.done #dl')).not.toBeNull())
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('does not send the old answers again when a request on its way fails', async () => {
+      const answer = holdFetch()
+      $('.chip[data-e="1500"]').click()
+      sendLead()
+      type('emp', '30')
+      answer(new Response('', { status: 503 }))
+      await vi.waitFor(() => expect($('#lead-msg').className).toBe('fine err'))
+      expect($('#lead-msg').textContent).toBe(
+        "Invio non riuscito. Scrivimi a info@normaai.org, oppure premi Verifica l'ambito e invia la richiesta dal risultato aggiornato.",
+      )
+      expect($<HTMLButtonElement>('#lead button').disabled).toBe(true)
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('confirms a request only on the verdict it was sent from', async () => {
+      const answer = holdFetch()
+      $('.chip[data-e="1500"]').click()
+      const first = $('#cta')
+      sendLead()
+      $('.chip[data-e="600"]').click()
+      expect(badge()).toBe('Fuori ambito')
+      answer(codex())
+      await vi.waitFor(() => expect(first.classList.contains('done') || $('#cta').classList.contains('done')).toBe(true))
+      expect(first.classList.contains('done')).toBe(true)
+      expect($('#cta').classList.contains('done')).toBe(false)
+      expect($<HTMLButtonElement>('#lead button').disabled).toBe(false)
+      expect(fetchSpy).toHaveBeenCalledTimes(1)
+    })
   })
 })

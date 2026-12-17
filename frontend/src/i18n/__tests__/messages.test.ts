@@ -107,3 +107,19 @@ describe('messages', () => {
     expect(enLeaves['ui.frameworks.TAXONOMY']).toBe('Taxonomy')
   })
 })
+
+describe('the sentence on closing the account', () => {
+  // Art. 12(3) GDPR, read in the official text (32016R0679) in both languages:
+  // without undue delay and in any event within one month of receipt of the
+  // request, not 30 days (customer test of 15/12/2026).
+  it('gives the term of art. 12, par. 3, of the GDPR', () => {
+    const italian = itMessages.impostazioni.data.accountLead
+    const english = enMessages.impostazioni.data.accountLead
+    expect(italian).toContain('senza ingiustificato ritardo e comunque entro un mese dal ricevimento della richiesta')
+    expect(italian).toContain('art. 12, par. 3, del GDPR')
+    expect(english).toContain('without undue delay and in any event within one month of receipt of the request')
+    expect(english).toContain('Article 12(3) of the GDPR')
+    expect(italian).not.toMatch(/30 giorni/)
+    expect(english).not.toMatch(/30 days/)
+  })
+})

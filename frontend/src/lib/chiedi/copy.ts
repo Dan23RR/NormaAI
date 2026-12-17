@@ -14,7 +14,9 @@ export function buildCopyText(
   ctx: TextContext,
 ): string {
   const { t } = ctx
-  const lines: string[] = [withActNames(answerToPlainText(opts.answer), t)]
+  // A demo answer travels with what it is: a sample, which may not answer the question.
+  const lines: string[] = opts.demo ? [t('chiedi.copy.demoAnswer'), ''] : []
+  lines.push(withActNames(answerToPlainText(opts.answer), t))
   if (opts.sources.length) {
     lines.push('', t('chiedi.copy.sources'))
     for (const s of opts.sources) {

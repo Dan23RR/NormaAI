@@ -1,7 +1,7 @@
 /**
- * The one dated status line of the site ("the application server is being
- * moved, accounts are suspended"), shared by the sign-in, security and method
- * pages so that they cannot contradict each other.
+ * The one dated status line of the site ("accounts are suspended"), shared
+ * by the sign-in, security and method pages so that they cannot contradict
+ * each other.
  */
 
 /**
@@ -18,4 +18,4 @@ export const BACKEND_CONFIGURED = (process.env.NEXT_PUBLIC_API_BASE_URL || '') !
  * (UTC midnight; formatted per language by the pages). Change it whenever the
  * status is confirmed again: the line never promises a return date.
  */
-export const SERVICE_STATUS_ON = new Date(Date.UTC(2026, 10, 11))
+export const SERVICE_STATUS_ON = new Date(Date.UTC(2026, 11, 17))

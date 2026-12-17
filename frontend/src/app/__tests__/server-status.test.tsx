@@ -39,7 +39,7 @@ async function pageText(name: keyof typeof PAGES, backendConfigured: boolean): P
   vi.resetModules()
   vi.doMock('@/lib/service-status', () => ({
     BACKEND_CONFIGURED: backendConfigured,
-    SERVICE_STATUS_ON: new Date(Date.UTC(2026, 10, 11)),
+    SERVICE_STATUS_ON: new Date(Date.UTC(2026, 11, 17)),
   }))
   const { default: Page } = (await PAGES[name]()) as { default: () => ReactElement | Promise<ReactElement> }
   setServerLanguage('it')
@@ -48,8 +48,8 @@ async function pageText(name: keyof typeof PAGES, backendConfigured: boolean): P
   return container.textContent ?? ''
 }
 
-const SUSPENDED = 'Gli account sono sospesi mentre il server dell’applicazione viene spostato.'
-const BACKUP_OFF = 'Finché il server di produzione è spento nessun backup è in corso'
+const SUSPENDED = 'Gli account sono sospesi. Il sito pubblico, le due verifiche gratuite e la demo con dati di esempio funzionano.'
+const BACKUP_OFF = 'Nessun backup è in corso: riprenderanno quando il nuovo server sarà attivo.'
 // Words that are true only while the server is off ("spento per impostazione
 // predefinita" describes settings, not the server, and stays).
 const SERVER_OFF = /server di produzione (oggi )?è spento|sono sospesi|sospeso|Stato all'11 novembre 2026/
@@ -69,7 +69,7 @@ describe('without a backend', () => {
   it.each(['privacy', 'security'] as const)('%s says that accounts are suspended and no backup runs', async (name) => {
     const text = await pageText(name, false)
     expect(text).toContain(SUSPENDED)
-    expect(text).toContain('Ultimo aggiornamento di questo stato: 11 novembre 2026.')
+    expect(text).toContain('Ultimo aggiornamento di questo stato: 17 dicembre 2026.')
     expect(text).toContain(BACKUP_OFF)
   })
 

@@ -386,6 +386,10 @@ describe('CSRD checker verdicts', () => {
         '1.200',
         'Se sono 1,2 miliardi di euro, scrivi 1.200 milioni; se sono 1,2 milioni di euro, scrivi 1,2; se sono 1.200 euro, scrivi 0,0012.',
       ],
+      // The edges of the scale, with no word of scale: revenue of 1.000, and 1,000 employees.
+      // Their other sides, 999 and 1,001, are among the numbers read.
+      ['600', '1.000', 'Se sono 1 miliardo di euro, scrivi 1.000 milioni; se sono 1 milione di euro, scrivi 1; se sono 1.000 euro, scrivi 0,001.'],
+      ['1000', '5.000', 'Se sono 5 miliardi di euro, scrivi 5.000 milioni; se sono 5 milioni di euro, scrivi 5; se sono 5.000 euro, scrivi 0,005.'],
     ])('asks how to read %s employees and revenue of %s', (employees, revenue, readings) => {
       check(employees, revenue)
       expect(badge()).toBe('Numeri da controllare')
@@ -523,6 +527,9 @@ describe('CSRD checker verdicts', () => {
       // employees. Ten written, seven read: the limit of nine counts them in the unit read.
       ['1500', '0,1234567891 miliardi', NEAR, '1.500', '123,4567891'],
       ['0,1234567891 mila', '620', NEAR, '123,4567891', '620'],
+      // The other sides of the edges of the scale: revenue of 999, and 1,001 employees.
+      ['600', '999', NEAR, '600', '999'],
+      ['1001', '5.000', 'In ambito', '1.001', '5.000'],
     ])('reads %s employees and revenue of %s', (employees, revenue, verdict, emp, rev) => {
       check(employees, revenue)
       expect(badge()).toBe(verdict)

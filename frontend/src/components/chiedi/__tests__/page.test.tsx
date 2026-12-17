@@ -3,10 +3,15 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ToastProvider } from '@/components/ui/Toast'
 import { renderWithIntl } from '@/test/i18n'
+import { DEMO_CORPUS_AS_OF, getMockQAResponse } from '@/lib/mock-data'
 
 const mocks = vi.hoisted(() => ({
   post: vi.fn(),
+  get: vi.fn(),
   replace: vi.fn(),
+  // The demo mode and the token as localStorage holds them: another tab may change them.
+  demo: true,
+  token: 'demo.jwt.token' as string | null,
 }))
 
 vi.mock('next/navigation', () => ({
@@ -16,12 +21,16 @@ vi.mock('next/navigation', () => ({
 }))
 
 vi.mock('@/lib/auth', () => ({
-  isDemoMode: () => true,
-  getAccessToken: () => 'demo.jwt.token',
+  isDemoMode: () => mocks.demo,
+  getAccessToken: () => mocks.token,
 }))
 
 vi.mock('@/lib/api', () => ({
-  api: { post: (...args: unknown[]) => mocks.post(...args), getBaseUrl: () => '' },
+  api: {
+    post: (...args: unknown[]) => mocks.post(...args),
+    get: (...args: unknown[]) => mocks.get(...args),
+    getBaseUrl: () => '',
+  },
 }))
 
 import { ChiediPage } from '../ChiediPage'
@@ -82,6 +91,8 @@ describe('ChiediPage (demo mode)', () => {
     localStorage.clear()
     mocks.post.mockReset()
     mocks.replace.mockReset()
+    mocks.demo = true
+    mocks.token = 'demo.jwt.token'
   })
 
   it('sends a question and shows the answer with its sources in the margin', async () => {
@@ -121,8 +132,10 @@ describe('ChiediPage (demo mode)', () => {
       'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689',
     )
 
-    // Confidence as a label, never the number; caveats; related frameworks; AI notice; corpus date.
-    expect(screen.getByText('Alta affidabilità')).toBeInTheDocument()
+    // A demo answer says it is a sample, with no reliability label and no number
+    // (customer test of 15/12/2026); caveats; related frameworks; AI notice; corpus date.
+    expect(screen.getByRole('note')).toHaveTextContent('Risposta di esempio. La demo non legge davvero la tua domanda: guarda solo alcune parole e mostra una risposta preparata in anticipo, che può non rispondere a ciò che hai chiesto.')
+    expect(screen.queryByText('Alta affidabilità')).not.toBeInTheDocument()
     expect(screen.queryByText('0.94')).not.toBeInTheDocument()
     expect(screen.getByText('Per le PMI si applica il minore dei due importi.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Chiedi di GDPR' })).toBeInTheDocument()
@@ -146,6 +159,7 @@ describe('ChiediPage (demo mode)', () => {
     const stored = JSON.parse(sessionStorage.getItem('normaai_qa_messages') ?? '[]')
     expect(stored).toHaveLength(2)
     expect(stored[1].data.citations).toHaveLength(2)
+    expect(stored[1].demo).toBe(true)
   })
 
   it('follows the interface language: English words, English answer language, English EUR-Lex link', async () => {
@@ -173,9 +187,30 @@ describe('ChiediPage (demo mode)', () => {
       'href',
       'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689',
     )
-    expect(screen.getByText('High reliability')).toBeInTheDocument()
+    expect(screen.getByRole('note')).toHaveTextContent('Sample answer. The demo does not really read your question: it looks at a few words only and shows an answer prepared in advance, which may not answer what you asked.')
+    expect(screen.queryByText('High reliability')).not.toBeInTheDocument()
     expect(screen.getAllByText(/Corpus as of 28 February 2026/).length).toBeGreaterThanOrEqual(2)
     expect(screen.getByRole('button', { name: 'Copy with sources' })).toBeInTheDocument()
+  })
+
+  it('says that the answer to a question of ones own is a sample, with no reliability label', async () => {
+    // Customer test of 15/12/2026: this question got the fixed answer on the
+    // DPO, which says nothing on when or on a company of 20, as «Alta affidabilità».
+    mocks.post.mockImplementation(async (_path: string, body: { question: string; language: string }) => ({
+      status: 'success',
+      data: getMockQAResponse(body.question, body.language),
+      metadata: { timestamp: '2026-12-15T10:00:00Z', model: 'demo-mode', corpus_as_of: DEMO_CORPUS_AS_OF },
+    }))
+    const user = userEvent.setup()
+    renderPage()
+    await user.type(screen.getByLabelText('La tua domanda'), 'Entro quanto tempo va nominato il DPO in una PMI di 20 dipendenti?')
+    await user.click(screen.getByRole('button', { name: 'Invia la domanda' }))
+
+    await screen.findByText(/Il responsabile della protezione dei dati \(DPO\) va designato/)
+    expect(screen.getByRole('note')).toHaveTextContent('Risposta di esempio. La demo non legge davvero la tua domanda: guarda solo alcune parole e mostra una risposta preparata in anticipo, che può non rispondere a ciò che hai chiesto.')
+    for (const label of ['Alta affidabilità', 'Affidabilità media', 'Richiede verifica']) {
+      expect(screen.queryByText(label)).not.toBeInTheDocument()
+    }
   })
 
   it('renders an abstention instead of an answer', async () => {
@@ -463,5 +498,96 @@ describe('ChiediPage (demo mode)', () => {
     const margin = screen.getByRole('complementary', { name: 'Fonti e profilo' })
     expect(within(margin).getByText('Regolamento (UE) 2026/1744')).toBeInTheDocument()
     expect(within(margin).getByText('Verificata')).toBeInTheDocument()
+  })
+})
+
+// Third review of 16/12/2026: whether an answer is a sample is a fact of that
+// answer, not of the page: the demo mode lives in localStorage, shared by the
+// tabs, and a conversation stays in the tab when the demo ends.
+describe('ChiediPage (whether an answer is a sample is a fact of that answer)', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    localStorage.clear()
+    mocks.post.mockReset()
+    mocks.get.mockReset()
+    mocks.get.mockResolvedValue({ corpus_as_of: '2026-12-01' })
+    mocks.demo = false
+    mocks.token = null
+  })
+
+  const header = () => screen.getByRole('heading', { name: 'Chiedi' }).closest('header') as HTMLElement
+
+  it('marks the answer of the demo turned on in another tab after the page opened', async () => {
+    mocks.post.mockImplementation(async () => {
+      expect(mocks.demo).toBe(true)
+      return ANSWER
+    })
+    const user = userEvent.setup()
+    renderPage()
+    expect(within(header()).queryByText(/dati di esempio/)).not.toBeInTheDocument()
+
+    mocks.demo = true
+    await user.type(screen.getByLabelText('La tua domanda'), 'Un chatbot deve dichiarare di essere un’IA?')
+    await user.click(screen.getByRole('button', { name: 'Invia la domanda' }))
+
+    await screen.findByText(/Sì\. L'articolo 50, paragrafo 1/)
+    expect(screen.getByRole('note')).toHaveTextContent('Risposta di esempio. La demo non legge davvero la tua domanda')
+    for (const label of ['Alta affidabilità', 'Affidabilità media', 'Richiede verifica']) {
+      expect(screen.queryByText(label)).not.toBeInTheDocument()
+    }
+    expect(within(header()).getByText('Corpus al 28 febbraio 2026 (dati di esempio)')).toBeInTheDocument()
+    const stored = JSON.parse(sessionStorage.getItem('normaai_qa_messages') ?? '[]')
+    expect(stored[1].demo).toBe(true)
+  })
+
+  it('does not mark a real answer, with the demo turned off in another tab after the page opened', async () => {
+    mocks.demo = true
+    mocks.token = 'demo.jwt.token'
+    mocks.post.mockImplementation(async () => {
+      expect(mocks.demo).toBe(false)
+      return { ...ANSWER, metadata: { ...ANSWER.metadata, model: 'claude-haiku-5-5' } }
+    })
+    const user = userEvent.setup()
+    renderPage()
+
+    mocks.demo = false
+    mocks.token = null
+    await user.type(screen.getByLabelText('La tua domanda'), 'Un chatbot deve dichiarare di essere un’IA?')
+    await user.click(screen.getByRole('button', { name: 'Invia la domanda' }))
+
+    await screen.findByText(/Sì\. L'articolo 50, paragrafo 1/)
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    expect(screen.getByText('Alta affidabilità')).toBeInTheDocument()
+    expect(within(header()).getByText('Corpus al 28 febbraio 2026')).toBeInTheDocument()
+    const stored = JSON.parse(sessionStorage.getItem('normaai_qa_messages') ?? '[]')
+    expect(stored[1].demo).toBe(false)
+  })
+
+  it('says sample data in the header for a conversation of the demo kept in the tab', async () => {
+    sessionStorage.setItem(
+      'normaai_qa_messages',
+      JSON.stringify([
+        { id: 'u-1', role: 'user', content: 'Un chatbot deve dichiarare di essere un’IA?', timestamp: '2026-12-15T10:00:00Z' },
+        {
+          id: 'a-1',
+          role: 'assistant',
+          status: 'done',
+          question: 'Un chatbot deve dichiarare di essere un’IA?',
+          language: 'it',
+          content: ANSWER.data.answer,
+          data: ANSWER.data,
+          corpusAsOf: '2026-02-28',
+          demo: true,
+          timestamp: '2026-12-15T10:00:00Z',
+        },
+      ]),
+    )
+    renderPage()
+
+    await screen.findByText(/Sì\. L'articolo 50, paragrafo 1/)
+    await waitFor(() => expect(mocks.get).toHaveBeenCalled())
+    expect(within(header()).getByText('Corpus al 28 febbraio 2026 (dati di esempio)')).toBeInTheDocument()
+    expect(screen.getByRole('note')).toHaveTextContent('Risposta di esempio.')
+    expect(screen.queryByText('Alta affidabilità')).not.toBeInTheDocument()
   })
 })

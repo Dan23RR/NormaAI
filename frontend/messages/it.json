@@ -465,6 +465,7 @@
       "notice": "Risposta generata da un sistema di IA (NormaAI).",
       "corpus": "Corpus al {date}.",
       "corpusDemo": "Corpus al {date} (dati di esempio).",
+      "demoAnswer": "Risposta di esempio della demo: preparata in anticipo, può non rispondere alla domanda fatta.",
       "near": "diversa dal testo ufficiale, che dice «{official}»",
       "status": {
         "verified": "verificata",
@@ -485,7 +486,9 @@
       "sourcesOfAnswer": "Fonti della risposta",
       "copy": "Copia con fonti",
       "goToSource": "Vai alla fonte {index}",
-      "source": "Fonte {index}"
+      "source": "Fonte {index}",
+      "demoTitle": "Risposta di esempio.",
+      "demoNotice": "La demo non legge davvero la tua domanda: guarda solo alcune parole e mostra una risposta preparata in anticipo, che può non rispondere a ciò che hai chiesto."
     },
     "elsewhere": {
       "act": "Testo trovato in un altro atto: {location}",
@@ -1953,7 +1956,7 @@
         "alerts": "avvisi"
       },
       "accountTitle": "Cancella l’account",
-      "accountLead": "La chiusura dell’account non è ancora automatica: la chiedi per email e la confermiamo entro 30 giorni, come prevede l’art. 12 del GDPR.",
+      "accountLead": "La chiusura dell’account non è ancora automatica: la chiedi per email e la confermiamo senza ingiustificato ritardo e comunque entro un mese dal ricevimento della richiesta, come prevede l’art. 12, par. 3, del GDPR.",
       "accountMail": "Scrivi per cancellare l’account",
       "mailSubject": "Richiesta di cancellazione dell’account",
       "mailBody": "Chiedo la cancellazione dell’account {email}.",

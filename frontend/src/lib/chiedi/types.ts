@@ -131,6 +131,12 @@ export interface AssistantMessage {
   corpusAsOf?: string
   /** Citations received live from the stream, before the `done` event. */
   streamCitations?: ChiediCitation[]
+  /**
+   * Answered by the demo: a sample answer prepared in advance, which may not
+   * answer the question. Kept with the answer, so that it is still shown as
+   * a sample when the conversation is read outside the demo.
+   */
+  demo?: boolean
   timestamp: string
 }
 

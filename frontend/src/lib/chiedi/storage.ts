@@ -54,6 +54,7 @@ export function loadMessages(reloadedError: string): ChatMessage[] {
       language: (item.language === 'en' ? 'en' : 'it') as Language,
       timestamp: isoOf(item.timestamp),
       corpusAsOf: typeof item.corpusAsOf === 'string' ? item.corpusAsOf : undefined,
+      demo: typeof item.demo === 'boolean' ? item.demo : undefined,
     }
     if (item.data && typeof item.data === 'object') {
       const data = item.data as ChiediResponse

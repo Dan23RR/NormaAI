@@ -1,7 +1,7 @@
 import { FRAMEWORK_META, frameworkLabel } from '@/components/ui/Badge'
 import { eurlexLang } from '@/i18n/config'
 import type { TextContext, Translate } from '@/i18n/types'
-import { eurlexUrl, type Source } from '@/lib/sources'
+import { consolidatedCelex, eurlexUrl, type Source } from '@/lib/sources'
 import type { CitationEvent } from '@/hooks/useSSEStream'
 import type { ChiediCitation, CitationDifference } from './types'
 
@@ -316,7 +316,16 @@ export function citationToSource(c: ChiediCitation, index: number, idPrefix: str
   // they go with `elsewhere`, and the source names the act the answer cites.
   const ownCelex = !elsewhere && isCelex(c.celex) ? c.celex.trim() : undefined
   const celex = ownCelex ?? (isCelex(key) ? key : CELEX_BY_FRAMEWORK[key])
-  const url = !elsewhere && isUsefulUrl(c.url) ? c.url : celex ? eurlexUrl(celex, eurlexLang(ctx.locale)) : undefined
+  // A passage verified in the consolidated text of a date may hold words added after the act
+  // was published (art. 111, par. 4, of the AI Act is not in 32024R1689): with no link from
+  // the backend, the source opens that text (customer test of 15/12/2026). The date is read
+  // only when it is text: an answer kept in the tab is read back without checking its citations.
+  const consolidated =
+    verified && ownCelex && !isCelex(c.amending_celex) && typeof c.consolidated_as_of === 'string'
+      ? consolidatedCelex(ownCelex, c.consolidated_as_of)
+      : undefined
+  const linked = consolidated ?? celex
+  const url = !elsewhere && isUsefulUrl(c.url) ? c.url : linked ? eurlexUrl(linked, eurlexLang(ctx.locale)) : undefined
   const near = nearMatchOf(c)
   // Verified: show the official wording, never the model's paraphrase. A quote known to
   // differ from the official text is not shown as the passage of law: it goes with `near`,

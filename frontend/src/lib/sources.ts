@@ -33,3 +33,19 @@ export const SOURCE_STATUSES: SourceStatus[] = ['verified', 'unverified', 'pendi
 export function eurlexUrl(celex: string, lang: 'IT' | 'EN' = 'IT'): string {
   return `https://eur-lex.europa.eu/legal-content/${lang}/TXT/?uri=CELEX:${encodeURIComponent(celex)}`
 }
+
+/**
+ * The CELEX number of the consolidated text of an act at a date, as EUR-Lex
+ * names it: 32024R1689 at 2026-07-27 is 02024R1689-20260727. Undefined for an
+ * act of any other shape, or a date that is not a day of the calendar, so that
+ * no link is made up.
+ */
+export function consolidatedCelex(celex: string, date: string): string | undefined {
+  const act = /^3(\d{4}[A-Z]\d{4})$/.exec(celex.trim())
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date.trim())
+  if (!act || !day) return undefined
+  const [year, month, dayOfMonth] = [Number(day[1]), Number(day[2]), Number(day[3])]
+  const d = new Date(Date.UTC(year, month - 1, dayOfMonth))
+  const real = d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === dayOfMonth
+  return real ? `0${act[1]}-${day[1]}${day[2]}${day[3]}` : undefined
+}

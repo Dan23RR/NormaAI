@@ -324,10 +324,28 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
     resultEl.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block:'start' });
   }
 
+  // shown: a verdict is on the page, with the form that sends its answers.
+  var shown = false;
+
   function renderNeutral(){
     resultEl.innerHTML = '<div class="verdict"><span class="badge">Nessuna risposta</span>'
       + '<p class="v-body">Spunta le situazioni che ti riguardano, oppure scegli l\'esempio <strong>Nessuna delle quattro</strong> se nessuna si applica: così il risultato riflette una risposta, non un modulo vuoto.</p></div>';
+    shown = false;
     reveal();
+  }
+
+  // The answers changed after a verdict (customer test of 15/12/2026): the
+  // verdict and its form go at the first change, so that the form cannot send
+  // old answers. A request already on its way, or arrived, stays under the
+  // notice with its own outcome.
+  function stale(){
+    if (!shown) return;
+    shown = false;
+    var cta = $('cta');
+    var keep = cta && (cta.classList.contains('sending') || cta.classList.contains('done'));
+    resultEl.innerHTML = '<div class="verdict"><span class="badge">Risposte cambiate</span>'
+      + '<p class="v-body">Hai cambiato le risposte: premi <strong>Verifica gli obblighi</strong> per vedere il risultato aggiornato.</p></div>';
+    if (keep){ cta.classList.add('old'); resultEl.appendChild(cta); }
   }
 
   function render(keys){
@@ -413,11 +431,15 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
     resultEl.innerHTML = html;
     wireLead(band, keys);
+    shown = true;
     reveal();
   }
 
   function wireLead(band, keys){
     var form = $('lead'); if (!form) return;
+    // This verdict's box and link, kept here: the outcome of a request lands
+    // on them even when the page shows something else by then.
+    var cta = $('cta'), dl = $('dl');
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
       var email = ($('email').value||'').trim();
@@ -432,15 +454,24 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       // the notification says which situations were ticked: the passages of
       // law promised above can be sent without asking the questions again.
       var src = 'aiact_checker:' + band + ((keys && keys.length) ? ':' + keys.join('+') : '');
+      cta.classList.add('sending');
       fetch('/api/leads', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ email:email, org_name:org, role:'aiact_checker', source:src, lead_ref:'scope-aiact', contact_time:hp, marketing_consent:consent })
       }).then(function(r){ return r.ok ? r.json() : Promise.reject(); })
       .then(function(data){
-        $('cta').classList.add('done');
-        var dl = $('dl'); if (dl && data && data.download_url){ dl.setAttribute('href', data.download_url); }
+        cta.classList.remove('sending'); cta.classList.add('done');
+        if (dl && data && data.download_url){ dl.setAttribute('href', data.download_url); }
       })
       .catch(function(){
+        cta.classList.remove('sending');
+        // The answers changed meanwhile: the old ones are not sent again,
+        // not even in the email.
+        if (cta.classList.contains('old')){
+          msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>, oppure premi <strong>Verifica gli obblighi</strong> e invia la richiesta dal risultato aggiornato.';
+          msg.className = 'fine err'; btn.textContent = 'Invia la richiesta';
+          return;
+        }
         msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org?subject=Check%20AI%20Act%20(scope-aiact)&body=Vorrei%20i%20passaggi%20di%20legge%20dell%27art.%2050%20sulle%20situazioni%20spuntate%20(' + encodeURIComponent(src) + ').">info@normaai.org</a>.';
         msg.className = 'fine err'; btn.disabled = false; btn.textContent = 'Riprova a inviare';
       });
@@ -477,7 +508,8 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   }
 
   $('calc').addEventListener('submit', function(ev){ ev.preventDefault(); run(); });
-  $('calc').addEventListener('change', function(){ touched = true; syncCardStyles(); });
+  $('calc').addEventListener('change', function(){ touched = true; syncCardStyles(); stale(); });
+  $('calc').addEventListener('input', stale);
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
     c.addEventListener('click', function(){
       touched = true;

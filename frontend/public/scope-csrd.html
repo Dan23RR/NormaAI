@@ -257,23 +257,145 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   var REV_T = 450;         // net turnover threshold, EUR million (Omnibus I)
   var CSDDD_EMP = 5000, CSDDD_REV = 1500; // direct CSDDD thresholds
 
-  function toNum(s){
-    if (s == null) return NaN;
-    // accepts "1.200", "1200", "1,5" (Italian thousands / decimal)
-    s = String(s).trim().replace(/ /g,'');
-    if (s === '') return NaN;
-    // comma = decimal (dots = thousands); otherwise tell thousands from decimal
-    if (s.indexOf(',') > -1){ s = s.replace(/\./g,'').replace(',', '.'); }
-    else if (/^\d{1,3}(\.\d{3})+$/.test(s)){ s = s.replace(/\./g,''); }  // 1.200 / 1.200.000
-    else if (/^\d+\.\d{1,2}$/.test(s)){ /* decimal 12.5 / 450.5 -> keep */ }
-    else { s = s.replace(/\./g,''); }
-    var n = parseFloat(s.replace(/[^0-9.]/g,''));
-    return isNaN(n) ? NaN : n;
+  // How the two fields are read (customer test of 15/12/2026: "380.000.000"
+  // in the field of millions gave "In ambito"). A number is read only when its
+  // form is clear: dots, spaces or apostrophes for thousands and a comma for
+  // decimals (1.200; 380 000; 1'200; 380,5), a point with one or two decimals
+  // (620.5), commas grouping thousands in the English way when that is the
+  // only reading (1,200,000; 1,200.5), a few words before or after the
+  // number, nine decimals at most in what is read. When it may mean different
+  // things the page gives no verdict: it lists the readings, each with the
+  // number to write.
+  var WORDS = {
+    emp: { dipendenti: 1, dipendente: 1, dip: 1, addetti: 1, addetto: 1, persone: 1, ula: 1, fte: 1, circa: 1, ca: 1, mila: 1000, k: 1000 },
+    rev: { euro: 1, eur: 1, di: 1, circa: 1, ca: 1, milione: 1, milioni: 1, mln: 1, m: 1, meur: 1,
+           miliardo: 1000, miliardi: 1000, mld: 1000, mrd: 1000, bn: 1000, mila: 0.001, k: 0.001 }
+  };
+  var MULT = { milione: 1, milioni: 1, mln: 1, m: 1, meur: 1, miliardo: 1, miliardi: 1, mld: 1, mrd: 1, bn: 1, mila: 1, k: 1 };
+  // No company has a million employees, or revenue of a thousand billion
+  // euros. Revenue with no unit is read in millions, as the field says, below
+  // a thousand; from a thousand up only for a company above 1,000 employees
+  // with no "euro" written, and never from ten thousand up: it may be in
+  // thousands of euros, or in euros (5.000 for 5 million, 380.000.000 for 380
+  // million).
+  var EMP_MAX = 1000000, REV_MAX = 1000000, REV_PLAIN = 1000, REV_BAND = 10000;
+  // Nine decimals at most in a number read, in its unit: the page shows all of
+  // them, and compares with the thresholds the number it shows.
+  var DEC_MAX = 9;
+  // One comma and three digits: Italian decimals or English thousands.
+  var AMBIGUOUS = /^[1-9]\d{0,2},\d{3}$/;
+
+  function fix(n){ return Math.round(n * 1e9) / 1e9; }
+  // useGrouping 'always': Italian locale data would not group four digits
+  // ("1200"). Up to nine decimals: the page shows the number it read.
+  function fmtNum(n){ return n.toLocaleString('it-IT', { useGrouping: 'always', maximumFractionDigits: 9 }); }
+
+  // A number written with a point for decimals: its value, its integer part
+  // and how many decimals it has.
+  function num(t){ var p = t.split('.'); return { x: Number(t), i: Number(p[0]), d: (p[1] || '').length }; }
+
+  // The numbers a string of digits may be; null when its form is not clear.
+  function digits(s){
+    if (/^[1-9]\d{0,2}(,\d{3})+\.\d+$/.test(s) || /^[1-9]\d{0,2}(,\d{3}){2,}$/.test(s)) return [num(s.replace(/,/g, ''))];
+    if (AMBIGUOUS.test(s)) return [num(s.replace(',', '.')), num(s.replace(',', ''))];
+    if (/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s)) return [num(s.replace(/\./g, '').replace(',', '.'))];
+    if (/^[1-9]\d{0,2}( \d{3})+(,\d+)?$/.test(s)) return [num(s.replace(/ /g, '').replace(',', '.'))];
+    if (/^[1-9]\d{0,2}('\d{3})+([.,]\d+)?$/.test(s)) return [num(s.replace(/'/g, '').replace(',', '.'))];
+    if (/^\d+(,\d+)?$/.test(s)) return [num(s.replace(',', '.'))];
+    if (/^\d+\.\d{1,2}$/.test(s) || /^0\.\d+$/.test(s)) return [num(s)];
+    return null;
   }
-  // useGrouping 'always': Italian locale data would not group four digits ("1200").
-  var GROUPED = { useGrouping: 'always' };
-  function fmtInt(n){ return Math.round(n).toLocaleString('it-IT', GROUPED); }
-  function fmtRev(n){ return (Math.round(n*10)/10).toLocaleString('it-IT', GROUPED); }
+
+  // { missing } when there is no digit at all, { unreadable }, or the numbers
+  // with the factor of the words around them.
+  function parse(raw, field){
+    var s = String(raw == null ? '' : raw).toLowerCase()
+      .replace(/[\u00a0\u2007\u2009\u202f\t]/g, ' ').replace(/\u2019/g, "'").replace(/\u20ac/g, ' eur ');
+    if (!/\d/.test(s)) return { missing: true };
+    var words = WORDS[field], factor = 1, mult = 0, euro = false, bad = false;
+    s = s.replace(/[a-z\u00e0-\u00fa]+\.?/g, function(w){
+      var k = w.replace(/\.$/, '');
+      if (!words.hasOwnProperty(k)) bad = true;
+      else { factor *= words[k]; if (MULT.hasOwnProperty(k)) mult++; if (k === 'euro' || k === 'eur') euro = true; }
+      return '#';
+    });
+    // Words only before or after the number, never inside it; one unit at most.
+    s = s.replace(/ +/g, ' ').replace(/^[# ]+|[# ]+$/g, '').replace(/\.$/, '');
+    var nums = bad || mult > 1 || s.indexOf('#') > -1 ? null : digits(s);
+    return nums ? { nums: nums, factor: factor, mult: mult > 0, euro: euro } : { unreadable: true };
+  }
+
+  // What a revenue number may mean: the factors that turn it into millions of
+  // euros; ask: confirm even a single reading. big: more than 1,000 employees.
+  function revFactors(x, p, big){
+    if (p.mult) return { list: [p.factor], ask: false };
+    if (x < REV_PLAIN || (big && x < REV_BAND && !p.euro)) return { list: [1], ask: false };
+    if (p.euro && x >= REV_BAND) return { list: [1e-6], ask: true };
+    return { list: [1, 1e-3, 1e-6], ask: true };
+  }
+
+  // { missing } | { value } | { unreadable } | { problem: 'huge' | 'people' | 'decimals' | 'choose', list }
+  function readField(raw, field, big){
+    var p = parse(raw, field);
+    if (!p.nums) return p;
+    var max = field === 'rev' ? REV_MAX : EMP_MAX, list = [], ask = false, sources = 0, tooFine = false;
+    p.nums.forEach(function(n){
+      var r = field === 'rev' ? revFactors(n.x, p, big) : { list: [p.factor], ask: false };
+      var kept = [];
+      r.list.forEach(function(k){
+        // A reading too big stays too big with fewer decimals: it is not one of
+        // too many decimals. Decided on the integer part written, which is exact,
+        // since max / k is a whole number: 999.999,9999999999 is below a million.
+        if (n.i >= Math.round(max / k)) return;
+        // A factor of a thousandth adds three decimals, one of a thousand takes three away.
+        if (n.d + Math.round(Math.log(1 / k) / Math.LN10) > DEC_MAX){ tooFine = true; return; }
+        kept.push(fix(n.x * k));
+      });
+      if (!kept.length) return;
+      sources++; ask = ask || r.ask;
+      kept.forEach(function(v){ if (list.indexOf(v) < 0) list.push(v); });
+    });
+    if (!list.length) return { problem: tooFine ? 'decimals' : field === 'rev' ? 'huge' : 'people' };
+    if (list.length === 1 && !ask && sources === 1) return { value: list[0] };
+    return { problem: 'choose', list: list.sort(function(a, b){ return b - a; }) };
+  }
+
+  // The number to write for a reading, read back with no other question
+  // whatever the employees: "milioni" from a thousand up, a trailing zero
+  // where the comma would look English (1,2340).
+  function proposal(v, field){
+    var t = fmtNum(v);
+    if (AMBIGUOUS.test(t)) t += '0';
+    return field === 'rev' && v >= REV_PLAIN ? t + ' milioni' : t;
+  }
+
+  // A revenue reading in words: 380 miliardi di euro, 2,5 milioni di euro,
+  // 450.000 euro; in billions only when no decimal is lost.
+  function amount(v){
+    var t, b = fix(v / 1000);
+    if (v >= 1000 && fix(b * 1000) === v && !AMBIGUOUS.test(t = fmtNum(b))) return t + (t === '1' ? ' miliardo' : ' miliardi') + ' di euro';
+    if (v >= 1 && !AMBIGUOUS.test(t = fmtNum(v))) return t + (t === '1' ? ' milione' : ' milioni') + ' di euro';
+    // A reading has nine decimals at most, so three at most in euros: rounding
+    // to them drops only the error of the product (8,326 milioni are
+    // 8.326.000 euro, not 8.326.000,000000001).
+    return fmtNum(Math.round(v * 1e9) / 1e3) + ' euro';
+  }
+
+  function problemText(r, field, raw){
+    var q = '«' + esc(String(raw).trim()) + '»';
+    var tries = (r.list || []).map(function(v){ return '<strong>' + esc(proposal(v, field)) + '</strong>'; });
+    if (field === 'emp'){
+      if (r.unreadable) return 'Dipendenti: non riesco a leggere ' + q + ' come numero. Scrivi il numero medio dei dipendenti in cifre, con il punto per le migliaia: per esempio 850 oppure 1.200.';
+      if (r.problem === 'people') return 'Dipendenti: ' + q + ' sarebbero almeno un milione di persone. Scrivi il numero medio dei dipendenti, per esempio 850; se hai scambiato i campi, i ricavi vanno nel secondo.';
+      if (r.problem === 'decimals') return 'Dipendenti: ' + q + ' ha troppi decimali. Scrivi il numero medio dei dipendenti con al massimo due decimali: per esempio 850 oppure 850,5.';
+      return 'Dipendenti: non so come leggere ' + q + ': la virgola separa le migliaia, come in inglese, o i decimali, come in italiano? Scrivi ' + tries.join(' oppure ') + '.';
+    }
+    if (r.unreadable) return 'Ricavi: non riesco a leggere ' + q + ' come numero. Scrivi i milioni di euro in cifre, con la virgola per i decimali: per esempio 380 oppure 380,5.';
+    if (r.problem === 'huge') return 'Ricavi: ' + q + ' vorrebbe dire almeno mille miliardi di euro. Controlla il numero e l\'unità: il campo vuole i milioni di euro.';
+    if (r.problem === 'decimals') return 'Ricavi: ' + q + ' ha troppi decimali. Scrivi i milioni di euro con al massimo sei decimali: per esempio 380 oppure 380,5.';
+    return 'Ricavi: non so come leggere ' + q + ' nel campo dei milioni di euro. '
+      + r.list.map(function(v, i){ return (i ? 'se sono ' : 'Se sono ') + amount(v) + ', scrivi ' + tries[i]; }).join('; ') + '.';
+  }
 
   var $ = function(id){ return document.getElementById(id); };
   var resultEl = $('result');
@@ -363,9 +485,9 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       ? "<ul class=\"notes\"><li><strong>Attenzione alla CSDDD.</strong> Con questi numeri superi anche le soglie del dovere di diligenza: più di 5.000 dipendenti e un fatturato netto mondiale superiore a 1,5 miliardi di euro (direttiva (UE) 2024/1760, art. 2, par. 1). Gli Stati membri devono recepirla entro il 26 luglio 2028 e applicarla dal 26 luglio 2029 (art. 37).</li></ul>"
       : '';
 
-    var axisEmp = '<div class="axis"><div class="k">Dipendenti</div><div class="val">' + fmtInt(emp) + '</div>'
+    var axisEmp = '<div class="axis"><div class="k">Dipendenti</div><div class="val">' + fmtNum(emp) + '</div>'
       + '<div class="cmp' + (empOver?' over':'') + '">' + (empOver?'Oltre la soglia di 1.000':'Entro la soglia di 1.000') + '</div></div>';
-    var axisRev = '<div class="axis"><div class="k">Ricavi netti</div><div class="val">' + fmtRev(rev) + ' milioni di euro</div>'
+    var axisRev = '<div class="axis"><div class="k">Ricavi netti</div><div class="val">' + fmtNum(rev) + ' milioni di euro</div>'
       + '<div class="cmp' + (revOver?' over':'') + '">' + (revOver?'Oltre la soglia di 450 milioni':'Entro la soglia di 450 milioni') + '</div></div>';
 
     // What a person writes back is the text in force, never an analysis of
@@ -412,11 +534,15 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
     resultEl.innerHTML = html;
     wireLead(band);
+    shown = true;
     reveal();
   }
 
   function wireLead(band){
     var form = $('lead'); if (!form) return;
+    // This verdict's box and link, kept here: the outcome of a request lands
+    // on them even when the page shows something else by then.
+    var cta = $('cta'), dl = $('dl');
     form.addEventListener('submit', function(ev){
       ev.preventDefault();
       var email = ($('email').value||'').trim();
@@ -427,35 +553,76 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       if (!re.test(email)){ msg.textContent = 'Inserisci un indirizzo email valido.'; msg.className = 'fine err'; return; }
       var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Invio in corso';
+      cta.classList.add('sending');
       fetch('/api/leads', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({ email:email, org_name:org, role:'scope_checker', source:'scope_checker:'+band, lead_ref:'scope-csrd', contact_time:hp, marketing_consent:consent })
       }).then(function(r){ return r.ok ? r.json() : Promise.reject(); })
       .then(function(data){
-        $('cta').classList.add('done');
-        var dl = $('dl'); if (dl && data && data.download_url){ dl.setAttribute('href', data.download_url); }
+        cta.classList.remove('sending'); cta.classList.add('done');
+        if (dl && data && data.download_url){ dl.setAttribute('href', data.download_url); }
       })
       .catch(function(){
-        // Never lose the request: fall back to a direct email.
+        cta.classList.remove('sending');
+        // Never lose the request: fall back to a direct email. When the
+        // answers changed meanwhile, the old ones are not sent again.
+        if (cta.classList.contains('old')){
+          msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>, oppure premi <strong>Verifica l\'ambito</strong> e invia la richiesta dal risultato aggiornato.';
+          msg.className = 'fine err'; btn.textContent = 'Invia la richiesta';
+          return;
+        }
         msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>.';
         msg.className = 'fine err'; btn.disabled = false; btn.textContent = 'Riprova a inviare';
       });
     });
   }
 
+  // shown: a verdict is on the page, with the form that sends its answers.
+  var shown = false;
+  var MISSING = 'Inserisci il numero di dipendenti e i ricavi netti (in milioni di euro) per calcolare l\'ambito.';
+
+  // A box with no verdict and no form: nothing in it can be sent.
+  function box(tag, lines){
+    var html = '<div class="verdict"><span class="badge">' + tag + '</span>';
+    for (var i = 0; i < lines.length; i++) html += '<p class="v-body">' + lines[i] + '</p>';
+    resultEl.innerHTML = html + '</div>';
+    resultEl.classList.add('show');
+    shown = false;
+  }
+
+  // The answers changed after a verdict (customer test of 15/12/2026): the
+  // verdict and its form go at the first change, so that the form cannot send
+  // old answers. A request already on its way, or arrived, stays under the
+  // notice with its own outcome.
+  function stale(){
+    if (!shown) return;
+    var cta = $('cta');
+    var keep = cta && (cta.classList.contains('sending') || cta.classList.contains('done'));
+    box('Risposte cambiate', ['Hai cambiato le risposte: premi <strong>Verifica l\'ambito</strong> per vedere il risultato aggiornato.']);
+    if (keep){ cta.classList.add('old'); resultEl.appendChild(cta); }
+  }
+
   function run(){
-    var emp = toNum($('emp').value);
-    var rev = toNum($('rev').value);
     var listed = $('listed').checked, wave1 = $('wave1').checked;
-    if (isNaN(emp) || emp < 0 || isNaN(rev) || rev < 0){
-      resultEl.innerHTML = '<div class="verdict"><span class="badge">Dati mancanti</span>'
-        + '<p class="v-body">Inserisci il numero di dipendenti e i ricavi netti (in milioni di euro) per calcolare l\'ambito.</p></div>';
-      resultEl.classList.add('show'); return;
+    var rawEmp = $('emp').value, rawRev = $('rev').value;
+    var emp = readField(rawEmp, 'emp');
+    var rev = readField(rawRev, 'rev', emp.value > EMP_T);
+    var lines = [];
+    if (emp.unreadable || emp.problem) lines.push(problemText(emp, 'emp', rawEmp));
+    if (rev.unreadable || rev.problem) lines.push(problemText(rev, 'rev', rawRev));
+    if (lines.length){
+      if (emp.missing || rev.missing) lines.push(MISSING);
+      box('Numeri da controllare', lines);
+      return;
     }
-    render(emp, rev, listed, wave1);
+    if (emp.missing || rev.missing){ box('Dati mancanti', [MISSING]); return; }
+    render(emp.value, rev.value, listed, wave1);
   }
 
   $('calc').addEventListener('submit', function(ev){ ev.preventDefault(); run(); });
+  // Typing, pasting or undoing in a field, ticking a box.
+  $('calc').addEventListener('input', stale);
+  $('calc').addEventListener('change', stale);
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
     c.addEventListener('click', function(){ $('emp').value = c.getAttribute('data-e'); $('rev').value = c.getAttribute('data-r'); $('listed').checked = false; $('wave1').checked = false; run(); });
   });

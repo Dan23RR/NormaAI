@@ -14,7 +14,7 @@ python = ">=3.11,<3.13"
 
 # Web framework
 fastapi = "^0.141.1"
-uvicorn = {extras = ["standard"], version = "^0.54.0"}
+uvicorn = {extras = ["standard"], version = "^0.58.0"}
 
 # LLM & Agents
 langchain = "^0.3.12"
@@ -25,7 +25,7 @@ langchain-openai = {version = "^0.3.0", optional = true}
 langgraph = "^0.2.60"
 
 # Vector DB
-qdrant-client = "^1.20.0"
+qdrant-client = "^1.20.1"
 fastembed = "^0.4.2"
 
 # Document processing
@@ -37,7 +37,7 @@ docling = "^2.31.0"
 
 # Utils
 pydantic = {extras = ["email"], version = "^2.14.4"}
-pydantic-settings = "^2.16.3"
+pydantic-settings = "^2.16.4"
 python-dotenv = "^1.2.3"
 structlog = "^24.4.0"
 tenacity = "^9.2.1"
@@ -47,16 +47,16 @@ redis = "^5.2.0"
 
 # Auth
 python-jose = {extras = ["cryptography"], version = "^3.3.0"}
-passlib = {extras = ["bcrypt"], version = "^1.9.5"}
+passlib = {extras = ["bcrypt"], version = "^1.9.6"}
 
 # Database ORM
 # 2.0 series only: 2.1 is a new minor line, to move to on its own.
-sqlalchemy = {extras = ["asyncio"], version = "~2.0.58"}
+sqlalchemy = {extras = ["asyncio"], version = "~2.0.59"}
 asyncpg = "^0.32.0"
 alembic = "^1.19.1"
 
 # File upload support
-python-multipart = "^0.0.34"
+python-multipart = "^0.0.37"
 
 # Rate limiting
 slowapi = "^0.1.10"
@@ -65,7 +65,7 @@ slowapi = "^0.1.10"
 fpdf2 = "^2.8.8"
 
 # Transactional email (Resend - Codex/lead delivery)
-resend = "^2.56.2"
+resend = "^2.60.0"
 
 # Observability
 arize-phoenix = {version = "^8.0.0", optional = true}
@@ -73,7 +73,7 @@ opentelemetry-api = {version = "^1.28.0", optional = true}
 opentelemetry-sdk = {version = "^1.28.0", optional = true}
 opentelemetry-instrumentation-fastapi = {version = "^0.49b0", optional = true}
 opentelemetry-exporter-otlp-proto-grpc = {version = "^1.28.0", optional = true}
-prometheus-client = {version = "^0.26.0", optional = true}
+prometheus-client = {version = "^0.27.0", optional = true}
 sentry-sdk = {extras = ["fastapi"], version = "^2.68.0", optional = true}
 
 [tool.poetry.extras]
@@ -89,8 +89,8 @@ openrouter = ["langchain-openai"]
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.4"
 pytest-asyncio = "^1.5.0"
-ruff = "^0.17.6"
-mypy = "^2.1.0"
+ruff = "^0.17.8"
+mypy = "^2.5.0"
 httpx = "^0.29.0"
 pytest-cov = "^6.0.0"
 factory-boy = "^3.3.1"

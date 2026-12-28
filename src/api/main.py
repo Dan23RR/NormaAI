@@ -74,7 +74,7 @@ DESCRIPTION = """
 
 Checks legal references word for word against the official texts in force
 (EUR-Lex / CELLAR for EU law, Normattiva for Italian law) and answers questions
-on a corpus of EU acts with every citation verified.
+on a corpus of EU acts, marking the citations that it could not verify.
 
 ### What it does
 - **Documents** - check the legal references of a document, keep the outcome and re-check it when a cited provision changes

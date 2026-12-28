@@ -96,6 +96,16 @@ async def test_bruteforce_memory_fallback_locks_out(monkeypatch):
     assert msg is not None and "locked" in msg.lower()
 
 
+async def test_the_sixth_attempt_is_refused(monkeypatch):
+    """The number itself, not the constant of the code: with fifty attempts allowed, a test
+    that counts up to MAX_ATTEMPTS still passed."""
+    bf = BruteForceProtection()
+    monkeypatch.setattr(bf, "_get_redis", _no_redis)
+    answers = [await bf.check_and_increment("user@x.io", "1.2.3.4") for _ in range(6)]
+    assert answers[:5] == [None] * 5
+    assert answers[5] is not None
+
+
 async def test_bruteforce_memory_reset_clears(monkeypatch):
     bf = BruteForceProtection()
     monkeypatch.setattr(bf, "_get_redis", _no_redis)

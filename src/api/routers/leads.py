@@ -294,7 +294,7 @@ async def codex_download(
         logger.warning("codex_download_invalid_token", token_prefix=t[:20] if t else "")
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Link non valido o scaduto. Richiedi un nuovo link su normaai.it.",
+            detail="Link non valido o scaduto. Richiedi un nuovo link su normaai.org.",
         )
 
     # Fetch lead, mark download (best-effort; allow download even if lead row missing)

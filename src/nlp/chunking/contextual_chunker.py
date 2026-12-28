@@ -2,8 +2,8 @@
 Contextual Chunker - Enriches chunks with document-level context for better retrieval.
 
 Key innovation: Instead of embedding raw article text, prepend a contextual summary
-that places the chunk in its regulatory hierarchy. This improves retrieval accuracy
-by 10-15% (based on Anthropic's contextual retrieval research).
+that places the chunk in its regulatory hierarchy, after Anthropic's contextual retrieval
+research. Its effect was never measured on its own here.
 
 Example:
     BEFORE: "Member States shall ensure that controllers implement appropriate

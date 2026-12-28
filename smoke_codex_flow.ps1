@@ -76,7 +76,7 @@ Write-Host "  SMTP_USER=info@normaai.org" -ForegroundColor Gray
 Write-Host "  SMTP_PASSWORD=<gmail_app_password>     # crea su https://myaccount.google.com/apppasswords" -ForegroundColor Gray
 Write-Host "  SMTP_FROM=info@normaai.org" -ForegroundColor Gray
 Write-Host "  SMTP_USE_TLS=true" -ForegroundColor Gray
-Write-Host "  APP_BASE_URL=http://localhost:8000     # in prod: https://normaai.it" -ForegroundColor Gray
+Write-Host "  APP_BASE_URL=http://localhost:8000     # in prod: https://normaai.org" -ForegroundColor Gray
 Write-Host ""
 Write-Host "Senza SMTP_*: i lead vengono comunque registrati e download_url e' funzionale." -ForegroundColor DarkGray
 Write-Host "L'email invio fallisce silenziosamente con log warning, lead.email_error resta NULL." -ForegroundColor DarkGray

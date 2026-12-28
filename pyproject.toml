@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "normaai"
 version = "0.3.0"
-description = "EU Regulatory Intelligence Monitor - Multi-framework compliance AI"
+description = "Open-source prototype that checks the legal references in a document against EU and Italian law"
 authors = ["Daniel <info@normaai.org>"]
 readme = "README.md"
 license = "MIT"

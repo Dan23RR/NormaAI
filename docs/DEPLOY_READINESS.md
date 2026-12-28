@@ -1,5 +1,10 @@
 # Deploy readiness & re-deploy ("ricaricare") runbook
 
+> **Superseded: do not follow this page.** It is a note of June 2026 about a server that no
+> longer exists, kept for the history. In particular, never run the `git push --force` below: it
+> would delete the history of `main`. The current pages are [SERVER.md](SERVER.md) and
+> [DEPLOY_CHECKLIST.md](DEPLOY_CHECKLIST.md).
+
 This repo (`normaai-release`) is the **canonical, complete, hardened** codebase:
 all the security/correctness fixes, ~88% backend test coverage, Next.js 16
 frontend, and the full deploy infra (`docker-compose.prod.yml`, `Dockerfile`,

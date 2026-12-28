@@ -1,8 +1,8 @@
 """Adversarial accuracy red-team for NormaAI's QA prompt, via OpenRouter.
 
-Attacks the core promise ("zero hallucinations, verified citations, audit-defensible")
-by running the REAL qa_bot.txt system prompt against adversarial cases with an LLM
-judge. Costs nothing (free-tier models).
+Attacks the rules of the prompt (answer only from the passages given, cite them, refuse when
+they do not cover the question) by running the REAL qa_bot.txt system prompt against
+adversarial cases with an LLM judge. Costs nothing (free-tier models).
 
 Tests the PROMPT + MODEL layer (not the full RAG pipeline): each case supplies its
 own `retrieved_chunks`, so we can probe grounding, refusal-when-ungrounded, indirect

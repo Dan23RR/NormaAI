@@ -360,8 +360,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0  # full history for gitleaks
-      - name: Gitleaks secret scan (full history)
+          fetch-depth: 0  # gitleaks compares commits
+      - name: Gitleaks secret scan (the commits of this push or pull request)
         uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -379,10 +379,11 @@ jobs:
             echo "::error::Private keys detected in tracked files!"
             FOUND=1
           fi
-          # Personal-email leak gate: the founder's personal Gmail must never ship
-          # in a tracked asset (use info@normaai.org). Catches a stale Codex PDF too.
-          if echo "$SCAN_FILES" | xargs grep -lE 'daniel\.culotta@gmail\.com' 2>/dev/null; then
-            echo "::error::Personal email (daniel.culotta@gmail.com) found in tracked files - use info@normaai.org"
+          # No personal address in a tracked file: the project has info@normaai.org.
+          # The rule names the provider and not the address, which would otherwise be
+          # written here and nowhere else in the repository.
+          if echo "$SCAN_FILES" | xargs grep -laEi '[a-z0-9._%+-]+@gmail\.com' 2>/dev/null; then
+            echo "::error::A personal address is in the files listed above: use info@normaai.org"
             FOUND=1
           fi
           if [ "$FOUND" -eq 1 ]; then exit 1; fi

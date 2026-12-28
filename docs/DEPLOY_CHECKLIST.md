@@ -48,7 +48,7 @@ and the passages of law retrieved for it. Choose it knowing where that happens:
 
 | `LLM_PROVIDER` | Company | Where questions are processed | Measured on golden v2 |
 |---|---|---|---|
-| `anthropic` (the bootstrap's default and `.env.example`'s) | Anthropic, US | Anthropic's terms | yes, with `ANTHROPIC_MODEL=claude-haiku-5-5`, the code default for this provider: 96 / 101 (docs/MODELS.md, §2.3) |
+| `anthropic` (the bootstrap's default and `.env.example`'s) | Anthropic, US | Anthropic's terms | yes, with `ANTHROPIC_MODEL=claude-haiku-5-5`, the code default for this provider: docs/MODELS.md, §2.6 |
 | `gemini` (the code default) | Google, US | Google's terms | no (docs/MODELS.md, §5) |
 | `mistral` | Mistral AI, France | with the default `MISTRAL_BASE_URL`, the EU regional endpoint: "Multiple data centers in EU and EFTA countries", at 1.1 times the list price ([Mistral, regional inference](https://docs.mistral.ai/studio-api/regional-inference)) | **no** (docs/MODELS.md, §5.1) |
 
@@ -146,13 +146,13 @@ curl.exe -s -H "accept: application/dns-json" "https://cloudflare-dns.com/dns-qu
 ## 3. Backup repository
 
 Without it the nightly job keeps only an unencrypted Postgres dump on the server's own disk,
-which is what was lost in September 2026. With it, `scripts/backup.sh` sends every night,
+which is gone when the server is cancelled, as in September 2026. With it, `scripts/backup.sh` sends every night,
 encrypted by restic before it leaves the server, the Postgres dump, a snapshot of every Qdrant
 collection and the server's `.env` ([BACKUP_STRATEGY.md](BACKUP_STRATEGY.md)).
 
 1. Storage that does not live on the server **and not in its hosting account**, ideally in the
-   EU: in September 2026 the whole hosting account was lost, and a Storage Box or a bucket in
-   it would have gone with the server. Take it at another provider, with its own login: an
+   EU: in September 2026 the server was cancelled and its hosting account with it, so a Storage
+   Box or a bucket in that account would have gone too. Take it at another provider, with its own login: an
    S3-compatible bucket (address `s3:https://<endpoint>/<bucket>`, with an access key) or an
    SFTP account (`sftp:<user>@<host>:/<path>`). The backup warns at every run when the address
    is a Hetzner one (`your-storagebox.de`, `your-objectstorage.com`); for a Hetzner account
@@ -349,8 +349,9 @@ Preview deployments reach the API only if their origin is in `CORS_ORIGINS` (ser
 
 ## 8. Uptime check
 
-`.github/workflows/uptime.yml` runs on GitHub's runners every 30 minutes, so it keeps watching
-when the server is gone. It checks the site (`/`, `/scope-csrd.html`, `/scope-aiact.html`, and
+`.github/workflows/uptime.yml` runs on GitHub's runners, so it keeps watching when the server is
+gone. It asks for a run every 30 minutes, but GitHub starts about three a day (98 between 24
+November and 28 December 2026). It checks the site (`/`, `/scope-csrd.html`, `/scope-aiact.html`, and
 the days left on its certificate) and, once the variables below exist, the API: `/readyz`, the
 CORS preflight of the login route from https://normaai.org, the certificate, and the address
 the API host resolves to. A failure fails the run and opens or updates one issue

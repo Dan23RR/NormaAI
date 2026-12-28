@@ -258,8 +258,8 @@ that carries an `org_id` is a document uploaded by a tenant and never verifies
 a quote. A literal quote can still leave out context that changes its meaning
 (the "non" just before it, a clause an omission skips): the interface shows the
 official passage in place.
-The effect of the stricter rule on the golden-set share of verified citations
-has not been measured yet (it needs a live run); it can only lower it.
+The runs after this rule, of 18, 19 and 24 November 2026, are in
+[docs/MODELS.md](docs/MODELS.md), sections 2.4 to 2.6. The rule changed again after them.
 
 **Fields.** Every citation gets, on a copy (the model's dicts are never
 modified, and anything the model put in these keys is overwritten):

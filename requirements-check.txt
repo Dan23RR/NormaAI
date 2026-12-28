@@ -1,0 +1,10 @@
+# The packages that scripts/check_document.py needs, at the versions of poetry.lock:
+#   python -m pip install -r requirements-check.txt
+# The whole project (API, search, question answering) needs many more: "poetry install".
+beautifulsoup4==4.15.0
+httpx==0.29.0
+lxml==5.4.0
+pydantic==2.14.4
+pypdf==6.21.4
+python-docx==1.2.0
+SPARQLWrapper==2.0.0

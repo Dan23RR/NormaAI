@@ -8,7 +8,9 @@ built for NormaAI's Q&A agent: it rewards answers that cite the right provision 
 the right date / threshold / fact, and it checks that the system abstains on questions
 outside its corpus and does not follow injected instructions.
 
-Built and verified on **2026-10-23**. Verification status: **101 fetched, 0 unverified**.
+Built and verified on **2026-10-23**. Verification status: the **90 questions
+with an expected article were checked on the official text, 0 failed** (section 4); the other 11 test
+abstention and have no text to check.
 
 ---
 
@@ -87,7 +89,7 @@ model: the optional `quote_celex`/`quote_article` pair and the `NONE` framework.
 4. **Quotes** were never retyped: a locator (paragraph number, line prefix or substring,
    optional number of consecutive lines) selects the passage and the build script copies
    it into `expected.quote`. For the AI Act dates changed by Regulation (EU) 2026/1744, no
-   consolidated AI Act exists yet, so the quote is the new wording as it appears in the
+   consolidated AI Act existed on that day, so the quote is the new wording as it appears in the
    amending act (`quote_celex: "32026R1744"`, `quote_article: "1"`) while the citation
    target remains AI Act Art. 113 / Art. 111; `notes` cites both acts.
 5. **Verification.** `verify_golden_v2.py` re-downloads every cited act and checks that the

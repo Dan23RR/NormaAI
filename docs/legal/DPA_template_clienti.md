@@ -48,7 +48,7 @@ Il Fornitore non tratta i dati per finalità proprie diverse dall'erogazione del
 - Domande, risposte e cronologia delle conversazioni.
 - Documenti sottoposti al controllo dei riferimenti di legge (il cui contenuto è determinato unilateralmente dal Cliente): il file è letto in memoria e non viene conservato. Restano il nome del file, la sua impronta SHA-256, le date e, per ogni riferimento trovato, al massimo 160 caratteri del documento intorno al riferimento, le citazioni e l'esito.
 - Il caricamento di documenti per le risposte (`POST /api/v1/documents/upload`) è chiuso: risponde con un errore e non conserva nulla. `[NOTA: se l'organizzazione del Cliente esisteva prima della chiusura e vi aveva caricato documenti, il loro testo estratto resta nell'indice di ricerca, separato per organizzazione, fino alla cancellazione dei dati dell'organizzazione: in quel caso aggiungere questa voce e adeguare l'art. 5.]`
-- Metadati di utilizzo: registro degli eventi di sicurezza (utente, organizzazione, indirizzo IP, data e ora, esito).
+- Metadati di utilizzo: registro degli eventi di sicurezza (utente, organizzazione, indirizzo IP, data e ora, esito, e un dettaglio: i primi 80 caratteri delle domande, il nome dell'azienda analizzata, l'email digitata in un accesso fallito).
 
 **2.3 Categorie particolari di dati (artt. 9 e 10 GDPR).** Il Servizio non è progettato per il trattamento di categorie particolari di dati. Il Cliente si impegna a non caricare dati ex artt. 9 e 10 GDPR salvo preventivo accordo scritto e adozione di misure aggiuntive.
 
@@ -79,9 +79,9 @@ Ai sensi dell'art. 28, par. 3, GDPR, il Fornitore si impegna a:
 
 *Separazione tra clienti del Servizio*
 - Row Level Security di PostgreSQL sulle tabelle dei dati delle organizzazioni (aziende seguite, conversazioni, valutazioni, avvisi, inviti, controlli dei documenti e disposizioni sorvegliate). Il contesto dell'organizzazione è impostato a ogni transazione e azzerato quando la connessione torna nel pool (`src/db/engine.py`, `alembic/versions/`).
-- L'applicazione si collega al database con un ruolo non superuser (`normaai_app`); in produzione si rifiuta di partire se il ruolo è superuser o può aggirare la Row Level Security (`src/api/lifespan.py`, `scripts/setup_app_role.sql`, `docker-compose.rls.yml`).
+- In produzione l'applicazione si collega al database con un ruolo non superuser (`normaai_app`, `docker-compose.rls.yml`) e si rifiuta di partire se il ruolo è superuser o può aggirare la Row Level Security (`src/api/lifespan.py`, `scripts/setup_app_role.sql`, `docker-compose.rls.yml`).
 - Le tabelle degli utenti e delle organizzazioni non hanno policy di Row Level Security: per esse la separazione è applicata dalle query dell'applicazione.
-- Chiavi della cache e filtri dell'indice di ricerca per organizzazione; un test con due organizzazioni e un ruolo non superuser gira in CI e blocca la build se un'organizzazione vede i dati dell'altra (`src/cache.py`, `src/nlp/embedding/indexer.py`, `tests/test_rls_pool_isolation.py`).
+- Chiavi della cache e filtri dell'indice di ricerca per organizzazione; un test con due organizzazioni e un ruolo non superuser, su una tabella creata per la prova, gira in CI e blocca la build se un'organizzazione vede i dati dell'altra (`src/cache.py`, `src/nlp/embedding/indexer.py`, `tests/test_rls_pool_isolation.py`).
 
 *Autenticazione e sessioni*
 - Password conservate solo come hash bcrypt; il controllo della password richiede lo stesso tempo anche per un'email che non esiste (`src/auth/security.py`, `src/auth/router.py`).
@@ -92,13 +92,13 @@ Ai sensi dell'art. 28, par. 3, GDPR, il Fornitore si impegna a:
 *Ambiente di esecuzione*
 - In produzione l'unico servizio esposto a internet è Caddy (porte 80 e 443); l'applicazione non ha porte pubbliche (`docker-compose.prod.yml`).
 - Il container dell'applicazione gira con un utente senza privilegi di root, con il filesystem in sola lettura, con tutte le capability Linux tolte salvo `NET_BIND_SERVICE` e con l'opzione `no-new-privileges` (`Dockerfile`, `docker-compose.yml`).
-- I file con le chiavi e le password (`.env`, chiavi `.pem`) sono esclusi dal repository; la CI cerca chiavi e segreti nell'intera cronologia del codice.
+- I file con le chiavi e le password (`.env`, chiavi `.pem`) sono esclusi dal repository; la CI cerca chiavi e segreti nei commit di ogni invio e di ogni pull request.
 
 *Documenti controllati*
 - Il file sottoposto al controllo dei riferimenti è letto in memoria: non è scritto su disco, non è conservato e il suo testo non finisce nei log (`SECURITY.md`, sezione "What the document check stores").
 
 *Registro degli eventi*
-- Accessi riusciti e falliti, rinnovi e riusi dei token, creazioni e cancellazioni, esportazioni sono registrati come eventi strutturati con utente, organizzazione, indirizzo IP, data, ora ed esito (`src/audit.py`). Sono righe dei log dell'applicazione, senza un archivio separato a lungo termine.
+- Accessi riusciti e falliti, rinnovi e riusi dei token, creazioni e cancellazioni, esportazioni sono registrati come eventi strutturati con utente, organizzazione, indirizzo IP, data, ora, esito e il dettaglio indicato al punto 2.2 (`src/audit.py`). Sono righe dei log dell'applicazione, senza un archivio separato a lungo termine.
 
 *Backup e ripristino*
 - Ogni notte uno script copia il database (`pg_dump`, verificato con `pg_restore --list`) e conserva le copie per 30 giorni. Quando è configurato un archivio restic, lo script invia fuori dal server il database, l'indice di ricerca e la configurazione, cifrati sul server da restic prima dell'invio (`scripts/backup.sh`, `docs/BACKUP_STRATEGY.md`).
@@ -156,7 +156,7 @@ Il Fornitore assiste il Titolare, con misure tecniche e organizzative adeguate e
 
 ## 8. Cancellazione o restituzione dei dati a fine contratto
 
-Alla cessazione del Servizio, a scelta del Titolare, il Fornitore **cancella** oppure **restituisce** tutti i dati personali trattati per conto del Titolare (la restituzione avviene con l'esportazione in JSON dei dati dell'organizzazione) e cancella le copie esistenti, salvo che il diritto dell'Unione o dello Stato membro richieda la conservazione. La cancellazione è completata **entro 90 giorni** dal termine del contratto; un dato cancellato può restare nelle copie di backup fino a 30 giorni, il periodo per cui sono conservate. Su richiesta, il Fornitore fornisce attestazione scritta dell'avvenuta cancellazione.
+Alla cessazione del Servizio, a scelta del Titolare, il Fornitore **cancella** oppure **restituisce** tutti i dati personali trattati per conto del Titolare (la restituzione avviene con l'esportazione in JSON dei dati dell'organizzazione, che oggi non comprende le conversazioni degli altri utenti né gli inviti) e cancella le copie esistenti, salvo che il diritto dell'Unione o dello Stato membro richieda la conservazione. La cancellazione è completata **entro 90 giorni** dal termine del contratto; un dato cancellato può restare nelle copie di backup fino a 30 giorni, il periodo per cui sono conservate. Su richiesta, il Fornitore fornisce attestazione scritta dell'avvenuta cancellazione.
 
 ---
 

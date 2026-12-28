@@ -1,0 +1,3 @@
+The obligations for high-risk AI systems listed in Annex III of the AI Act apply from 2 August 2026.
+A breach is notified "not later than 48 hours after having become aware of it" (Article 33(1) of the GDPR).
+See also Article 100 of the GDPR.

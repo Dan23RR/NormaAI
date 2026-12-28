@@ -4,7 +4,8 @@
 > policy, contract clause, an assistant's answer) against the texts in force, EU law on
 > CELLAR and Italian law on Normattiva, and records the provisions it cites so a later run
 > says which ones changed. Prototype of "controlla un documento", started on 2026-10-28;
-> Italian law since 2026-11-11.
+> Italian law since 2026-11-11. The sections from «Versioni consolidate con una data futura» to
+> «Limiti di dimensione e di tempo» are in Italian.
 
 ## What it does
 
@@ -79,6 +80,9 @@ file written before Italian law was read has no `fonte`: its entries are EU prov
 | Citazione non trovata | da correggere | The quote is in no wording of the cited provision |
 | Citazione in un altro paragrafo, Citazione in un altro comma | da correggere | La citazione è nell'articolo citato, parola per parola, ma non nel paragrafo o comma indicato dal riferimento: il messaggio dice in quale è |
 | Citazione in un altro articolo | da controllare | EU law: the quote is in another article of the act |
+| Numero del paragrafo da controllare | da controllare | The quote is in the cited article, but the text read does not allow the number of the paragraph to be checked |
+| Lettera da controllare | da controllare | The article is there, but the text read does not tell whether the letter is. A letter, or a point of an annex, that is surely not there is "Non esiste nel testo vigente" |
+| Citazione senza il «non» che la precede | da controllare | The words quoted are in the text, but a negation stands just before them and the document leaves it out |
 | Testo ufficiale non raggiungibile | da controllare | CELLAR or Normattiva did not answer and nothing is cached |
 | Versione più recente non leggibile | da controllare | EU law: a later consolidated text exists but could not be read; the check used an older one |
 | Affermazione da controllare | da controllare | A sentence states an old rule, but the text in force that was read does not confirm the change (older than the change, or changed again) |
@@ -89,6 +93,54 @@ file written before Italian law was read has no `fonte`: its entries are EU prov
 | Atto non indicato | da controllare | A reference whose act cannot be told: the document names two acts it could belong to, has an article of its own with that number, writes next to it a name the check does not recognise, or says "dello Statuto" where it names the workers' statute and may mean the company's (the message says which, when the words give a reason). Also a provision that is missing from an act the document never wrote for it: the only act it names among those the check reads, the act of the line that opens the list, or the act named earlier on the line for another article or in another sentence (the message says where it was looked for, and what was found there) |
 | Riferimento valido, Citazione verificata | a posto | The provision exists; the quote is in the text in force, word for word. The table says "(atto dedotto dal contesto)" when the act was not written next to the reference |
 | Atto che il controllo non legge | fuori copertura | Regional laws, ministerial decrees, d.P.C.M., circulars, annexes of Italian acts; the EU treaties, the Charter of Fundamental Rights and the ECHR; and anything the check does not know, under the name the document gives it (a collective agreement, a company regulation, another contract, a foreign code) |
+
+**What "a posto" means.** The provision exists in the text read, and a quote long enough to be
+compared is there word for word. Dates, thresholds, amounts and what the sentence says are not
+checked, except for the four rules of the next section, and nothing says whether the provision is
+the right one. The report writes this above the table.
+
+## Added on 28 December 2026
+
+Each line was tried on that day with `scripts/check_document.py`, on the texts of EUR-Lex and
+Normattiva.
+
+- **Letters and points** (`letters.py`). "art. 21, par. 2, lett. k), NIS2" is "Non esiste nel testo
+  vigente": the list stops at j). The same for a point of an annex ("allegato III, punto 9, dell'AI
+  Act"). A letter is said to be missing only where the list begins with a) and the letter is written
+  nowhere else in the text.
+- **A name and a number that disagree.** "Article 26 of the AI Act (Regulation (EU) 2024/1698)" is
+  "Estremi dell'atto da controllare": the AI Act is Regulation (EU) 2024/1689.
+- **Articles with two letters.** "Article 29ca" is the Italian "articolo 29 quater bis"
+  (`src/nlp/article_numbers.py`). "Article 29zz" does not exist. Before, both were read as Article 29.
+- **Quotes.** A quote is now compared also when it stands on the line after the colon, when its lines
+  are broken in the middle of a sentence, when the reference is under it, and between „ “, ‘ ’ or
+  doubled apostrophes (''). The passages that are not compared are listed at the end of the report, under
+  «Passi tra virgolette non confrontati»: longer than 1,500 characters, far from any reference, or
+  shorter than 20 characters or four words, beside a reference and with a number or a negation. A
+  quote that begins right after a "non" of the official text is "Citazione senza il «non» che la
+  precede", also when "[...]" stands in its place.
+- **Paragraphs.** Lists and ranges are read in full ("paragrafi 1 e 9", "commi da 1 a 9"; of more
+  than twenty, the two ends), also before the article ("paragraph 9 of Article 33") and in lists of
+  articles ("Articles 13(1) and 14(2)"). Before, only the first one was read, or none.
+- **Codes.** A heading of the civil code written without brackets is no longer counted as the first
+  comma: "art. 2086, terzo comma, c.c." does not exist, and the second one does.
+- **Acts whose articles come after a table of contents or an annex** (REACH, the VAT Directive and
+  others) are read. When no article can be read in a text, the outcome is "Testo ufficiale non
+  raggiungibile", never "Non esiste nel testo vigente".
+- The texts of EUR-Lex are downloaded over HTTPS. Texts already in the cache are not downloaded again.
+
+Tried on the same day, and still missed:
+
+- In these forms only the article, or its first paragraph, is checked, and the column «Norma» of the
+  report shows what was read: "art. 6, par. 1, lett. f), e par. 9", "Article 6(1)(f) and (4)",
+  "paragraph 2 of Articles 13 and 14", "the ninth paragraph of Article 33", "art. 33 (parr. da 1 a
+  3)", "art. 4, n. 8)".
+- A quote between single straight apostrophes, or set apart without quotation marks (a block quote in
+  Markdown), is not compared, and the report does not list it.
+- In a PDF the words of two cells of a table can be read as one line. The guide to the CSRD of the
+  website gives two false "Non esiste nel testo vigente" as a PDF, and none as a web page.
+- Two documents with the same name and another extension, in one folder ("nota.txt", "nota.docx"),
+  write the same report and the same list of provisions: the second one replaces the first.
 
 ## Statements about rules that changed
 
@@ -928,8 +980,24 @@ changes = recheck(build_lock(check), default_source())
   Omnibus). A rule said in other words is missed, and a sentence that also names Article 50,
   transparency, GPAI, the Omnibus or the new dates is left alone, even when another part of
   it is outdated: the rules prefer missing a statement to flagging a right one.
-- No case law, no authority guidance yet.
+- No case law and no guidance of authorities: a ruling cited in the document is not read, and the
+  report does not list it.
+- "art. 4, n. 8), GDPR": the point of a definition after the article leaves the reference without act
+  ("Atto non indicato"). "Allegato III" alone, with no act on the line, is left without act too.
+- "direttiva quadro sulle acque", without its number, is not read.
+- Art. 117 of the consolidated banking law (d.lgs. 385/1993): Normattiva writes a comma number as
+  "((6))", and the comma is not found. In article 1 of some codes the title of the code is counted as
+  a comma.
 - Scanned PDFs (no text layer) give no text: the command and the API stop and say so.
+
+Measured on 2026-12-28 on ten documents written for the test (six in Italian, four in English; 215
+references, 102 of them wrong on purpose): 80 of the 102 are "da correggere", 8 "da controllare" and
+14 "a posto"; of the 113 right ones none is "da correggere", 4 are "da controllare" and 109 "a posto".
+The code before the corrections of that day gave 69, 5 and 25 (3 not covered) and, on the right ones,
+2 "da correggere", 4 "da controllare" and 105 "a posto" (2 not covered). The code was corrected with
+these errors in view, so the second measure is not blind. Of the 14, 12 are a date or a threshold out of
+date, or an article that exists and is not the right one, and 2 are articles of a repealed directive. The documents and their key were written by AI
+agents; no lawyer has reviewed them.
 
 Measured on 2026-10-28 on a sample AI policy (12 provisions cited, 3 planted errors: an
 outdated quote of AI Act art. 4, a paragraph that does not exist, an invented quote): all

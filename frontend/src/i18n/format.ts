@@ -88,13 +88,14 @@ export function formatMillionsEur(n: number, ctx: TextContext): string {
 /**
  * A number typed in the conventions of the locale: "1.200", "450.000.000"
  * and "1,5" in Italian; "1,200", "450,000,000" and "1.5" in English. Plain
- * digits, spaces and euro signs are accepted in both.
+ * digits, spaces and euro signs are accepted in both. Anything else is not a
+ * number: "4.993 milioni" is null, and never four thousand euros.
  */
 export function parseNumber(raw: string | number | null | undefined, locale: Locale): number | null {
   if (raw == null) return null
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null
   let s = String(raw).trim().replace(/\s/g, '').replace(/€/g, '')
-  if (s === '') return null
+  if (!/^\d[\d.,]*$/.test(s)) return null
   const group = locale.startsWith('en') ? ',' : '.'
   const decimal = group === ',' ? '.' : ','
   const groupRe = new RegExp(`\\${group}`, 'g')
@@ -107,6 +108,6 @@ export function parseNumber(raw: string | number | null | undefined, locale: Loc
   } else {
     s = s.replace(groupRe, '')
   }
-  const n = parseFloat(s.replace(/[^0-9.]/g, ''))
+  const n = parseFloat(s)
   return Number.isFinite(n) ? n : null
 }

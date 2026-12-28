@@ -2,24 +2,43 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Menu, X } from 'lucide-react'
 import { Logo } from '@/components/Logo'
 import { ButtonLink } from '@/components/ui/Button'
+import { languageOf } from '@/i18n/config'
 import { getAccessToken } from '@/lib/auth'
 import { cn } from '@/lib/cn'
+import { BACKEND_CONFIGURED } from '@/lib/service-status'
 
 const LINKS = [
   { href: '/#come-funziona', key: 'howItWorks' },
+  { href: '/#ambito', key: 'checks' },
   { href: '/#fonti', key: 'sources' },
   { href: '/metodo', key: 'method' },
   { href: '/#codex', key: 'codex' },
 ] as const
 
 /**
+ * The other language of the site, written in that language. A plain link: the
+ * middleware saves the choice and opens the same page, scripts or not.
+ */
+function LanguageLink({ className }: { className?: string }) {
+  const t = useTranslations('site.header')
+  const other = languageOf(useLocale()) === 'en' ? 'it' : 'en'
+  return (
+    <nav aria-label={t('language')} className={className}>
+      <a href={`?lang=${other}`} hrefLang={other} lang={other} className="text-small text-ink-2 no-underline hover:text-ink">
+        {other === 'en' ? 'English' : 'Italiano'}
+      </a>
+    </nav>
+  )
+}
+
+/**
  * Shared header of the public pages. Its one button opens the demo with
- * sample data (/demo), the action a visitor can always take; "Accedi" stays
- * for people who have an account.
+ * sample data (/demo), the action a visitor can always take; "Accedi" is
+ * there only when this build has a backend to sign in to.
  */
 export function SiteHeader({ compact }: { compact?: boolean }) {
   const t = useTranslations('site.header')
@@ -43,16 +62,19 @@ export function SiteHeader({ compact }: { compact?: boolean }) {
             ))}
           </nav>
         )}
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <LanguageLink />
           {authed ? (
             <ButtonLink href="/app" size="sm">
               {t('openApp')}
             </ButtonLink>
           ) : (
             <>
-              <ButtonLink href="/login" variant="ghost" size="sm">
-                {t('signIn')}
-              </ButtonLink>
+              {BACKEND_CONFIGURED && (
+                <ButtonLink href="/login" variant="ghost" size="sm">
+                  {t('signIn')}
+                </ButtonLink>
+              )}
               <ButtonLink href="/demo" size="sm">
                 {t('tryDemo')}
               </ButtonLink>
@@ -89,12 +111,15 @@ export function SiteHeader({ compact }: { compact?: boolean }) {
           ) : (
             <>
               <ButtonLink href="/demo">{t('tryDemo')}</ButtonLink>
-              <ButtonLink href="/login" variant="secondary">
-                {t('signIn')}
-              </ButtonLink>
+              {BACKEND_CONFIGURED && (
+                <ButtonLink href="/login" variant="secondary">
+                  {t('signIn')}
+                </ButtonLink>
+              )}
             </>
           )}
         </div>
+        <LanguageLink className="mt-4" />
       </div>
     </header>
   )

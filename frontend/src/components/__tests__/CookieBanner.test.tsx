@@ -50,17 +50,17 @@ describe('CookieBanner', () => {
     expect(screen.getByRole('link', { name: 'cookie policy' })).toHaveAttribute('href', '/cookie')
   })
 
-  it('is part of the page flow on small screens, never a fixed overlay', async () => {
+  it('is part of the page flow at every width, never an overlay', async () => {
     // On a 390 x 844 phone a fixed bar covered the last controls of the page
     // (the demo button of the sign-in page). In the flow it cannot cover
-    // anything; from `sm` up it is sticky, which still takes its own space.
+    // anything, at any width.
     renderWithIntl(<CookieBanner />)
     const notice = await screen.findByRole('region', { name: 'Informativa cookie' })
     const classes = notice.className.split(/\s+/)
     expect(classes).not.toContain('fixed')
     expect(classes).not.toContain('absolute')
     expect(classes.filter((c) => /(^|:)(fixed|absolute)$/.test(c))).toEqual([])
-    expect(classes).toContain('sm:sticky')
+    expect(classes.filter((c) => /(^|:)sticky$/.test(c))).toEqual([])
   })
 
   it('goes away, and stays away, after "Ho capito"', async () => {

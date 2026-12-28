@@ -9,7 +9,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useToast } from '@/components/ui/Toast'
 import { EU_COUNTRY_CODES, ScopeForm } from '@/components/ambito/ScopeForm'
-import { ScopeResults } from '@/components/ambito/ScopeResults'
+import { SCOPE_RESULTS_TITLE, ScopeResults } from '@/components/ambito/ScopeResults'
 import { copyText } from '@/components/ambito/clipboard'
 import { loadClients, type ClientOption } from '@/components/ambito/clients'
 import { formatDate } from '@/i18n/format'
@@ -103,6 +103,12 @@ function AmbitoView() {
     }
     setFormError(undefined)
     setAssessment(assessScope(input, ctx))
+    // The button is far below the result: bring the eye and the focus there.
+    requestAnimationFrame(() => {
+      const title = document.getElementById(SCOPE_RESULTS_TITLE)
+      title?.scrollIntoView({ block: 'start' })
+      title?.focus({ preventScroll: true })
+    })
     const q = inputToQuery(input).toString()
     lastQuery.current = q
     router.replace(`${pathname}?${q}`, { scroll: false })

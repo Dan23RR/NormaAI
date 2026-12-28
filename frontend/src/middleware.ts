@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { contentSecurityPolicy, newNonce } from '@/lib/csp';
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, isLanguage } from '@/i18n/config';
 
 /**
  * Middleware for NormaAI dashboard routes.
@@ -11,8 +12,19 @@ import { contentSecurityPolicy, newNonce } from '@/lib/csp';
  * 1. Security headers for all routes, with a Content-Security-Policy that
  *    carries a fresh script nonce on every request (src/lib/csp.ts)
  * 2. API proxy protection (no direct access to internal paths)
+ * 3. `?lang=it` and `?lang=en`: the language chosen by a link. It saves the
+ *    choice in the language cookie and opens the same page without the parameter
  */
 export function middleware(request: NextRequest) {
+  const chosen = request.nextUrl.searchParams.get('lang');
+  if (isLanguage(chosen) && !request.nextUrl.pathname.startsWith('/api/')) {
+    const url = request.nextUrl.clone();
+    url.searchParams.delete('lang');
+    const redirect = NextResponse.redirect(url, 307);
+    redirect.cookies.set(LOCALE_COOKIE, chosen, { path: '/', maxAge: LOCALE_COOKIE_MAX_AGE, sameSite: 'lax' });
+    return redirect;
+  }
+
   const nonce = newNonce();
   const csp = contentSecurityPolicy({
     nonce,

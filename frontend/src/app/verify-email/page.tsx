@@ -7,7 +7,7 @@ import { CheckCircle2, AlertTriangle } from 'lucide-react'
 import { Logo } from '@/components/Logo'
 import { ButtonLink, Spinner } from '@/components/ui/Button'
 import { useErrorText } from '@/i18n/errors'
-import { api } from '@/lib/api'
+import { API_CONFIGURED, api } from '@/lib/api'
 
 type State =
   | { kind: 'missing' }
@@ -30,7 +30,7 @@ function VerifyEmail() {
   const [state, setState] = useState<State>(() => (token ? { kind: 'verifying' } : { kind: 'missing' }))
 
   useEffect(() => {
-    if (!token) return
+    if (!token || !API_CONFIGURED) return
     let alive = true
     api
       .post<VerifyResponse>('/api/v1/auth/verify-email', { token })
@@ -49,6 +49,18 @@ function VerifyEmail() {
       alive = false
     }
   }, [token, errorText])
+
+  if (!API_CONFIGURED) {
+    return (
+      <div className="w-full max-w-md rounded-lg border border-rule bg-surface p-8" role="status">
+        <h1 className="text-h3">{t('title')}</h1>
+        <p className="mt-2 text-body text-ink-2">{t('unavailableBody')}</p>
+        <ButtonLink href="/" variant="secondary" className="mt-6 w-full">
+          {t('goToSite')}
+        </ButtonLink>
+      </div>
+    )
+  }
 
   const ok = state.kind === 'verified' || state.kind === 'already'
 

@@ -19,7 +19,9 @@
       "signIn": "Sign in",
       "tryDemo": "Try the demo",
       "openMenu": "Open the menu",
-      "closeMenu": "Close the menu"
+      "closeMenu": "Close the menu",
+      "checks": "Checks",
+      "language": "Site language"
     },
     "footer": {
       "tagline": "Checks the legal references in your documents against the text in force, EU and Italian, and warns you when a cited provision changes. When a text cannot be read, the report says so.",
@@ -335,7 +337,9 @@
       "missingTitle": "The confirmation code is missing",
       "missingBody": "Open the link you received by email: it carries the code.",
       "goToApp": "Open the application",
-      "goToLogin": "Sign in"
+      "goToLogin": "Sign in",
+      "unavailableBody": "Account sign-in is not active on this site.",
+      "goToSite": "Go to the site"
     },
     "unavailableTitle": "Account sign-in is suspended",
     "unavailableBody": "You cannot sign in or create an account. You can use the demo with sample data. This status was last updated on {date}."

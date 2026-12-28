@@ -19,7 +19,9 @@
       "signIn": "Accedi",
       "tryDemo": "Prova la demo",
       "openMenu": "Apri il menu",
-      "closeMenu": "Chiudi il menu"
+      "closeMenu": "Chiudi il menu",
+      "checks": "Verifiche",
+      "language": "Lingua del sito"
     },
     "footer": {
       "tagline": "Controlla i riferimenti di legge dei tuoi documenti sul testo vigente, UE e italiano, e ti avvisa quando una norma citata cambia. Quando un testo non si riesce a leggere, il report lo dice.",
@@ -335,7 +337,9 @@
       "missingTitle": "Manca il codice di conferma",
       "missingBody": "Apri il link che hai ricevuto via email: contiene il codice necessario.",
       "goToApp": "Vai all’applicazione",
-      "goToLogin": "Accedi"
+      "goToLogin": "Accedi",
+      "unavailableBody": "Su questo sito l’accesso agli account non è attivo.",
+      "goToSite": "Vai al sito"
     },
     "unavailableTitle": "Accesso agli account sospeso",
     "unavailableBody": "Non si può accedere né creare un account. Puoi usare la demo con dati di esempio. Ultimo aggiornamento di questo stato: {date}."

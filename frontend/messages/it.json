@@ -62,10 +62,10 @@
     "codexForm": {
       "invalidEmail": "Inserisci un indirizzo email valido.",
       "successDefault": "Richiesta registrata.",
-      "tooMany": "Troppe richieste recenti dallo stesso indirizzo. Riprova tra un’ora.",
+      "tooMany": "Troppe richieste recenti dallo stesso indirizzo. Riprova tra un’ora, oppure apri il PDF da normaai.org/codex-post-omnibus-2025-2029.pdf.",
       "invalidData": "Dati non validi. Controlla email e nome organizzazione.",
       "unexpected": "Errore inatteso ({status}). Riprova o scrivi a info@normaai.org.",
-      "unreachable": "Impossibile contattare il server. Riprova tra qualche minuto, oppure scrivi a info@normaai.org con oggetto \"Codex\" e te lo mandiamo a mano.",
+      "unreachable": "Impossibile contattare il server. Riprova tra qualche minuto, oppure scrivi a info@normaai.org con oggetto \"Codex\" e te lo mando a mano.",
       "received": "Richiesta ricevuta",
       "download": "Scarica il Codex (PDF)",
       "talk": "Vuoi parlarne trenta minuti? <mail>Scrivi a info@normaai.org</mail>.",
@@ -84,7 +84,7 @@
       "consent": "Potete scrivermi per email su NormaAI: un messaggio scritto a mano da Daniel Culotta, niente newsletter.",
       "consentHelp": "Facoltativo: il Codex si scarica comunque. Puoi ritirare il consenso quando vuoi, scrivendo a info@normaai.org.",
       "submit": "Scarica il Codex",
-      "noNewsletter": "Niente newsletter e nessuna cessione a terzi. Senza la casella non inviamo email, organizzazione né ruolo: ricevi solo il PDF."
+      "noNewsletter": "Niente newsletter e nessuna cessione a terzi. Senza la casella email, organizzazione e ruolo non partono dal browser: ricevi solo il PDF."
     }
   },
   "landing": {

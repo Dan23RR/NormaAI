@@ -163,6 +163,11 @@ def titles_not_read(
     return frozenset(key for key in found if key and not any(same_article(key, r) for r in read))
 
 
+# A CELEX identifier: it names the files of the cache, and a lock file received from
+# somebody else may hold anything in its place ("../elsewhere/x").
+_CELEX_RE = re.compile(r"[0-9A-Z][0-9A-Z()_-]{4,39}")
+
+
 class CellarTextSource:
     """Official texts from CELLAR, with an on-disk cache."""
 
@@ -188,6 +193,8 @@ class CellarTextSource:
 
     def versions(self, celex: str) -> list[Version]:
         base = celex_utils.base_celex(celex)
+        if not _CELEX_RE.fullmatch(base):
+            raise TextUnavailableError(f"{celex!r} non è un identificativo CELEX")
         path = self.cache_dir / f"{base}.versions.json"
         cached: dict[str, object] | None = None
         if path.exists():

@@ -84,12 +84,8 @@ LANGUAGES = ("IT", "EN")
 DEFAULT_FILENAME = "documento.txt"
 
 # A .docx is a zip: refuse one that unpacks to far more than any real document
-# (all of its parts, text, styles and images, at most 20 MB), and one with a
-# part of more than a megabyte packed more than a hundred times (a real document
-# packs its text five to fifteen times; a zip bomb, thousands of times).
+# (all of its parts, text, styles and images, at most 20 MB).
 _DOCX_MAX_UNPACKED = 20 * 1024 * 1024
-_ZIP_MAX_RATIO = 100
-_ZIP_RATIO_FROM = 1024 * 1024
 
 UNSUBSCRIBE_PURPOSE = "document-digest-unsubscribe"
 _UNSUBSCRIBE_VALIDITY = timedelta(days=5 * 365)
@@ -304,22 +300,15 @@ def _html_text(data: bytes) -> str:
 
 
 def _check_zip(data: bytes) -> None:
-    """Refuse a zip-based document (.docx) that unpacks to too much, before reading it.
+    """Refuse a zip-based document (.docx) that unpacks to too much, before reading it."""
+    from src.document_check.docx_text import unpacks_to_too_much
 
-    The sizes are those the archive declares: the zip reader never gives more
-    than the declared size of a part and refuses a part that does not match it.
-    """
     try:
-        with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            parts = archive.infolist()
+        refused = unpacks_to_too_much(io.BytesIO(data), _DOCX_MAX_UNPACKED)
     except (zipfile.BadZipFile, ValueError):
         raise unreadable_file() from None
-    if sum(info.file_size for info in parts) > _DOCX_MAX_UNPACKED:
+    if refused:
         raise unreadable_file()
-    for info in parts:
-        packed = max(info.compress_size, 1)
-        if info.file_size > _ZIP_RATIO_FROM and info.file_size > _ZIP_MAX_RATIO * packed:
-            raise unreadable_file()
 
 
 def _docx_document(data: bytes) -> DocumentText:

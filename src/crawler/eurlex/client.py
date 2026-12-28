@@ -49,7 +49,19 @@ RESOURCE_TYPES = {
 # Content negotiation: the document body is the XHTML manifestation -
 # request it with `Accept: application/xhtml+xml` (text/html 404s) and the
 # language as an ISO 639-3 code via Accept-Language.
-CELLAR_CELEX_BASE = "http://publications.europa.eu/resource/celex"
+CELLAR_CELEX_BASE = "https://publications.europa.eu/resource/celex"
+
+
+def _redirect_over_https(response: httpx.Response) -> None:
+    """Keep to https: CELLAR answers an https request with the http address of the text.
+
+    The words of a document are compared with this text, and whoever stands in between
+    (a public network, a proxy) could change it on the way.
+    """
+    location = response.headers.get("Location", "")
+    if location.startswith("http://publications.europa.eu/"):
+        response.headers["Location"] = f"https{location.removeprefix('http')}"
+
 
 # CELLAR language negotiation uses ISO 639-3 codes, not the 2-letter form.
 LANG_ISO639_3 = {
@@ -312,6 +324,7 @@ class EurLexClient:
         self._http = httpx.Client(
             timeout=30.0,
             follow_redirects=True,
+            event_hooks={"response": [_redirect_over_https]},
             headers={"User-Agent": "NormaAI/0.1 (EU Compliance Monitor)"},
         )
         self._last_request_time = 0.0

@@ -26,6 +26,7 @@ not read: comments, images, embedded objects, text deleted with tracked changes.
 import argparse
 import json
 import logging
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -77,6 +78,10 @@ dell'Unione europea e la Gazzetta Ufficiale. Testi italiani: Normattiva, licenza
 """
 
 
+# The package that gives the module a reader imports, where the two names differ.
+_PACKAGES = {"docx": "python-docx", "bs4": "beautifulsoup4"}
+
+
 def _beside(path: Path, suffix: str) -> Path:
     name = path.name[: -len(LOCK_SUFFIX)] if path.name.endswith(LOCK_SUFFIX) else path.stem
     return path.with_name(name + suffix)
@@ -90,14 +95,27 @@ def _stop(message: str) -> NoReturn:
 
 # What every provision of a lock file has, and the re-check reads.
 _ENTRY_KEYS = ("atto", "nome", "versione", "articolo", "chiave", "impronta")
+# An act of the Union (CELEX) or an Italian one (URN of Normattiva).
+_ACT_RE = re.compile(r"[0-9A-Z][0-9A-Z()_-]{4,39}|urn:nir:[\w.:;~!=@,-]+")
 
 
 def _is_a_lock(lock: object) -> bool:
-    """Whether ``lock`` has the shape of a lock file written by this command."""
+    """Whether ``lock`` has the shape of a lock file written by this command.
+
+    The file may come from somebody else: its acts name files of the cache.
+    """
     if not isinstance(lock, dict) or not isinstance(lock.get("dipendenze"), list):
         return False
+    checked_on = lock.get("controllato_il")
+    if checked_on is not None:
+        try:
+            date.fromisoformat(checked_on)
+        except (TypeError, ValueError):
+            return False
     return all(
-        isinstance(entry, dict) and all(isinstance(entry.get(key), str) for key in _ENTRY_KEYS)
+        isinstance(entry, dict)
+        and all(isinstance(entry.get(key), str) for key in _ENTRY_KEYS)
+        and _ACT_RE.fullmatch(entry["atto"])
         for entry in lock["dipendenze"]
     )
 
@@ -181,6 +199,9 @@ def main(argv: list[str] | None = None) -> int:
     _writable(lock_path, "il file delle disposizioni")
     # The PDF reader logs what it finds wrong before it gives up: the line below says it.
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)
+    # A version without text (404) is said in the report, where it matters.
+    logging.getLogger("src.crawler").setLevel(logging.ERROR)
+    logging.getLogger("src.nlp").setLevel(logging.ERROR)
     suffix = args.documento.suffix.lower()
     try:
         document = load_document(args.documento)
@@ -188,6 +209,9 @@ def main(argv: list[str] | None = None) -> int:
         _stop(f"{e}. Formati letti: .docx, .pdf, .html, .txt, .md")
     except DocumentTextError as e:
         _stop(f"non riesco a leggere {args.documento}: {e}")
+    except ImportError as e:
+        package = _PACKAGES.get(e.name or "", e.name)
+        _stop(f"per leggere un file {suffix} serve il pacchetto Python {package}")
     except Exception:  # noqa: BLE001 - whatever the parser raises, the file is not what it says
         if args.documento.stat().st_size == 0:
             _stop(f"il documento {args.documento} è vuoto")

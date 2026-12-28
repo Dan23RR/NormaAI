@@ -18,6 +18,7 @@ Run:
 
 from unittest.mock import MagicMock, patch
 
+import httpx
 import pytest
 
 from src.crawler.eurlex import client as eurlex_module
@@ -84,8 +85,25 @@ class TestModuleConstants:
 
     def test_cellar_base_is_publications_office(self):
         # The known fix: full text comes from CELLAR, not the legal-content frontend.
-        assert CELLAR_CELEX_BASE == "http://publications.europa.eu/resource/celex"
+        assert CELLAR_CELEX_BASE == "https://publications.europa.eu/resource/celex"
         assert "eur-lex.europa.eu" not in CELLAR_CELEX_BASE
+
+    def test_the_text_never_travels_without_encryption(self):
+        """CELLAR sends an https request on to an http address (seen on 28 December 2026)."""
+        asked = []
+
+        def answer(request):
+            asked.append(str(request.url))
+            if "/celex/" in request.url.path:
+                place = "http://publications.europa.eu/resource/cellar/3e485e15.0013.03/DOC_1"
+                return httpx.Response(303, headers={"Location": place})
+            return httpx.Response(200, text="<html>testo</html>")
+
+        with EurLexClient(request_delay=0.0) as client:
+            client._http._transport = httpx.MockTransport(answer)
+            client._http._mounts = {}
+            assert client.download_full_text_html("32016R0679", "IT") == "<html>testo</html>"
+        assert len(asked) == 2 and all(url.startswith("https://") for url in asked)
 
     def test_lang_map_uses_iso639_3_codes(self):
         # Content negotiation uses 3-letter ISO 639-3 codes, not the 2-letter form.

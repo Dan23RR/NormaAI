@@ -465,8 +465,8 @@ def render_recheck_html(lock: dict[str, object], changes: list[Change], today: s
     body = [
         '<header><p class="kicker">NormaAI, ricontrollo delle disposizioni citate</p>',
         f"<h1>{escape(document)}</h1>",
-        f'<p class="meta">Primo controllo il {first_check}; ricontrollo il {_italian_date(today)}.'
-        "</p></header>",
+        f'<p class="meta">Primo controllo il {escape(first_check)}; ricontrollo il '
+        f"{_italian_date(today)}.</p></header>",
         f'<section class="summary" aria-label="Riepilogo">{tiles}</section>',
     ]
     for change in changes:

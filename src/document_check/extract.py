@@ -5590,8 +5590,10 @@ def load_document(path: Path) -> DocumentText:
     if suffix not in READ_SUFFIXES:
         raise UnsupportedFormatError(f"Formato non supportato: {suffix or 'senza estensione'}")
     if suffix == ".docx":
-        from src.document_check.docx_text import read_docx
+        from src.document_check.docx_text import read_docx, unpacks_to_too_much
 
+        if unpacks_to_too_much(str(path), MAX_UNPACKED):
+            raise DocumentTextError("è un archivio che si espande troppo per essere un documento")
         return read_docx(str(path))
     data = path.read_bytes()
     if suffix == ".pdf":

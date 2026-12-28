@@ -24,6 +24,7 @@ python-docx read it.
 from __future__ import annotations
 
 import re
+import zipfile
 from collections import Counter
 from typing import IO, Any
 
@@ -478,6 +479,27 @@ def _boxed(reader: _Reader, text: str, story: _Story) -> str:
         texts.append(inner_text)
         waiting.extend(inner.text_boxes)
     return "\n".join(texts).replace(_BOX_HERE, "").replace(_NOTE_HERE, "")
+
+
+# A part of more than a megabyte packed more than a hundred times is no document: a real
+# one packs its text five to fifteen times; a zip bomb, thousands of times.
+_ZIP_MAX_RATIO = 100
+_ZIP_RATIO_FROM = 1024 * 1024
+
+
+def unpacks_to_too_much(file: str | IO[bytes], max_unpacked: int) -> bool:
+    """Whether a .docx, which is a zip, unpacks to far more than any real document.
+
+    The sizes are those the archive declares: the zip reader never gives more
+    than the declared size of a part and refuses a part that does not match it.
+    """
+    with zipfile.ZipFile(file) as archive:
+        parts = archive.infolist()
+    return sum(info.file_size for info in parts) > max_unpacked or any(
+        info.file_size > _ZIP_RATIO_FROM
+        and info.file_size > _ZIP_MAX_RATIO * max(info.compress_size, 1)
+        for info in parts
+    )
 
 
 def read_docx(source: str | IO[bytes]) -> DocumentText:

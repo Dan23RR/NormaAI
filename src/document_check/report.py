@@ -23,7 +23,7 @@ from src.document_check.extract import Provision
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from src.document_check.extract import Reference
+    from src.document_check.extract import LooseQuote, Reference
     from src.document_check.official import Version
 
 GROUP_TITLES = {
@@ -32,6 +32,12 @@ GROUP_TITLES = {
     "a_posto": "A posto",
     "non_coperto": "Atti che il controllo non legge",
 }
+FINE_INTRO = (
+    "«Riferimento valido» vuol dire solo che la disposizione esiste nel testo ufficiale letto. "
+    "«Citazione verificata» vuol dire che anche le parole citate sono quelle del testo. Date, "
+    "soglie, importi e contenuto non sono controllati: un articolo che esiste può dire altro da "
+    "ciò che il documento gli fa dire."
+)
 _SUMMARY_LABELS = {
     "correggere": "da correggere",
     "controllare": "da controllare",
@@ -92,7 +98,7 @@ _FOOTER = (
     "Il controllo confronta il documento con i testi consolidati di EUR-Lex, che sono "
     "documentazione: fanno fede solo i testi pubblicati nella Gazzetta ufficiale dell'Unione "
     "europea. I riferimenti sono trovati in automatico e uno scritto in modo insolito può sfuggire. "
-    "Non è un parere legale."
+    "Sentenze e linee guida delle autorità non sono lette. Non è un parere legale."
 )
 # What Normattiva says of its own texts (dati.normattiva.it, "Avviso legale") and
 # the licence of its open data since 1 January 2026 ("Dati disponibili").
@@ -152,7 +158,7 @@ def _highlight(context: str, raw: str) -> str:
 
 
 def _title(finding: Finding) -> str:
-    provision = finding.provision.label if finding.provision else finding.reference.raw
+    provision = finding.provision.cited if finding.provision else finding.reference.raw
     return f"{finding.act_name}, {provision}"
 
 
@@ -194,6 +200,32 @@ def where_column(findings: Sequence[Finding]) -> tuple[str, list[str]]:
     if any(f.reference.part is not None for f in findings):
         return "Dove", [where(f.reference) for f in findings]
     return "Riga", [str(f.reference.line) for f in findings]
+
+
+LOOSE_QUOTES_TITLE = "Passi tra virgolette non confrontati"
+LOOSE_QUOTES_INTRO = (
+    "Il controllo confronta una citazione di almeno 20 caratteri e quattro parole, vicina al suo "
+    "riferimento. Questi passi non sono stati confrontati con nessun testo ufficiale: se sono "
+    "parole di una norma, vanno controllati a mano."
+)
+
+
+def loose_quote_line(quote: LooseQuote) -> str:
+    """ "Riga 12 (nessun riferimento accanto): «...»", the first words of a long quote."""
+    place = quote.part.label if quote.part is not None else f"riga {quote.line}"
+    words = quote.text if len(quote.text) <= 160 else quote.text[:160].rsplit(" ", 1)[0] + " [...]"
+    return f"{place[:1].upper()}{place[1:]} ({quote.why}): «{words}»"
+
+
+def loose_quotes_line(quotes: Sequence[LooseQuote]) -> str:
+    """How many quotes were not compared, in one sentence ("" when all were)."""
+    if not quotes:
+        return ""
+    one = len(quotes) == 1
+    return (
+        f"{len(quotes)} {'passo' if one else 'passi'} tra virgolette non "
+        f"{'confrontato' if one else 'confrontati'} con un testo ufficiale."
+    )
 
 
 def unread_line(unread: Sequence[str]) -> str:
@@ -351,6 +383,11 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
     ]
     if check.unread:
         body.append(f'<p class="unread">{escape(unread_line(check.unread))} {UNREAD_ADVICE}</p>')
+    if check.loose_quotes:
+        body.append(
+            f'<p class="unread">{escape(loose_quotes_line(check.loose_quotes))} '
+            '<a href="#non-confrontati">Quali sono</a></p>'
+        )
     if not check.findings:
         body.append("<p>Nel documento non ho trovato riferimenti ad articoli di legge.</p>")
     for name in ("correggere", "controllare"):
@@ -359,14 +396,22 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
             body.extend(_card(f) for f in groups[name])
             body.append("</section>")
     if groups["a_posto"]:
-        body.append(f"<section><h2>{GROUP_TITLES['a_posto']}</h2>{_fine_table(groups['a_posto'])}")
-        body.append("</section>")
+        body.append(
+            f"<section><h2>{GROUP_TITLES['a_posto']}</h2><p>{escape(FINE_INTRO)}</p>"
+            f"{_fine_table(groups['a_posto'])}</section>"
+        )
     if groups["non_coperto"]:
         body.append(
             f"<section><h2>{GROUP_TITLES['non_coperto']}</h2>"
             "<p>Il controllo legge le norme UE e, su Normattiva, leggi, decreti legislativi, "
             "decreti-legge, d.P.R., codici e Costituzione: questi riferimenti vanno controllati a "
             f"mano.</p>{_not_read_table(groups['non_coperto'])}</section>"
+        )
+    if check.loose_quotes:
+        items = "".join(f"<li>{escape(loose_quote_line(q))}</li>" for q in check.loose_quotes)
+        body.append(
+            f'<section id="non-confrontati"><h2>{LOOSE_QUOTES_TITLE}</h2>'
+            f"<p>{escape(LOOSE_QUOTES_INTRO)}</p><ul>{items}</ul></section>"
         )
     if check.own_articles:
         items = "".join(
@@ -478,4 +523,6 @@ def summary_lines(check: DocumentCheck) -> list[str]:
             lines.append(f"- {where(f.reference)}, {_title(f)}: {f.status.label}{words}")
     if check.unread:
         lines.append(unread_line(check.unread))
+    if check.loose_quotes:
+        lines.append(loose_quotes_line(check.loose_quotes))
     return lines

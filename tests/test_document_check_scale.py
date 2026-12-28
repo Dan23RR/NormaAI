@@ -246,12 +246,65 @@ ADVERSARIAL = {
         "Direttiva (UE) 2022/2464: " + _repeat("ESRS 1, punto 2; ESRS E1, art. 3; ")
     )[:SIZE],
     # An act of the Union cut short, with a number the check does not read ("Dir.
-    # 89/391/CEE"), is a document it does not know: a rule that looked for it among all the
+    # 13/93/CE"), is a document it does not know: a rule that looked for it among all the
     # acts the check reads would read them all again at each one.
     "short acts of the Union it does not read, among those it reads": lambda: (
-        "art. 6 della Dir. 89/391/CEE.\n" + _repeat("Dir. 89/391/CEE; dir. 2002/21/CE; ")
+        "art. 6 della Dir. 13/93/CE.\n" + _repeat("Dir. 13/93/CE; dir. 2002/21/CE; ")
+    )[:SIZE],
+    "acts whose year has two digits": lambda: _repeat(
+        "art. 6 della Dir. 89/391/CEE; direttiva 95/46/CE, art. 7; "
+    ),
+    # The name after a title is that of the act with the title: it is looked for backwards,
+    # over the acts named in it, and a title may have no end.
+    "titles that name another act, each with its name": lambda: _repeat(
+        "il Regolamento (UE) 2016/679 del Parlamento europeo e che abroga la direttiva 95/46/CE "
+        "(di seguito «Regolamento») e l'art. 6 del Regolamento, "
+    ),
+    "titles that never end": lambda: (
+        "art. 6 del GDPR. "
+        + _repeat(
+            "il Regolamento (UE) 2016/679 del Parlamento europeo e che abroga la direttiva "
+            "95/46/CE, "
+        )
     )[:SIZE],
     "new words with long runs of blanks": _new_words_and_blanks,
+    # The ways of writing read since 28 December 2026: letters, points, other quotation marks,
+    # quotes on more lines.
+    "lists of letters after an article": lambda: _repeat(
+        "art. 21, par. 2, lett. a), b), c), d), e), f) e k), della direttiva NIS2; "
+    ),
+    "one list of letters that never ends": lambda: (
+        "art. 6, par. 1, lett. " + _repeat("a), b) e ")
+    )[:SIZE],
+    "points of an annex": lambda: _repeat("allegato III, punto 9, dell'AI Act; Annex III(9); "),
+    "marks that open and never close": lambda: (
+        "art. 5 del GDPR: " + _repeat("„parola ‘parola «parola ")
+    )[:SIZE],
+    "apostrophes that look like marks": lambda: _repeat(
+        "dell'art. 5 e l'art. 6 dell'atto '' e ''; "
+    ),
+    "a quote on the line after the colon, again and again": lambda: _repeat(
+        "L'art. 33 del GDPR dispone:\n\n«il titolare notifica la violazione entro 48 ore»\n"
+    ),
+    "a reference under its quote, again and again": lambda: _repeat(
+        "«il titolare notifica la violazione entro 48 ore»\n(art. 33 del GDPR)\n"
+    ),
+    "lines broken in the middle of a sentence": lambda: _repeat(
+        "il titolare del trattamento notifica «la violazione dei dati\n"
+        "personali all'autorità di controllo competente entro 72 ore» (art. 33 GDPR) e\n"
+    ),
+    "an act with another number in brackets": lambda: _repeat(
+        "art. 26 dell'AI Act (Regolamento (UE) 2024/1698), "
+    ),
+    "paragraphs before their article": lambda: _repeat("paragraphs 1 to 9 of Article 5, "),
+    "a list of paragraphs that goes on and on": lambda: ("Article 5(1)" + _repeat(", (2) and (3)"))[
+        :SIZE
+    ],
+    "commi, each with its word": lambda: ("art. 5, comma 1" + _repeat(" e comma 2"))[:SIZE],
+    "ordinals that name no comma": lambda: ("art. 5; " + _repeat("primo, secondo e "))[:SIZE],
+    "a paragraph and a run of spaces": lambda: _repeat(
+        "art. 5, commi da 1" + " " * 5000 + "a, paragraph 2" + " " * 5000 + "of "
+    ),
     # Another code named in the sentence of a bare «Codice», before it, leaves it without act:
     # a rule that read the sentence back to that code at each reference would read the whole
     # line again at each one.

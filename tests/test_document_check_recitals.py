@@ -16,6 +16,7 @@ from __future__ import annotations
 from src.document_check.check import (
     ELSEWHERE,
     MISSING,
+    OUTDATED,
     UNAVAILABLE,
     VALID,
     VERIFIED,
@@ -241,3 +242,28 @@ def test_a_recital_whose_words_changed_is_reported():
     [change] = recheck(lock, source, today="2026-11-30")
     assert change.code == "cambiato"
     assert change.message == "Considerando 47 è cambiato nel testo originale."
+
+
+def test_words_only_in_the_act_as_adopted_are_outdated_not_missing():
+    """The act as adopted is read twice: for its recitals, then for its articles.
+
+    From 29 November to 28 December 2026 the second search took the answer of the first,
+    and the words that Article 4 of the AI Act had until July 2026, the case the home page
+    shows, were "Citazione non trovata": never in the act.
+    """
+    source = FakeSource()
+    # CELLAR lists the consolidated text of 12 July 2024 but does not have it.
+    source.unreadable = {"02024R1689-20240712"}
+    adopted, _, in_force = source.versions("32024R1689")
+    recital = _article("Recital 20", "L'alfabetizzazione in materia di IA riguarda tutti.")
+    source._articles = {
+        **source._articles,
+        adopted.celex: [recital, *source._articles[adopted.celex]],
+    }
+    text = (
+        "L'art. 4 dell'AI Act: «garantire nella misura del possibile un livello sufficiente di "
+        "alfabetizzazione in materia di IA»."
+    )
+    [finding] = check_text(text, source, today="2026-12-28").findings
+    assert finding.status is OUTDATED
+    assert finding.before_version == adopted and finding.version == in_force

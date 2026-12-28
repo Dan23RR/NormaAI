@@ -59,12 +59,17 @@ from src.document_check.report import (
     _LAST_TEXT_CHARS,
     _NORMATTIVA_CREDIT,
     _SUMMARY_LABELS,
+    FINE_INTRO,
     GROUP_TITLES,
+    LOOSE_QUOTES_INTRO,
+    LOOSE_QUOTES_TITLE,
     UNREAD_ADVICE,
     _italian_date,
     _official_label,
     _title,
     checked_line,
+    loose_quote_line,
+    loose_quotes_line,
     outcome,
     unread_line,
     where_column,
@@ -655,6 +660,14 @@ def _notes(pdf: _ReportPDF) -> None:
     )
 
 
+def _bullets(pdf: _ReportPDF, items: list[str]) -> None:
+    for item in items:
+        pdf.font("", _BODY)
+        pdf.set_x(pdf.l_margin + 1)
+        pdf.cell(4, _LINE, "•")
+        pdf.multi_cell(pdf.epw - 5, _LINE, item, align="L", new_x="LMARGIN", new_y="NEXT")
+
+
 # ─── The report ──────────────────────────────────────────────────────
 
 
@@ -681,6 +694,8 @@ def render_pdf(
     _summary(pdf, {name: len(found) for name, found in groups.items()})
     if check.unread:
         _paragraph(pdf, f"{unread_line(check.unread)} {UNREAD_ADVICE}")
+    if check.loose_quotes:
+        _paragraph(pdf, loose_quotes_line(check.loose_quotes))
     if any(f.before or (f.altered_quote and f.official_quote) for f in check.findings):
         _paragraph(pdf, DIFF_LEGEND, size=8, color=_MUTED, line=4)
     if not check.findings:
@@ -692,25 +707,19 @@ def render_pdf(
                 _card(pdf, finding)
     if groups["a_posto"]:
         _section_title(pdf, GROUP_TITLES["a_posto"], "a_posto")
+        _paragraph(pdf, FINE_INTRO)
         _fine_table(pdf, groups["a_posto"])
     if groups["non_coperto"]:
         _section_title(pdf, GROUP_TITLES["non_coperto"], "non_coperto")
         _paragraph(pdf, NOT_READ_INTRO)
         _not_read_table(pdf, groups["non_coperto"])
+    if check.loose_quotes:
+        _section_title(pdf, LOOSE_QUOTES_TITLE, "controllare")
+        _paragraph(pdf, LOOSE_QUOTES_INTRO)
+        _bullets(pdf, [loose_quote_line(quote) for quote in check.loose_quotes])
     if check.own_articles:
         _section_title(pdf, OWN_ARTICLES_TITLE, "non_coperto")
         _paragraph(pdf, OWN_ARTICLES_INTRO)
-        for ref in check.own_articles:
-            pdf.font("", _BODY)
-            pdf.set_x(pdf.l_margin + 1)
-            pdf.cell(4, _LINE, "•")
-            pdf.multi_cell(
-                pdf.epw - 5,
-                _LINE,
-                f"{where_title(ref)}: {ref.raw}",
-                align="L",
-                new_x="LMARGIN",
-                new_y="NEXT",
-            )
+        _bullets(pdf, [f"{where_title(ref)}: {ref.raw}" for ref in check.own_articles])
     _notes(pdf)
     return bytes(pdf.output())

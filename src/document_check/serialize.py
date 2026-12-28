@@ -259,7 +259,7 @@ def _finding_json(finding: Finding, number: int, entry: dict[str, Any] | None) -
         "act_inferred": bool(act is not None and ref.act_inferred),
         "provision": {
             "key": provision.key if provision else None,
-            "label": provision.label if provision else ref.raw,
+            "label": provision.cited if provision else ref.raw,
             "paragraphs": list(provision.paragraphs) if provision else [],
         },
         "version": (

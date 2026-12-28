@@ -1,0 +1,36 @@
+{
+  "_source": {
+    "endpoint": "POST https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto-urn",
+    "urn": "urn:nir:stato:regio.decreto:1942-03-16;262:2~art316!vig=2026-12-28",
+    "retrieved": "2026-12-28"
+  },
+  "status": 200,
+  "body": {
+    "code": null,
+    "message": null,
+    "success": true,
+    "data": {
+      "atto": {
+        "titolo": "REGIO DECRETO 16 marzo 1942, n. 262",
+        "sottoTitolo": "Approvazione del testo del Codice civile. (042U0262) \r\n",
+        "articoloHtml": "<div class=\"bodyTesto\">\n        <h2 class=\"preamble-title-akn\"></h2>\n        <h2 class=\"preamble-end-akn\"></h2>\n        <span class=\"attachment-just-text\"><div style=\"text-align:center;\"> Art. 316. \n            <br>\n             \n            <br>\n             Responsabilit&agrave; genitoriale. \n            <br>\n             \n            <br>\n             Entrambi i genitori hanno la responsabilit&agrave; genitoriale che &egrave; esercitata di comune accordo tenendo conto delle capacit&agrave;, delle inclinazioni naturali e delle aspirazioni del figlio. I genitori di comune accordo stabiliscono la residenza abituale del minore e adottano le scelte relative alla sua istruzione ed educazione. (321)\n            <div class=\"ins-akn\" eId=\"ins_1\">((322))</div>\n             \n            <br>\n             \n            <br>\n             In caso di contrasto su questioni di particolare importanza, tra le quali quelle relative alla residenza abituale e all'istituto scolastico del figlio minorenne, ciascuno dei genitori pu&ograve; ricorrere senza formalit&agrave; al giudice indicando i provvedimenti che ritiene pi&ugrave; idonei. (321)\n            <div class=\"ins-akn\" eId=\"ins_2\">((322))</div>\n             \n            <br>\n             \n            <br>\n             Il giudice, sentiti i genitori e disposto l'ascolto del figlio minore che abbia compiuto gli anni dodici e anche di et&agrave; inferiore ove capace di discernimento, tenta di raggiungere una soluzione concordata e, ove questa non sia possibile, adotta la soluzione che ritiene pi&ugrave; adeguata all'interesse del figlio. (321)\n            <div class=\"ins-akn\" eId=\"ins_3\">((322))</div>\n             \n            <br>\n             \n            <br>\n             Il genitore che ha riconosciuto il figlio esercita la responsabilit&agrave; genitoriale su di lui. Se il riconoscimento del figlio, nato fuori del matrimonio, &egrave; fatto dai genitori, l'esercizio della responsabilit&agrave; genitoriale spetta ad entrambi. \n            <br>\n             \n            <br>\n             Il genitore che non esercita la responsabilit&agrave; genitoriale vigila sull'istruzione, sull'educazione e sulle condizioni di vita del figlio. \n            <br>\n             \n            <br>\n            \n        </span>\n        <div class=\"art_aggiornamento-akn\">\n            <div class=\"art_aggiornamento_separator-akn\">--------------</div>\n            <div class=\"art_aggiornamento_title-akn\">AGGIORNAMENTO (321)</div>\n            <div class=\"art_aggiornamento_testo-akn\">\n                <br>\n                 Il <a href=\"http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-10-10;149\" target=\"_blank\">D.Lgs. 10 ottobre 2022, n. 149</a> ha disposto (con l'art. 35, comma 1) che \"Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 30 giugno 2023 e si applicano ai procedimenti instaurati successivamente a tale data.\n                <br>\n                Ai procedimenti pendenti alla data del 30 giugno 2023 si applicano le disposizioni anteriormente vigenti\". \n            </div>\n        </div>\n        <div class=\"art_aggiornamento-akn\">\n            <div class=\"art_aggiornamento_separator-akn\">--------------</div>\n            <div class=\"art_aggiornamento_title-akn\">AGGIORNAMENTO (322)</div>\n            <div class=\"art_aggiornamento_testo-akn\">\n                <br>\n                 Il <a href=\"http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-10-10;149\" target=\"_blank\">D.Lgs. 10 ottobre 2022, n. 149</a>, come modificato dalla <a href=\"http://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022-12-29;197\" target=\"_blank\">L. 29 dicembre 2022, n. 197</a>, ha disposto (con l'art. 35, comma 1) che \"Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 28 febbraio 2023 e si applicano ai procedimenti instaurati successivamente a tale data. Ai procedimenti pendenti alla data del 28 febbraio 2023 si applicano le disposizioni anteriormente vigenti\". \n            </div>\n        </div>\n    </div><br>\n</div>",
+        "tipoProvvedimentoDescrizione": "REGIO DECRETO",
+        "tipoProvvedimentoCodice": "PRD",
+        "annoProvvedimento": 1942,
+        "meseProvvedimento": 3,
+        "giornoProvvedimento": 16,
+        "numeroProvvedimento": 262,
+        "tipoSupplementoCode": "NO",
+        "numeroSupplemento": 0,
+        "annoGU": 1942,
+        "meseGU": 4,
+        "giornoGU": 4,
+        "numeroGU": 79,
+        "dataPubblicazioneInGazzetta": null,
+        "articoloDataInizioVigenza": "20230101",
+        "articoloDataFineVigenza": "99999999",
+        "testoInVigore": null
+      }
+    }
+  }
+}

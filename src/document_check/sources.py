@@ -65,6 +65,11 @@ class OfficialSources:
     def articles(self, version: Version, lang: str) -> list[ArticleText]:
         return self.eu.articles(version, lang)
 
+    def not_read(self, version: Version, lang: str) -> frozenset[str]:
+        """The articles of a text that the reader did not take: none when the source is silent."""
+        ask = getattr(self.eu, "not_read", None)
+        return ask(version, lang) if ask is not None else frozenset()
+
     @property
     def stale(self) -> dict[str, str]:
         """Acts whose list of versions is an older one, as the EU source reports them."""

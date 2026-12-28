@@ -69,7 +69,12 @@ from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from src.agents.citation_verifier import MIN_QUOTE_CHARS, MIN_QUOTE_WORDS
 from src.crawler.normattiva.urn_validator import URNValidator
+from src.document_check.letters import cited as cited_letters
+from src.document_check.letters import label as letter_label
+from src.nlp.article_numbers import AFTER_LATIN, TWO_LETTERS, latin_words
+from src.nlp.article_numbers import LATIN as EU_LATIN
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -92,6 +97,17 @@ ACT_NAMES: dict[str, str] = {
     "32019R2088": "SFDR",
     "32026R1744": "Omnibus digitale sull'IA",
     "32026L0470": "Omnibus I",
+}
+# Other acts known by name: their titles were read on EUR-Lex on 28 December 2026.
+OTHER_NAMES: dict[str, str] = {
+    "32022R2065": "Digital Services Act",
+    "32022R1925": "Digital Markets Act",
+    "32023R2854": "Data Act",
+    "32022R0868": "Data Governance Act",
+    "32023R1114": "MiCA",
+    "32014R0910": "eIDAS",
+    "32019R0881": "Cybersecurity Act",
+    "32002L0058": "Direttiva ePrivacy",
 }
 
 # Acts that amend others, with the acts they amend as their titles list them, the
@@ -161,10 +177,13 @@ _EU_PREFIXED_RE = re.compile(
 # for the numbers of acts already known: see ``_act_mentions``.
 _EU_BARE_RE = re.compile(rf"\b{_EU_KIND}\s+{_EU_NUMBER}(?!\s*/)", re.IGNORECASE)
 # The Union last, the older form: "Direttiva 2013/34/UE", "Regolamento 2016/679/UE", and
-# cut short: "Dir. 2006/43/CE", "Reg. 2016/679/UE".
+# cut short: "Dir. 2006/43/CE", "Reg. 2016/679/UE". Until 1998 the year had two digits
+# ("direttiva 95/46/CE"), and one word may stand before the number ("direttiva quadro
+# 2002/21/CE").
 _EU_DIRECTIVE_RE = re.compile(
-    r"\b(?P<kind>regolamento|reg\.to|reg\.|direttiva|dir\.|decisione|regulation|directive"
-    rf"|decision)\s+(?P<a>\d{{4}})/(?P<b>\d{{1,4}})/{_ORG}\b",
+    rf"\b{_EU_KIND}(?:[\s-]+quadro|\s+(?-i:[A-Z])[a-zà-ÿ]{{2,14}})?\s+"
+    rf"(?:(?P<a>\d{{4}})/(?P<b>\d{{1,4}})/{_ORG}"
+    r"|(?P<yy>\d{2})/(?P<nn>\d{1,4})/(?:CEE|CE|EEC|EC))\b",
     re.IGNORECASE,
 )
 _SHORT_NAMES: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -197,6 +216,27 @@ _SHORT_NAMES: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
     (re.compile(r"\bESRS\b"), "32023R2772"),
     (re.compile(r"\bSFDR\b"), "32019R2088"),
+    (
+        re.compile(r"\b(?:Digital\s+Services\s+Act|[Rr]egolamento\s+sui\s+servizi\s+digitali)\b"),
+        "32022R2065",
+    ),
+    (
+        re.compile(r"\b(?:Digital\s+Markets\s+Act|[Rr]egolamento\s+sui\s+mercati\s+digitali)\b"),
+        "32022R1925",
+    ),
+    (re.compile(r"\bData\s+Act\b"), "32023R2854"),
+    (re.compile(r"\bData\s+Governance\s+Act\b"), "32022R0868"),
+    (re.compile(r"\bMiCAR?\b"), "32023R1114"),
+    (re.compile(r"\beIDAS\b"), "32014R0910"),
+    (re.compile(r"\b(?:Accounting\s+Directive|[Dd]irettiva\s+contabile)\b"), "32013L0034"),
+    (re.compile(r"\b(?:e-?Privacy\s+Directive|[Dd]irettiva\s+e-?[Pp]rivacy)\b"), "32002L0058"),
+)
+# Names that are something else too (the DSA of a school, the Cybersecurity Act of another
+# country): an act of the Union only next to an article.
+_SHORT_NAMES_BY_AN_ARTICLE: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bDSA\b"), "32022R2065"),
+    (re.compile(r"\bDMA\b"), "32022R1925"),
+    (re.compile(r"\bCybersecurity\s+Act\b"), "32019R0881"),
 )
 
 # ─── Italian acts ────────────────────────────────────────────────────
@@ -553,7 +593,10 @@ def _is_the_constitution(text: str, start: int, end: int) -> bool:
 # "(di seguito «Regolamento» o «GDPR»)" right after an act: names the document defines.
 # Without quotation marks a name is one only after the words that announce it: "(di
 # seguito: Decreto)", "(nel seguito, il Regolamento)", "(hereinafter the Regulation)".
-_DEFINITION_RE = re.compile(r"\s*\((?P<body>[^()]{0,200})\)")
+# The act may close a title in quotes: "recante la «Disciplina ..., a norma dell'articolo 11
+# della legge 29 settembre 2000, n. 300» (di seguito «Decreto»)" (see ``_defined_for``).
+_CLOSES_QUOTE_RE = re.compile(r"\s*[»”\"]")
+_DEFINITION_RE = re.compile(rf"(?:{_CLOSES_QUOTE_RE.pattern})?\s*\((?P<body>[^()]{{0,200}})\)")
 _DEFINED_NAME_RE = re.compile(
     r"[«“\"]\s*(?P<quoted>[^«»“”\"]{2,40}?)\s*[»”\"]"
     r"|(?i:di\s+seguito|nel\s+seguito|in\s+seguito|d['’]ora\s+in\s+(?:poi|avanti)"
@@ -632,7 +675,7 @@ class _Mention:
 
 def eu_act(celex: str, written: str | None = None) -> Act:
     """The Act for a CELEX, labelled with its short name when NormaAI knows it."""
-    name = ACT_NAMES.get(celex)
+    name = ACT_NAMES.get(celex) or OTHER_NAMES.get(celex)
     written = re.sub(r"\s+", " ", written or "").strip()
     if written and name and name.lower() not in written.lower():
         return Act(celex, f"{written} ({name})")
@@ -964,17 +1007,20 @@ def _eu_celex(kind: str, a: str, b: str, number_first: bool) -> str | None:
     Until 2014 the number came first ("n. 1907/2006"), since 2015 the year does
     ("2016/679"), and documents write "n." before either. After "n." the second
     number is the year when it can be one, unless the first is a year from 2015 on
-    ("n. 2019/2088" is number 2088 of 2019).
+    ("n. 2019/2088" is number 2088 of 2019). A year of two digits is one of the 1900s,
+    from 50 on: "(CEE) n. 2913/92".
     """
     sector = _SECTOR[kind.lower()]
-    year_a = len(a) == 4 and 1950 <= int(a) <= 2100
-    year_b = len(b) == 4 and 1950 <= int(b) <= 2100
+    year_a = len(a) == 4 and 1950 <= int(a) < 2050  # "(CEE) n. 2092/91" is number 2092
+    year_b = len(b) == 4 and 1950 <= int(b) < 2050
     if number_first and year_b and not (year_a and int(a) >= 2015):
         number, year = a, b
     elif year_a:
         year, number = a, b
     elif year_b:
         number, year = a, b
+    elif len(b) == 2 and int(b) >= 50:
+        number, year = a, f"19{b}"
     elif len(b) == 2:
         # "Reg. UE 679/16": the year cut short, read only for the acts NormaAI follows.
         celex = f"3{2000 + int(b)}{sector}{int(a):04d}"
@@ -1004,7 +1050,13 @@ def _act_mentions(text: str) -> list[_Mention]:
                 start = lead.start() if lead else m.start()
                 mentions.append(_Mention(eu_act(celex, text[start : m.end()]), start, m.end()))
     for m in _EU_DIRECTIVE_RE.finditer(text):
-        celex = _eu_celex(m.group("kind"), m.group("a"), m.group("b"), number_first=False)
+        kind, year = m.group("kind"), m.group("yy")
+        if year is None:
+            celex = _eu_celex(kind, m.group("a"), m.group("b"), number_first=False)
+        elif _SECTOR[kind.lower()] == "R":  # the number first: "Regolamento 17/62/CEE"
+            celex = _eu_celex(kind, year, m.group("nn"), number_first=True)
+        else:  # "Direttiva 95/46/CE"; below 50 it is no year ("direttiva 13/93/CE")
+            celex = _eu_celex(kind, f"19{year}", m.group("nn"), False) if year >= "50" else None
         if celex:
             mentions.append(_Mention(eu_act(celex, m.group(0)), m.start(), m.end()))
     # "Regolamento 2016/679" without the Union: an act only when its number is that of an
@@ -1043,6 +1095,10 @@ def _act_mentions(text: str) -> list[_Mention]:
     for pattern, celex in _SHORT_NAMES:
         for m in pattern.finditer(text):
             mentions.append(_Mention(eu_act(celex), m.start(), m.end()))
+    for pattern, celex in _SHORT_NAMES_BY_AN_ARTICLE:
+        for m in pattern.finditer(text):
+            if _next_to_an_article(text, m.start(), m.end()):
+                mentions.append(_Mention(eu_act(celex), m.start(), m.end()))
     mentions = _settle_bare_decrees(_drop_overlaps(mentions))
     mentions = _drop_overlaps(mentions + _number_only(text, mentions))
     defined, written = _defined_names(text, mentions)
@@ -1106,17 +1162,21 @@ def _drop_overlaps(mentions: list[_Mention]) -> list[_Mention]:
 # "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (the
 # "AI Act" or the "Regulation")". The words must begin as a title does, and a name read
 # across them must look like the name of an act: "il Regolamento (UE) 2016/679 si applica
-# al fornitore (di seguito «Fornitore»)" defines no name for the regulation.
+# al fornitore (di seguito «Fornitore»)" defines no name for the regulation. The numbers
+# of the acts that a title amends have brackets of their own: "(CE) n. 300/2008".
+_ORG_CLOSED = r"(?-i:UE|EU|CE|EC|CEE|EEC|Euratom|PESC|CFSP)(?:,[^\S\n]?Euratom)?\)"
 _TITLE_GAP_RE = re.compile(
     r",?[^\S\n]*(?:del[^\S\n]+parlamento|of[^\S\n]+the[^\S\n]+european[^\S\n]+parliament"
     r"|del[^\S\n]+\d|of[^\S\n]+\d|laying[^\S\n]+down|relativ[oa][^\S\n]+a|concerning\b"
     r"|on[^\S\n]+|recante\b|che[^\S\n]+(?:stabilisce|istituisce|fissa)\b|establishing\b"
-    r"|sul(?:l[ao'’]|lo)?[^\S\n]*|in[^\S\n]+materia[^\S\n]+di\b)[^();\n]{0,400}?(?=\()",
+    r"|sul(?:l[ao'’]|lo)?[^\S\n]*|in[^\S\n]+materia[^\S\n]+di\b|per[^\S\n]+quanto[^\S\n]+riguarda\b"
+    r"|as[^\S\n]+regards\b)"
+    rf"(?:[^();\n]|\({_ORG_CLOSED}){{0,900}}?(?=\((?!{_ORG_CLOSED}))",
     re.IGNORECASE,
 )
 _REPEALS_RE = re.compile(
     r"(?:abroga|sostituisce|modifica|repealing|replacing|amending)\s+"
-    r"(?:(?:la|il|lo|l['’]|the)\s*)?$",
+    r"(?:(?:la|il|lo|l['’]|del(?:la|lo|l['’])?|the)\s*)?$",
     re.IGNORECASE,
 )
 # A name a document defines stands for an act only when it can be the name of one: it has
@@ -1235,6 +1295,73 @@ _DECREE_OR_LAW_RE = re.compile(
 )
 
 
+# How far back the act may be whose title names the one next to the brackets.
+_TITLE_CHARS = 900
+# The kind of act that the first of a name's words for one says: "Regolamento", "Decreto NIS".
+# A "Legge" may be any Italian act.
+_SAID_KIND_RE = re.compile(
+    r"\b(?:(?P<regulation>regolamento|regulation)|(?P<directive>direttiva|directive)"
+    r"|(?P<decree>decreto|decree)|(?P<code>codice|testo\s+unico|code)|(?P<law>legge|law))\b",
+    re.IGNORECASE,
+)
+_SAID_KINDS = {
+    "regulation": ("R",),
+    "directive": ("L",),
+    "decree": ("dlgs", "dl", "dpr", "dm", "dpcm", "rd"),
+    "code": ("dlgs", "dpr", "rd"),
+}
+
+
+def _is_a(act: Act, kinds: tuple[str, ...]) -> bool:
+    """Whether the act is of one of the kinds: a letter of the CELEX, or an Italian kind."""
+    kind = act.key.split(":")[1] if act.key.startswith("IT:") else act.key[5:6]
+    return kind in kinds
+
+
+def _title_after(text: str, mentions: list[_Mention], i: int) -> tuple[int, list[int]] | None:
+    """Where the title of act ``i`` ends, at a bracket, and which mentions it names.
+
+    A title names the acts that it amends or repeals: "Direttiva (UE) 2022/2464 ..., che
+    modifica il regolamento (UE) n. 537/2014, la direttiva 2004/109/CE e la direttiva
+    2013/34/UE per quanto riguarda ...". None when no title follows the act, or when an
+    act is named there for another reason.
+    """
+    act = mentions[i].act
+    gap = _TITLE_GAP_RE.match(text, mentions[i].end)
+    if gap is None or re.search(r"[.!?]\s+[A-ZÀ-Ý]", gap.group()):
+        return None
+    named: list[int] = []
+    for j in range(i + 1, len(mentions)):
+        other = mentions[j]
+        if other.start >= gap.end():
+            break
+        if other.act.key == act.key:
+            continue
+        listed = named == [*named[:-1], j - 1] and _LIST_GAP_RE.fullmatch(
+            text, mentions[j - 1].end, other.start
+        )
+        if not listed and not _REPEALS_RE.search(text, mentions[i].end, other.start):
+            return None
+        named.append(j)
+    return gap.end(), named
+
+
+def _act_with_the_title(text: str, mentions: list[_Mention], i: int) -> _Mention | None:
+    """The act of the Union whose title names mention ``i``, an older act that it amends or
+    repeals: "la Direttiva (UE) 2022/2555 ..., che abroga la direttiva (UE) 2016/1148"."""
+    key = mentions[i].act.key
+    for j in range(i - 1, -1, -1):
+        before = mentions[j]
+        if mentions[i].start - before.end > _TITLE_CHARS or not key.startswith("3"):
+            break
+        if not before.act.key.startswith("3") or before.act.key[1:5] < key[1:5]:
+            continue
+        title = _title_after(text, mentions, j)
+        if title and i in title[1]:
+            return before
+    return None
+
+
 def _defined_for(text: str, mentions: list[_Mention], i: int, name: str) -> Act | None:
     """The act that ``name``, defined in the brackets after mention ``i``, is defined for.
 
@@ -1242,14 +1369,35 @@ def _defined_for(text: str, mentions: list[_Mention], i: int, name: str) -> Act 
     the name is the amended act's, not the amending one's. After the law that converts a
     decree-law the name's words say whose it is: "(di seguito «Decreto Cura Italia»)" is the
     decree-law's, "(la «Legge di conversione»)" the law's; a name that says neither ("(di
-    seguito «DCI»)") is defined for no act: None.
+    seguito «DCI»)") is defined for no act: None. After a title the name is that of the act
+    with the title, not of the last act named in it; and a "Decreto" is not a law or a
+    directive: "D.Lgs. 231/2001, recante ..., a norma dell'articolo 11 della legge
+    300/2000 (di seguito «Decreto»)".
     """
     mention = mentions[i]
+    # The name after a title in quotes is not that of an act named inside the quotes.
+    alone = None if _CLOSES_QUOTE_RE.match(text, mention.end) else mention.act
     if not i:
-        return mention.act
+        return alone
     before = mentions[i - 1]
-    if before.end < mention.start - 120 or "\n" in text[before.end : mention.start]:
-        return mention.act
+    titled = _act_with_the_title(text, mentions, i) or mention
+    said = _SAID_KIND_RE.search(name)
+    kinds = _SAID_KINDS.get((said.lastgroup if said else None) or "", ())
+    if not kinds or _is_a(titled.act, kinds):
+        if titled is not mention:
+            return titled.act
+    elif not _is_a(mention.act, kinds):
+        for other in reversed(mentions[:i]):
+            if _SENTENCE_CROSSED_RE.search(text, other.end, mention.start):
+                break
+            if _is_a(other.act, kinds):
+                return other.act
+    if (
+        alone is None
+        or before.end < mention.start - 120
+        or "\n" in text[before.end : mention.start]
+    ):
+        return alone
     low = max(0, mention.start - 120)
     if _AMENDING_BEFORE_RE.search(text, low, mention.start):
         return before.act
@@ -1306,20 +1454,11 @@ def _definitions_after(text: str, mentions: list[_Mention], i: int) -> list[tupl
     while True:
         bracket = _DEFINITION_RE.match(text, position)
         if bracket is None and not found and not across_title:
-            gap = _TITLE_GAP_RE.match(text, position)
-            if gap is None or re.search(r"[.!?]\s+[A-ZÀ-Ý]", gap.group()):
+            title = _title_after(text, mentions, i) if position == mention.end else None
+            if title is None:
                 break
-            # Another act named in the title is the one repealed or the same act again.
-            j = i + 1
-            while j < len(mentions) and mentions[j].start < gap.end():
-                other = mentions[j]
-                if other.act.key != mention.act.key and not _REPEALS_RE.search(
-                    text, position, other.start
-                ):
-                    return []
-                j += 1
             across_title = True
-            position = gap.end()
+            position = title[0]
             continue
         if bracket is None:
             break
@@ -1333,7 +1472,12 @@ def _definitions_after(text: str, mentions: list[_Mention], i: int) -> list[tupl
             )
             for m in _DEFINED_NAME_RE.finditer(body)
         ]
-        defined = [(name, where) for name, where in defined if name[:1].isupper()]
+        # "eIDAS" has a small letter first, as initials may.
+        defined = [
+            (name, where)
+            for name, where in defined
+            if name[:1].isupper() or _INITIALS_NAME_RE.fullmatch(name)
+        ]
         if len(defined) > 1 and not all(_names_an_act(name, before) for name, _ in defined):
             # "(di seguito «BSP» o «Titolare»)": the brackets name a party, and initials
             # there are the party's. A word for an act is still the act's: "(di seguito
@@ -1464,8 +1608,13 @@ _LATIN_TEENS = {
     "undevicies": 19,
 }
 _LATIN_TENS = {"vicies": 20, "tricies": 30, "quadragies": 40, "quinquagies": 50}
-_LATIN = rf"(?:{'|'.join(_LATIN_TENS)})(?:[\s-]?(?:{'|'.join(_LATIN_UNITS)}))?|" + "|".join(
-    sorted((w for w in (*_LATIN_TEENS, *_LATIN_UNITS) if w != "semel"), key=len, reverse=True)
+_LATIN = (
+    rf"(?:{'|'.join(_LATIN_TENS)})(?:[\s-]?(?:{'|'.join(_LATIN_UNITS)}))?|"
+    + "|".join(
+        sorted((w for w in (*_LATIN_TEENS, *_LATIN_UNITS) if w != "semel"), key=len, reverse=True)
+    )
+    # The acts of the Union have their own: "428 sexdecies", "325 octovicies".
+    + f"|{EU_LATIN}"
 )
 
 
@@ -1489,27 +1638,54 @@ _ORDINALS = (
 ).split()
 _ORDINAL = "|".join(_ORDINALS)
 # A number that is not the first half of an act number ("2016/679").
-_NUM = rf"\d{{1,4}}(?!\d|\s*/)(?:[\s-]?(?:{_LATIN})\b|[a-z](?![a-z]))?"
-_SUBDIV = r"(?:\s*\(\s*\d{1,3}\s*\))?(?:\s*\(\s*[a-z]{1,2}\s*\))*"
+# "29 quater bis" and "29ca": inserted after an inserted one, in an act of the Union.
+_LETTERS = rf"(?:[a-z]|{TWO_LETTERS})"
+_NUM = (
+    rf"\d{{1,4}}(?!\d|\s*/)(?:[\s-]?(?:{_LATIN})\b(?:[\s-]{AFTER_LATIN}\b)?"
+    rf"|{_LETTERS}(?![a-z]))?"
+)
+# "(1)", and the paragraphs after it: "Article 13(1), (2) and (3)", "Article 5(1) to (4)".
+_SUB_PARAGRAPHS = (
+    r"\(\s*\d{1,3}\s*\)(?:\s*(?:,(?:\s*(?:and|or|e|ed|o)\b)?|\b(?:and|or|to|e|ed|o)\b|-|–)"
+    r"\s*\(\s*\d{1,3}\s*\))*"
+)
+_SUBDIV = rf"(?:\s*{_SUB_PARAGRAPHS})?(?:\s*\(\s*[a-z]{{1,2}}\s*\))*"
 # A paragraph or comma: "1", "1-bis".
 _PAR = rf"\d{{1,3}}(?:[\s-]?(?:{_LATIN})\b)?"
 # A comma between spaces is "\s*(?:,\s*)?", never "\s*,?\s*": without a comma the
 # second form can split a run of spaces in as many ways as it is long, and a
 # document with a long run of spaces made the match take minutes.
+_PAR_WORD = (
+    r"(?:paragrafi|paragrafo|parr\.|par\.|paragraphs|paragraph|paras\b\.?|para\b\.?"
+    r"|commi|comma|co\.)"
+)
+_OF_ARTICLE = r"(?:dell['’]\s*(?:articolo|art\b\.?)|of\s+(?:article|art\b\.?))"
+# After the word: "1", "1, 2 e 5", "1-3", "da 1 a 3 e 5", "1 to 3".
+_PAR_LIST = (
+    rf"(?:(?:da(?:l|ll['’])?|from)\s+{_PAR}\s+(?:al?|all['’]|to)\s*{_PAR}"
+    rf"|{_PAR}(?:\s+to\s+{_PAR})?)"
+    rf"(?:\s*(?:,|e|ed|and|-|–)\s*{_PAR}(?:\s+to\s+{_PAR})?)*"
+)
+# The word again: "comma 1 e comma 2" (not "comma 1 e comma 2 dell'art. 6", where the second
+# belongs to another article). Only after the article: before it, a long document of "e
+# comma 2" would be read to its end from each one.
+_PAR_AGAIN = rf"(?:\s*(?:,\s*)?(?:e|ed|and)\s+{_PAR_WORD}\s*{_PAR_LIST}(?![\d\s,andeto–-]{{0,40}}\s{_OF_ARTICLE}))*"
 _PARA = (
     r"(?:\s*(?:,\s*)?(?:"
-    r"(?:paragrafi|paragrafo|parr\.|par\.|paragraphs|paragraph|para\.|commi|comma|co\.)"
-    rf"\s*{_PAR}(?:\s*(?:,|e|ed|and|-|–)\s*{_PAR})*"
+    rf"{_PAR_WORD}\s*{_PAR_LIST}{_PAR_AGAIN}"
     # "primo comma", "commi primo e secondo": how the codes are cited.
     rf"|comm[ai]\s+(?:{_ORDINAL})\b(?:\s*(?:,|e|ed)\s*(?:{_ORDINAL})\b)*"
     rf"|(?:{_ORDINAL})(?:\s*(?:,|e|ed)\s*(?:{_ORDINAL}))*\s+comm[ai]\b"
     r"))?"
 )
-_POINT = r"(?:\s*(?:,\s*)?(?:lettera|lett\.|letter|point|punto)\s*[a-z0-9]{1,3}\)?)?"
+_POINT = (
+    r"(?:\s*(?:,\s*)?(?:(?:lettera|lett\.|letter|point|punto)\s*[a-z0-9]{1,3}\)?"
+    r"|(?:n\.|num\.|numero)\s*\d{1,2}\s*\)))?"  # "art. 4, n. 8), GDPR"
+)
 _ITEM = rf"{_NUM}{_SUBDIV}{_PARA}{_POINT}"
 _SEP = r"\s*(?:,|\be\b|\bed\b|\band\b|-|–)\s*"
 _ARTICLE_RE = re.compile(
-    rf"\b(?:artt?\.|art\b|articol[oi]|articles?)\s*(?P<items>{_ITEM}(?:{_SEP}{_ITEM})*)",
+    rf"\b(?:artt?\.|art\b|arts\b\.?|articol[oi]|articles?)\s*(?P<items>{_ITEM}(?:{_SEP}{_ITEM})*)",
     re.IGNORECASE,
 )
 # After the plural a list is expected, and is read further: past a comma before the last
@@ -1526,44 +1702,64 @@ _TITLE_BETWEEN = r"(?:\s*\([^()\n]{1,60}\))?"
 # Capitals or a number between brackets may be an act the check does not know.
 _ACT_LIKE_RE = re.compile(r"(?-i:[A-Z]{2})|\d")
 _ARTICLES_RE = re.compile(
-    r"\b(?:artt\.|articoli|articles)\s*"
+    r"\b(?:artt\.|arts\b\.?|articoli|articles)\s*"
     rf"(?P<items>{_ITEM}(?:{_TITLE_BETWEEN}{_SEP_PLURAL}{_ITEM})*)",
     re.IGNORECASE,
 )
 _BRACKETED_RE = re.compile(r"\([^()]*\)")
+_SUBDIVISION_RE = re.compile(r"\(\s*\d{1,3}\s*\)")
 # A range in words: "artt. da 15 a 22", "Articles 15 to 22". Only after "da" or after the
 # English plural: "l'art. 2 a 30 giorni dalla firma" is not one.
 _RANGE_SEP = r"\s+(?:al?|all['’]|to)\s*"
 _ARTICLE_RANGE_RE = re.compile(
-    r"\b(?:(?:artt\.|articoli)\s+da(?:l|ll['’])?\s*|articles\s+(?:from\s+)?)"
+    r"\b(?:(?:artt\.|articoli)\s+da(?:l|ll['’])?\s*|(?:articles|arts\b\.?)\s+(?:from\s+)?)"
     rf"(?P<items>{_ITEM}{_RANGE_SEP}{_ITEM}(?:(?:{_SEP}|{_RANGE_SEP}){_ITEM})*)",
     re.IGNORECASE,
 )
 _RANGE_RE = re.compile(r"[-–]|\b(?:al?|to)\b|\ball['’]", re.IGNORECASE)
 _ITEM_RE = re.compile(rf"(?P<num>{_NUM})(?P<sub>{_SUBDIV})(?P<para>{_PARA}){_POINT}", re.IGNORECASE)
-_NUM_PARTS_RE = re.compile(rf"^(\d{{1,4}})(?:[\s-]?({_LATIN})|([a-z]))?$", re.IGNORECASE)
-# "paragrafo 9 dell'articolo 50", "comma 1-bis dell'art. 13", "terzo comma
-# dell'articolo 18": the paragraph first.
+_NUM_PARTS_RE = re.compile(
+    rf"^(\d{{1,4}})(?:[\s-]?((?:{_LATIN})(?:[\s-]{AFTER_LATIN})?)|({_LETTERS}))?$", re.IGNORECASE
+)
+# "paragrafo 9 dell'articolo 50", "commi 1 e 2 dell'art. 13", "primo e terzo comma
+# dell'articolo 18", "paragraph 2 of Article 5": the paragraph first. In "paragraph 2 of
+# Article 5(1)" the paragraph is the one between brackets.
 _PARAGRAPH_FIRST_RE = re.compile(
-    rf"\b(?:(?:paragrafo|par\.|comma|co\.)\s*(?P<para>{_PAR})|(?P<word>{_ORDINAL})\s+comma)"
-    rf"\s+dell['’]\s*(?:articolo|art\.?)\s*(?P<num>{_NUM})",
+    rf"\b(?:{_PAR_WORD}\s*(?P<para>{_PAR_LIST})"
+    rf"|(?P<word>(?:{_ORDINAL})(?:\s*(?:,|e|ed)\s*(?:il\s+)?(?:{_ORDINAL})){{0,5}})\s+comm[ai])"
+    rf"\s+{_OF_ARTICLE}\s*(?P<num>{_NUM})(?!\s?\(\s*\d)",
     re.IGNORECASE,
 )
 _PAR_TOKEN_RE = re.compile(
-    rf"(\d{{1,3}})(?:[\s-]?({_LATIN})\b)?(?:\s*[-–]\s*(\d{{1,3}})(?![\s-]?(?:{_LATIN})\b))?"
+    rf"(\d{{1,3}})(?:[\s-]?({_LATIN})\b)?"
+    rf"(?:\s*(?:[-–]|\b(?:al?|to)\b|\ball['’])\s*(\d{{1,3}})(?![\s-]?(?:{_LATIN})\b))?"
     rf"|\b({_ORDINAL})\b",
     re.IGNORECASE,
 )
 _RECITAL_RE = re.compile(
     r"\b(?:considerand[oi]|recitals?)\s*(?:n\.\s*)?"
-    r"(?P<items>\d{1,3}(?:\s*(?:,|\be\b|\band\b|-|–)\s*\d{1,3})*)",
+    r"(?P<items>\(?\d{1,3}(?!\d)\)?(?:\s*(?:,|\be\b|\band\b|-|–)\s*\(?\d{1,3}(?!\d)\)?)*)",
     re.IGNORECASE,
 )
 # An annex with a number, Arabic or Roman up to XXXIX: "Allegato C" and "Allegato L" are
-# letters, as "Allegato A" is.
+# letters, as "Allegato A" is. One inserted between two others is "allegato II bis",
+# "Annex IIa": until 28 December 2026 the first was read as annex II, the second as none.
 _ANNEX_RE = re.compile(
     r"\b(?i:allegat[oi]|annex(?:es)?)\s+"
-    r"(?P<num>(?=[IVX])X{0,3}(?:IX|IV|V?I{0,3})|\d{1,2})\b"
+    r"(?P<num>X{0,3}(?:IX|IV|V?I{0,3})(?<=[IVX])|\d{1,2})"
+    rf"(?:[\s-]?(?P<latin>(?i:{EU_LATIN}(?:[\s-]{AFTER_LATIN})?))|(?P<letter>[a-z]))?\b"
+)
+
+
+# "allegato III, punto 9", "Annex III(9)", "point 5 of Annex III".
+_ANNEX_POINT_RE = re.compile(
+    r"\s*(?:,\s*)?(?:punt[oi]|points?)\s*\(?(?P<a>\d{1,2})(?![\d/]|\.\d)\)?|\s?\(\s*(?P<b>\d{1,2})\s*\)",
+    re.IGNORECASE,
+)
+_POINT_OF_ANNEX_RE = re.compile(
+    r"\b(?:punto|point)\s*(?P<a>\d{1,2})\)?(?P<sub>(?:\s?\([a-z]\)|,?\s*(?:lettera|lett\.|letter)"
+    r"\s*[a-z]\)?)?),?\s*(?:del?l['’]|of)\s*$",
+    re.IGNORECASE,
 )
 
 
@@ -1574,6 +1770,11 @@ class Provision:
     key: str  # parse_article key: "art:13", "art:4bis", "recital:47", "annex:III"
     paragraphs: tuple[str, ...] = ()  # "1", "2", and for a comma also "1bis"
     commi: bool = False  # the document calls them commi, not paragraphs
+    # The letters cited with it ("lett. b) e f)": "b", "f"). They do not make another
+    # provision: what is read, and compared, is the paragraph.
+    letters: tuple[str, ...] = field(default=(), compare=False)
+    # The point of an annex: "9" in "allegato III, punto 9".
+    point: str = field(default="", compare=False)
 
     @property
     def label(self) -> str:
@@ -1581,14 +1782,22 @@ class Provision:
         if kind == "recital":
             return f"considerando {number}"
         if kind == "annex":
-            return f"allegato {number}"
-        m = re.match(rf"^(\d+)({_LATIN})$", number)
-        base = f"art. {m.group(1)} {m.group(2)}" if m else f"art. {number}"
+            m = re.match(rf"^([IVX]+|\d+)({EU_LATIN})({AFTER_LATIN})?$", number)
+            named = f"allegato {' '.join(filter(None, m.groups())) if m else number}"
+            return f"{named}, punto {self.point}" if self.point else named
+        m = re.match(rf"^(\d+)({_LATIN})({AFTER_LATIN})?$", number)
+        base = f"art. {' '.join(filter(None, m.groups()))}" if m else f"art. {number}"
         if self.paragraphs:
             one = len(self.paragraphs) == 1
             word = ("comma" if one else "commi") if self.commi else ("par." if one else "parr.")
             return f"{base}, {word} {', '.join(paragraph_label(p) for p in self.paragraphs)}"
         return base
+
+    @property
+    def cited(self) -> str:
+        """The label with the letters: "art. 6, par. 1, lett. b), f)"."""
+        named = ", ".join(letter_label(x) for x in self.letters)
+        return f"{self.label}, lett. {named}" if named else self.label
 
 
 def paragraph_label(paragraph: str) -> str:
@@ -1647,6 +1856,8 @@ class Reference:
     maybe_other: str = ""
     maybe_act: Act | None = None
     quotes: list[str] = field(default_factory=list)
+    # For each quote, the words of the document just before it ("i dati non").
+    leads: dict[str, str] = field(default_factory=dict)
     raw: str = ""  # the reference with its act, as written: "art. 13 del GDPR"
     line: int = 0  # 1-based line (paragraph) of the document
     context: str = ""  # the text around the reference
@@ -1658,6 +1869,9 @@ class Reference:
     # and may be the article of either: "D.L. 18/2020, convertito dalla L. 27/2020, art.
     # 1". ``act`` is None then.
     conversion: tuple[Act, Act] | None = None
+    # The name the document gives to the act and the number it writes next to it, when they
+    # are of two acts: "Article 26 of the AI Act (Regulation (EU) 2024/1698)".
+    two_acts: tuple[str, str] | None = None
 
 
 def _numbers(text: str) -> list[str]:
@@ -1681,9 +1895,11 @@ def _paragraphs(text: str) -> list[str]:
             found.append(m.group(1) + re.sub(r"[\s-]+", "", m.group(2).lower()))
         else:
             first, last = int(m.group(1)), int(m.group(3) or m.group(1))
-            if last < first or last - first > 20:
+            if last < first:
                 last = first
-            found.extend(str(n) for n in range(first, last + 1))
+            # Of a long range ("commi da 1 a 50" of a budget law) the two ends are read.
+            step = 1 if last - first <= 20 else last - first
+            found.extend(str(n) for n in range(first, last + 1, step))
     return found
 
 
@@ -1696,26 +1912,33 @@ def _article_key(number: str) -> str | None:
     return f"art:{m.group(1)}{suffix}"
 
 
-def _article_provisions(items: str) -> list[Provision]:
+def _article_provisions(text: str, start: int, items: int, end: int) -> list[Provision]:
+    """The provisions of ``text[items:end]``, the numbers of a reference that starts at ``start``."""
     provisions: list[Provision] = []
-    previous_end = 0
-    for m in _ITEM_RE.finditer(items):
-        sub = re.match(r"\s*\(\s*(\d{1,3})\s*\)", m.group("sub"))
-        paragraphs = [sub.group(1)] if sub else _paragraphs(m.group("para"))
+    previous_end = items
+    for m in _ITEM_RE.finditer(text, items, end):
+        sub = re.match(rf"\s*{_SUB_PARAGRAPHS}", m.group("sub"), re.IGNORECASE)
+        # "(1) to (4)" and "(1), (2)" are read as "1 to 4" and "1, 2".
+        paragraphs = _paragraphs(re.sub("[()]", " ", sub.group()) if sub else m.group("para"))
         commi = not sub and bool(re.search(r"comm|co\.", m.group("para"), re.IGNORECASE))
         key = _article_key(m.group("num"))
         if key is None:
             continue
         # "artt. 15-22", "artt. da 15 a 22": a range between two plain article numbers
         # (not a hyphen or an "a" in a title between brackets).
-        between = _BRACKETED_RE.sub(" ", items[previous_end : m.start()])
+        between = _BRACKETED_RE.sub(" ", text[previous_end : m.start()])
         if provisions and _RANGE_RE.search(between):
             first = re.fullmatch(r"art:(\d+)", provisions[-1].key)
             last = re.fullmatch(r"art:(\d+)", key)
             if first and last and 0 < int(last.group(1)) - int(first.group(1)) <= 30:
                 for n in range(int(first.group(1)) + 1, int(last.group(1))):
                     provisions.append(Provision(f"art:{n}"))
-        provisions.append(Provision(key, tuple(dict.fromkeys(paragraphs)), commi))
+        if m.group("para"):
+            numbers_end = m.end("para")
+        else:
+            numbers_end = m.start("sub") + sub.end() if sub else m.end("num")
+        letters = cited_letters(text, None if provisions else start, numbers_end)
+        provisions.append(Provision(key, tuple(dict.fromkeys(paragraphs)), commi, letters))
         previous_end = m.end()
     return provisions
 
@@ -1741,6 +1964,8 @@ def _pieces(text: str, m: re.Match[str], named: Sequence[int]) -> list[tuple[int
             holds = k < len(named) and named[k] < cut_end
             if not holds and not _ACT_LIKE_RE.search(text, cut_start, cut_end):
                 continue  # the title of the article
+            if _SUBDIVISION_RE.fullmatch(text, cut_start, cut_end):
+                continue  # the paragraph, not an act: "Articles 13(1) and 14(2)"
         items = list(_ITEM_RE.finditer(text, at, cut_start))
         if items:
             start = m.start() if at == low else items[0].start()
@@ -1749,6 +1974,28 @@ def _pieces(text: str, m: re.Match[str], named: Sequence[int]) -> list[tuple[int
             break
         at = cut_end
     return pieces
+
+
+# "Article 6.1(f) GDPR": paragraph 1, when the act is named right after. Without an act it is
+# the numbering of a contract (see _DOTTED_NUMBER_RE).
+_DOTTED_PARAGRAPH_RE = re.compile(
+    r"\.(?P<par>\d{1,2})(?![\d.]*\d)(?P<letters>(?:\s?\(\s*[a-z]{1,2}\s*\))*)(?P<of>,?\s+"
+    r"(?:of\s+(?:the\s+)?|del(?:la|lo)?\s+|dell['’]\s?)?)",
+    re.IGNORECASE,
+)
+
+
+def _with_dotted_paragraph(text: str, ref: Reference, acts: frozenset[int]) -> Reference:
+    """``ref`` with the paragraph written after a full stop, when an act follows it."""
+    [provision, *others] = ref.provisions
+    m = _DOTTED_PARAGRAPH_RE.match(text, ref.end)
+    if others or not m or m.end() not in acts or provision.paragraphs or provision.letters:
+        return ref
+    paragraph = (str(int(m.group("par"))),)
+    letters = cited_letters(text, None, m.end("par"))
+    return Reference(
+        ref.start, m.start("of"), [Provision(provision.key, paragraph, False, letters)]
+    )
 
 
 def _references(text: str, named: Sequence[tuple[int, int]] = ()) -> list[Reference]:
@@ -1760,9 +2007,11 @@ def _references(text: str, named: Sequence[tuple[int, int]] = ()) -> list[Refere
         paragraphs = _paragraphs(m.group("para") or m.group("word"))
         if key is not None and paragraphs:
             commi = bool(m.group("word")) or m.group(0).lower().startswith("co")
-            refs.append(Reference(m.start(), m.end(), [Provision(key, (paragraphs[0],), commi)]))
+            letters = cited_letters(text, m.start(), m.end())
+            provision = Provision(key, tuple(dict.fromkeys(paragraphs)), commi, letters)
+            refs.append(Reference(m.start(), m.end(), [provision]))
     for m in _ARTICLE_RANGE_RE.finditer(text):
-        provisions = _article_provisions(m.group("items"))
+        provisions = _article_provisions(text, m.start(), m.start("items"), m.end("items"))
         if provisions:
             refs.append(Reference(m.start(), m.end(), provisions))
     taken = sorted((r.start, r.end) for r in refs)
@@ -1775,19 +2024,41 @@ def _references(text: str, named: Sequence[tuple[int, int]] = ()) -> list[Refere
             if pattern is _ARTICLES_RE and "(" in m.group("items"):
                 pieces = _pieces(text, m, acts)
             for start, numbers, end in pieces:
-                provisions = _article_provisions(text[numbers:end])
+                provisions = _article_provisions(text, start, numbers, end)
                 if provisions:
                     refs.append(Reference(start, end, provisions))
         taken = sorted((r.start, r.end) for r in refs)
+    places = frozenset(acts)
+    refs = [_with_dotted_paragraph(text, ref, places) for ref in refs]
     for m in _RECITAL_RE.finditer(text):
         provisions = [Provision(f"recital:{n}") for n in dict.fromkeys(_numbers(m.group("items")))]
         refs.append(Reference(m.start(), m.end(), provisions))
     for m in _ANNEX_RE.finditer(text):
-        refs.append(Reference(m.start(), m.end(), [Provision(f"annex:{m.group('num').upper()}")]))
+        inserted = "".join(latin_words(m.group("latin") or "")) or m.group("letter") or ""
+        key, start, end = f"annex:{m.group('num')}{inserted}", m.start(), m.end()
+        point, letters = "", ()
+        after = _ANNEX_POINT_RE.match(text, end)
+        before = _POINT_OF_ANNEX_RE.search(text[max(0, start - 60) : start])
+        if after:
+            point, end = str(int(after.group("a") or after.group("b"))), after.end()
+            letters = cited_letters(text, None, end)
+        elif before:
+            point = str(int(before.group("a")))
+            letters = cited_letters(before.group("sub"), None, 0) if before.group("sub") else ()
+        refs.append(Reference(start, end, [Provision(key, (), False, letters, point)]))
     return sorted(refs, key=lambda r: r.start)
 
 
 # ─── Linking references, acts and quotes ─────────────────────────────
+
+# The longest quote that is compared, and the shortest: see citation_verifier.
+MAX_QUOTE_CHARS = 1500
+
+
+def _specific(quote: str) -> bool:
+    """Whether a quote has enough words to be looked for in an official text."""
+    return len(quote) >= MIN_QUOTE_CHARS and len(quote.split()) >= MIN_QUOTE_WORDS
+
 
 _ABBREVIATIONS = re.compile(
     r"\b(?:artt?|parr?|n|lett|co|cfr|es|ecc|d\.lgs|lgs|l|reg|dir|no|para)\.", re.IGNORECASE
@@ -1796,10 +2067,20 @@ _ABBREVIATIONS = re.compile(
 # used: "«\s*...\s*»" could split a run of spaces in too many ways. Straight marks are
 # paired in the order they come, the short pairs too ("short": a name, not a quote), or
 # in 'the "GDPR") and Article 28 of this Agreement (the "DPA")' the words between the two
-# names would be read as a quote.
+# names would be read as a quote. A quote between «» or “” may take more lines: the
+# paragraphs of an article, one below the other. In ‘...’ an apostrophe before a letter is
+# not the end.
 _QUOTE_RE = re.compile(
-    r"«(?P<a>[^«»\n]{20,1500}?)»|“(?P<b>[^“”\n]{20,1500}?)”|\"(?P<c>[^\"\n]{20,1500}?)\""
-    r"|\"(?P<short>[^\"\n]{0,19})\""
+    r"«(?P<a>[^«»]{20,1500}?)»|“(?P<b>[^“”]{20,1500}?)”|„(?P<d>[^„“”\n]{20,1500}?)[“”]"
+    r"|(?<![^\W_])‘(?P<e>(?:[^‘’\n]|’(?=[^\W\d_])){20,1500}?)’(?![^\W\d_])"
+    r"|(?<!['\w])''(?P<f>(?:[^'\n]|'(?!')){20,1500}?)''(?!')"
+    r"|\"(?P<c>[^\"\n]{20,1500}?)\"|\"(?P<short>[^\"\n]{0,19})\""
+)
+# Any words between marks, however few or many, to say which ones are not compared.
+_ANY_QUOTE_RE = re.compile(
+    r"«([^«»]+)»|“([^“”]+)”|„([^„“”\n]+)[“”]"
+    r"|(?<![^\W_])‘((?:[^‘’\n]|’(?=[^\W\d_]))+)’(?![^\W\d_])"
+    r"|(?<!['\w])''((?:[^'\n]|'(?!'))+)''(?!')|\"([^\"\n]*)\""
 )
 
 
@@ -1906,7 +2187,7 @@ def _is_a_name(text: str, q: re.Match[str], acts: Sequence[_Mention] = ()) -> bo
 
 
 def _quotes(text: str, acts: Sequence[_Mention] = ()) -> Iterator[re.Match[str]]:
-    """The quotes of ``text``: «...», “...”, "...", of twenty characters or more.
+    """The quotes of ``text`` («...», “...”, "..." and the like), of twenty characters or more.
 
     ``acts``: the acts the check recognises, in order (see ``_is_a_name``).
     """
@@ -1923,13 +2204,26 @@ def _without_quotes(text: str, acts: Sequence[_Mention] = ()) -> str:
         lambda q: (
             q.group()
             if q.lastgroup == "short" or _is_a_name(text, q, acts)
-            else " " * (q.end() - q.start())
+            else re.sub(r"[^\n]", " ", q.group())
         ),
         text,
     )
 
 
 _AFTER_WINDOW = 90
+# An act named further back than this, on the same line and with no full stop in between, is
+# no longer the act of the sentence: a PDF gives the cells of a table one after the other.
+_SAME_SENTENCE = 200
+# The next row of a table, or the next heading, which a PDF gives on the line of the article:
+# "Reg. (UE) 2024/1689, art. 113 22 dicembre 2026 Italia: entra in vigore la legge che converte
+# il D.L. 193/2026", "art. 16, par. 2 5.3 Italia: a che punto è il recepimento della CSRD".
+_NEW_ROW_RE = re.compile(
+    r"[^\S\n]*\)?[^\S\n]+(?:\d{1,2}°?[^\S\n]+(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio"
+    r"|agosto|settembre|ottobre|novembre|dicembre|January|February|March|April|May|June|July"
+    r"|August|September|October|November|December)[^\S\n]+\d{4}\b"
+    r"|\d{1,2}\.\d{1,2}[^\S\n]+(?-i:[A-ZÈ]))",
+    re.IGNORECASE,
+)
 _BEFORE_WINDOW = 40
 
 # Words before an act that say it amends another: "as amended by", "following the
@@ -2215,8 +2509,8 @@ _KIND_ABBR_RE = re.compile(
     re.IGNORECASE,
 )
 # An act of the Union cut short, with a number the check does not read as an act's: "Dir.
-# 89/391/CEE", the year in two digits. It is a document the check does not know, as
-# "Direttiva 89/391/CEE" is (see ``_Doc._named_things``).
+# 13/93/CE", with no year in it. It is a document the check does not know, as "Direttiva
+# 13/93/CE" is (see ``_Doc._named_things``).
 _SHORT_EU_UNREAD_RE = re.compile(
     rf"\b(?P<noun>reg\.|dir\.)[^\S\n]*\d{{1,4}}/\d{{1,4}}/{_ORG}\b", re.IGNORECASE
 )
@@ -3077,7 +3371,7 @@ class _Doc:
                 things.append(_Thing(m.start(), end, name=name, kind=kind))
             elif kind == "code" and noun[:1].isupper():
                 self.bare_codes.append(m.start())
-        # "la Dir. 89/391/CEE, art. 6, e la dir. 2002/21/CE, art. 2": the article is that of
+        # "la Dir. 13/93/CE, art. 6, e la dir. 2002/21/CE, art. 2": the article is that of
         # the act written before it, which the check does not read, not of the one after.
         for m in _SHORT_EU_UNREAD_RE.finditer(self.plain):
             if not _within(m.start(), self.spans):
@@ -4208,6 +4502,8 @@ def _link_acts(
             k = bisect_left(starts, ref.end)
             while k < len(mentions) and starts[k] <= ref.end + _AFTER_WINDOW:
                 # With the first letter of the act: "GDPR, art. 13. AI Act, art. 50".
+                if _NEW_ROW_RE.match(text, ref.end, starts[k]):
+                    break
                 if not _crosses_sentence(text[ref.end : starts[k] + 1]):
                     after = mentions[k]
                     break
@@ -4511,7 +4807,11 @@ def _link_acts(
                         how = inherited
                 elif not near and earlier:
                     line_act = earlier.act
-                    if at_article or _crosses_sentence(text[earlier.end : ref.start]):
+                    if (
+                        at_article
+                        or ref.start - earlier.end > _SAME_SENTENCE
+                        or _crosses_sentence(text[earlier.end : ref.start])
+                    ):
                         # "non opera il divieto dell'art. 22 del GDPR, e gli obblighi seguono
                         # il calendario dell'art. 113": the act was written for that
                         # article. "Il GDPR chiede trasparenza. Il preavviso è regolato
@@ -4694,6 +4994,17 @@ _SAYS_RE = re.compile(
 )
 
 
+# "L'art. 5 del GDPR dispone:", and the quote on the next line, or after an empty one.
+_INTRODUCES_RE = re.compile(r":[^\S\n]*\n(?:[^\S\n]*\n)?[^\S\n]*(?:>[^\S\n]*)?$")
+# The reference under its quote: "«...»", and on the next line "(art. 5 del GDPR)".
+_SIGNS_RE = re.compile(
+    r"[^\S\n]*[.,;]?[^\S\n]*\n(?:[^\S\n]*\n)?[^\S\n]*(?:>[^\S\n]*)?"
+    r"(?:\(|[—–][^\S\n]*\(?|(?:fonte|source)[^\S\n]*:)[^\S\n]*"
+    r"(?:(?:cfr\.|v\.|vedi|see|ex)[^\S\n]+)?(?:l['’][^\S\n]?)?",
+    re.IGNORECASE,
+)
+
+
 def _link_quotes(
     text: str,
     refs: list[Reference],
@@ -4709,6 +5020,8 @@ def _link_quotes(
     dati sono «...», come chiede l'art. 5"), and before all comes the one the
     words give as the source of the quote: after it ("come dispone l'art. 1229
     c.c.", "(art. 5)") or before it ("l'art. 5 dispone che i dati sono «...»"). A
+    quote on its own lines takes the reference of the line that introduces it with a
+    colon, or the one in brackets under it. A
     reference after the quote that the words give as one more to see ("(v., altresì, art.
     114)") comes after all those before it. Only the references in those two windows are
     looked at, found by bisection. ``acts``: the acts the check recognises, in order, to
@@ -4721,17 +5034,25 @@ def _link_quotes(
     ends = [refs[i].end for i in by_end]
     given: list[tuple[int, int]] = []
     for q in _quotes(text, acts):
-        quote = next(g for g in q.groups() if g)
-        line = lines.index(q.start())
+        quote = " ".join(next(g for g in q.groups() if g).split())
+        first, last_line = lines.index(q.start()), lines.index(q.end() - 1)
+        opened = _INTRODUCES_RE.search(text, max(0, q.start() - 20), q.start())
+        above = lines.index(opened.start()) if opened else first
         # (in another sentence, distance, position in refs)
         candidates: list[tuple[bool, int, int]] = []
         last = bisect_right(ends, q.start()) - 1
         for k in range(bisect_left(ends, q.start() - 300), last + 1):
+            if lines.index(refs[by_end[k]].start) not in (first, above):
+                continue
             gap = _ABBREVIATIONS.sub(" ", text[ends[k] : q.start()])
             apart = bool(_NEW_SENTENCE_RE.search(gap))
             said = k == last and not apart and _SAYS_RE.search(gap)
             candidates.append((apart, 0 if said else q.start() - ends[k], by_end[k]))
         for k in range(bisect_left(starts, q.end()), bisect_right(starts, q.end() + 150)):
+            if lines.index(starts[k]) != last_line:
+                if _SIGNS_RE.fullmatch(text, q.end(), starts[k]):
+                    candidates.append((False, 0, order[k]))
+                break
             if _SEE_ALSO_RE.fullmatch(text, q.end(), starts[k]):
                 candidates.append((True, _SEE_ALSO_DISTANCE + starts[k] - q.end(), order[k]))
                 continue
@@ -4742,11 +5063,72 @@ def _link_quotes(
                 _NEW_SENTENCE_RE.search(_ABBREVIATIONS.sub(" ", text[q.end() : starts[k]]))
             )
             candidates.append((apart, 2 * (starts[k] - q.end()), order[k]))
-        best = min((c for c in candidates if lines.index(refs[c[2]].start) == line), default=None)
+        best = min(candidates, default=None)
         if best is not None:
-            refs[best[2]].quotes.append(quote.strip())
+            refs[best[2]].quotes.append(quote)
+            refs[best[2]].leads[quote] = " ".join(text[max(0, q.start() - 80) : q.start()].split())
             given.append((q.start(), q.end()))
     return given
+
+
+@dataclass(frozen=True)
+class LooseQuote:
+    """Words between quotation marks that the check compares with no official text."""
+
+    text: str
+    line: int  # 1-based, as ``Reference.line``
+    why: str
+    part: Part | None = None
+
+
+# What a few words can get wrong: a number, in figures or in letters, a "non".
+_TELLING_RE = re.compile(
+    r"\d|\b(?:non|né|mai|senza|not|never|without"
+    r"|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|(?:un|do|tre|quattor|quin|se)dici"
+    r"|dicia(?:ssette|nnove)|diciotto|(?:vent|trent|(?:quar|cinqu|sess|sett|ott|nov)ant)\w*"
+    r"|cento\w*|mille|\w+mila|milion[ei]|miliard[oi]"
+    r"|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen"
+    r"|(?:twen|thir|for|fif|six|seven|eigh|nine)ty|hundred|thousand|million|billion)\b",
+    re.IGNORECASE,
+)
+
+
+def loose_quotes(
+    text: str, references: Sequence[Reference], parts: Sequence[Part] = ()
+) -> list[LooseQuote]:
+    """The quotes of ``text`` that none of the ``references`` takes, for the report to say so.
+
+    Left out: a name ('the "GDPR"'), words too few to say anything, unless they are next to a
+    reference and have a number or a negation («48 ore»). A document without references has
+    none: nothing in it is compared.
+    """
+    if not references:
+        return []
+    text = _unwrapped(text)
+    lines = _Lines(text)
+    compared = {quote for ref in references for quote in ref.quotes if _specific(quote)}
+    cited = {ref.line - 1 for ref in references}
+    names = {q.start() for q in _QUOTE_RE.finditer(text) if q.lastgroup != "short"}
+    names -= {q.start() for q in _quotes(text, _act_mentions(text))}
+    found: list[LooseQuote] = []
+    for q in _ANY_QUOTE_RE.finditer(text):
+        quote = " ".join((next((g for g in q.groups() if g), "")).split())
+        line = lines.index(q.start())
+        near = line in cited or lines.index(q.end() - 1) in cited
+        if quote in compared or q.start() in names:
+            continue
+        if not _specific(quote):
+            if not near or not _TELLING_RE.search(quote):
+                continue
+            why = "troppo breve"
+        elif len(quote) > MAX_QUOTE_CHARS:
+            why = f"più di {MAX_QUOTE_CHARS} caratteri"
+        elif near:
+            why = "lontana dal riferimento"
+        else:
+            why = "nessun riferimento accanto"
+        found.append(LooseQuote(quote, line + 1, why, part_at(parts, line + 1)))
+    return found
 
 
 def _within(position: int, spans: list[tuple[int, int]]) -> bool:
@@ -4763,6 +5145,54 @@ def quote_spans(text: str, acts: Sequence[_Mention] = ()) -> list[tuple[int, int
     return [(q.start(), q.end()) for q in _quotes(text, acts)]
 
 
+def _same_act(a: Act, b: Act) -> bool:
+    """Whether two keys are one act: "IT:cc" is also royal decree 262/1942."""
+    if a.key == b.key:
+        return True
+    for code, act in ((a, b), (b, a)):
+        if code.key in _IT_FIXED and act.key.count(":") == 3:
+            _, kind, year, number = act.key.split(":")
+            urn = _IT_FIXED[code.key][1]
+            if re.search(
+                rf":{re.escape(_IT_URN_TYPES.get(kind, kind))}:{year}-[\d-]*;{number}\b", urn
+            ):
+                return True
+    return False
+
+
+# "AI Act (Regulation (EU) 2024/1689)", "NIS2 Directive (Directive (EU) 2022/2555)".
+_ITS_NUMBER_RE = re.compile(
+    r"(?:\s+(?:directive|regulation|direttiva|regolamento))?\s*\(\s*", re.IGNORECASE
+)
+
+
+def _note_two_acts(
+    text: str, refs: list[Reference], mentions: list[_Mention], lines: _Lines
+) -> None:
+    """Mark the references to an act named, and followed in brackets by another's number."""
+    # By line and act, the last one written on the line: one pass over the mentions, one over
+    # the references, also when all of them are on one line.
+    noted: dict[tuple[int, str], tuple[str, str]] = {}
+    for named, numbered in zip(mentions, mentions[1:], strict=False):
+        name, number = text[named.start : named.end], text[numbered.start : numbered.end]
+        if (
+            "/" in name
+            or "/" not in number
+            or named.act.eu != numbered.act.eu
+            or not _ITS_NUMBER_RE.fullmatch(text, named.end, numbered.start)
+            or not re.match(r"\s*[),;]", text[numbered.end : numbered.end + 8])
+            or _same_act(named.act, numbered.act)
+        ):
+            continue
+        said = (" ".join(name.split()), " ".join(number.split()))
+        noted[lines.index(named.start), named.act.key] = said
+    if not noted:
+        return
+    for ref in refs:
+        if ref.act and (both := noted.get((lines.index(ref.start), ref.act.key))):
+            ref.two_acts = both
+
+
 def split_references(text: str) -> tuple[list[Reference], list[Reference]]:
     """The references to a provision in ``text``, and those to the document's own articles.
 
@@ -4774,6 +5204,7 @@ def split_references(text: str) -> tuple[list[Reference], list[Reference]]:
     "Art. 5 - Durata" in a contract) come second, without act: they are not
     checked.
     """
+    written, text = _Lines(text), _unwrapped(text)
     mentions = _act_mentions(text)
     lines = _Lines(text)
     named = [(m.start, m.end) for m in mentions]
@@ -4785,13 +5216,62 @@ def split_references(text: str) -> tuple[list[Reference], list[Reference]]:
     given = _link_quotes(text, outside, lines, mentions)
     refs = [r for r in refs if not _within(r.start, given)]
     own = _link_acts(text, refs, [m for m in mentions if not _within(m.start, given)], lines)
+    _note_two_acts(text, refs, mentions, lines)
     for ref in refs:
-        ref.line = lines.index(ref.start) + 1
+        ref.line = written.index(ref.start) + 1
         ref.context = _context(text, ref.start, ref.end, lines=lines)
     return (
         [r for i, r in enumerate(refs) if i not in own],
         [r for i, r in enumerate(refs) if i in own],
     )
+
+
+# A line of a document broken at a fixed width (a mail, a .md file) goes on with the next one:
+# it is long, it does not end a sentence, and what follows is no item of a list or table.
+_WRAP_WIDTH = (45, 140)
+_LINE_ENDS_RE = re.compile(r"[.:;!?]\s*$")
+_ENDS_WITH_ABBREVIATION_RE = re.compile(
+    r"\b(?:artt?|parr?|lett|nn?|co|cfr|reg|dir|d\.lgs|lgs|d\.l|d\.p\.r|l|v)\.\s*$", re.IGNORECASE
+)
+_LISTED_LINE_RE = re.compile(r"\s*(?:[-*•–—#|+]|\(?(?:\d{1,3}|[a-z]{1,2}|[ivx]{1,5})[.)](?:\s|$))")
+
+
+def _unwrapped(text: str) -> str:
+    """``text`` with a space where a line breaks in the middle of a sentence: same length.
+
+    Only where the first word of the next line had no room left: every line that goes on is
+    as long as the longest of them allows, and none is longer than ``_WRAP_WIDTH``. In
+    Word, and in a text without breaks, a paragraph is one line, and nothing changes.
+    """
+    low, high = _WRAP_WIDTH
+    lines = text.split("\n")
+    prose = [x for x in lines if " " in x.strip() and not x.lstrip().startswith("|")]
+    if len(lines) < 2 or max(map(len, prose), default=0) > high:
+        return text
+    may_go_on = [
+        len(a.rstrip()) >= low
+        and bool(b.strip())
+        and (not _LINE_ENDS_RE.search(a) or bool(_ENDS_WITH_ABBREVIATION_RE.search(a)))
+        and not _LISTED_LINE_RE.match(b)
+        for a, b in zip(lines, lines[1:], strict=False)
+    ]
+    ends = [len(a.rstrip()) for a, go in zip(lines, may_go_on, strict=False) if go]
+    width = max(ends, default=0)
+    goes_on = [
+        go and len(a.rstrip()) + 1 + len(b.lstrip(" >").split(" ", 1)[0]) > width
+        for go, a, b in zip(may_go_on, lines, lines[1:], strict=False)
+    ]
+    small = sum(
+        1 for go, b in zip(goes_on, lines[1:], strict=False) if go and b.lstrip(" >")[:1].islower()
+    )
+    if not small or 2 * small < sum(goes_on):
+        return text
+    joined = [lines[0]]
+    for go, b in zip(goes_on, lines[1:], strict=True):
+        quoted = re.match(r"\s*>", b) if go else None  # "> " of a quoted block
+        joined.append(" " if go else "\n")
+        joined.append(" " * quoted.end() + b[quoted.end() :] if quoted else b)
+    return "".join(joined)
 
 
 def body_text(text: str, parts: Sequence[Part]) -> str:
@@ -5060,11 +5540,21 @@ def blank_pages(pages: Sequence[str]) -> list[str]:
     return [f"{blank} pagine senza testo, forse immagini"]
 
 
+# A line of a PDF that ends with the abbreviation of what the next one opens with.
+_ABBREVIATION_THEN_NUMBER_RE = re.compile(
+    r"(\b(?:artt?|arts|parr?|paras?|lett|nn?|dir|reg|d\.\s?lgs|d\.\s?l|d\.p\.r)\.)\n"
+    r"(?=[(\d]|[a-z]{1,2}\)|(?:UE|EU|CE|EC|CEE)\b)",
+    re.IGNORECASE,
+)
+
+
 def pdf_lines(pages: Sequence[str]) -> str:
     """The text of the pages of a PDF, its lines broken mid-sentence joined again."""
     raw = "\n".join(pages).replace("\r\n", "\n").replace("\r", "\n")
     raw = re.sub(r"(\w)-\n(\w)", r"\1\2", raw)  # a word broken with a hyphen
-    return re.sub(r"(?<![.:;])\n(?!\n)", " ", raw)  # a line that wraps
+    raw = re.sub(r"(?<![.:;])\n(?!\n)", " ", raw)  # a line that wraps
+    # "Dir. (UE) 2024/1760, art." and the number on the next line.
+    return _ABBREVIATION_THEN_NUMBER_RE.sub(r"\1 ", raw)
 
 
 def _pdf_document(data: bytes) -> DocumentText:
@@ -5083,6 +5573,10 @@ def _pdf_document(data: bytes) -> DocumentText:
             raise DocumentTextError(PASSWORD_PROTECTED)
     pages = [page.extract_text() or "" for page in reader.pages]
     return DocumentText(pdf_lines(pages), unread=blank_pages(pages))
+
+
+# A .docx read from the disk may hold many pictures; the API has a lower limit of its own.
+MAX_UNPACKED = 200 * 1024 * 1024
 
 
 def load_document(path: Path) -> DocumentText:

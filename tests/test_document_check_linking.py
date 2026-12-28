@@ -35,7 +35,12 @@ from __future__ import annotations
 import pytest
 
 from src.document_check.check import MISSING, NO_ACT, NOT_COVERED, VALID, build_lock, check_text
-from src.document_check.extract import extract_references, own_articles, split_references
+from src.document_check.extract import (
+    extract_references,
+    own_articles,
+    pdf_lines,
+    split_references,
+)
 from src.document_check.report import render_html, summary_lines
 from tests.test_document_check import FakeSource
 
@@ -843,7 +848,7 @@ def test_a_word_that_points_back_takes_the_act_named_last():
         "del Regolamento di condominio",
         "del Regolamento assembleare",
         "del Regolamento delegato",
-        "del Regolamento eIDAS",
+        "del Regolamento CLP",
         "del Codice etico",
         "dello Statuto della società",
         "della legge regionale",
@@ -1082,8 +1087,12 @@ def test_the_act_on_the_next_line_of_a_text_cut_short():
         "Regulation."
     )
     assert _whose(text) == [GDPR]
-    # A kind of act at the end of its line may go on as the name of something else.
+    # A kind of act at the end of its line may go on as the name of something else. Since 28
+    # December 2026 the two lines are read as one, and the name is whole.
     text = "Il GDPR si applica. Il dipendente rispetta l'art. 5 del Regolamento\naziendale."
+    assert _whose(text) == ["?Regolamento aziendale"]
+    # Not at a fixed width: a line longer than the others is a paragraph of its own.
+    text = f"{'Il GDPR si applica. ' * 10}Vale l'art. 5 del Regolamento\naziendale."
     assert _whose(text) == [None]
 
 
@@ -2407,3 +2416,40 @@ def test_a_regulation_with_its_title_in_english():
     )
     [doubt] = extract_references(text)
     assert doubt.act is None and doubt.maybe_own
+
+
+def test_the_next_row_of_a_table_names_no_act_for_the_row_before():
+    # A PDF gives the cells of a table one after the other, and the rows on one line. Until 28
+    # December 2026 article 113 below was read as an article of the decree-law of the next row,
+    # and paragraph 2 of article 16 as the CSRD's, because the next heading names it.
+    text = pdf_lines(
+        [
+            "2 dicembre 2026 AI Act: nuovi divieti Reg. (UE) 2024/1689, art. 111, par. 4, e art.\n"
+            "113\n"
+            "22 dicembre 2026 Italia: entra in vigore la legge che converte il D.L. 193/2026\n",
+            "2030 CSDDD: comunicazione annuale Dir. (UE) 2024/1760, art. 37, par. 1, e art. 16, par. 2\n"
+            "5.3 Italia: a che punto è il recepimento della CSRD\n",
+        ]
+    )
+    assert _acts(text) == [
+        ("art. 111, par. 4", AI_ACT),
+        ("art. 113", AI_ACT),
+        ("art. 37, par. 1", "32024L1760"),
+        ("art. 16, par. 2", "32024L1760"),
+    ]
+
+
+def test_an_act_named_far_back_on_a_line_without_full_stops_is_not_surely_the_one_meant():
+    far = "Il GDPR chiede trasparenza | " + "una cella della tabella senza punto | " * 6
+    [finding] = check_text(far + "si veda l'art. 114", FakeSource(), today="2026-12-28").findings
+    assert finding.status is NO_ACT and finding.status.group == "controllare"
+    assert finding.messages[0] == (
+        "Il documento non scrive di quale atto è questo riferimento. Il controllo l'ha cercato "
+        "nell'atto nominato prima sulla stessa riga (GDPR), e lì non c'è: può essere di un altro "
+        "atto, oppure il numero è sbagliato."
+    )
+    # In the same sentence, near it, the act is the one the document means.
+    [finding] = check_text(
+        "Il GDPR chiede trasparenza: si veda l'art. 114", FakeSource(), today="2026-12-28"
+    ).findings
+    assert finding.status is MISSING

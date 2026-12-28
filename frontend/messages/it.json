@@ -5,8 +5,8 @@
       "description": "Controlla i riferimenti di legge di pareri, informative e policy sul testo vigente: articoli e citazioni confrontati parola per parola con EUR-Lex e Normattiva, e un avviso quando una norma citata cambia. Il controllo non usa l’IA generativa.",
       "ogDescription": "Articoli e citazioni del documento confrontati parola per parola con il testo ufficiale, UE e italiano, e un avviso quando una norma citata cambia. Il controllo non usa l’IA generativa.",
       "ogImageAlt": "NormaAI. Controlla i riferimenti di legge dei tuoi documenti sul testo vigente. Esempio: nel documento 48 ore, nel testo vigente dell’articolo 33 del GDPR 72 ore.",
-      "orgDescription": "NormaAI controlla i riferimenti di legge dei documenti sul testo ufficiale vigente, dell’Unione europea (EUR-Lex) e italiano (Normattiva), e avvisa quando una norma citata cambia.",
-      "appDescription": "Controllo dei riferimenti di legge nei documenti sul testo vigente UE e italiano, con avviso quando una norma citata cambia; domande sul diritto UE con il passaggio di legge citato; verifiche di ambito e calendario delle scadenze."
+      "appDescription": "Controllo dei riferimenti di legge nei documenti sul testo vigente UE e italiano, con avviso quando una norma citata cambia; domande sul diritto UE con il passaggio di legge citato; verifiche di ambito e calendario delle scadenze.",
+      "orgDescription": "NormaAI controlla i riferimenti di legge dei documenti sul testo ufficiale vigente, dell’Unione europea (EUR-Lex) e italiano (Normattiva), e avvisa quando una norma citata cambia."
     },
     "header": {
       "nav": "Principale",
@@ -734,6 +734,17 @@
       "non_trovata": "Citazione non trovata",
       "altro_articolo": "Citazione in un altro articolo",
       "non_disponibile": "Testo ufficiale non raggiungibile",
+      "lettera_da_controllare": "Lettera da controllare",
+      "senza_negazione": "Citazione senza il «non» che la precede",
+      "altro_paragrafo": "Citazione in un altro paragrafo",
+      "altro_comma": "Citazione in un altro comma",
+      "paragrafo_da_controllare": "Numero del paragrafo da controllare",
+      "atto_da_controllare": "Estremi dell'atto da controllare",
+      "letto_in_parte": "Articolo letto solo in parte",
+      "modifica_pubblicata": "Modifica pubblicata, non ancora in vigore",
+      "sentenza_in_nota": "Sentenza della Corte costituzionale in nota",
+      "affermazione_superata": "Affermazione superata",
+      "affermazione_da_controllare": "Affermazione da controllare",
       "versione_non_letta": "Versione più recente non leggibile",
       "atto_mancante": "Atto non indicato",
       "valido": "Riferimento valido",
@@ -1126,7 +1137,6 @@
         "borderHeadline": "Oggi fuori dall’obbligo CSRD, ma sul filo della soglia.",
         "borderEmployees": "Superi la soglia dei dipendenti ma non quella dei ricavi: poiché la regola è cumulativa, oggi sei fuori dall’obbligo, ma basta una crescita dei ricavi o un cambio di perimetro per entrarci.",
         "borderTurnover": "Superi la soglia dei ricavi ma non quella dei dipendenti: poiché la regola è cumulativa, oggi sei fuori dall’obbligo, ma un’assunzione netta o un consolidamento può farti entrare.",
-        "borderListed": "Sei una società quotata sotto le soglie: l’art. 19 bis guarda alla dimensione, non alla quotazione, ma la posizione di una quotata va confermata caso per caso (obblighi da mercato regolamentato, perimetro di gruppo).",
         "borderMargin": "Oggi sei fuori dall’obbligo, ma sei a ridosso di una soglia: piccole variazioni di organico, ricavi o perimetro di consolidamento ti fanno oscillare dentro e fuori da un esercizio all’altro.",
         "borderCheck": "È il caso in cui una verifica puntuale sui dati di bilancio vale di più.",
         "borderNote1": "Le soglie si misurano alla data di chiusura del bilancio: con acquisizioni o riassetti in corso conviene rifare il conto a fine esercizio.",
@@ -1136,7 +1146,8 @@
         "outReason": "Non superi le soglie cumulative dell’art. 19 bis della direttiva 2013/34/UE (ricavi netti superiori a 450 milioni di euro e più di 1.000 dipendenti): l’obbligo diretto non scatta.",
         "noteWave1": "Hai indicato una rendicontazione già in corso: se non superi le soglie, per gli esercizi che iniziano tra il 1 gennaio 2026 e il 31 dicembre 2027 vale l’esclusione dell’art. 17, comma 3-bis, del D.Lgs. 125/2024; la direttiva (UE) 2022/2464 lascia agli Stati membri la facoltà di esentare gli esercizi 2025 e 2026 (art. 5, par. 2).",
         "noteParent": "Capogruppo: le soglie si leggono su base consolidata (direttiva 2013/34/UE, art. 29 bis, par. 1).",
-        "noteSubsidiary": "Società controllata: l’ambito può dipendere dal perimetro di consolidamento e dalla rendicontazione della capogruppo. Serve una verifica puntuale sul gruppo."
+        "noteSubsidiary": "Società controllata: l’ambito può dipendere dal perimetro di consolidamento e dalla rendicontazione della capogruppo. Serve una verifica puntuale sul gruppo.",
+        "borderListed": "Sei una società quotata sotto le soglie: l’art. 19 bis guarda alla dimensione, non alla quotazione, ma la posizione di una quotata va confermata caso per caso (obblighi da mercato regolamentato, perimetro di gruppo)."
       },
       "csddd": {
         "nonEuMissing": "Indica i ricavi netti realizzati nell’Unione per valutare la CSDDD come impresa di un Paese terzo.",

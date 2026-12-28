@@ -128,6 +128,7 @@ from functools import lru_cache
 from typing import Any
 
 from src.crawler.eurlex import celex as celex_utils
+from src.nlp.article_numbers import AFTER_LATIN, LATIN, TWO_LETTERS, latin_letters, latin_words
 
 # ─── Thresholds and vocabularies ─────────────────────────────────────
 
@@ -425,8 +426,10 @@ def normalize(text: str) -> str:
 
 # ─── References: framework, article, CELEX ───────────────────────────
 
-_LATIN_SUFFIXES = "bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies"
-_NUMBER = rf"(?P<num>\d{{1,4}})(?:[\s-]?(?P<latin>{_LATIN_SUFFIXES})\b|(?P<letter>[a-z])(?![a-z]))?"
+_NUMBER = (
+    rf"(?P<num>\d{{1,4}})(?:[\s-]?(?P<latin>{LATIN}(?:[\s-]{AFTER_LATIN})?)\b"
+    rf"|(?P<letter>[a-z]|{TWO_LETTERS})(?![a-z]))?"
+)
 _ARTICLE_RE = re.compile(
     rf"\b(?:articles?|articol[oi]|artikel|arts?|artt)\b\.?\s*{_NUMBER}", re.IGNORECASE
 )
@@ -434,8 +437,12 @@ _RECITAL_RE = re.compile(
     r"\b(?:recitals?|considerand[oi]|erw[äa]gungsgrund)\b\.?\s*\(?(?P<num>\d{1,3})\)?",
     re.IGNORECASE,
 )
+# An annex inserted between two others is "Allegato II bis", "Annex IIa".
 _ANNEX_RE = re.compile(
-    r"\b(?:annex(?:es)?|annexe|allegat[oi]|anhang)\b\.?\s*(?P<num>[IVXLCDM]+|\d{1,3}|[A-Z])\b",
+    r"\b(?:annex(?:es)?|annexe|allegat[oi]|anhang)\b\.?\s*(?:"
+    rf"(?P<before>[IVXLCDM]+|\d{{1,3}})[\s-]?(?P<latin>{LATIN}(?:[\s-]?{AFTER_LATIN})?)"
+    r"|(?-i:(?P<numeral>[IVXLCDM]+|\d{1,3})(?P<letter>[a-z]))"
+    r"|(?P<num>[IVXLCDM]+|\d{1,3}|[A-Z]))\b",
     re.IGNORECASE,
 )
 _BARE_NUMBER_RE = re.compile(rf"^\s*{_NUMBER}(?![\d/.])", re.IGNORECASE)
@@ -459,8 +466,8 @@ _POINT_REF_RE = re.compile(rf"\b(?:point|punto)\b\.?\s*\(?({_PART_NUMBER})(?![\d
 
 
 def _article_number(match: re.Match[str]) -> str:
-    suffix = (match.group("latin") or match.group("letter") or "").lower()
-    return f"{match.group('num')}{suffix}"
+    suffix = "".join(latin_words(match.group("latin") or "")) or match.group("letter") or ""
+    return f"{match.group('num')}{suffix.lower()}"
 
 
 def parse_article(reference: Any) -> str | None:
@@ -468,8 +475,9 @@ def parse_article(reference: Any) -> str | None:
 
     ``"Art. 50"``, ``"articolo 50"``, ``"50"``, ``"50(1)"`` and
     ``"art. 50, par. 1"`` all give ``"art:50"``; ``"Art. 19a"`` gives
-    ``"art:19a"``, ``"Art. 12 bis"`` ``"art:12bis"``; recitals and annexes give
-    ``"recital:45"`` and ``"annex:III"``.
+    ``"art:19a"``, ``"Art. 12 bis"`` ``"art:12bis"``, ``"Art. 29 quater bis"``
+    ``"art:29quaterbis"``; recitals and annexes give ``"recital:45"`` and
+    ``"annex:III"``.
     """
     text = str(reference or "").strip()
     if not text:
@@ -482,7 +490,9 @@ def parse_article(reference: Any) -> str | None:
         return f"recital:{m.group('num')}"
     m = _ANNEX_RE.search(text)
     if m:
-        return f"annex:{m.group('num').upper()}"
+        number = m.group("num") or m.group("before") or m.group("numeral")
+        inserted = "".join(latin_words(m.group("latin") or "")) or m.group("letter") or ""
+        return f"annex:{number.upper()}{inserted}"
     m = _BARE_NUMBER_RE.match(text)
     if m:
         return f"art:{_article_number(m)}"
@@ -493,26 +503,16 @@ def parse_article(reference: Any) -> str | None:
 # Italian ("19 bis"): the same provision. Keys keep the form of their language
 # (article_label shows them as the chunker labels units); comparisons go
 # through same_article.
-_LATIN_TO_LETTER = {
-    "bis": "a",
-    "ter": "b",
-    "quater": "c",
-    "quinquies": "d",
-    "sexies": "e",
-    "septies": "f",
-    "octies": "g",
-    "novies": "h",
-    "nonies": "h",
-    "decies": "i",
-}
+_INSERTED_RE = re.compile(r"(\d+|[IVXLCDM]+)([a-z]{3,})")
 
 
 def _canonical_article(key: str) -> str:
     kind, _, number = key.partition(":")
-    if kind == "art":
-        m = re.match(rf"^(\d+)({_LATIN_SUFFIXES})$", number)
-        if m:
-            return f"art:{m.group(1)}{_LATIN_TO_LETTER[m.group(2)]}"
+    if kind in ("art", "annex"):
+        m = _INSERTED_RE.fullmatch(number)
+        letters = latin_letters(m.group(2)) if m else None
+        if m and letters:
+            return f"{kind}:{m.group(1)}{letters}"
     return key
 
 
@@ -527,12 +527,15 @@ def article_label(key: str | None) -> str | None:
         return None
     kind, _, number = key.partition(":")
     if kind == "art":
-        m = re.match(rf"^(\d+)({_LATIN_SUFFIXES})$", number)
-        return f"Art. {m.group(1)} {m.group(2)}" if m else f"Art. {number}"
+        m = _INSERTED_RE.fullmatch(number)
+        words = latin_words(m.group(2)) if m else ()
+        return f"Art. {' '.join((m.group(1), *words))}" if m and words else f"Art. {number}"
     if kind == "recital":
         return f"Recital {number}"
     if kind == "annex":
-        return f"Annex {number}"
+        m = _INSERTED_RE.fullmatch(number)
+        words = latin_words(m.group(2)) if m else ()
+        return f"Annex {' '.join((m.group(1), *words))}" if m and words else f"Annex {number}"
     return None
 
 
@@ -1328,8 +1331,10 @@ def _part_order(key: str) -> tuple[int, int] | None:
     suffix = m.group(2)
     if not suffix:
         return int(m.group(1)), 0
-    letter = suffix if len(suffix) == 1 else _LATIN_TO_LETTER.get(suffix)
-    return (int(m.group(1)), ord(letter) - ord("a") + 1) if letter else None
+    letter = suffix if len(suffix) == 1 else latin_letters(suffix)
+    if letter is None or len(letter) != 1:
+        return None
+    return int(m.group(1)), ord(letter) - ord("a") + 1
 
 
 def same_part(a: Any, b: Any) -> bool:

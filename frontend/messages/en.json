@@ -5,8 +5,8 @@
       "description": "Check the legal references of opinions, privacy notices and policies against the text in force: articles and quotes compared word for word with EUR-Lex and Normattiva, and a warning when a cited provision changes. The check uses no generative AI.",
       "ogDescription": "The document's articles and quotes compared word for word with the official text, EU and Italian, and a warning when a cited provision changes. The check uses no generative AI.",
       "ogImageAlt": "NormaAI. Check the legal references in your documents against the text in force. Example, in Italian: 48 hours in the document, 72 hours in the text in force of Article 33 GDPR.",
-      "orgDescription": "NormaAI checks the legal references of documents against the official text in force, of the European Union (EUR-Lex) and of Italy (Normattiva), and warns when a cited provision changes.",
-      "appDescription": "Check of the legal references in documents against the EU and Italian text in force, with a warning when a cited provision changes; questions on EU law with the passage of law cited; scope checks and a calendar of deadlines."
+      "appDescription": "Check of the legal references in documents against the EU and Italian text in force, with a warning when a cited provision changes; questions on EU law with the passage of law cited; scope checks and a calendar of deadlines.",
+      "orgDescription": "NormaAI checks the legal references of documents against the official text in force, of the European Union (EUR-Lex) and of Italy (Normattiva), and warns when a cited provision changes."
     },
     "header": {
       "nav": "Main",
@@ -734,6 +734,17 @@
       "non_trovata": "Quote not found",
       "altro_articolo": "Quote in another article",
       "non_disponibile": "Official text not reachable",
+      "lettera_da_controllare": "Letter to check",
+      "senza_negazione": "Quote without the “not” before it",
+      "altro_paragrafo": "Quote in another paragraph",
+      "altro_comma": "Quote in another comma",
+      "paragrafo_da_controllare": "Paragraph number to check",
+      "atto_da_controllare": "Details of the act to check",
+      "letto_in_parte": "Article read only in part",
+      "modifica_pubblicata": "Amendment published, not yet in force",
+      "sentenza_in_nota": "Constitutional Court judgment in a note",
+      "affermazione_superata": "Outdated statement",
+      "affermazione_da_controllare": "Statement to check",
       "versione_non_letta": "Latest version not readable",
       "atto_mancante": "Act not stated",
       "valido": "Valid reference",
@@ -1126,7 +1137,6 @@
         "borderHeadline": "Outside the CSRD obligation today, but on the edge of the threshold.",
         "borderEmployees": "You exceed the employee threshold but not the turnover one: since the rule is cumulative, you are outside the obligation today, but a rise in turnover or a change of perimeter is enough to bring you in.",
         "borderTurnover": "You exceed the turnover threshold but not the employee one: since the rule is cumulative, you are outside the obligation today, but net hiring or a consolidation can bring you in.",
-        "borderListed": "You are a listed company below the thresholds: Art. 19a looks at size, not at listing, but the position of a listed company has to be confirmed case by case (regulated-market obligations, group perimeter).",
         "borderMargin": "You are outside the obligation today, but close to a threshold: small changes in headcount, turnover or consolidation perimeter make you swing in and out from one financial year to the next.",
         "borderCheck": "This is the case where a precise check on the accounts is worth the most.",
         "borderNote1": "The thresholds are measured at the balance sheet date: with acquisitions or restructuring under way, redo the count at year end.",
@@ -1136,7 +1146,8 @@
         "outReason": "You do not exceed the cumulative thresholds of Art. 19a of Directive 2013/34/EU (net turnover above 450 million euro and more than 1,000 employees): the direct obligation is not triggered.",
         "noteWave1": "You indicated reporting already under way: if you do not exceed the thresholds, for the financial years starting between 1 January 2026 and 31 December 2027 the exclusion of Art. 17(3-bis) of Legislative Decree 125/2024 applies; Directive (EU) 2022/2464 leaves Member States the option to exempt financial years 2025 and 2026 (Art. 5(2)).",
         "noteParent": "Parent company: the thresholds are read on a consolidated basis (Directive 2013/34/EU, Art. 29a(1)).",
-        "noteSubsidiary": "Subsidiary: scope may depend on the consolidation perimeter and on the parent company’s reporting. A precise check at group level is needed."
+        "noteSubsidiary": "Subsidiary: scope may depend on the consolidation perimeter and on the parent company’s reporting. A precise check at group level is needed.",
+        "borderListed": "You are a listed company below the thresholds: Art. 19a looks at size, not at listing, but the position of a listed company has to be confirmed case by case (regulated-market obligations, group perimeter)."
       },
       "csddd": {
         "nonEuMissing": "Enter the net turnover generated in the Union to assess the CSDDD as a third-country company.",

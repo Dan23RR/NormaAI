@@ -461,6 +461,12 @@ class ParsedArticle:
     partial: bool
 
 
+# How Normattiva writes, in capitals, that an article is gone. "ARTICOLO NON PIÙ PREVISTO A
+# SEGUITO DELLA SOSTITUZIONE DEL TITOLO IV ..." is article 467 of the code of civil procedure:
+# until 28 December 2026 it was read as an article with one comma.
+_NO_LONGER_THERE_RE = re.compile(r"ABROGAT|SOPPRESS|NON PIÙ PREVIST")
+
+
 def parse_article_html(html: str) -> ParsedArticle:
     """Label, text lines, commi and state of the article in an API answer."""
     soup = BeautifulSoup(html or "", "html.parser")
@@ -475,6 +481,7 @@ def parse_article_html(html: str) -> ParsedArticle:
         block.decompose()
     marked = frozenset(pointers)
     repealed_mark = body.find(class_="art_abrogato-akn") is not None
+    of_a_code = body.find(class_="attachment-just-text") is not None  # an act's annex, too
     marks = [
         re.sub(r"\s+", " ", span.get_text()).strip()
         for span in body.find_all(class_="comma-num-akn")
@@ -515,7 +522,9 @@ def parse_article_html(html: str) -> ParsedArticle:
     text = " ".join(lines)
     if _PLACEHOLDER in text:
         state = NOT_IN_FORCE
-    elif repealed_mark or (bool(lines) and not _has_lowercase(text) and "ABROGAT" in text):
+    elif repealed_mark or (
+        bool(lines) and not _has_lowercase(text) and _NO_LONGER_THERE_RE.search(text)
+    ):
         state = REPEALED
     else:
         state = IN_FORCE
@@ -538,6 +547,8 @@ def parse_article_html(html: str) -> ParsedArticle:
                 and lines[0].rstrip(".").endswith(")")
             ):
                 heading_lines, lines = [lines[0]], lines[1:]  # the heading of a code article
+            elif not heading_lines and len(lines) > 1 and of_a_code and _is_bare_heading(lines[0]):
+                heading_lines, lines = [lines[0]], lines[1:]
             starts = _counted_commi(lines)
     comma_texts: dict[str, str] = {}
     for position, (index, comma) in enumerate(starts):
@@ -556,6 +567,37 @@ def parse_article_html(html: str) -> ParsedArticle:
         and bool(plain)
         and max(plain) >= PART_SIZE
         and max(plain) % PART_SIZE == 0,
+    )
+
+
+# The words a comma begins with, and the ones that make a sentence of a line.
+_COMMA_OPENS = frozenset(
+    "il lo la i gli le l un uno una chi chiunque se quando qualora quanto quale quali qualunque "
+    "ogni ognuno ciascuno ciascun ciascuna nessuno nessun nessuna tutti tutte tutto tale tali "
+    "questo questa quello quella in nel nella nei negli nelle nell a al alla ai agli alle all da "
+    "dal dalla dai dagli dalle dall di del della dei degli delle dell per con su sul sulla sui "
+    "salvo salva salvi fermo ferma fermi tranne eccetto oltre contro anche inoltre tuttavia "
+    "allorché ove dopo prima non è e ha hanno sono può possono deve devono".split()
+)
+_SENTENCE_RE = re.compile(r"\b(?:è|e'|sono|ha|hanno|può|puo'|possono|deve|devono|si|non)(?!\w)")
+
+
+def _is_bare_heading(line: str) -> bool:
+    """Whether the first line of a code's article is its heading, written without brackets.
+
+    The codes write it in brackets; some later laws did not ("Gestione dell'impresa",
+    article 2086 of the civil code; "Responsabilità genitoriale.", article 316), and it
+    was counted as the first comma: "terzo comma" of an article that has two was there.
+    A few words with no verb, that do not begin as a comma does.
+    """
+    words = re.findall(r"[^\W\d_]+", line.lower())
+    return (
+        line[:1].isupper()
+        and 0 < len(words) <= 12
+        and words[0] not in _COMMA_OPENS
+        and not _SENTENCE_RE.search(line.lower())
+        and not re.search(r"[.:;]\s*\S", line)
+        and not line.endswith((":", ";", ","))
     )
 
 

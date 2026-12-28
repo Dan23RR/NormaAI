@@ -184,6 +184,12 @@ class TestTextFromBytes:
         text = service.text_from_bytes("nota.pdf", data)
         assert "art. 13 del GDPR il titolare informa." in text
 
+    def test_a_line_that_ends_with_an_abbreviation_goes_on_with_its_number(self):
+        page = "Dir. (UE) 2024/1760, art.\n37, par.\n1. Fatto da ALFA S.r.l.\n2. Oggetto"
+        assert service.pdf_lines([page]) == (
+            "Dir. (UE) 2024/1760, art. 37, par. 1. Fatto da ALFA S.r.l.\n2. Oggetto"
+        )
+
     def test_pdf_with_either_library(self):
         data = self._pdf(["Vale l'art. 13 del GDPR."])
         readers = []

@@ -20,7 +20,8 @@ The report is in Italian; this table gives it in English.
 
 ![Part of the report on the example: the quote with 48 hours, and the official text with 72](docs/img/report-example.png)
 
-**Who made it.** Daniel Culotta, Inverigo, Italy. I work on NormaAI alone.
+**Who made it.** Daniel Culotta, Inverigo, Italy. I work on NormaAI alone, and I write the code
+with an AI assistant, Claude Code.
 
 Contact: info@normaai.org
 

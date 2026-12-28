@@ -16,7 +16,8 @@ segue regole fisse. Non usa un modello linguistico.
 
 Sono i risultati veri del 28 dicembre 2026 su [examples/nota_it.txt](examples/nota_it.txt).
 
-**Chi l'ha fatto.** Daniel Culotta, Inverigo (Como). Lavoro a NormaAI da solo.
+**Chi l'ha fatto.** Daniel Culotta, Inverigo (Como). Lavoro a NormaAI da solo e scrivo il codice con
+un assistente IA, Claude Code.
 
 Contatto: info@normaai.org
 

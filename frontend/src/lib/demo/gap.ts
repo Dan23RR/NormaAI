@@ -623,13 +623,13 @@ const csrd: Builder = (profile) => {
           it: {
             description: 'Richieste di dati dei clienti obbligati alla rendicontazione',
             article: 'art. 19 bis, par. 3, dir. 2013/34/UE',
-            gap: "L'impresa risponde ai questionari senza distinguere ciò che supera i principi volontari, che ha il diritto di rifiutare",
+            gap: "L'impresa risponde ai questionari per la rendicontazione dei clienti senza distinguere ciò che supera i principi volontari, che ha il diritto di rifiutare",
             effort: '1-2 settimane',
           },
           en: {
             description: 'Data requests from customers that have to report',
             article: 'Art. 19a(3) of Directive 2013/34/EU',
-            gap: 'The company answers the questionnaires without singling out what goes beyond the voluntary standards, which it has the right to decline',
+            gap: 'The company answers the questionnaires for the reporting of its customers without singling out what goes beyond the voluntary standards, which it has the right to decline',
             effort: '1-2 weeks',
           },
         },
@@ -1258,13 +1258,13 @@ const dora: Builder = (profile) => {
         it: {
           description: 'Contenuto minimo dei contratti con i fornitori di servizi TIC',
           article: 'art. 30',
-          gap: 'Clausole su audit e strategie di uscita assenti nei contratti più vecchi',
+          gap: 'Clausole su audit e strategie di uscita assenti nei contratti più vecchi che supportano funzioni essenziali o importanti',
           effort: '6-8 settimane',
         },
         en: {
           description: 'Minimum content of the contracts with ICT service providers',
           article: 'Art. 30',
-          gap: 'Audit and exit strategy clauses are missing from the older contracts',
+          gap: 'Audit and exit strategy clauses are missing from the older contracts that support critical or important functions',
           effort: '6-8 weeks',
         },
       },

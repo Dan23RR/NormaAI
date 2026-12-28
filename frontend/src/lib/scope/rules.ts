@@ -46,12 +46,17 @@ export const RULE_SOURCES = {
   csrdThirdCountryUnion: 'dir-2013-34-40bis-1-ue',
   csrdThirdCountrySubsidiary: 'dir-2013-34-40bis-1-figlia',
   csrdFirstYear: 'csrd-5-2-b',
+  csrdIssuers: 'csrd-5-2-emittenti',
+  csrdIssuerExemption: 'dir-2004-109-23-1',
   csrdAlreadyReporting: 'csrd-5-2-a',
   csrdMemberStateExemption: 'csrd-5-2-esenzione',
   csrdItalyFirstYear: 'dlgs-125-2024-17-1-b',
   csrdItalyExemption: 'dlgs-125-2024-17-3bis',
+  csrdItalyLegalForm: 'dlgs-125-2024-2-1',
+  csrdItalyListedSubsidiary: 'dlgs-125-2024-7-5',
 
   csdddThresholds: 'csddd-2-1-a',
+  csdddParent: 'csddd-2-1-b',
   csdddThirdCountry: 'csddd-2-2-a',
   csdddTwoYears: 'csddd-2-5',
   csdddPartners: 'csddd-8-2bis-a',
@@ -60,8 +65,12 @@ export const RULE_SOURCES = {
   csdddTransposition: 'csddd-37-1-recepimento',
   csdddApplication: 'csddd-37-1-applicazione',
 
+  aiProvider: 'ai-act-3-3',
   aiLiteracy: 'ai-act-4-1',
+  aiIntimateImages: 'ai-act-5-1-bbis',
+  aiChildAbuse: 'ai-act-5-1-bter',
   aiEmotionsAtWork: 'ai-act-5-1-f',
+  aiSensitiveTraits: 'ai-act-5-1-g',
   aiWorkplaceNotice: 'ai-act-26-7',
   aiAnnexIIIEmployment: 'ai-act-annex-iii-4',
   aiAnnexIIIMonitoring: 'ai-act-annex-iii-4-b',
@@ -73,6 +82,7 @@ export const RULE_SOURCES = {
   aiGpai: 'ai-act-53-1',
   aiPenalties: 'ai-act-99-4',
   aiPenaltiesSme: 'ai-act-99-6',
+  aiPenaltiesMidCap: 'ai-act-99-6bis',
   aiLegacyLargeScale: 'ai-act-111-1',
   aiLegacyHighRisk: 'ai-act-111-2',
   aiLegacyFirstUnit: 'reg-2026-1744-recital-39',
@@ -84,6 +94,8 @@ export const RULE_SOURCES = {
   aiHighRiskAnnexIII: 'ai-act-113-c-i',
   aiHighRiskAnnexI: 'ai-act-113-c-ii',
   italyAiAuthorities: 'legge-132-2025-20-1',
+  italyAiSurveillance: 'dlgs-179-2026-5-1',
+  italyAiPenalties: 'dlgs-179-2026-23-2',
 
   workDecisions: 'dlgs-179-2026-41-1',
   workSelection: 'dlgs-179-2026-41-1-selezione',
@@ -132,6 +144,7 @@ export const RULE_SOURCES = {
   nisIncidents: 'dlgs-138-2024-25-5',
   nisActivities: 'dlgs-138-2024-30-1',
   nisPenalties: 'dlgs-138-2024-38-9',
+  nisPenaltiesPublic: 'dlgs-138-2024-38-9-pa',
   nisAnnexI: 'dlgs-138-2024-allegato-1',
   nisAnnexII: 'dlgs-138-2024-allegato-2',
   nisAnnexIIManufacturing: 'dlgs-138-2024-allegato-2-fabbricazione',
@@ -249,8 +262,8 @@ function notAssessed(framework: ScopeFramework, headline: string, keys: Keys, ct
 
 export type CsrdBand = 'in' | 'filo' | 'out'
 
-/** In scope above both thresholds; "filo" above one, close to one, or listed below them. */
-export function classifyCsrd(employees: number, turnoverEur: number, listed: boolean): CsrdBand {
+/** In scope above both thresholds; "filo" above one or close to one. A listing does not count: art. 19 bis looks at size. */
+export function classifyCsrd(employees: number, turnoverEur: number): CsrdBand {
   const empOver = employees > CSRD_RULES.employees
   const revOver = turnoverEur > CSRD_RULES.turnoverEur
   if (empOver && revOver) return 'in'
@@ -258,22 +271,31 @@ export function classifyCsrd(employees: number, turnoverEur: number, listed: boo
   const empMargin = employees >= CSRD_RULES.employeesMargin.min && employees <= CSRD_RULES.employeesMargin.max
   const revMargin = turnoverEur >= CSRD_RULES.turnoverMarginEur.min && turnoverEur <= CSRD_RULES.turnoverMarginEur.max
   if (empMargin || revMargin) return 'filo'
-  if (listed) return 'filo'
   return 'out'
 }
 
-function csrdNotes(input: ScopeInput, ctx: TextContext): { notes: string[]; keys: Keys } {
+function csrdNotes(input: ScopeInput, ctx: TextContext, band?: CsrdBand): { notes: string[]; keys: Keys } {
   const notes: string[] = []
   const keys: Keys = []
+  if (input.listedEu && !input.nonEu && band !== 'in') {
+    notes.push(ctx.t('ambito.rules.csrd.noteListed'))
+  }
   if (input.wave1Reporter) {
-    notes.push(ctx.t('ambito.rules.csrd.noteWave1'))
+    notes.push(ctx.t(band === 'in' ? 'ambito.rules.csrd.noteWave1In' : 'ambito.rules.csrd.noteWave1'))
     keys.push('csrdAlreadyReporting', 'csrdItalyExemption', 'csrdMemberStateExemption')
   }
   if (input.groupRole === 'parent') {
     notes.push(ctx.t('ambito.rules.csrd.noteParent'))
     keys.push('csrdGroup')
   }
-  if (input.groupRole === 'subsidiary') notes.push(ctx.t('ambito.rules.csrd.noteSubsidiary'))
+  if (input.groupRole === 'subsidiary') {
+    notes.push(ctx.t('ambito.rules.csrd.noteSubsidiary'))
+    keys.push('csrdThirdCountryUnion', 'csrdThirdCountrySubsidiary', 'csrdItalyListedSubsidiary')
+  }
+  if (!input.nonEu) {
+    notes.push(ctx.t('ambito.rules.csrd.noteLegalForm'))
+    keys.push('csrdItalyLegalForm')
+  }
   return { notes, keys }
 }
 
@@ -282,9 +304,9 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
   const framework = 'CSRD' as const
   const firstYear = formatDate(SCOPE_DATES.csrdFirstYear, ctx)
   const fromLabel = t('ambito.rules.csrd.fromLabel', { date: firstYear })
-  const extra = csrdNotes(input, ctx)
 
   if (input.nonEu) {
+    const extra = csrdNotes(input, ctx)
     const keys: Keys = ['csrdThirdCountryUnion', 'csrdThirdCountrySubsidiary']
     if (input.euTurnoverEur == null) return notAssessed(framework, t('ambito.rules.csrd.nonEuMissing'), keys, ctx)
     const amounts = {
@@ -306,6 +328,21 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
         sources: sourcesOf([...keys, ...extra.keys], ctx),
       }
     }
+    // An issuer on a regulated market of the Union counts its own size, not only the turnover in the Union.
+    const issuer =
+      input.listedEu &&
+      (input.employees ?? 0) > CSRD_RULES.employees &&
+      (input.turnoverEur ?? 0) > CSRD_RULES.turnoverEur
+    if (issuer) {
+      return {
+        framework,
+        status: 'conditional',
+        headline: t('ambito.rules.csrd.nonEuIssuerHeadline'),
+        reasons: [t('ambito.rules.csrd.nonEuIssuerReason'), t('ambito.rules.csrd.nonEuUnderReason1', amounts)],
+        notes: [t('ambito.rules.csrd.nonEuIssuerNote'), ...extra.notes],
+        sources: sourcesOf(['csrdIssuers', 'csrdIssuerExemption', ...keys, ...extra.keys], ctx),
+      }
+    }
     return {
       framework,
       status: 'out_of_scope',
@@ -324,7 +361,8 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
   const turnover = input.turnoverEur
   const empOver = employees > CSRD_RULES.employees
   const revOver = turnover > CSRD_RULES.turnoverEur
-  const band = classifyCsrd(employees, turnover, input.listedEu)
+  const band = classifyCsrd(employees, turnover)
+  const extra = csrdNotes(input, ctx, band)
   const axis = [
     t('ambito.rules.csrd.axisEmployees', {
       count: formatInt(employees, locale),
@@ -355,17 +393,12 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
   const exemption = t('ambito.rules.csrd.noteItalyExemption')
 
   if (band === 'filo') {
-    const nearMargin =
-      (employees >= CSRD_RULES.employeesMargin.min && employees <= CSRD_RULES.employeesMargin.max) ||
-      (turnover >= CSRD_RULES.turnoverMarginEur.min && turnover <= CSRD_RULES.turnoverMarginEur.max)
     const reason =
       empOver && !revOver
         ? t('ambito.rules.csrd.borderEmployees')
         : revOver && !empOver
           ? t('ambito.rules.csrd.borderTurnover')
-          : input.listedEu && !nearMargin
-            ? t('ambito.rules.csrd.borderListed')
-            : t('ambito.rules.csrd.borderMargin')
+          : t('ambito.rules.csrd.borderMargin')
     return {
       framework,
       status: 'conditional',
@@ -482,8 +515,11 @@ function assessCsddd(input: ScopeInput, ctx: TextContext): ScopeResult {
     status: 'out_of_scope',
     headline: t('ambito.rules.csddd.outHeadline'),
     reasons: [which, ...axis, calendar],
-    notes: [t('ambito.rules.csddd.outNote', { threshold: formatInt(CSDDD_RULES.employees, locale) })],
-    sources: sourcesOf(['csdddThresholds', ...dates, 'csdddPartners'], ctx),
+    notes: [
+      t('ambito.rules.csddd.outNoteParent'),
+      t('ambito.rules.csddd.outNote', { threshold: formatInt(CSDDD_RULES.employees, locale) }),
+    ],
+    sources: sourcesOf(['csdddThresholds', 'csdddParent', ...dates, 'csdddPartners'], ctx),
   }
 }
 
@@ -494,7 +530,12 @@ export const AI_KEYS: AiKey[] = ['chat', 'gen', 'emo', 'deep']
 const AI_WHO: Record<AiKey, AiObligation['who']> = { chat: 'provider', gen: 'provider', emo: 'deployer', deep: 'deployer' }
 const AI_SOURCE: Record<AiKey, RuleSourceKey> = { chat: 'ai50_1', gen: 'ai50_2', emo: 'ai50_3', deep: 'ai50_4' }
 /** What each exception text also relies on. */
-const AI_EXTRA: Record<AiKey, Keys> = { chat: [], gen: ['aiLegacyMarking'], emo: ['aiEmotionsAtWork'], deep: [] }
+const AI_EXTRA: Record<AiKey, Keys> = {
+  chat: [],
+  gen: ['aiLegacyMarking', 'aiIntimateImages', 'aiChildAbuse'],
+  emo: ['aiEmotionsAtWork', 'aiSensitiveTraits'],
+  deep: ['aiIntimateImages', 'aiChildAbuse'],
+}
 
 /**
  * High-risk systems already on the market: the rule, the unit that counts, the systems the rule leaves out and the
@@ -528,6 +569,7 @@ export function aiObligations(ctx: TextContext): Record<AiKey, AiObligation> {
         legacy: formatDate(SCOPE_DATES.aiActLegacyMarking, ctx),
         applies: formatDate(SCOPE_DATES.aiActArt50, ctx),
         prohibitions: formatDate(SCOPE_DATES.aiActArt4And5, ctx),
+        added: formatDate(SCOPE_DATES.aiActNewProhibitions, ctx),
       }),
       article: source.article ?? '',
       source,
@@ -612,11 +654,15 @@ function assessAiAct(input: ScopeInput, ctx: TextContext): ScopeResult {
       [
         ...keys.map((k) => AI_SOURCE[k]),
         ...keys.flatMap((k) => AI_EXTRA[k]),
+        'aiProvider',
         'ai50_5',
         'aiApplication',
         'aiPenalties',
         'aiPenaltiesSme',
+        'aiPenaltiesMidCap',
         'italyAiAuthorities',
+        'italyAiSurveillance',
+        'italyAiPenalties',
         ...AI_LEGACY_HIGH_RISK,
       ],
       ctx,
@@ -935,7 +981,7 @@ function assessNis(input: ScopeInput, ctx: TextContext): ScopeResult {
       notes: [
         ...(financial ? [t('ambito.rules.nis.noteFinancial')] : []),
         categoryNote,
-        ...(financial ? [] : [t('ambito.rules.nis.notePenalties')]),
+        ...(financial ? [] : [t(sector === 'pa' ? 'ambito.rules.nis.notePenaltiesPublic' : 'ambito.rules.nis.notePenalties')]),
         ...groupNote,
       ],
       sources: sourcesOf(
@@ -945,7 +991,7 @@ function assessNis(input: ScopeInput, ctx: TextContext): ScopeResult {
           'nisEssential',
           'nisImportant',
           ...dutySources(duties),
-          ...(financial ? [] : (['nisPenalties'] as Keys)),
+          ...(financial ? [] : ([sector === 'pa' ? 'nisPenaltiesPublic' : 'nisPenalties'] as Keys)),
           ...groupKeys,
         ],
         ctx,

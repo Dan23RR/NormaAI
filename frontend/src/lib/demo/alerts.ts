@@ -187,14 +187,14 @@ const ALERTS: AlertRecord[] = [
       it: {
         title: "CRA: segnalazione delle vulnerabilità sfruttate già obbligatoria, piena applicazione dall'11 dicembre 2027",
         description:
-          "Dall'11 settembre 2026 i fabbricanti di prodotti con elementi digitali notificano le vulnerabilità attivamente sfruttate e gli incidenti gravi: preallarme entro 24 ore, notifica entro 72 ore. Il resto del regolamento si applica dall'11 dicembre 2027. Riguarda i controlli numerici di Alfa Macchine Utensili.",
+          "Dall'11 settembre 2026 i fabbricanti di prodotti con elementi digitali notificano le vulnerabilità attivamente sfruttate e gli incidenti gravi: preallarme entro 24 ore, notifica entro 72 ore. Gli altri obblighi dei fabbricanti si applicano dall'11 dicembre 2027. Riguarda i controlli numerici di Alfa Macchine Utensili.",
         actions_required: ['Definire chi riceve le segnalazioni e chi notifica', "Pianificare l'adeguamento dei prodotti entro il 2027"],
         source: 'Regolamento (UE) 2024/2847, art. 14 e art. 71',
       },
       en: {
         title: 'CRA: reporting of exploited vulnerabilities already mandatory, full application from 11 December 2027',
         description:
-          'Since 11 September 2026 manufacturers of products with digital elements notify actively exploited vulnerabilities and severe incidents: early warning within 24 hours, notification within 72 hours. The rest of the regulation applies from 11 December 2027. This concerns the numerical controls of Alfa Macchine Utensili.',
+          'Since 11 September 2026 manufacturers of products with digital elements notify actively exploited vulnerabilities and severe incidents: early warning within 24 hours, notification within 72 hours. The other obligations of manufacturers apply from 11 December 2027. This concerns the numerical controls of Alfa Macchine Utensili.',
         actions_required: ['Define who receives the reports and who notifies', 'Plan the adaptation of the products by 2027'],
         source: 'Regulation (EU) 2024/2847, Art. 14 and Art. 71',
       },

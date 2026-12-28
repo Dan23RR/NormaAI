@@ -67,7 +67,7 @@ describe('AlertsTab', () => {
     answer([alert({ document_check_id: CHECK_ID })])
     renderWithIntl(<AlertsTab today={TODAY} />)
     expect(await screen.findByText('Documento da rivedere: nota.docx')).toBeInTheDocument()
-    expect(screen.getByText(/^Ogni settimana le disposizioni citate in ciascun documento che tieni sotto controllo/)).toBeInTheDocument()
+    expect(screen.getByText(/^Quando il server è acceso, ogni settimana le disposizioni citate in ciascun documento che tieni sotto controllo/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Apri il controllo del documento' })).toHaveAttribute(
       'href',
       `/app/controlla/${CHECK_ID}`,
@@ -95,6 +95,6 @@ describe('AlertsTab', () => {
     answer([alert({ document_check_id: CHECK_ID })])
     renderWithIntl(<AlertsTab today={TODAY} />, { language: 'en' })
     expect(await screen.findByRole('link', { name: 'Open the check of the document' })).toBeInTheDocument()
-    expect(screen.getByText(/^Every week the provisions cited in each document you keep under watch/)).toBeInTheDocument()
+    expect(screen.getByText(/^When the server is running, every week the provisions cited in each document you keep under watch/)).toBeInTheDocument()
   })
 })

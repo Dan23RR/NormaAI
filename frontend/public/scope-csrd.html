@@ -198,7 +198,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
   <section class="block" aria-labelledby="calc-h">
     <h2 id="calc-h">La tua impresa</h2>
-    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. Le risposte restano nel tuo browser finché non decidi di inviarle.</p>
+    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. L'obbligo riguarda le società di capitali e le società di persone i cui soci hanno tutti responsabilità limitata; banche e assicurazioni in qualunque forma. Fondazioni, associazioni ed enti pubblici di regola non rientrano. Le risposte restano nel tuo browser finché non decidi di inviarle.</p>
 
     <form id="calc" novalidate>
       <div class="grid">
@@ -407,7 +407,6 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
     var empMargin = emp >= 850 && emp <= 1200;        // close to 1,000
     var revMargin = rev >= 380 && rev <= 550;         // close to EUR 450 million
     if (empMargin || revMargin) return 'filo';
-    if (listed) return 'filo';                        // listed below the thresholds: borderline
     return 'out';
   }
 
@@ -425,9 +424,19 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   // Italian transitional rule: art. 17, comma 3-bis, of D.Lgs. 125/2024, added
   // by art. 10 of decree-law 193/2026, converted by law 235/2026 (text in force on
   // Normattiva, 2026-12-28).
-  var ITALY = "<li><strong>In Italia.</strong> Per gli esercizi che iniziano tra il 1° gennaio 2026 e il 31 dicembre 2027 il D.Lgs. 125/2024 non si applica alle imprese con ricavi netti non superiori a 450 milioni di euro oppure con un numero medio di dipendenti non superiore a 1.000 (art. 17, comma 3-bis, introdotto dal decreto-legge 23 ottobre 2026, n. 193, convertito dalla legge 21 dicembre 2026, n. 235).</li>";
+  var ITALY = "<li><strong>In Italia.</strong> Per gli esercizi che iniziano tra il 1° gennaio 2026 e il 31 dicembre 2027 il D.Lgs. 125/2024 non si applica alle imprese con ricavi netti non superiori a 450 milioni di euro oppure con un numero medio di dipendenti non superiore a 1.000 (art. 17, comma 3-bis, introdotto dal decreto-legge 23 ottobre 2026, n. 193, convertito dalla legge 21 dicembre 2026, n. 235). La deroga copre solo questi due esercizi.</li>";
 
-  var CHAIN = "<li><strong>Richieste dei clienti.</strong> Per le imprese fino a 1.000 dipendenti che stanno nella catena del valore di un'impresa obbligata, la direttiva prevede il diritto di rifiutare le informazioni che vanno oltre i principi di rendicontazione volontari e vieta all'impresa obbligata di imporle per contratto (direttiva 2013/34/UE, art. 19 bis, par. 3; gli Stati membri devono recepirla entro il 19 marzo 2027).</li>";
+  // Listed companies below both thresholds: the decree still names the small and medium ones.
+  var LISTED = "<li><strong>Società quotate.</strong> Nella direttiva l'obbligo dipende ormai solo dalle due soglie, anche per le società quotate (art. 19 bis, par. 1). Il D.Lgs. 125/2024 nomina però ancora le piccole e medie imprese quotate (art. 3, comma 1, e art. 17, comma 1, lettera c): finché l'Italia non recepisce la direttiva, su questo punto il decreto e la direttiva non dicono la stessa cosa.</li>";
+
+  var CHAIN = "<li><strong>Richieste dei clienti.</strong> Per le imprese fino a 1.000 dipendenti che stanno nella catena del valore di un'impresa obbligata, la direttiva prevede il diritto di rifiutare le informazioni che vanno oltre i principi di rendicontazione volontari e vieta all'impresa obbligata di imporle per contratto (direttiva 2013/34/UE, art. 19 bis, par. 3; gli Stati membri devono recepirla entro il 19 marzo 2027). Vale per le richieste fatte ai fini della rendicontazione di sostenibilità, non per quelle fatte per altri scopi, come la dovuta diligenza, e si applica dagli esercizi che iniziano dal 1° gennaio 2027.</li>";
+
+  // Art. 40 bis of directive 2013/34/EU as amended by directive (EU) 2026/470, and art. 5
+  // of D.Lgs. 125/2024, not yet amended (Normattiva, 2026-12-28).
+  var THIRD = "<li><strong>Gruppi di paesi terzi.</strong> Se la tua società o succursale fa capo a un'impresa con sede fuori dall'Unione, l'obbligo può nascere anche sotto queste soglie: quando il gruppo ha superato 450 milioni di euro di ricavi nell'Unione in ciascuno degli ultimi due esercizi, e la società o la succursale 200 milioni nell'esercizio precedente. Vale dagli esercizi che iniziano dal 1° gennaio 2028 (direttiva 2013/34/UE, art. 40 bis). Finché l'Italia non recepisce la direttiva (UE) 2026/470, il D.Lgs. 125/2024, art. 5, indica soglie più basse: 150 milioni per il gruppo e 40 per la succursale.</li>";
+
+  // Who already reported: the Italian exclusion starts with the financial years of 2026.
+  var WAVE1 = "<li><strong>Rendiconti già dall'esercizio 2024.</strong> La direttiva lascia agli Stati membri la possibilità di esentare, per gli esercizi che iniziano tra il 1° gennaio 2025 e il 31 dicembre 2026, chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma). In Italia l'esclusione parte dagli esercizi iniziati dal 1° gennaio 2026: per l'esercizio iniziato nel 2025 l'obbligo di chi rendicontava già resta.</li>";
 
   function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
 
@@ -450,35 +459,40 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       title = "Con questi numeri la tua impresa supera entrambe le soglie della CSRD.";
       body = "Superi sia i 1.000 dipendenti medi sia i 450 milioni di euro di ricavi netti: salvo esenzioni, la relazione sulla gestione deve contenere la rendicontazione di sostenibilità, redatta secondo i principi europei di rendicontazione (art. 19 bis, par. 1 e 4). Le nuove soglie si applicano agli esercizi che iniziano dal 1° gennaio 2027 (direttiva (UE) 2022/2464, art. 5, par. 2, come modificato).";
       notes = '<ul class="notes">'
-        + "<li><strong>Gruppi.</strong> Un'impresa figlia è esentata se è inclusa nella relazione consolidata sulla gestione della capogruppo, alle condizioni dell'art. 19 bis, par. 9. Per una capogruppo le due soglie si misurano su base consolidata (art. 29 bis, par. 1).</li>"
+        + "<li><strong>Gruppi.</strong> Un'impresa figlia è esentata se è inclusa nella relazione consolidata sulla gestione della capogruppo, alle condizioni dell'art. 19 bis, par. 9. In Italia, fino al recepimento, l'esonero non vale per le grandi società figlie quotate (D.Lgs. 125/2024, art. 7, comma 5). Per una capogruppo le due soglie si misurano su base consolidata (art. 29 bis, par. 1).</li>"
         + (wave1 ? "<li><strong>Rendiconti già dall'esercizio 2024.</strong> Continui senza interruzione: la possibilità di esenzione per gli esercizi 2025 e 2026 riguarda solo chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma).</li>" : '')
+        + THIRD
         + '</ul>';
     } else if (band === 'filo'){
       tone = 'warn';
-      tag = "Fuori ambito oggi, vicino al confine";
+      tag = wave1 ? "Fuori dalle nuove soglie, vicino al confine" : "Fuori ambito oggi, vicino al confine";
+      var outNow = wave1 ? "con le nuove soglie sei fuori dall'obbligo" : "oggi sei fuori dall'obbligo";
       var reason;
-      if (empOver && !revOver) reason = "Superi la soglia dei dipendenti ma non quella dei ricavi. Le due soglie valgono insieme, quindi oggi sei fuori dall'obbligo: basta però una crescita dei ricavi o un cambio di perimetro per entrarci.";
-      else if (revOver && !empOver) reason = "Superi la soglia dei ricavi ma non quella dei dipendenti. Le due soglie valgono insieme, quindi oggi sei fuori dall'obbligo: un aumento dell'organico o un consolidamento può farti entrare.";
-      else if (listed && !(emp>=850||rev>=380)) reason = "Sei sotto entrambe le soglie. Nella direttiva l'obbligo dipende ormai solo da quelle, anche per le società quotate (art. 19 bis, par. 1). Il D.Lgs. 125/2024 nomina però ancora le piccole e medie imprese quotate (art. 3, comma 1, e art. 17, comma 1, lettera c): finché l'Italia non recepisce la direttiva, su questo punto il decreto e la direttiva non dicono la stessa cosa.";
-      else reason = "Oggi sei fuori dall'obbligo, ma a ridosso di una soglia: piccole variazioni di organico, ricavi o perimetro di consolidamento possono farti entrare o uscire da un esercizio all'altro.";
-      title = "Oggi sei fuori dall'obbligo CSRD, ma vicino al confine.";
+      if (empOver && !revOver) reason = "Superi la soglia dei dipendenti ma non quella dei ricavi. Le due soglie valgono insieme, quindi " + outNow + ": basta però una crescita dei ricavi o un cambio di perimetro per entrarci.";
+      else if (revOver && !empOver) reason = "Superi la soglia dei ricavi ma non quella dei dipendenti. Le due soglie valgono insieme, quindi " + outNow + ": un aumento dell'organico o un consolidamento può farti entrare.";
+      else reason = "Sei sotto entrambe le soglie, quindi " + outNow + ", ma a ridosso di una delle due. Per entrare dovresti superare insieme 1.000 dipendenti medi e 450 milioni di euro di ricavi netti.";
+      title = wave1 ? "Con le nuove soglie sei fuori dall'obbligo CSRD, ma vicino al confine." : "Oggi sei fuori dall'obbligo CSRD, ma vicino al confine.";
       body = reason;
       notes = '<ul class="notes">'
         + "<li><strong>Quando si misura.</strong> Le soglie si verificano alla data di chiusura del bilancio; per una capogruppo, su base consolidata (art. 19 bis, par. 1, e art. 29 bis, par. 1).</li>"
         + ITALY
+        + (listed ? LISTED : '')
         + (empOver ? '' : CHAIN)
-        + (wave1 ? "<li><strong>Rendiconti già dall'esercizio 2024.</strong> La direttiva lascia agli Stati membri la possibilità di esentare, per gli esercizi che iniziano tra il 1° gennaio 2025 e il 31 dicembre 2026, chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma).</li>" : '')
+        + THIRD
+        + (wave1 ? WAVE1 : '')
         + '</ul>';
     } else {
       tone = 'ok';
       tag = "Fuori ambito";
-      title = "Con questi numeri sei fuori dall'obbligo di rendicontazione CSRD.";
-      body = "Non superi né i 1.000 dipendenti medi né i 450 milioni di euro di ricavi netti: l'obbligo diretto non ti riguarda. Restano alcune cose da sapere:";
+      title = wave1 ? "Con le nuove soglie sei fuori dall'obbligo di rendicontazione CSRD." : "Con questi numeri sei fuori dall'obbligo di rendicontazione CSRD.";
+      body = "Non superi né i 1.000 dipendenti medi né i 450 milioni di euro di ricavi netti: l'obbligo dell'art. 19 bis non scatta. Restano alcune cose da sapere:";
       notes = '<ul class="notes">'
         + ITALY
+        + (listed ? LISTED : '')
         + CHAIN
-        + "<li><strong>Dovere di diligenza (CSDDD).</strong> Si applica direttamente solo alle società con più di 5.000 dipendenti e un fatturato netto mondiale superiore a 1,5 miliardi di euro (direttiva (UE) 2024/1760, art. 2, par. 1); gli Stati membri la applicano dal 26 luglio 2029 (art. 37).</li>"
-        + (wave1 ? "<li><strong>Rendiconti già dall'esercizio 2024.</strong> La direttiva lascia agli Stati membri la possibilità di esentare, per gli esercizi che iniziano tra il 1° gennaio 2025 e il 31 dicembre 2026, chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma).</li>" : '')
+        + THIRD
+        + "<li><strong>Dovere di diligenza (CSDDD).</strong> Si applica alle società con più di 5.000 dipendenti e un fatturato netto mondiale superiore a 1,5 miliardi di euro. Rientrano anche la capogruppo di un gruppo che raggiunge queste soglie, alcune reti in franchising o licenza e le società di paesi terzi con più di 1,5 miliardi di fatturato nell'Unione (direttiva (UE) 2024/1760, art. 2, par. 1 e 2). Gli Stati membri la applicano dal 26 luglio 2029 (art. 37).</li>"
+        + (wave1 ? WAVE1 : '')
         + '</ul>';
     }
 

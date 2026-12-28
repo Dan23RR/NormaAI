@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { classifyCsrd } from '@/lib/scope/rules'
 
 /**
  * The two static checkers decide in the browser, with a script inside the
@@ -108,6 +109,31 @@ describe('AI Act checker verdicts', () => {
     expect(resultText()).toContain('15 milioni di euro')
     expect(resultText()).toContain('legge 23 settembre 2025, n. 132')
     expect($('#result .later').textContent).toContain('regolamento (UE) 2026/1744')
+  })
+
+  // Regulation (EU) 2024/1689, consolidated text of 27 July 2026.
+  it('says who is the provider of a system made to order', () => {
+    tick('q-chat')
+    submit()
+    expect(resultText()).toContain('il fornitore sei tu (art. 3, punto 3)')
+    expect(resultText()).toContain('spunta anche la seconda casella')
+  })
+
+  it.each([
+    ['q-gen', 'lettere b bis) e b ter)'],
+    ['q-deep', 'lettere b bis) e b ter)'],
+    ['q-emo', 'dedurre razza, opinioni politiche'],
+  ])('names the prohibitions next to the situation they concern: %s', (box, words) => {
+    tick(box)
+    submit()
+    expect(resultText()).toContain(words)
+  })
+
+  it('gives the lower ceiling to small mid-caps too, and the Italian decree on sanctions', () => {
+    tick('q-chat')
+    submit()
+    expect(resultText()).toContain('piccole imprese a media capitalizzazione')
+    expect(resultText()).toContain('D.Lgs. 7 ottobre 2026, n. 179')
   })
 
   it('follows the examples, and an emptied form after an answer is an answer', () => {
@@ -223,10 +249,9 @@ describe('CSRD checker verdicts', () => {
     expect($('#lead')).toBeNull()
   })
 
-  // The classification as it has always been: both thresholds must be EXCEEDED
-  // (more than 1,000 employees and more than EUR 450 million), one alone or a
-  // value close to a threshold is the borderline band, a listed company below
-  // both is borderline too.
+  // Both thresholds must be EXCEEDED (more than 1,000 employees and more than
+  // EUR 450 million), one alone or a value close to a threshold is the
+  // borderline band.
   it.each([
     ['600', '120', 'Fuori ambito'],
     ['100', '10', 'Fuori ambito'],
@@ -245,10 +270,51 @@ describe('CSRD checker verdicts', () => {
     expect(badge()).toBe(expected)
   })
 
-  it('treats a listed company below both thresholds as borderline, and says why', () => {
-    check('100', '10', { listed: true })
+  // A listed company with 120 employees and EUR 30 million was told "close to the
+  // border": it is not. What it needs is the note on the text of the Italian decree.
+  it('does not call a small listed company borderline, and tells it what the decree still says', () => {
+    check('120', '30', { listed: true })
+    expect(badge()).toBe('Fuori ambito')
+    expect(resultText()).toContain('piccole e medie imprese quotate')
+    check('120', '30')
+    expect(resultText()).not.toContain('piccole e medie imprese quotate')
+    check('900', '100', { listed: true })
     expect(badge()).toBe('Fuori ambito oggi, vicino al confine')
-    expect($('#result .v-body').textContent).toContain('piccole e medie imprese quotate')
+    expect(resultText()).toContain('piccole e medie imprese quotate')
+  })
+
+  // Directive 2013/34/EU, art. 40 bis: the subsidiary or branch of a group from outside
+  // the Union may have to publish below the thresholds of art. 19 bis.
+  it.each([
+    ['400', '250'],
+    ['1200', '380'],
+    ['1500', '620'],
+  ])('tells %s employees and %s million about groups from third countries', (employees, revenue) => {
+    check(employees, revenue)
+    const note = all('#result ul.notes li').find((el) => el.textContent?.startsWith('Gruppi di paesi terzi.'))
+    expect(note?.textContent).toContain('200 milioni')
+    expect(note?.textContent).toContain('1° gennaio 2028')
+    expect(note?.textContent).toContain('art. 40 bis')
+    expect(resultText()).not.toContain('non ti riguarda')
+  })
+
+  it('says which legal forms the rule covers, next to the form', () => {
+    const hint = $('#calc-h').parentElement?.querySelector('.hint')?.textContent
+    expect(hint).toContain('Fondazioni, associazioni ed enti pubblici di regola non rientrano')
+  })
+
+  // The rule is written twice: the page is a file on its own, with no imports.
+  it('gives the answer of the scope check of the demo, on both sides of every number', () => {
+    const badges = { in: 'In ambito', filo: 'Fuori ambito oggi, vicino al confine', out: 'Fuori ambito' }
+    for (const employees of [1, 120, 849, 850, 999, 1000, 1001, 1200, 1201, 5000]) {
+      for (const millions of [1, 30, 379, 380, 449, 450, 451, 550, 551, 900]) {
+        for (const listed of [false, true]) {
+          check(String(employees), String(millions), { listed })
+          const expected = badges[classifyCsrd(employees, millions * 1_000_000)]
+          expect(badge(), `${employees} employees, ${millions} million, listed: ${listed}`).toBe(expected)
+        }
+      }
+    }
   })
 
   it('explains which threshold is exceeded', () => {
@@ -259,7 +325,7 @@ describe('CSRD checker verdicts', () => {
     expect($('#result .v-body').textContent).toContain('soglia dei ricavi ma non quella dei dipendenti')
     expect(resultText()).toContain('Richieste dei clienti')
     check('900', '100')
-    expect($('#result .v-body').textContent).toContain('a ridosso di una soglia')
+    expect($('#result .v-body').textContent).toContain('dovresti superare insieme 1.000 dipendenti medi e 450 milioni')
   })
 
   it('reads Italian number formats and shows them grouped', () => {
@@ -293,8 +359,20 @@ describe('CSRD checker verdicts', () => {
     expect(resultText()).toContain('Continui senza interruzione')
     check('1200', '380', { wave1: true })
     expect(resultText()).toContain('possibilità di esentare')
-    check('600', '120', { wave1: true })
-    expect(all('#result ul.notes li')).toHaveLength(4)
+    // The Italian exclusion covers the financial years that start in 2026 and 2027 only.
+    for (const [employees, revenue] of [['1200', '380'], ['700', '200']]) {
+      check(employees, revenue, { wave1: true })
+      expect(resultText()).toContain("per l'esercizio iniziato nel 2025 l'obbligo di chi rendicontava già resta")
+      expect(resultText()).not.toMatch(/oggi sei fuori dall'obbligo/i)
+      check(employees, revenue)
+      expect(resultText()).not.toContain('esercizio iniziato nel 2025')
+    }
+  })
+
+  it('does not say that the due diligence directive covers large companies only', () => {
+    check('600', '120')
+    expect(resultText()).toContain('la capogruppo di un gruppo che raggiunge queste soglie')
+    expect(resultText()).not.toContain('Si applica direttamente solo')
   })
 
   it('follows the three examples and sends nothing by itself', () => {

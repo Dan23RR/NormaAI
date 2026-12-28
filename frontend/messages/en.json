@@ -981,10 +981,10 @@
         "groupAnnexI": "Annex I: sectors of high criticality",
         "groupAnnexII": "Annex II: other critical sectors",
         "groupOther": "Other cases",
-        "anySize": "It is a provider the decree covers whatever its size",
-        "anySizeHelp": "Public electronic communications networks or publicly available electronic communications services, trust services, top-level domain name registries, DNS services, domain name registration (Art. 3(5)).",
-        "linked": "It is an enterprise linked to a NIS entity and runs its systems, security or ICT services",
-        "linkedHelp": "For example the group company that runs the network and information systems or the cybersecurity of an essential or important entity (Art. 3(10))."
+        "anySize": "It is an entity the decree covers whatever its size",
+        "anySizeHelp": "Critical entities identified under Directive (EU) 2022/2557, public electronic communications networks or publicly available electronic communications services, trust services, top-level domain name registries, DNS services, domain name registration (Art. 3(5)).",
+        "linked": "It is an enterprise linked to a NIS entity and decides its security measures or runs its systems, security or ICT services",
+        "linkedHelp": "For example the group company that runs the network and information systems or the cybersecurity of an essential or important entity, or the parent company that decides its risk-management measures (Art. 3(10))."
       },
       "machinery": {
         "legend": "Machinery: Regulation (EU) 2023/1230",
@@ -1014,7 +1014,7 @@
       },
       "submit": "Check the scope",
       "reset": "Clear the form",
-      "numberError": "Enter a number, for example 1,200."
+      "numberError": "Write the whole number, digits only: for example 4,993,000,000."
     },
     "nis": {
       "sectors": {
@@ -1134,20 +1134,25 @@
         "inHeadline": "The company is almost certainly within the scope of CSRD reporting.",
         "inReason": "You exceed both cumulative thresholds: net turnover above 450 million euro and more than 1,000 employees on average (Directive 2013/34/EU, Art. 19a(1)). The management report must include the sustainability information.",
         "inNote1": "In Italy, Legislative Decree 125/2024 applies from the financial years starting from {date} to the large undertakings that were not already reporting (Art. 17(1)(b)).",
-        "borderHeadline": "Outside the CSRD obligation today, but on the edge of the threshold.",
-        "borderEmployees": "You exceed the employee threshold but not the turnover one: since the rule is cumulative, you are outside the obligation today, but a rise in turnover or a change of perimeter is enough to bring you in.",
-        "borderTurnover": "You exceed the turnover threshold but not the employee one: since the rule is cumulative, you are outside the obligation today, but net hiring or a consolidation can bring you in.",
-        "borderMargin": "You are outside the obligation today, but close to a threshold: small changes in headcount, turnover or consolidation perimeter make you swing in and out from one financial year to the next.",
+        "borderHeadline": "Outside the CSRD obligation under the new thresholds, but close to the border.",
+        "borderEmployees": "You exceed the employee threshold but not the turnover one: since the rule is cumulative, you are outside the obligation under the new thresholds, but a rise in turnover or a change of perimeter is enough to bring you in.",
+        "borderTurnover": "You exceed the turnover threshold but not the employee one: since the rule is cumulative, you are outside the obligation under the new thresholds, but net hiring or a consolidation can bring you in.",
+        "borderMargin": "You are below both thresholds, but close to one of them. To come into scope you would have to exceed both 1,000 employees on average and 450 million euro of net turnover.",
         "borderCheck": "This is the case where a precise check on the accounts is worth the most.",
         "borderNote1": "The thresholds are measured at the balance sheet date: with acquisitions or restructuring under way, redo the count at year end.",
-        "noteProtected": "If you are in the value chain of a company that has to report and you do not exceed {threshold} employees, you are a \"protected undertaking\": you may refuse to give information beyond what the voluntary reporting standards specify (Directive 2013/34/EU, Art. 19a(3)).",
+        "noteProtected": "If you are in the value chain of a company that has to report and you do not exceed {threshold} employees, you are a \"protected undertaking\": you may refuse to give information beyond what the voluntary reporting standards specify (Directive 2013/34/EU, Art. 19a(3)). This covers requests made for sustainability reporting, not requests made for other purposes, such as due diligence.",
         "noteItalyExemption": "In Italy, for the financial years starting between 1 January 2026 and 31 December 2027, Legislative Decree 125/2024 does not apply to undertakings with a net turnover not above 450 million euro or with no more than 1,000 employees on average (Art. 17(3-bis)).",
         "outHeadline": "Probably outside the scope of mandatory CSRD reporting.",
         "outReason": "You do not exceed the cumulative thresholds of Art. 19a of Directive 2013/34/EU (net turnover above 450 million euro and more than 1,000 employees): the direct obligation is not triggered.",
-        "noteWave1": "You indicated reporting already under way: if you do not exceed the thresholds, for the financial years starting between 1 January 2026 and 31 December 2027 the exclusion of Art. 17(3-bis) of Legislative Decree 125/2024 applies; Directive (EU) 2022/2464 leaves Member States the option to exempt financial years 2025 and 2026 (Art. 5(2)).",
+        "noteWave1": "You indicated reporting already under way. If you do not exceed the thresholds, in Italy the exclusion covers the financial years starting between 1 January 2026 and 31 December 2027 (Legislative Decree 125/2024, Art. 17(3-bis)): for the financial year started in 2025 the obligation remains. Directive (EU) 2022/2464 leaves Member States the option to exempt financial years 2025 and 2026 (Art. 5(2)): in another Member State, check whether it used it.",
         "noteParent": "Parent company: the thresholds are read on a consolidated basis (Directive 2013/34/EU, Art. 29a(1)).",
-        "noteSubsidiary": "Subsidiary: scope may depend on the consolidation perimeter and on the parent company’s reporting. A precise check at group level is needed.",
-        "borderListed": "You are a listed company below the thresholds: Art. 19a looks at size, not at listing, but the position of a listed company has to be confirmed case by case (regulated-market obligations, group perimeter)."
+        "noteSubsidiary": "Subsidiary: scope may depend on the consolidation perimeter and on the parent company’s reporting. If the parent company is established outside the Union, for financial years starting from 1 January 2028 the subsidiary may have to publish the group’s report even below these thresholds: when the group exceeded 450 million euro of turnover in the Union in each of the last two financial years, and the subsidiary 200 million in the preceding one (Directive 2013/34/EU, Art. 40a(1)). In Italy, until transposition, a large listed subsidiary is not exempted by the parent company’s report (Legislative Decree 125/2024, Art. 7(5)). A precise check at group level is needed.",
+        "nonEuIssuerHeadline": "As a company listed in the Union, it may be within the scope of CSRD reporting.",
+        "nonEuIssuerReason": "The company exceeds 1,000 employees and 450 million euro of net turnover and is listed on a regulated market of the Union: for issuers these two thresholds are read on the whole company, not only on the turnover in the Union (Directive (EU) 2022/2464, Art. 5(2), third subparagraph, point (b)(i)).",
+        "nonEuIssuerNote": "The authority of the home Member State may exempt a third-country issuer whose country has equivalent rules (Directive 2004/109/EC, Art. 23(1)): a precise check is needed.",
+        "noteListed": "Listed company: in the Directive the obligation now depends only on the two thresholds (Art. 19a(1)). Legislative Decree 125/2024 still names listed small and medium-sized enterprises (Art. 3(1) and Art. 17(1)(c)): until Italy transposes Directive (EU) 2026/470, the two texts do not say the same on this point.",
+        "noteWave1In": "You indicated reporting already under way: above both thresholds it goes on without interruption. The option to exempt financial years 2025 and 2026 covers only companies that do not exceed both (Directive (EU) 2022/2464, Art. 5(2), last subparagraph).",
+        "noteLegalForm": "The obligation covers companies limited by shares or by guarantee, and partnerships whose members all have limited liability; banks and insurers in any legal form. Foundations, associations and public bodies are as a rule outside (Legislative Decree 125/2024, Art. 2(1) and (6))."
       },
       "csddd": {
         "nonEuMissing": "Enter the net turnover generated in the Union to assess the CSDDD as a third-country company.",
@@ -1165,7 +1170,8 @@
         "outHeadline": "Outside the direct thresholds of the due diligence duty (CSDDD).",
         "outReasonOne": "You exceed only one of the two cumulative thresholds: the direct obligation is not triggered today.",
         "outReasonNone": "You do not exceed the cumulative thresholds (more than 5,000 employees and a net worldwide turnover above 1.5 billion euro): the direct obligation is not triggered.",
-        "outNote": "As a supplier of a group in scope you may receive requests for information: if you have fewer than {threshold} employees the company may ask only when it cannot reasonably obtain the information by other means (Art. 8(2a)(a))."
+        "outNote": "As a supplier of a group in scope you may receive requests for information: if you have fewer than {threshold} employees the company may ask only when it cannot reasonably obtain the information by other means (Art. 8(2a)(a)).",
+        "outNoteParent": "The parent company of a group that reaches these thresholds is also covered, even if it does not exceed them alone, and so are some franchising or licensing networks (Art. 2(1)(b) and (c))."
       },
       "aiAct": {
         "notAnswered": "Answer the four AI questions to assess the transparency obligations of Art. 50.",
@@ -1177,32 +1183,32 @@
         "noneNote4": "High-risk systems: the rules apply from {annexIII} for the systems of Annex III and from {annexI} for those of Annex I (Art. 113).",
         "inHeadline": "Art. 50, applicable from {date}, covers the situations you indicated.",
         "inFromLabel": "Applicable from {date} (Art. 113)",
-        "inReason1": "Mind who the addressee is: some obligations fall on whoever provides the system, others on whoever uses it. If your role is only that of deployer, the provider obligations fall on your provider, and vice versa.",
+        "inReason1": "Mind who the addressee is: some obligations fall on whoever provides the system, others on whoever uses it. If your role is only that of deployer, the provider obligations fall on your provider, and vice versa. If you had the system developed and you put it into service under your own name or trademark, you are the provider (Art. 3, point (3)).",
         "inReason2": "The information must be given in a clear and distinguishable manner, at the latest at the time of the first interaction or exposure (Art. 50(5)).",
-        "inNote1": "Penalties: up to 15 million euro or, for an undertaking, up to 3% of total worldwide annual turnover, whichever is higher; for SMEs, start-ups included, the lower of the two applies (Art. 99(4) and (6)).",
-        "inNote2": "In Italy, Law 132/2025 designates AgID and ACN as National Authorities for artificial intelligence (Art. 20(1)).",
+        "inNote1": "Penalties: up to 15 million euro or, for an undertaking, up to 3% of total worldwide annual turnover, whichever is higher; for SMEs, start-ups included, and for small mid-caps the lower of the two applies (Art. 99(4), (6) and (6a)).",
+        "inNote2": "In Italy, Law 132/2025 designates AgID and ACN as National Authorities for artificial intelligence (Art. 20(1)). Legislative Decree 179/2026, in force since 23 October 2026, sets the market surveillance authorities (Art. 5) and the penalties (Arts. 22 and 23), also for Art. 50.",
         "inNote3": "The rules on the high-risk systems of Annex III apply from {date} (Art. 113)."
       },
       "obligations": {
         "chat": {
           "title": "Chatbots and assistants: the person must know they are talking to an AI",
           "requirement": "AI systems meant to interact directly with people must be designed and developed so that the person is informed they are interacting with an AI, unless this is obvious to a reasonably informed and attentive person.",
-          "exception": "Exception: systems authorised by law to detect, prevent, investigate or prosecute criminal offences. If you buy the chatbot from a third party, the design obligation is the provider’s, but checking that it complies is in your interest."
+          "exception": "Exception: systems authorised by law to detect, prevent, investigate or prosecute criminal offences. If you buy the chatbot from a third party, the design obligation is the provider’s, but checking that it complies is in your interest. If the chatbot generates text, audio or images, the provider as a rule must also mark the generated content (paragraph 2): tick that box too."
         },
         "gen": {
           "title": "Generated content: machine-readable marking",
           "requirement": "Providers of systems that generate synthetic content (audio, images, video or text) must ensure the outputs are marked in a machine-readable format and detectable as artificially generated or manipulated.",
-          "exception": "Exceptions: standard editing assistance functions or functions that do not substantially alter the input data. For systems placed on the market before {applies} the deadline to comply is {legacy} (Art. 111(4))."
+          "exception": "Exceptions: standard editing assistance functions or functions that do not substantially alter the input data. For systems placed on the market before {applies} the deadline to comply is {legacy} (Art. 111(4)). From {added} the systems that generate or manipulate realistic intimate images of an identifiable person without consent, or child sexual abuse material, are prohibited (Art. 5(1)(ba) and (bb))."
         },
         "emo": {
           "title": "Emotion recognition and biometric categorisation: inform the people exposed",
           "requirement": "Whoever uses an emotion recognition or biometric categorisation system informs the natural persons exposed to it about how the system operates.",
-          "exception": "Mind the prohibitions applicable from {prohibitions}: inferring emotions in the workplace and in education institutions is prohibited, except for medical or safety reasons (Art. 5(1)(f))."
+          "exception": "Mind the prohibitions applicable from {prohibitions}: inferring emotions in the workplace and in education institutions is prohibited, except for medical or safety reasons (Art. 5(1)(f)); using biometric data to infer race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation is prohibited too (point (g))."
         },
         "deep": {
           "title": "Deepfakes and published AI texts: disclose their origin",
           "requirement": "Whoever uses a system that generates or manipulates image, audio or video content constituting a deepfake must disclose that the content has been artificially generated or manipulated. The same applies to AI-generated texts published to inform the public on matters of public interest.",
-          "exception": "Exceptions: for evidently artistic, creative or satirical works it is enough to disclose the existence of the generated content without hampering the work; for texts, the obligation does not apply where there is human review or editorial control and a natural or legal person holds editorial responsibility."
+          "exception": "Exceptions: for evidently artistic, creative or satirical works it is enough to disclose the existence of the generated content without hampering the work; for texts, the obligation does not apply where there is human review or editorial control and a natural or legal person holds editorial responsibility. From {added} the systems that generate or manipulate realistic intimate images of an identifiable person without consent, or child sexual abuse material, are prohibited (Art. 5(1)(ba) and (bb))."
         }
       },
       "work": {
@@ -1292,8 +1298,8 @@
         "reasonAnnexII": "Sector of Annex II (other critical sectors): {sector}.",
         "reasonNotSmall": "You exceed the ceilings for small enterprises (fewer than {employees} persons and a turnover or balance sheet total not above {amount}): the decree applies (Art. 3(2)).",
         "reasonSmall": "You are within the ceilings for small enterprises (fewer than {employees} persons and a turnover or balance sheet total not above {amount}): the decree does not apply by size (Art. 3(2)).",
-        "reasonLinked": "Enterprise linked to an essential or important entity with a role in its systems, its security or its ICT services: the decree applies whatever the size (Art. 3(10)).",
-        "reasonAnySize": "Provider the decree covers whatever its size (Art. 3(5)).",
+        "reasonLinked": "Enterprise linked to an essential or important entity with a role in its security measures, its systems or its ICT services: the decree applies whatever the size (Art. 3(10)).",
+        "reasonAnySize": "Entity the decree covers whatever its size (Art. 3(5)).",
         "reasonPublic": "Public administration of the categories of Annex III: the decree applies whatever the size (Art. 3(6)).",
         "annexIVReason": "For the types of Annex IV the decree applies, whatever the size, to the entities identified by the national competent NIS authority (Art. 3(8)).",
         "annexIVNote": "ACN notifies the entity of its identification for the purpose of registering on the platform (Art. 3(13)).",
@@ -1304,7 +1310,7 @@
         "missingTurnover": "Fewer than {employees} employees and balance sheet total above {amount}: the company exceeds the ceilings only if turnover is also above {amount}. Enter the net turnover.",
         "category": {
           "essential": "Likely category: essential entity, as a sector of Annex I above the ceilings for medium-sized enterprises (Art. 6(1)(a)). The category is communicated by ACN with the entry in the list.",
-          "important": "Likely category: important entity (Art. 6(3)). The category is communicated by ACN with the entry in the list.",
+          "important": "Likely category: important entity (Art. 6(3)), unless the decree treats the entity as essential on other grounds, as with critical entities and some providers of networks and digital services (Art. 6(1)(b) to (e) and (2)). The category is communicated by ACN with the entry in the list.",
           "depends": "Essential if the company exceeds the ceilings for medium-sized enterprises (250 persons, or turnover above 50 million euro and balance sheet total above 43 million), otherwise important (Art. 6): enter the balance sheet total to tell the two apart.",
           "byAuthority": "The category (essential or important) is communicated by ACN with the entry in the list (Art. 7(3))."
         },
@@ -1330,14 +1336,15 @@
           },
           "incidents": {
             "title": "Notification of significant incidents to CSIRT Italia",
-            "requirement": "Early notification within 24 hours of becoming aware of the significant incident, notification within 72 hours, final report within one month of the notification.",
+            "requirement": "Early warning within 24 hours of becoming aware of the significant incident, notification within 72 hours, final report within one month of the notification.",
             "exception": "Deadlines: for the entities entered in the list in 2026 the obligation runs from {incidents2026} (ACN Determination No 127434/2026, Art. 1(2)) and the CSIRT contact person must be designated by 31 December of the year of entry (ACN Determination No 314287/2026, Art. 7(1)); for those entered in 2025 the deadline is nine months from receiving the communication of entry (ACN Determination No 379907 of 19 December 2025, Art. 3(2))."
           },
           "activities": {
             "title": "List of activities and services",
             "requirement": "From 1 May to 30 June of each year, starting from the first communication of entry in the list, the entities communicate and update on the platform the list of their activities and services, with the relevance category of each."
           }
-        }
+        },
+        "notePenaltiesPublic": "Penalties for public administrations: from 25,000 to 125,000 euro for essential entities, reduced by one third for important entities (Art. 38(9)(c) and (d))."
       },
       "machinery": {
         "notAnswered": "Indicate the company’s roles with regard to machinery (or \"None of these roles\") to assess the Machinery Regulation.",
@@ -1476,7 +1483,7 @@
       "eudr-application": {
         "title": "Deforestation Regulation: application of the obligations",
         "who": "Whoever places or makes available on the Union market, or exports, the products of Annex I linked to cattle, cocoa, coffee, oil palm, rubber, soya and wood",
-        "what": "Articles 3 to 13, 16 to 24 and Articles 26, 31 and 32 apply from this date (Art. 38(2)). For operators that are micro or small undertakings the date is 30 June 2027 (Art. 38(3))."
+        "what": "Articles 3 to 13, 16 to 24 and Articles 26, 31 and 32 apply from this date (Art. 38(2)). For operators that are micro or small undertakings the date is 30 June 2027 (Art. 38(3)). For some products added to the annex in 2026 (among them soluble coffee, soaps and some chemical derivatives of palm oil) it is 30 December 2027 (Annex I)."
       },
       "nis2-csirt-contact-2026": {
         "title": "NIS: CSIRT contact person for the entities entered in the list in 2026",
@@ -1491,7 +1498,7 @@
       "nis2-incidents-2026": {
         "title": "NIS: incident notification for the entities entered in the list in 2026",
         "who": "Entities entered in the list of NIS entities during 2026",
-        "what": "From this date the obligation to notify significant incidents runs (ACN Determination No 127434/2026, Art. 1(2)): early notification within 24 hours and notification within 72 hours to CSIRT Italia (Legislative Decree 138/2024, Art. 25(5))."
+        "what": "From this date the obligation to notify significant incidents runs (ACN Determination No 127434/2026, Art. 1(2)): early warning within 24 hours and notification within 72 hours to CSIRT Italia (Legislative Decree 138/2024, Art. 25(5))."
       },
       "machinery-application": {
         "title": "Machinery Regulation: application",
@@ -1612,7 +1619,7 @@
       "emptyTitle": "No alerts for your organisation",
       "emptyDescription": "An alert appears here when the weekly re-check finds that a provision cited in a document you keep under watch has changed or has been repealed.",
       "clearFilters": "Clear the filters",
-      "origin": "Every week the provisions cited in each document you keep under watch are compared with the official text in force; if one has changed or has been repealed, an alert appears here with a link to the check of the document.",
+      "origin": "When the server is running, every week the provisions cited in each document you keep under watch are compared with the text in force; if one has changed or has been repealed, an alert appears here with a link to the check of the document.",
       "aiNotice": "Alerts without a linked document may be generated by an AI system (Regulation (EU) 2024/1689, Art. 50). Check the official text before binding decisions."
     },
     "analyze": {

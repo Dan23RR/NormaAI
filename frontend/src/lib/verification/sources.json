@@ -16,6 +16,10 @@
       "it": "Direttiva (UE) 2022/2464 (CSRD), come modificata dalla direttiva (UE) 2026/470",
       "en": "Directive (EU) 2022/2464 (CSRD), as amended by Directive (EU) 2026/470"
     },
+    "32004L0109": {
+      "it": "Direttiva 2004/109/CE (trasparenza)",
+      "en": "Directive 2004/109/EC (Transparency Directive)"
+    },
     "32026L0470": {
       "it": "Direttiva (UE) 2026/470 (Omnibus I)",
       "en": "Directive (EU) 2026/470 (Omnibus I)"
@@ -111,6 +115,18 @@
       "excerpt": "I fornitori e i deployer di sistemi di IA adottano misure volte a sostenere lo sviluppo dell'alfabetizzazione in materia di IA del loro personale [...] Tale obbligo non impone ai fornitori o ai deployer di garantire un livello specifico di alfabetizzazione in materia di IA per alcuna persona."
     },
     {
+      "id": "ai-act-3-3",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Art. 3",
+      "lang": "IT",
+      "label": {
+        "it": "art. 3, punto 3",
+        "en": "Art. 3, point (3)"
+      },
+      "excerpt": "che fa sviluppare un sistema di IA o un modello di IA per finalità generali e immette tale sistema o modello sul mercato o mette in servizio il sistema di IA con il proprio nome o marchio"
+    },
+    {
       "id": "ai-act-5-1-f",
       "kind": "eurlex",
       "act": "32024R1689",
@@ -122,6 +138,19 @@
         "en": "Art. 5(1)(f)"
       },
       "excerpt": "l'uso di sistemi di IA per inferire le emozioni di una persona fisica nell'ambito del luogo di lavoro e degli istituti di istruzione, tranne laddove l'uso del sistema di IA sia destinato a essere messo in funzione o immesso sul mercato per motivi medici o di sicurezza"
+    },
+    {
+      "id": "ai-act-5-1-g",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Art. 5",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 5, par. 1, lett. g)",
+        "en": "Art. 5(1)(g)"
+      },
+      "excerpt": "sistemi di categorizzazione biometrica che classificano individualmente le persone fisiche sulla base dei loro dati biometrici per trarre deduzioni o inferenze in merito a razza, opinioni politiche, appartenenza sindacale, convinzioni religiose o filosofiche, vita sessuale o orientamento sessuale"
     },
     {
       "id": "ai-act-5-1-bbis",
@@ -304,6 +333,19 @@
         "en": "Art. 99(6)"
       },
       "excerpt": "Nel caso delle PMI, comprese le start-up, ciascuna sanzione pecuniaria di cui al presente articolo è pari al massimo alle percentuali o all'importo di cui ai paragrafi 3, 4 e 5, se inferiore."
+    },
+    {
+      "id": "ai-act-99-6bis",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Art. 99",
+      "paragraph": "6 bis",
+      "lang": "IT",
+      "label": {
+        "it": "art. 99, par. 6 bis",
+        "en": "Art. 99(6a)"
+      },
+      "excerpt": "Nel caso delle piccole imprese a media capitalizzazione, ciascuna sanzione pecuniaria di cui ai paragrafi 4 e 5 è pari al massimo alle percentuali o all'importo di cui a tali paragrafi, se inferiore"
     },
     {
       "id": "ai-act-111-1",
@@ -540,6 +582,32 @@
       "excerpt": "per gli esercizi aventi inizio il [...] gennaio 2027 o in data successiva: i) alle imprese che, alla data di chiusura del bilancio, presentano ricavi netti delle vendite e delle prestazioni superiori a 450 000 000 EUR e superano un numero medio di 1 000 dipendenti occupati durante l'esercizio"
     },
     {
+      "id": "csrd-5-2-emittenti",
+      "kind": "eurlex",
+      "act": "32022L2464",
+      "article": "Art. 5",
+      "paragraph": "2",
+      "lang": "IT",
+      "label": {
+        "it": "art. 5, par. 2, terzo comma, lett. b), punto i)",
+        "en": "Art. 5(2), third subparagraph, point (b)(i)"
+      },
+      "excerpt": "agli emittenti quali definiti all'articolo 2, paragrafo 1, lettera d), della direttiva 2004/109/CE che costituiscono imprese e che, alla data di chiusura del bilancio, presentano ricavi netti delle vendite e delle prestazioni superiori a 450 000 000 EUR e superano un numero medio di 1 000 dipendenti occupati durante l'esercizio"
+    },
+    {
+      "id": "dir-2004-109-23-1",
+      "kind": "eurlex",
+      "act": "32004L0109",
+      "article": "Art. 23",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 23, par. 1",
+        "en": "Art. 23(1)"
+      },
+      "excerpt": "Quando la sede legale dell'emittente è situata in un paese terzo, l'autorità competente dello Stato membro d'origine può esentare tale emittente dagli obblighi di cui agli articoli da 4 a 7"
+    },
+    {
       "id": "csrd-5-2-esenzione",
       "kind": "eurlex",
       "act": "32022L2464",
@@ -577,6 +645,19 @@
         "en": "Art. 2(1)(a)"
       },
       "excerpt": "avere avuto, in media, più di 5 000 dipendenti e un fatturato netto a livello mondiale superiore a 1 500 000 000 EUR nell'ultimo esercizio per il quale è stato o avrebbe dovuto essere adottato il bilancio d'esercizio"
+    },
+    {
+      "id": "csddd-2-1-b",
+      "kind": "eurlex",
+      "act": "32024L1760",
+      "article": "Art. 2",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 2, par. 1, lett. b)",
+        "en": "Art. 2(1)(b)"
+      },
+      "excerpt": "pur senza raggiungere i limiti minimi di cui alla lettera a), essere la società capogruppo di un gruppo che ha raggiunto tali limiti minimi"
     },
     {
       "id": "csddd-2-2-a",
@@ -1060,6 +1141,18 @@
       "excerpt": "Fatta eccezione per i prodotti che figurano nell'allegato del regolamento (UE) n. 995/2010, per gli operatori, siano essi persone fisiche o microimprese o piccole imprese [...] che erano costituiti come tali al 31 dicembre 2024, gli articoli di cui al paragrafo 2 del presente articolo si applicano a decorrere dal 30 giugno 2027"
     },
     {
+      "id": "eudr-allegato-1-2027",
+      "kind": "eurlex",
+      "act": "32023R1115",
+      "article": "Annex I",
+      "lang": "IT",
+      "label": {
+        "it": "allegato I",
+        "en": "Annex I"
+      },
+      "excerpt": "Estratti, essenze e concentrati di caffè (A decorrere dal 30 dicembre 2027)"
+    },
+    {
       "id": "rec-2003-361-2-1",
       "kind": "eurlex",
       "act": "32003H0361",
@@ -1359,6 +1452,19 @@
       "excerpt": "per i soggetti essenziali, escluse le pubbliche amministrazioni, con sanzioni amministrative pecuniarie fino a un massimo di euro 10.000.000 o del 2% del totale del fatturato annuo su scala mondiale per l'esercizio precedente del soggetto [...] per i soggetti importanti, escluse le pubbliche amministrazioni, con sanzioni amministrative pecuniarie fino a un massimo di euro 7.000.000 o dell'1,4% del totale del fatturato annuo su scala mondiale per l'esercizio precedente del soggetto"
     },
     {
+      "id": "dlgs-138-2024-38-9-pa",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:2024-09-04;138",
+      "article": "Art. 38",
+      "paragraph": "9",
+      "lang": "IT",
+      "label": {
+        "it": "art. 38, comma 9, lett. c) e d)",
+        "en": "Art. 38(9)(c) and (d)"
+      },
+      "excerpt": "per le pubbliche amministrazioni di cui all'allegato III [...] che sono soggetti essenziali, con sanzioni amministrative pecuniarie da euro 25.000 a euro 125.000"
+    },
+    {
       "id": "dlgs-138-2024-allegato-1",
       "kind": "normattiva",
       "act": "urn:nir:stato:decreto.legislativo:2024-09-04;138",
@@ -1631,6 +1737,32 @@
       "excerpt": "l'Agenzia per l'Italia digitale (AgID) e l'Agenzia per la cybersicurezza nazionale (ACN) sono designate quali Autorità nazionali per l'intelligenza artificiale"
     },
     {
+      "id": "dlgs-179-2026-5-1",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:2026-10-07;179",
+      "article": "Art. 5",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 5, comma 1",
+        "en": "Art. 5(1)"
+      },
+      "excerpt": "l'ACN, per la vigilanza del mercato sui sistemi di IA"
+    },
+    {
+      "id": "dlgs-179-2026-23-2",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:2026-10-07;179",
+      "article": "Art. 23",
+      "paragraph": "2",
+      "lang": "IT",
+      "label": {
+        "it": "art. 23, comma 2",
+        "en": "Art. 23(2)"
+      },
+      "excerpt": "nonchè agli articoli 50, 73 e 80 del regolamento IA è soggetto alla sanzione amministrativa pecuniaria fino a euro 15.000.000 ovvero, se superiore, fino al 3 per cento del fatturato mondiale totale annuo dell'esercizio precedente"
+    },
+    {
       "id": "dlgs-152-1997-1bis-1",
       "kind": "normattiva",
       "act": "urn:nir:stato:decreto.legislativo:1997-05-26;152",
@@ -1838,6 +1970,32 @@
         "en": "Art. 17(3-bis)"
       },
       "excerpt": "per gli esercizi finanziari aventi inizio tra il 1° gennaio 2026 e il 31 dicembre 2027, il presente decreto non si applica in ogni caso alle imprese che, su base individuale o, ove applicabile, su base consolidata, presentano ricavi netti delle vendite e delle prestazioni non superiori a euro 450.000.000 ovvero un numero medio di dipendenti occupati durante l'esercizio non superiore a 1.000"
+    },
+    {
+      "id": "dlgs-125-2024-2-1",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:2024-09-06;125",
+      "article": "Art. 2",
+      "paragraph": "1",
+      "lang": "IT",
+      "label": {
+        "it": "art. 2, comma 1",
+        "en": "Art. 2(1)"
+      },
+      "excerpt": "costituite nella forma giuridica della società per azioni, della società in accomandita per azioni, della società a responsabilità limitata"
+    },
+    {
+      "id": "dlgs-125-2024-7-5",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:2024-09-06;125",
+      "article": "Art. 7",
+      "paragraph": "5",
+      "lang": "IT",
+      "label": {
+        "it": "art. 7, comma 5",
+        "en": "Art. 7(5)"
+      },
+      "excerpt": "Le esenzioni di cui al presente articolo non si applicano alle società di grandi dimensioni i cui valori mobiliari siano ammessi alla negoziazione su mercati regolamentati italiani o dell'Unione europea"
     },
     {
       "id": "dlgs-96-2026-9-1",

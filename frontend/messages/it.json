@@ -981,10 +981,10 @@
         "groupAnnexI": "Allegato I: settori ad alta criticità",
         "groupAnnexII": "Allegato II: altri settori critici",
         "groupOther": "Altri casi",
-        "anySize": "È un fornitore che il decreto considera a prescindere dalle dimensioni",
-        "anySizeHelp": "Reti pubbliche o servizi di comunicazione elettronica accessibili al pubblico, servizi fiduciari, registri dei nomi di dominio di primo livello, servizi DNS, registrazione dei nomi di dominio (art. 3, comma 5).",
-        "linked": "È un’impresa collegata a un soggetto NIS e ne gestisce sistemi, sicurezza o servizi TIC",
-        "linkedHelp": "Per esempio la società del gruppo che gestisce i sistemi informativi e di rete o la sicurezza informatica di un soggetto essenziale o importante (art. 3, comma 10)."
+        "anySize": "È un soggetto che il decreto considera a prescindere dalle dimensioni",
+        "anySizeHelp": "Soggetti critici individuati secondo la direttiva (UE) 2022/2557, reti pubbliche o servizi di comunicazione elettronica accessibili al pubblico, servizi fiduciari, registri dei nomi di dominio di primo livello, servizi DNS, registrazione dei nomi di dominio (art. 3, comma 5).",
+        "linked": "È un’impresa collegata a un soggetto NIS e ne decide le misure di sicurezza o ne gestisce sistemi, sicurezza o servizi TIC",
+        "linkedHelp": "Per esempio la società del gruppo che gestisce i sistemi informativi e di rete o la sicurezza informatica di un soggetto essenziale o importante, o la capogruppo che ne decide le misure di gestione del rischio (art. 3, comma 10)."
       },
       "machinery": {
         "legend": "Macchine: regolamento (UE) 2023/1230",
@@ -1014,7 +1014,7 @@
       },
       "submit": "Verifica l’ambito",
       "reset": "Azzera il modulo",
-      "numberError": "Inserisci un numero, per esempio 1.200."
+      "numberError": "Scrivi il numero per intero, solo in cifre: per esempio 4.993.000.000."
     },
     "nis": {
       "sectors": {
@@ -1134,20 +1134,25 @@
         "inHeadline": "L’impresa è quasi certamente in ambito di rendicontazione CSRD.",
         "inReason": "Superi entrambe le soglie cumulative: ricavi netti superiori a 450 milioni di euro e più di 1.000 dipendenti in media (direttiva 2013/34/UE, art. 19 bis, par. 1). La relazione sulla gestione deve includere le informazioni di sostenibilità.",
         "inNote1": "In Italia il D.Lgs. 125/2024 si applica dagli esercizi che iniziano dal {date} alle imprese di grandi dimensioni che non rendicontavano già (art. 17, comma 1, lett. b)).",
-        "borderHeadline": "Oggi fuori dall’obbligo CSRD, ma sul filo della soglia.",
-        "borderEmployees": "Superi la soglia dei dipendenti ma non quella dei ricavi: poiché la regola è cumulativa, oggi sei fuori dall’obbligo, ma basta una crescita dei ricavi o un cambio di perimetro per entrarci.",
-        "borderTurnover": "Superi la soglia dei ricavi ma non quella dei dipendenti: poiché la regola è cumulativa, oggi sei fuori dall’obbligo, ma un’assunzione netta o un consolidamento può farti entrare.",
-        "borderMargin": "Oggi sei fuori dall’obbligo, ma sei a ridosso di una soglia: piccole variazioni di organico, ricavi o perimetro di consolidamento ti fanno oscillare dentro e fuori da un esercizio all’altro.",
+        "borderHeadline": "Con le nuove soglie sei fuori dall’obbligo CSRD, ma vicino al confine.",
+        "borderEmployees": "Superi la soglia dei dipendenti ma non quella dei ricavi: poiché la regola è cumulativa, con le nuove soglie sei fuori dall’obbligo, ma basta una crescita dei ricavi o un cambio di perimetro per entrarci.",
+        "borderTurnover": "Superi la soglia dei ricavi ma non quella dei dipendenti: poiché la regola è cumulativa, con le nuove soglie sei fuori dall’obbligo, ma un’assunzione netta o un consolidamento può farti entrare.",
+        "borderMargin": "Sei sotto entrambe le soglie, ma a ridosso di una delle due. Per entrare dovresti superare insieme 1.000 dipendenti medi e 450 milioni di euro di ricavi netti.",
         "borderCheck": "È il caso in cui una verifica puntuale sui dati di bilancio vale di più.",
         "borderNote1": "Le soglie si misurano alla data di chiusura del bilancio: con acquisizioni o riassetti in corso conviene rifare il conto a fine esercizio.",
-        "noteProtected": "Se sei nella catena del valore di un’impresa obbligata e non superi {threshold} dipendenti, sei un’«impresa protetta»: puoi rifiutarti di fornire informazioni oltre quelle dei principi di rendicontazione volontari (direttiva 2013/34/UE, art. 19 bis, par. 3).",
+        "noteProtected": "Se sei nella catena del valore di un’impresa obbligata e non superi {threshold} dipendenti, sei un’«impresa protetta»: puoi rifiutarti di fornire informazioni oltre quelle dei principi di rendicontazione volontari (direttiva 2013/34/UE, art. 19 bis, par. 3). Vale per le richieste fatte ai fini della rendicontazione di sostenibilità, non per quelle fatte per altri scopi, come il dovere di diligenza.",
         "noteItalyExemption": "In Italia, per gli esercizi che iniziano tra il 1 gennaio 2026 e il 31 dicembre 2027, il D.Lgs. 125/2024 non si applica alle imprese con ricavi netti non superiori a 450 milioni di euro o con non più di 1.000 dipendenti in media (art. 17, comma 3-bis).",
         "outHeadline": "Probabilmente fuori dall’ambito di rendicontazione CSRD obbligatoria.",
         "outReason": "Non superi le soglie cumulative dell’art. 19 bis della direttiva 2013/34/UE (ricavi netti superiori a 450 milioni di euro e più di 1.000 dipendenti): l’obbligo diretto non scatta.",
-        "noteWave1": "Hai indicato una rendicontazione già in corso: se non superi le soglie, per gli esercizi che iniziano tra il 1 gennaio 2026 e il 31 dicembre 2027 vale l’esclusione dell’art. 17, comma 3-bis, del D.Lgs. 125/2024; la direttiva (UE) 2022/2464 lascia agli Stati membri la facoltà di esentare gli esercizi 2025 e 2026 (art. 5, par. 2).",
+        "noteWave1": "Hai indicato una rendicontazione già in corso. Se non superi le soglie, in Italia l’esclusione vale per gli esercizi che iniziano tra il 1 gennaio 2026 e il 31 dicembre 2027 (D.Lgs. 125/2024, art. 17, comma 3-bis): per l’esercizio iniziato nel 2025 l’obbligo resta. La direttiva (UE) 2022/2464 lascia agli Stati membri la facoltà di esentare gli esercizi 2025 e 2026 (art. 5, par. 2): in un altro Stato membro controlla se l’ha usata.",
         "noteParent": "Capogruppo: le soglie si leggono su base consolidata (direttiva 2013/34/UE, art. 29 bis, par. 1).",
-        "noteSubsidiary": "Società controllata: l’ambito può dipendere dal perimetro di consolidamento e dalla rendicontazione della capogruppo. Serve una verifica puntuale sul gruppo.",
-        "borderListed": "Sei una società quotata sotto le soglie: l’art. 19 bis guarda alla dimensione, non alla quotazione, ma la posizione di una quotata va confermata caso per caso (obblighi da mercato regolamentato, perimetro di gruppo)."
+        "noteSubsidiary": "Società controllata: l’ambito può dipendere dal perimetro di consolidamento e dalla rendicontazione della capogruppo. Se la capogruppo ha sede fuori dall’Unione, dagli esercizi che iniziano dal 1 gennaio 2028 la figlia può dover pubblicare la relazione del gruppo anche sotto queste soglie: quando il gruppo ha superato 450 milioni di euro di ricavi nell’Unione in ciascuno degli ultimi due esercizi e la figlia 200 milioni nell’esercizio precedente (direttiva 2013/34/UE, art. 40 bis, par. 1). In Italia, fino al recepimento, una grande società figlia quotata non è esonerata dalla relazione della capogruppo (D.Lgs. 125/2024, art. 7, comma 5). Serve una verifica puntuale sul gruppo.",
+        "nonEuIssuerHeadline": "Come società quotata nell’Unione può rientrare nella rendicontazione CSRD.",
+        "nonEuIssuerReason": "L’impresa supera 1.000 dipendenti e 450 milioni di euro di ricavi netti ed è quotata in un mercato regolamentato dell’Unione: per gli emittenti queste due soglie si guardano sull’impresa intera, non sui soli ricavi nell’Unione (direttiva (UE) 2022/2464, art. 5, par. 2, terzo comma, lett. b), punto i)).",
+        "nonEuIssuerNote": "L’autorità dello Stato membro d’origine può esentare un emittente di un Paese terzo che ha regole equivalenti (direttiva 2004/109/CE, art. 23, par. 1): serve una verifica puntuale.",
+        "noteListed": "Società quotata: nella direttiva l’obbligo dipende ormai solo dalle due soglie (art. 19 bis, par. 1). Il D.Lgs. 125/2024 nomina però ancora le piccole e medie imprese quotate (art. 3, comma 1, e art. 17, comma 1, lett. c)): finché l’Italia non recepisce la direttiva (UE) 2026/470, su questo punto i due testi non dicono la stessa cosa.",
+        "noteWave1In": "Hai indicato una rendicontazione già in corso: sopra le due soglie continua senza interruzione. La facoltà di esentare gli esercizi 2025 e 2026 riguarda solo chi non le supera entrambe (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma).",
+        "noteLegalForm": "L’obbligo riguarda le società di capitali e le società di persone i cui soci hanno tutti responsabilità limitata; banche e assicurazioni in qualunque forma. Fondazioni, associazioni ed enti pubblici di regola non rientrano (D.Lgs. 125/2024, art. 2, commi 1 e 6)."
       },
       "csddd": {
         "nonEuMissing": "Indica i ricavi netti realizzati nell’Unione per valutare la CSDDD come impresa di un Paese terzo.",
@@ -1165,7 +1170,8 @@
         "outHeadline": "Fuori dalle soglie dirette del dovere di diligenza (CSDDD).",
         "outReasonOne": "Superi una sola delle due soglie cumulative: l’obbligo diretto oggi non scatta.",
         "outReasonNone": "Non superi le soglie cumulative (più di 5.000 dipendenti e fatturato netto mondiale superiore a 1,5 miliardi di euro): l’obbligo diretto non scatta.",
-        "outNote": "Come fornitore di un gruppo obbligato puoi ricevere richieste di informazioni: se hai meno di {threshold} dipendenti la società può chiederle solo quando non le può ragionevolmente ottenere con altri mezzi (art. 8, par. 2 bis, lett. a))."
+        "outNote": "Come fornitore di un gruppo obbligato puoi ricevere richieste di informazioni: se hai meno di {threshold} dipendenti la società può chiederle solo quando non le può ragionevolmente ottenere con altri mezzi (art. 8, par. 2 bis, lett. a)).",
+        "outNoteParent": "Rientrano anche la capogruppo di un gruppo che raggiunge queste soglie, pur senza superarle da sola, e alcune reti in franchising o licenza (art. 2, par. 1, lett. b) e c))."
       },
       "aiAct": {
         "notAnswered": "Rispondi alle quattro domande sull’IA per valutare gli obblighi di trasparenza dell’art. 50.",
@@ -1177,32 +1183,32 @@
         "noneNote4": "Sistemi ad alto rischio: le regole si applicano dal {annexIII} per i sistemi dell’allegato III e dal {annexI} per quelli dell’allegato I (art. 113).",
         "inHeadline": "L’art. 50, in applicazione dal {date}, riguarda le situazioni che hai indicato.",
         "inFromLabel": "In applicazione dal {date} (art. 113)",
-        "inReason1": "Attenzione a chi è il destinatario: alcuni obblighi gravano su chi fornisce il sistema, altri su chi lo utilizza. Se il tuo ruolo è solo di utilizzatore, gli obblighi del fornitore gravano sul tuo fornitore, e viceversa.",
+        "inReason1": "Attenzione a chi è il destinatario: alcuni obblighi gravano su chi fornisce il sistema, altri su chi lo utilizza. Se il tuo ruolo è solo di utilizzatore, gli obblighi del fornitore gravano sul tuo fornitore, e viceversa. Se hai fatto sviluppare il sistema e lo metti in servizio con il tuo nome o marchio, il fornitore sei tu (art. 3, punto 3).",
         "inReason2": "Le informazioni vanno date in maniera chiara e distinguibile, al più tardi al momento della prima interazione o esposizione (art. 50, par. 5).",
-        "inNote1": "Sanzioni: fino a 15 milioni di euro o, per un’impresa, fino al 3% del fatturato mondiale totale annuo, se superiore; per le PMI, start-up comprese, vale l’importo inferiore tra i due (art. 99, par. 4 e 6).",
-        "inNote2": "In Italia la legge 132/2025 designa AgID e ACN quali Autorità nazionali per l’intelligenza artificiale (art. 20, comma 1).",
+        "inNote1": "Sanzioni: fino a 15 milioni di euro o, per un’impresa, fino al 3% del fatturato mondiale totale annuo, se superiore; per le PMI, start-up comprese, e per le piccole imprese a media capitalizzazione vale l’importo inferiore tra i due (art. 99, par. 4, 6 e 6 bis).",
+        "inNote2": "In Italia la legge 132/2025 designa AgID e ACN quali Autorità nazionali per l’intelligenza artificiale (art. 20, comma 1). Il D.Lgs. 179/2026, in vigore dal 23 ottobre 2026, fissa le autorità di vigilanza del mercato (art. 5) e le sanzioni (artt. 22 e 23), anche per l’art. 50.",
         "inNote3": "Le regole sui sistemi ad alto rischio dell’allegato III si applicano dal {date} (art. 113)."
       },
       "obligations": {
         "chat": {
           "title": "Chatbot e assistenti: la persona deve sapere che sta parlando con un’IA",
           "requirement": "I sistemi di IA destinati a interagire direttamente con le persone vanno progettati e sviluppati in modo che la persona sia informata di stare interagendo con un’IA, a meno che ciò non sia evidente per una persona ragionevolmente informata e attenta.",
-          "exception": "Eccezione: sistemi autorizzati dalla legge per accertare, prevenire, indagare o perseguire reati. Se il chatbot lo compri da terzi, l’obbligo di progettazione è del fornitore, ma verificare che lo rispetti conviene a te."
+          "exception": "Eccezione: sistemi autorizzati dalla legge per accertare, prevenire, indagare o perseguire reati. Se il chatbot lo compri da terzi, l’obbligo di progettazione è del fornitore, ma verificare che lo rispetti conviene a te. Se il chatbot genera testo, audio o immagini, al fornitore tocca di regola anche la marcatura dei contenuti generati (par. 2): spunta anche quella voce."
         },
         "gen": {
           "title": "Contenuti generati: marcatura leggibile dalle macchine",
           "requirement": "I fornitori di sistemi che generano contenuti sintetici (audio, immagini, video o testo) devono garantire che gli output siano marcati in un formato leggibile meccanicamente e rilevabili come generati o manipolati artificialmente.",
-          "exception": "Eccezioni: funzioni di assistenza per l’editing standard o che non modificano in modo sostanziale i dati di input. Per i sistemi immessi sul mercato prima del {applies} il termine per conformarsi è il {legacy} (art. 111, par. 4)."
+          "exception": "Eccezioni: funzioni di assistenza per l’editing standard o che non modificano in modo sostanziale i dati di input. Per i sistemi immessi sul mercato prima del {applies} il termine per conformarsi è il {legacy} (art. 111, par. 4). Dal {added} sono vietati i sistemi che generano o manipolano immagini intime realistiche di una persona riconoscibile senza il suo consenso, o materiale pedopornografico (art. 5, par. 1, lett. b bis) e b ter))."
         },
         "emo": {
           "title": "Riconoscimento delle emozioni e categorizzazione biometrica: informare le persone esposte",
           "requirement": "Chi utilizza un sistema di riconoscimento delle emozioni o di categorizzazione biometrica informa le persone fisiche che vi sono esposte sul funzionamento del sistema.",
-          "exception": "Attenzione ai divieti in applicazione dal {prohibitions}: inferire le emozioni sul luogo di lavoro e negli istituti di istruzione è vietato, salvo motivi medici o di sicurezza (art. 5, par. 1, lett. f))."
+          "exception": "Attenzione ai divieti in applicazione dal {prohibitions}: inferire le emozioni sul luogo di lavoro e negli istituti di istruzione è vietato, salvo motivi medici o di sicurezza (art. 5, par. 1, lett. f)); è vietato anche usare i dati biometrici per dedurre razza, opinioni politiche, appartenenza sindacale, convinzioni religiose o filosofiche, vita sessuale o orientamento sessuale (lett. g))."
         },
         "deep": {
           "title": "Deepfake e testi IA pubblicati: dichiararne l’origine",
           "requirement": "Chi utilizza un sistema che genera o manipola immagini, audio o video costituenti deepfake deve rendere noto che il contenuto è stato generato o manipolato artificialmente. Lo stesso vale per i testi generati dall’IA pubblicati per informare il pubblico su questioni di interesse pubblico.",
-          "exception": "Eccezioni: per opere manifestamente artistiche, creative o satiriche basta rivelare l’esistenza dei contenuti generati senza ostacolare l’opera; per i testi, l’obbligo non si applica se c’è revisione umana o controllo editoriale e una persona fisica o giuridica ha la responsabilità editoriale."
+          "exception": "Eccezioni: per opere manifestamente artistiche, creative o satiriche basta rivelare l’esistenza dei contenuti generati senza ostacolare l’opera; per i testi, l’obbligo non si applica se c’è revisione umana o controllo editoriale e una persona fisica o giuridica ha la responsabilità editoriale. Dal {added} sono vietati i sistemi che generano o manipolano immagini intime realistiche di una persona riconoscibile senza il suo consenso, o materiale pedopornografico (art. 5, par. 1, lett. b bis) e b ter))."
         }
       },
       "work": {
@@ -1285,26 +1291,26 @@
         "inHeadline": "L’impresa rientra nell’ambito del decreto NIS.",
         "financialHeadline": "Settore bancario o dei mercati finanziari: per i capi IV e V del decreto NIS vale DORA.",
         "noSectorHeadline": "Dalle risposte, l’impresa è fuori dall’ambito del decreto NIS.",
-        "smallHeadline": "Settore NIS, ma sotto i massimali delle piccole imprese: fuori dall’ambito.",
+        "smallHeadline": "Settore NIS, ma entro i massimali delle piccole imprese: fuori dall’ambito.",
         "sizeDependsHeadline": "Settore NIS: l’ambito dipende dalla classe dimensionale.",
         "annexIVHeadline": "Tipologia dell’allegato IV: il decreto si applica solo se ACN individua il soggetto.",
         "reasonAnnexI": "Settore dell’allegato I (alta criticità): {sector}.",
         "reasonAnnexII": "Settore dell’allegato II (altri settori critici): {sector}.",
         "reasonNotSmall": "Superi i massimali delle piccole imprese (meno di {employees} persone e fatturato o totale di bilancio non superiori a {amount}): il decreto si applica (art. 3, comma 2).",
         "reasonSmall": "Sei entro i massimali delle piccole imprese (meno di {employees} persone e fatturato o totale di bilancio non superiori a {amount}): il decreto non si applica per dimensione (art. 3, comma 2).",
-        "reasonLinked": "Impresa collegata a un soggetto essenziale o importante con un ruolo sui suoi sistemi, sulla sua sicurezza o sui suoi servizi TIC: il decreto si applica a prescindere dalle dimensioni (art. 3, comma 10).",
-        "reasonAnySize": "Fornitore che il decreto considera a prescindere dalle dimensioni (art. 3, comma 5).",
+        "reasonLinked": "Impresa collegata a un soggetto essenziale o importante con un ruolo sulle sue misure di sicurezza, sui suoi sistemi o sui suoi servizi TIC: il decreto si applica a prescindere dalle dimensioni (art. 3, comma 10).",
+        "reasonAnySize": "Soggetto che il decreto considera a prescindere dalle dimensioni (art. 3, comma 5).",
         "reasonPublic": "Pubblica amministrazione delle categorie dell’allegato III: il decreto si applica a prescindere dalle dimensioni (art. 3, comma 6).",
         "annexIVReason": "Per le tipologie dell’allegato IV il decreto si applica, a prescindere dalle dimensioni, ai soggetti individuati dall’Autorità nazionale competente NIS (art. 3, comma 8).",
         "annexIVNote": "ACN notifica al soggetto la sua individuazione ai fini della registrazione sulla piattaforma (art. 3, comma 13).",
         "noSectorReason": "Il decreto riguarda i settori degli allegati I e II, le pubbliche amministrazioni dell’allegato III e le tipologie dell’allegato IV: nessuno è stato indicato.",
         "missingEmployees": "Indica il numero di dipendenti per valutare la classe dimensionale ai fini NIS.",
-        "missingFinancials": "Con meno di {employees} dipendenti servono ricavi netti o totale di bilancio: sotto {amount} per uno dei due l’impresa è piccola e fuori ambito.",
+        "missingFinancials": "Con meno di {employees} dipendenti servono ricavi netti o totale di bilancio: non oltre {amount} per uno dei due l’impresa è piccola e fuori ambito.",
         "missingBalance": "Meno di {employees} dipendenti e ricavi oltre {amount}: l’impresa supera i massimali solo se anche il totale di bilancio supera {amount}. Indica il totale di bilancio.",
         "missingTurnover": "Meno di {employees} dipendenti e totale di bilancio oltre {amount}: l’impresa supera i massimali solo se anche i ricavi superano {amount}. Indica i ricavi netti.",
         "category": {
           "essential": "Categoria probabile: soggetto essenziale, perché settore dell’allegato I sopra i massimali delle medie imprese (art. 6, comma 1, lett. a)). La categoria è comunicata da ACN con l’inserimento nell’elenco.",
-          "important": "Categoria probabile: soggetto importante (art. 6, comma 3). La categoria è comunicata da ACN con l’inserimento nell’elenco.",
+          "important": "Categoria probabile: soggetto importante (art. 6, comma 3), salvo i casi in cui il decreto considera essenziale un soggetto per altre ragioni, come i soggetti critici e alcuni fornitori di reti e servizi digitali (art. 6, comma 1, lett. da b) a e), e comma 2). La categoria è comunicata da ACN con l’inserimento nell’elenco.",
           "depends": "Essenziale se l’impresa supera i massimali delle medie imprese (250 persone, oppure fatturato oltre 50 milioni di euro e totale di bilancio oltre 43 milioni), altrimenti importante (art. 6): indica il totale di bilancio per distinguere.",
           "byAuthority": "La categoria (essenziale o importante) è comunicata da ACN con l’inserimento nell’elenco (art. 7, comma 3)."
         },
@@ -1337,7 +1343,8 @@
             "title": "Elenco delle attività e dei servizi",
             "requirement": "Dal 1 maggio al 30 giugno di ogni anno, a partire dalla prima comunicazione di inserimento nell’elenco, i soggetti comunicano e aggiornano sulla piattaforma l’elenco delle proprie attività e dei propri servizi, con la categoria di rilevanza di ciascuno."
           }
-        }
+        },
+        "notePenaltiesPublic": "Sanzioni per le pubbliche amministrazioni: da 25.000 a 125.000 euro per i soggetti essenziali, ridotte di un terzo per i soggetti importanti (art. 38, comma 9, lett. c) e d))."
       },
       "machinery": {
         "notAnswered": "Indica i ruoli dell’impresa rispetto alle macchine (o «Nessuno di questi ruoli») per valutare il regolamento macchine.",
@@ -1476,7 +1483,7 @@
       "eudr-application": {
         "title": "Regolamento deforestazione: applicazione degli obblighi",
         "who": "Chi immette o mette a disposizione sul mercato dell’Unione, o esporta, i prodotti dell’allegato I legati a bovini, cacao, caffè, palma da olio, gomma, soia e legno",
-        "what": "Gli articoli da 3 a 13, da 16 a 24 e gli articoli 26, 31 e 32 si applicano da questa data (art. 38, par. 2). Per gli operatori che sono microimprese o piccole imprese la data è il 30 giugno 2027 (art. 38, par. 3)."
+        "what": "Gli articoli da 3 a 13, da 16 a 24 e gli articoli 26, 31 e 32 si applicano da questa data (art. 38, par. 2). Per gli operatori che sono microimprese o piccole imprese la data è il 30 giugno 2027 (art. 38, par. 3). Per alcuni prodotti inseriti nell’allegato nel 2026 (tra cui il caffè solubile, i saponi e alcuni derivati chimici dell’olio di palma) è il 30 dicembre 2027 (allegato I)."
       },
       "nis2-csirt-contact-2026": {
         "title": "NIS: referente CSIRT per i soggetti inseriti nell’elenco nel 2026",
@@ -1612,7 +1619,7 @@
       "emptyTitle": "Nessun avviso per la tua organizzazione",
       "emptyDescription": "Un avviso compare qui quando il ricontrollo settimanale trova cambiata o soppressa una disposizione citata in un documento che tieni sotto controllo.",
       "clearFilters": "Togli i filtri",
-      "origin": "Ogni settimana le disposizioni citate in ciascun documento che tieni sotto controllo vengono confrontate con il testo ufficiale in vigore; se una è cambiata o è stata soppressa, qui compare un avviso con il collegamento al controllo del documento.",
+      "origin": "Quando il server è acceso, ogni settimana le disposizioni citate in ciascun documento che tieni sotto controllo vengono confrontate con il testo vigente; se una è cambiata o è stata soppressa, qui compare un avviso con il collegamento al controllo del documento.",
       "aiNotice": "Gli avvisi senza un documento collegato possono essere generati da un sistema di IA (Regolamento (UE) 2024/1689, art. 50). Verifica sul testo ufficiale prima di decisioni vincolanti."
     },
     "analyze": {

@@ -189,7 +189,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   <section class="hero">
     <h1>AI Act, articolo&nbsp;50: quali obblighi di trasparenza ti riguardano?</h1>
     <p class="lede">Dal <strong>2 agosto 2026</strong> si applica l'articolo 50 del regolamento (UE) 2024/1689: chi fornisce un chatbot deve far sapere alle persone che parlano con un'IA, chi fornisce sistemi generativi deve marcarne i contenuti, chi pubblica un deep fake deve dichiararlo, chi usa il riconoscimento delle emozioni deve informare le persone esposte. Per i sistemi generativi immessi sul mercato prima del 2 agosto 2026 il termine per adeguarsi alla marcatura è scaduto il <strong>2 dicembre 2026</strong>.</p>
-    <p class="basis">Base normativa: regolamento (UE) 2024/1689, art. 50 (obblighi), art. 99, par. 4 e 6 (sanzioni), art. 111, par. 4, e art. 113 (date), come modificato dal regolamento (UE) 2026/1744. Testo consolidato al 27 luglio 2026, letto su <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noopener noreferrer">EUR-Lex</a> il 28 dicembre 2026.</p>
+    <p class="basis">Base normativa: regolamento (UE) 2024/1689, art. 50 (obblighi), art. 99, par. 4, 6 e 6 bis (sanzioni), art. 111, par. 4, e art. 113 (date), come modificato dal regolamento (UE) 2026/1744. Testo consolidato al 27 luglio 2026, letto su <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noopener noreferrer">EUR-Lex</a> il 28 dicembre 2026. Per interpretare l'articolo ci sono gli <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:52026XC06005" target="_blank" rel="noopener noreferrer">orientamenti della Commissione</a> (C/2026/6005, Gazzetta ufficiale del 12 novembre 2026), che non sono vincolanti.</p>
   </section>
 
   <section class="block" aria-labelledby="calc-h">
@@ -219,7 +219,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
   <section id="result" aria-live="polite"></section>
 
-  <p class="disclaimer">Questo strumento è un primo filtro, non un parere legale. L'applicazione dell'articolo 50 dipende dal ruolo effettivo (fornitore, deployer, importatore, distributore), dalle eccezioni previste dall'articolo stesso e dal caso concreto.</p>
+  <p class="disclaimer">Questo strumento è un primo filtro, non un parere legale. L'applicazione dell'articolo 50 dipende dal ruolo effettivo (fornitore, deployer, importatore, distributore), dalle eccezioni previste dall'articolo stesso e dal caso concreto. Per gli altri obblighi del regolamento c'è il <a href="https://ai-act-service-desk.ec.europa.eu/it/verificatore-di-conformita-del-regolamento-dellue-sullia" target="_blank" rel="noopener noreferrer">verificatore della Commissione europea</a>, in italiano e in versione beta.</p>
 
 </main>
 
@@ -249,7 +249,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
   // Article 50 obligations. Every "before / mark / after" triple is a literal
   // passage of the Italian consolidated text of 27 July 2026 (CELEX
-  // 02024R1689-20260727), checked on 2026-11-11; the notes paraphrase the rest
+  // 02024R1689-20260727), checked on 2026-12-28; the notes paraphrase the rest
   // of the same paragraph. A mark carries its trailing comma or full stop, so
   // no gap opens between the highlight and the punctuation.
   var OBS = {
@@ -262,7 +262,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         after: " a meno che ciò non risulti evidente dal punto di vista di una persona fisica ragionevolmente informata, attenta e avveduta, tenendo conto delle circostanze e del contesto di utilizzo.",
         ref: "art. 50, par. 1"
       }],
-      note: "L'obbligo non si applica ai sistemi autorizzati dalla legge per accertare, prevenire, indagare o perseguire reati, salvo che siano a disposizione del pubblico per segnalare un reato. Se il chatbot è fornito da terzi, l'obbligo di progettarlo così è del suo fornitore."
+      note: "L'obbligo non si applica ai sistemi autorizzati dalla legge per accertare, prevenire, indagare o perseguire reati, salvo che siano a disposizione del pubblico per segnalare un reato. Se il chatbot è fornito da terzi, l'obbligo di progettarlo così è del suo fornitore. Se il chatbot genera testo, audio o immagini, al fornitore tocca di regola anche la marcatura del paragrafo 2: spunta anche la seconda casella."
     },
     gen: {
       who: "Obbligo del fornitore",
@@ -278,7 +278,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         after: "",
         ref: "art. 111, par. 4"
       }],
-      note: "Le soluzioni tecniche devono essere efficaci, interoperabili, solide e affidabili per quanto tecnicamente possibile. L'obbligo non si applica ai sistemi che svolgono una funzione di assistenza per l'editing standard o che non modificano in modo sostanziale i dati di input, né agli usi autorizzati dalla legge per accertare, prevenire, indagare o perseguire reati. Il 10 giugno 2026 la Commissione ha pubblicato un <a href='https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content' target='_blank' rel='noopener noreferrer'>codice di buone pratiche sulla trasparenza dei contenuti generati dall'IA</a>: aderire è volontario, rispettare l'articolo 50 no."
+      note: "Le soluzioni tecniche devono essere efficaci, interoperabili, solide e affidabili per quanto tecnicamente possibile. L'obbligo non si applica ai sistemi che svolgono una funzione di assistenza per l'editing standard o che non modificano in modo sostanziale i dati di input, né agli usi autorizzati dalla legge per accertare, prevenire, indagare o perseguire reati. Il 10 giugno 2026 la Commissione ha pubblicato un <a href='https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content' target='_blank' rel='noopener noreferrer'>codice di buone pratiche sulla trasparenza dei contenuti generati dall'IA</a>: aderire è volontario, rispettare l'articolo 50 no. Dal 2 dicembre 2026 sono vietati anche i sistemi che generano o manipolano immagini, video o audio realistici delle parti intime di una persona riconoscibile, o di una persona riconoscibile in atti sessualmente espliciti, senza il suo consenso, e quelli che generano materiale pedopornografico (art. 5, par. 1, lettere b bis) e b ter))."
     },
     emo: {
       who: "Obbligo del deployer",
@@ -289,7 +289,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         after: " e trattano i dati personali in conformità dei regolamenti (UE) 2016/679 e (UE) 2018/1725 e della direttiva (UE) 2016/680, a seconda dei casi.",
         ref: "art. 50, par. 3"
       }],
-      note: "Attenzione al divieto dell'articolo 5, paragrafo 1, lettera f), applicabile dal 2 febbraio 2025: i sistemi che inferiscono le emozioni di una persona sul luogo di lavoro e negli istituti di istruzione sono vietati, salvo motivi medici o di sicurezza. L'obbligo di informare non si applica ai sistemi autorizzati dalla legge per accertare, prevenire o indagare reati."
+      note: "Attenzione al divieto dell'articolo 5, paragrafo 1, lettera f), applicabile dal 2 febbraio 2025: i sistemi che inferiscono le emozioni di una persona sul luogo di lavoro e negli istituti di istruzione sono vietati, salvo motivi medici o di sicurezza. È vietato anche usare i dati biometrici per dedurre razza, opinioni politiche, appartenenza sindacale, convinzioni religiose o filosofiche, vita sessuale o orientamento sessuale (lettera g). Dove non sono vietati, i sistemi di riconoscimento delle emozioni sono ad alto rischio (allegato III, punto 1, lettera c). L'obbligo di informare non si applica ai sistemi autorizzati dalla legge per accertare, prevenire o indagare reati."
     },
     deep: {
       who: "Obbligo del deployer",
@@ -305,7 +305,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         after: "",
         ref: "art. 50, par. 4, secondo comma"
       }],
-      note: "Per le opere manifestamente artistiche, creative, satiriche o di finzione basta rivelare in modo adeguato l'esistenza dei contenuti generati, senza ostacolare la fruizione dell'opera. Per i testi, l'obbligo non si applica se il contenuto è stato sottoposto a revisione umana o a controllo editoriale e una persona fisica o giuridica ha la responsabilità editoriale della pubblicazione."
+      note: "Per le opere manifestamente artistiche, creative, satiriche o di finzione basta rivelare in modo adeguato l'esistenza dei contenuti generati, senza ostacolare la fruizione dell'opera. Per i testi, l'obbligo non si applica se il contenuto è stato sottoposto a revisione umana o a controllo editoriale e una persona fisica o giuridica ha la responsabilità editoriale della pubblicazione. Nessuno dei due obblighi si applica se l'uso è autorizzato dalla legge per accertare, prevenire, indagare o perseguire reati. Dal 2 dicembre 2026 sono vietati anche i sistemi che generano o manipolano immagini, video o audio realistici delle parti intime di una persona riconoscibile, o di una persona riconoscibile in atti sessualmente espliciti, senza il suo consenso, e quelli che generano materiale pedopornografico (art. 5, par. 1, lettere b bis) e b ter))."
     }
   };
 
@@ -356,7 +356,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       tone = 'union';
       tag = "Obblighi applicabili dal 2 agosto 2026";
       title = "L'articolo 50 riguarda le situazioni che hai indicato.";
-      body = "Qui sotto trovi, per ogni situazione, l'obbligo e il passaggio di legge che lo stabilisce. Guarda a chi è rivolto: alcuni obblighi sono del <strong>fornitore</strong> del sistema, altri del <strong>deployer</strong>, cioè di chi lo usa sotto la propria autorità. Se usi un sistema fornito da terzi, gli obblighi del fornitore restano a lui. In tutti i casi le informazioni vanno date «in maniera chiara e distinguibile al più tardi al momento della prima interazione o esposizione» (art. 50, par. 5).";
+      body = "Qui sotto trovi, per ogni situazione, l'obbligo e il passaggio di legge che lo stabilisce. Guarda a chi è rivolto: alcuni obblighi sono del <strong>fornitore</strong> del sistema, altri del <strong>deployer</strong>, cioè di chi lo usa sotto la propria autorità, tranne che per un'attività personale non professionale (art. 3, punto 4). Se usi un sistema fornito da terzi, gli obblighi del fornitore restano a lui. Se lo hai fatto sviluppare e lo metti in servizio con il tuo nome o marchio, il fornitore sei tu (art. 3, punto 3). In tutti i casi le informazioni vanno date «in maniera chiara e distinguibile al più tardi al momento della prima interazione o esposizione» e rispettare i requisiti di accessibilità applicabili (art. 50, par. 5).";
       for (var i = 0; i < keys.length; i++){
         var o = OBS[keys[i]];
         var quotes = '';
@@ -369,8 +369,8 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         + '</div>';
       }
       notes = '<ul class="notes">'
-        + "<li><strong>Sanzioni.</strong> La violazione degli obblighi di trasparenza dell'articolo 50 è punita con sanzioni amministrative pecuniarie fino a 15 milioni di euro o, per un'impresa, fino al 3% del fatturato mondiale totale annuo dell'esercizio precedente, se superiore (art. 99, par. 4, lettera g). Per le PMI, comprese le start-up, vale l'importo inferiore tra i due (art. 99, par. 6).</li>"
-        + "<li><strong>In Italia.</strong> La legge 23 settembre 2025, n. 132 (art. 20) designa AgID e ACN come autorità nazionali per l'intelligenza artificiale: l'ACN è l'autorità di vigilanza del mercato, con attività ispettive e sanzionatorie; l'AgID è l'autorità di notifica. Banca d'Italia, CONSOB e IVASS restano autorità di vigilanza del mercato nei casi dell'articolo 74, paragrafo 6, del regolamento.</li>"
+        + "<li><strong>Sanzioni.</strong> La violazione degli obblighi di trasparenza dell'articolo 50 è punita con sanzioni amministrative pecuniarie fino a 15 milioni di euro o, per un'impresa, fino al 3% del fatturato mondiale totale annuo dell'esercizio precedente, se superiore (art. 99, par. 4, lettera g). Per le PMI, comprese le start-up, e per le piccole imprese a media capitalizzazione vale l'importo inferiore tra i due (art. 99, par. 6 e 6 bis).</li>"
+        + "<li><strong>In Italia.</strong> La legge 23 settembre 2025, n. 132 (art. 20) designa AgID e ACN come autorità nazionali per l'intelligenza artificiale: l'ACN è l'autorità di vigilanza del mercato, con attività ispettive e sanzionatorie; l'AgID è l'autorità di notifica. Banca d'Italia, CONSOB e IVASS restano autorità di vigilanza del mercato nei casi dell'articolo 74, paragrafo 6, del regolamento. Il D.Lgs. 7 ottobre 2026, n. 179, in vigore dal 23 ottobre 2026, fissa le autorità di vigilanza (art. 5) e le sanzioni italiane (artt. 22 e 23), anche per l'articolo 50.</li>"
         + '</ul>';
       later = '<div class="later"><strong>Che cosa non si applica ancora:</strong> le regole sui sistemi ad alto rischio. Il regolamento (UE) 2026/1744 (Gazzetta ufficiale dell\'Unione europea del 24 luglio 2026, in vigore dal 27 luglio 2026) ne ha fissato l\'applicazione al 2 dicembre 2027 per i sistemi dell\'allegato III e al 2 agosto 2028 per quelli dell\'allegato I (art. 113, terzo comma, lettera c).</div>';
     } else {

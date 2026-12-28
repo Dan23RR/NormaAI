@@ -63,7 +63,7 @@ describe('without a backend', () => {
   it('the home page carries its dated status line', async () => {
     const text = await pageText('home', false)
     expect(text).toContain('Stato al 28 dicembre 2026.')
-    expect(text).toContain('Gli account, e con loro le risposte sul corpus reale, sono sospesi.')
+    expect(text).toContain('nessun server è acceso, e gli account e le risposte sul corpus reale sono sospesi.')
   })
 
   it.each(['privacy', 'security'] as const)('%s says that accounts are suspended and no backup runs', async (name) => {

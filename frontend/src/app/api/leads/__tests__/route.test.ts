@@ -67,6 +67,37 @@ describe('POST /api/leads', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it('tells a person waiting for a reply when the notice did not leave, and writes it in the logs', async () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const request = { email: 'ada@example.test', source: 'aiact_checker:in:gen' }
+    const reasons = [
+      ['', async () => new Response('{}', { status: 200 }), 'resend_not_configured'],
+      ['test-key', async () => new Response('{}', { status: 500 }), 'resend_failed'],
+      ['test-key', async () => Promise.reject(new Error('unreachable')), 'resend_failed'],
+    ] as const
+    for (const [key, answer, reason] of reasons) {
+      vi.stubEnv('RESEND_API_KEY', key)
+      fetchMock.mockImplementation(answer)
+      errors.mockClear()
+      const res = await POST(leadRequest(request))
+      expect(res.status).toBe(502)
+      expect((await res.json()).detail).toBe('La richiesta non è partita. Scrivi a info@normaai.org.')
+      const line = JSON.parse(String(errors.mock.calls[0][0]))
+      expect(line).toMatchObject({ event: 'lead_not_notified', source: 'aiact_checker:in:gen', reason })
+      expect(JSON.stringify(line)).not.toContain('ada@example.test')
+    }
+    // The Codex has nothing to wait for: the link is in the response.
+    expect((await POST(leadRequest(withConsent()))).status).toBe(200)
+  })
+
+  it('answers in the language of the browser until one is chosen', async () => {
+    vi.stubEnv('RESEND_API_KEY', '')
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const req = leadRequest(withConsent())
+    req.headers.set('accept-language', 'en-GB,en;q=0.9')
+    expect((await (await POST(req)).json()).message).toMatch(/^Request recorded\./)
+  })
+
   it('answers in English when the interface cookie says so', async () => {
     vi.stubEnv('RESEND_API_KEY', '')
     const res = await POST(leadRequest(withConsent(), { cookie: 'normaai.locale=en' }))

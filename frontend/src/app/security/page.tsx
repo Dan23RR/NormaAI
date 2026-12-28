@@ -139,7 +139,7 @@ export default async function SecurityPage() {
         <p>{t('backup.p2')}</p>
         {/* True only while this build has no backend, like the status line above. */}
         {!BACKEND_CONFIGURED && <p>{tl('backupOff')}</p>}
-        <InCode paths={['scripts/backup_postgres.sh', 'docs/BACKUP_STRATEGY.md']} />
+        <InCode paths={['scripts/backup.sh', 'docs/BACKUP_STRATEGY.md']} />
       </LegalSection>
 
       <LegalSection title={t('supplyChain.title')}>

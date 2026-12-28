@@ -59,15 +59,15 @@ describe('landing page', () => {
       'Controlla i riferimenti di legge dei tuoi documenti sul testo vigente.',
     )
     expect(
-      screen.getByText("Norme UE e italiane, parola per parola. Con l'avviso quando una norma citata cambia."),
+      screen.getByText("Norme UE e italiane, parola per parola."),
     ).toBeInTheDocument()
   })
 
-  it('offers two actions that work today: the demo and an email for a pilot', () => {
+  it('offers two actions that work today: the demo and an email', () => {
     renderLanding()
     const main = within(screen.getByRole('main'))
     const demo = main.getAllByRole('link', { name: 'Prova la demo' })
-    const pilot = main.getAllByRole('link', { name: 'Scrivi per un pilot' })
+    const pilot = main.getAllByRole('link', { name: 'Scrivimi' })
     // Once in the hero and once at the bottom of the page.
     expect(demo).toHaveLength(2)
     expect(pilot).toHaveLength(2)
@@ -81,25 +81,26 @@ describe('landing page', () => {
     // A mailto link does nothing on a computer without a mail client.
     expect(main.getAllByRole('link', { name: 'info@normaai.org' })).toHaveLength(2)
     expect(main.getAllByRole('button', { name: 'Copia l’indirizzo' })).toHaveLength(2)
-    expect(main.getAllByText(/Il pilot è gratuito e su invito/).length).toBeGreaterThanOrEqual(2)
+    expect(main.getAllByText(/30 minuti, gratis, senza account/).length).toBeGreaterThanOrEqual(2)
     expect(screen.getByRole('main')).not.toHaveTextContent(/€|euro al mese|\/mese/)
   })
 
   it('gives the DPO the argument the check can back: no generative AI, no copy of the document', () => {
     renderLanding()
     const section = within(document.getElementById('come-funziona') as HTMLElement)
-    expect(section.getByRole('heading', { name: 'Per il DPO: niente IA generativa, niente copie' })).toBeInTheDocument()
+    expect(section.getByRole('heading', { name: 'Per il DPO: niente IA generativa, il file non resta' })).toBeInTheDocument()
     expect(
       section.getByText(
-        /Il controllo non usa l'IA generativa: cerca le parole nel testo ufficiale, quindi non può inventare un articolo\. Il documento è letto in memoria e non viene conservato/,
+        /Il controllo non usa l'IA generativa: cerca le parole nel testo pubblicato, quindi non può inventare un articolo\. L'applicazione legge il documento in memoria e non lo conserva\..* le citazioni intere: se una citazione contiene dati personali, restano anche quelli/,
       ),
     ).toBeInTheDocument()
   })
 
-  it('promises the weekly re-check the server runs, and says the EU text comes late', () => {
+  it('says that no server runs the weekly comparison, how to run it, and that the EU text comes late', () => {
     renderLanding()
     const watch = document.getElementById('sorveglia') as HTMLElement
-    expect(watch).toHaveTextContent('Una volta alla settimana, il lunedì mattina')
+    expect(watch).toHaveTextContent('Oggi nessun server è acceso: il confronto lo lanci tu, da riga di comando.')
+    expect(watch).not.toHaveTextContent('lunedì mattina')
     expect(watch).toHaveTextContent('di solito arriva settimane dopo la pubblicazione della modifica in Gazzetta ufficiale')
     expect(watch).not.toHaveTextContent(/A ogni nuova versione/)
   })
@@ -146,7 +147,8 @@ describe('landing page', () => {
     // The free checks stay, as plain links of their own section.
     const checks = within(document.getElementById('ambito') as HTMLElement).getAllByRole('link')
     expect(checks.map((link) => link.getAttribute('href'))).toEqual(['/scope-csrd.html', '/scope-aiact.html'])
-    expect(targets.filter((href) => href.startsWith('/scope-'))).toHaveLength(2)
+    // and the dated status line leads to them as well
+    expect(targets.filter((href) => href.startsWith('/scope-'))).toHaveLength(4)
   })
 
   it('says once, with its date, what a visitor cannot reach yet', () => {
@@ -308,7 +310,7 @@ describe('landing page', () => {
     expect(screen.getAllByText(STATUS_DATE.en)).toHaveLength(1)
     const main = within(screen.getByRole('main'))
     expect(main.getAllByRole('link', { name: 'Try the demo' })).toHaveLength(2)
-    expect(main.getAllByRole('link', { name: 'Write to us for a pilot' })).toHaveLength(2)
+    expect(main.getAllByRole('link', { name: 'Write to me' })).toHaveLength(2)
   })
 })
 

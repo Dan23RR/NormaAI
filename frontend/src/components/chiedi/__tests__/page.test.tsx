@@ -139,8 +139,8 @@ describe('ChiediPage (demo mode)', () => {
     expect(screen.queryByText('0.94')).not.toBeInTheDocument()
     expect(screen.getByText('Per le PMI si applica il minore dei due importi.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Chiedi di GDPR' })).toBeInTheDocument()
-    expect(screen.getAllByText(/Risposta generata da un sistema di IA\./).length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText(/Corpus al 28 febbraio 2026/).length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText(/Risposta di esempio, scritta in anticipo\./).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/Corpus al 28 febbraio 2026/).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByRole('button', { name: 'Copia con fonti' })).toBeInTheDocument()
 
     // Under lg the same sources sit under the answer, collapsed.
@@ -189,7 +189,7 @@ describe('ChiediPage (demo mode)', () => {
     )
     expect(screen.getByRole('note')).toHaveTextContent('Sample answer. The demo does not really read your question: it looks at a few words only and shows an answer prepared in advance, which may not answer what you asked.')
     expect(screen.queryByText('High reliability')).not.toBeInTheDocument()
-    expect(screen.getAllByText(/Corpus as of 28 February 2026/).length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText(/Corpus as of 28 February 2026/).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByRole('button', { name: 'Copy with sources' })).toBeInTheDocument()
   })
 

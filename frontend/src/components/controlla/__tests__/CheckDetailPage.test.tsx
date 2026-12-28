@@ -81,7 +81,7 @@ describe('CheckDetailPage', () => {
   it('shows the four groups with their counts and the findings of each, worst first', async () => {
     renderPage()
     expect(await screen.findByRole('heading', { level: 1, name: 'Procedura violazioni dati personali.docx' })).toBeInTheDocument()
-    expect(screen.getByText('Controllato il 11 novembre 2026. Data del documento: 12 gennaio 2026.')).toBeInTheDocument()
+    expect(screen.getByText('Data del controllo: 11 novembre 2026. Data del documento: 12 gennaio 2026.')).toBeInTheDocument()
     expect(mocks.get).toHaveBeenCalledWith('/api/v1/documents/checks/demo-doc-gdpr')
 
     // The summary: four groups, each with its count; a group with findings leads to its section.
@@ -110,7 +110,7 @@ describe('CheckDetailPage', () => {
     // Italian law is read on Normattiva: the article of the privacy code is found in the text in force.
     expect(within(fine).getByText('D.Lgs. 196/2003 (Codice privacy), art. 154')).toBeInTheDocument()
 
-    expect(screen.getByText(/I testi consolidati di EUR-Lex sono documentazione: fa fede solo la Gazzetta ufficiale/)).toBeInTheDocument()
+    expect(screen.getByText(/I testi consolidati di EUR-Lex e i testi di Normattiva non sono la versione ufficiale: fanno fede le due Gazzette/)).toBeInTheDocument()
   })
 
   it('keeps the facts of the document and the provisions it depends on in the margin', async () => {
@@ -188,7 +188,7 @@ describe('CheckDetailPage', () => {
     expect(within(margin).getByText('Inglese')).toBeInTheDocument()
     expect(within(margin).getByText('Non indicata')).toBeInTheDocument()
     expect(within(margin).getByText('Non vengono ricontrollate in automatico: puoi farlo tu con «Ricontrolla le norme citate».')).toBeInTheDocument()
-    expect(screen.getByText('Controllato il 21 ottobre 2026. Data del documento non indicata.')).toBeInTheDocument()
+    expect(screen.getByText('Data del controllo: 21 ottobre 2026. Data del documento non indicata.')).toBeInTheDocument()
     // Nothing to correct or to check: only the group that has findings gets a section.
     expect(screen.queryByRole('region', { name: /Da correggere/ })).not.toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'A posto (3)' })).toBeInTheDocument()

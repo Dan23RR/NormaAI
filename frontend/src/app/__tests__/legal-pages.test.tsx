@@ -71,7 +71,7 @@ describe('legal and method pages', () => {
     expect(main).not.toHaveTextContent(/ancora una release|entro 30 giorni|note di rilascio/)
     expect(main).toHaveTextContent('La CI esegue ruff (lint e formato)')
     expect(main).not.toHaveTextContent('Gemini 2.5')
-    expect(main).toHaveTextContent('La configurazione misurata, e prevista per il server, è anthropic: Claude di Anthropic')
+    expect(main).toHaveTextContent('La configurazione misurata (docs/MODELS.md) è anthropic: Claude di Anthropic')
     expect(main).not.toHaveTextContent('Oggi il valore predefinito è gemini')
     expect(main).toHaveTextContent('Il controllo dei documenti non manda nulla a un modello linguistico.')
     expect(main).toHaveTextContent('solo con il nonce della richiesta, diverso a ogni richiesta')

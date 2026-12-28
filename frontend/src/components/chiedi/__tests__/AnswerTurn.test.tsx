@@ -85,7 +85,7 @@ describe('an answer of the demo', () => {
     const onCopy = show(message({ demo: true }), false)
     expect(screen.getByRole('note')).toHaveTextContent(NOTICE.it)
     expect(screen.queryByText('Alta affidabilità')).not.toBeInTheDocument()
-    expect(screen.getByText(/Corpus al 28 febbraio 2026 \(dati di esempio\)\./)).toBeInTheDocument()
+    expect(screen.getByText('Risposta di esempio, scritta in anticipo.')).toBeInTheDocument()
     await userEvent.setup().click(screen.getByRole('button', { name: 'Copia con fonti' }))
     expect(onCopy.mock.calls[0][0]).toMatch(/^Risposta di esempio della demo: preparata in anticipo/)
   })

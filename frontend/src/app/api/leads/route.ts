@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { LOCALE_COOKIE, toLanguage } from '@/i18n/config'
+import { LOCALE_COOKIE, requestLanguage } from '@/i18n/config'
 import {
   CONSENT_TEXT_VERSION,
   MAX_BODY_BYTES,
@@ -75,9 +75,9 @@ async function sendResendEmail(opts: {
 
 export async function POST(req: NextRequest) {
   // The landing form shows `message` and `detail` as they are, so they follow
-  // the interface language (the `normaai.locale` cookie, Italian by default).
+  // the interface language (the `normaai.locale` cookie, else the browser's).
   // The two static checkers are Italian only and do not show them.
-  const english = toLanguage(req.cookies.get(LOCALE_COOKIE)?.value) === 'en'
+  const english = requestLanguage(req.cookies.get(LOCALE_COOKIE)?.value, req.headers.get('accept-language')) === 'en'
   const invalid = (detail: { it: string; en: string }, status = 422) =>
     NextResponse.json({ detail: english ? detail.en : detail.it }, { status })
   const INVALID_BODY = { it: 'Richiesta non valida.', en: 'Invalid request.' }
@@ -176,12 +176,13 @@ export async function POST(req: NextRequest) {
   const from = process.env.RESEND_FROM_EMAIL || 'NormaAI <info@normaai.org>'
   const notifyTo = process.env.LEADS_NOTIFY_EMAIL || 'info@normaai.org'
 
+  let notified = false
   if (apiKey) {
     // The one email: to the operator's inbox, never to the address in the
     // form, which is only the reply-to. The source carries the checker's
     // band and, for the AI Act, the situations ticked, so a reply can name
     // the passages of law that concern them without asking again.
-    await sendResendEmail({
+    notified = await sendResendEmail({
       apiKey,
       from,
       to: [notifyTo],
@@ -198,11 +199,32 @@ export async function POST(req: NextRequest) {
           ? `Consenso: sì, a essere ricontattato su NormaAI (testo del ${CONSENT_TEXT_VERSION}).`
           : 'Consenso: NO. Rispondi solo con i passaggi di legge richiesti, senza altri contatti commerciali.',
         '',
-        'NB: se il backend non è ancora live, il lead NON è in Postgres',
-        'e va importato quando il backend viene deployato.',
+        'Questa richiesta non è in nessun database: è solo in questa email.',
       ].join('\n'),
       replyTo: email,
     })
+  }
+
+  if (!notified) {
+    // Nobody has been told: say it in the logs, without the personal data
+    // already written above, and to the person who is waiting for a reply.
+    console.error(
+      JSON.stringify({
+        event: 'lead_not_notified',
+        source,
+        reason: apiKey ? 'resend_failed' : 'resend_not_configured',
+        ts: new Date().toISOString(),
+      }),
+    )
+    if (source !== 'codex_download') {
+      return invalid(
+        {
+          it: 'La richiesta non è partita. Scrivi a info@normaai.org.',
+          en: 'Your request was not sent. Write to info@normaai.org.',
+        },
+        502,
+      )
+    }
   }
 
   // The message says only what happened: the request is recorded and the

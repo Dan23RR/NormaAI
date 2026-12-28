@@ -2,11 +2,10 @@
   "site": {
     "meta": {
       "title": "NormaAI: controlla i riferimenti di legge dei tuoi documenti sul testo vigente",
-      "description": "Controlla i riferimenti di legge di pareri, informative e policy sul testo vigente: articoli e citazioni confrontati parola per parola con EUR-Lex e Normattiva, e un avviso quando una norma citata cambia. Il controllo non usa l’IA generativa.",
-      "ogDescription": "Articoli e citazioni del documento confrontati parola per parola con il testo ufficiale, UE e italiano, e un avviso quando una norma citata cambia. Il controllo non usa l’IA generativa.",
+      "description": "Controlla i riferimenti di legge di pareri, informative e policy sul testo vigente: articoli e citazioni confrontati parola per parola con EUR-Lex e Normattiva. Prototipo open source. Il controllo non usa l’IA generativa.",
+      "ogDescription": "Articoli e citazioni di un documento confrontati parola per parola con il testo vigente, UE e italiano. Prototipo open source. Il controllo non usa l’IA generativa.",
       "ogImageAlt": "NormaAI. Controlla i riferimenti di legge dei tuoi documenti sul testo vigente. Esempio: nel documento 48 ore, nel testo vigente dell’articolo 33 del GDPR 72 ore.",
-      "appDescription": "Controllo dei riferimenti di legge nei documenti sul testo vigente UE e italiano, con avviso quando una norma citata cambia; domande sul diritto UE con il passaggio di legge citato; verifiche di ambito e calendario delle scadenze.",
-      "orgDescription": "NormaAI controlla i riferimenti di legge dei documenti sul testo ufficiale vigente, dell’Unione europea (EUR-Lex) e italiano (Normattiva), e avvisa quando una norma citata cambia."
+      "appDescription": "Controllo dei riferimenti di legge nei documenti sul testo vigente UE e italiano, con avviso quando una norma citata cambia; domande sul diritto UE con il passaggio di legge citato; verifiche di ambito e calendario delle scadenze."
     },
     "header": {
       "nav": "Principale",
@@ -24,7 +23,7 @@
       "language": "Lingua del sito"
     },
     "footer": {
-      "tagline": "Controlla i riferimenti di legge dei tuoi documenti sul testo vigente, UE e italiano, e ti avvisa quando una norma citata cambia. Quando un testo non si riesce a leggere, il report lo dice.",
+      "tagline": "Controlla i riferimenti di legge dei tuoi documenti sul testo vigente, UE e italiano. Quando un testo non si riesce a leggere, il report lo dice.",
       "product": "Prodotto",
       "check": "Controlla un documento",
       "watch": "Avvisi sulle norme citate",
@@ -32,7 +31,7 @@
       "scopeCsrd": "Verifica ambito CSRD",
       "scopeAiAct": "Verifica AI Act, art. 50",
       "codex": "Codex Post-Omnibus",
-      "howWeWork": "Come lavoriamo",
+      "howWeWork": "Come funziona",
       "method": "Metodo",
       "sources": "Fonti",
       "github": "Codice su GitHub",
@@ -92,15 +91,16 @@
   "landing": {
     "hero": {
       "title": "Controlla i riferimenti di legge dei tuoi documenti sul testo vigente.",
-      "support": "Norme UE e italiane, parola per parola. Con l'avviso quando una norma citata cambia.",
-      "lead": "NormaAI legge un parere, un'informativa o una policy, trova gli articoli citati, li confronta con il testo ufficiale e ti dice quali riferimenti correggere, quali controllare e quali sono a posto.",
-      "status": "<b>Stato al 28 dicembre 2026.</b> Aperti a tutti: la demo con dati di esempio, le due verifiche gratuite di ambito (CSRD e articolo 50 dell'AI Act) e la guida Codex. Il controllo dei riferimenti di legge UE e italiani (su EUR-Lex e Normattiva) e gli avvisi quando una norma citata cambia sono scritti e si vedono nella demo. Gli account, e con loro le risposte sul corpus reale, sono sospesi."
+      "support": "Norme UE e italiane, parola per parola.",
+      "lead": "NormaAI trova gli articoli che un documento cita, li apre su EUR-Lex o su Normattiva e mostra che cosa correggere: un articolo che non esiste, una citazione con parole diverse, una regola che è cambiata.",
+      "status": "<b>Stato al 28 dicembre 2026.</b> È un prototipo, non un servizio: nessun server è acceso, e gli account e le risposte sul corpus reale sono sospesi. Su questo sito non puoi controllare un tuo documento; puoi farlo sul tuo computer, da riga di comando, con le <repo>istruzioni su GitHub</repo>. Aperti a tutti: la demo con dati di esempio, le due verifiche di ambito (<csrd>CSRD</csrd> e <aiact>articolo 50 dell'AI Act</aiact>) e la guida <codex>Codex</codex>.",
+      "eyebrow": "Prototipo open source di Daniel Culotta"
     },
     "cta": {
       "tryDemo": "Prova la demo",
-      "pilot": "Scrivi per un pilot",
-      "pilotFree": "Il pilot è gratuito e su invito. Se il pulsante non apre la posta, scrivi a",
-      "mailto": "mailto:info@normaai.org?subject=NormaAI%20demo&body=Buongiorno%2C%0A%0Avorrei%20vedere%20NormaAI%20su%20un%20caso%20reale.%0A%0AOrganizzazione%3A%0ARuolo%3A%0ADisponibilit%C3%A0%3A%0A%0AGrazie."
+      "pilot": "Scrivimi",
+      "pilotFree": "Se vuoi, proviamo il controllo insieme su un tuo documento: 30 minuti, gratis, senza account. Se il pulsante non apre la posta, scrivi a",
+      "mailto": "mailto:info@normaai.org?subject=NormaAI"
     },
     "example": {
       "label": "Esempio di controllo di un documento",
@@ -110,7 +110,7 @@
       "toFinding": "Vai all'esito {n}",
       "outcome": "Esito del controllo: {fix} da correggere, {ok} a posto",
       "altered": "Citazione diversa dal testo ufficiale",
-      "difference": "La citazione è diversa dal testo vigente: nel documento «{quoted}», nel testo ufficiale «{official}».",
+      "difference": "La citazione è diversa dal testo ufficiale: nel documento «{quoted}», nel testo ufficiale «{official}».",
       "article1": "art. 33, par. 1",
       "inForce": "testo vigente, consolidato al {date}",
       "verified": "Citazione verificata",
@@ -119,7 +119,7 @@
     },
     "check": {
       "title": "Controlla un documento: l'articolo, la citazione, la data.",
-      "lead": "NormaAI cerca nel documento i rimandi a un articolo, a un considerando o a un allegato, con l'atto a cui appartengono, e li confronta con il testo ufficiale in tre modi.",
+      "lead": "NormaAI cerca nel documento i rimandi a un articolo, a un considerando o a un allegato, con l'atto a cui appartengono, e li confronta con il testo vigente in tre modi.",
       "items": {
         "1": {
           "title": "L'articolo esiste",
@@ -136,11 +136,11 @@
       },
       "result": {
         "title": "Cosa ricevi",
-        "body": "Un report che divide i riferimenti per cosa c'è da fare: da correggere, da controllare, a posto. Per ognuno trovi la riga del documento, l'esito, il testo ufficiale e il link al testo su EUR-Lex o su Normattiva."
+        "body": "Un report che divide i riferimenti per cosa c'è da fare: da correggere, da controllare, a posto. Per quelli da correggere o da controllare trovi la riga del documento, che cosa non va e le parole del testo vigente; per tutti, il link al testo su EUR-Lex o su Normattiva."
       },
       "privacy": {
-        "title": "Per il DPO: niente IA generativa, niente copie",
-        "body": "Il controllo non usa l'IA generativa: cerca le parole nel testo ufficiale, quindi non può inventare un articolo. Il documento è letto in memoria e non viene conservato: restano il nome del file, la sua impronta e, per ogni riferimento, al massimo 160 caratteri intorno."
+        "title": "Per il DPO: niente IA generativa, il file non resta",
+        "body": "Il controllo non usa l'IA generativa: cerca le parole nel testo pubblicato, quindi non può inventare un articolo. L'applicazione legge il documento in memoria e non lo conserva. Restano il nome del file, la sua impronta, le date e, per ogni riferimento, al massimo 160 caratteri intorno e le citazioni intere: se una citazione contiene dati personali, restano anche quelli."
       },
       "limits": {
         "title": "Cosa non fa",
@@ -148,8 +148,8 @@
       }
     },
     "watch": {
-      "title": "L'avviso quando una norma citata cambia.",
-      "body": "Dopo il controllo NormaAI tiene l'elenco delle disposizioni su cui il documento si regge: atto, articolo, versione e impronta del testo. Una volta alla settimana, il lunedì mattina, le confronta con il testo ufficiale in vigore e ti dice quali documenti rivedere, perché una norma citata è cambiata o non c'è più. Per il diritto dell'Unione il confronto usa il testo consolidato di EUR-Lex, che di solito arriva settimane dopo la pubblicazione della modifica in Gazzetta ufficiale: l'avviso arriva dopo.",
+      "title": "Il confronto quando una norma citata cambia.",
+      "body": "Dopo il controllo NormaAI tiene l'elenco delle disposizioni su cui il documento si regge: atto, articolo, versione e impronta del testo. Il codice sa confrontare questo elenco con il testo vigente ogni settimana e dire quali documenti rivedere, perché una norma citata è cambiata o non c'è più. Oggi nessun server è acceso: il confronto lo lanci tu, da riga di comando. Per il diritto dell'Unione il confronto usa il testo consolidato di EUR-Lex, che di solito arriva settimane dopo la pubblicazione della modifica in Gazzetta ufficiale: l'avviso arriva dopo.",
       "clients": "Se segui molti clienti, una modifica diventa un elenco: i documenti da riaprire, con il testo di prima e quello di adesso.",
       "example": {
         "label": "Esempio di una norma citata che è cambiata",
@@ -166,7 +166,7 @@
     },
     "ask": {
       "title": "Chiedi: risposte con il passaggio di legge che le sostiene.",
-      "body": "Domande in italiano o in inglese sui {acts} atti dell'Unione del corpus. La risposta cita l'atto e l'articolo, mostra il passaggio e segna una citazione come verificata solo se le sue parole sono state ritrovate nel testo ufficiale. Quando i testi non bastano, NormaAI si astiene e lo dice.",
+      "body": "Domande in italiano o in inglese sui {acts} atti dell'Unione del corpus. La risposta cita l'atto e l'articolo, mostra il passaggio e segna una citazione come verificata solo se le sue parole sono state ritrovate nel testo vigente. Quando la ricerca non trova niente, NormaAI si astiene; quando i passaggi trovati non bastano, il modello ha l'istruzione di astenersi e di dirlo. Oggi le risposte sul corpus reale sono sospese: nella demo trovi esempi scritti in anticipo.",
       "points": {
         "1": "Profilo dell'azienda opzionale, per risposte sul caso concreto",
         "2": "Data del corpus dichiarata in ogni risposta"
@@ -227,21 +227,21 @@
         "title": "Per il controllo dei documenti: l'atto che citi",
         "eu": {
           "title": "Diritto dell'Unione",
-          "body": "Qualsiasi regolamento, direttiva o decisione citati con il loro numero, anche fuori dall'elenco qui sopra. NormaAI legge da EUR-Lex (CELLAR) l'ultima versione consolidata disponibile come testo, e le versioni precedenti per dirti che cosa è cambiato. Se CELLAR non dà il testo di una versione, il report lo dice e segna il riferimento come da controllare."
+          "body": "Regolamenti, direttive e decisioni citati con il loro numero, anche fuori dall'elenco qui sopra. NormaAI legge da EUR-Lex (CELLAR) l'ultima versione consolidata disponibile come testo, e le versioni precedenti per dirti che cosa è cambiato. Se CELLAR non dà il testo di una versione, o se il testo non si riesce a dividere in articoli, il report lo dice e segna il riferimento come da controllare."
         },
         "it": {
           "title": "Diritto italiano",
           "body": "Leggi, decreti legislativi, decreti-legge, decreti del Presidente della Repubblica, regi decreti, i codici e la Costituzione, letti articolo per articolo da Normattiva nel testo vigente. Leggi regionali, decreti ministeriali, d.P.C.M. e circolari non sono letti: il report li mette tra i riferimenti non coperti, da controllare sulla fonte. Non legge nemmeno CCNL né provvedimenti del Garante."
         }
       },
-      "authentic": "I testi consolidati di EUR-Lex sono uno strumento di documentazione: fanno fede le versioni pubblicate nella Gazzetta ufficiale dell'Unione europea. Ogni esito porta al testo, così puoi controllarlo tu."
+      "authentic": "I testi consolidati di EUR-Lex e i testi di Normattiva non sono la versione ufficiale: fanno fede la Gazzetta ufficiale dell'Unione europea e la Gazzetta Ufficiale italiana. Ogni esito porta al testo, così puoi controllarlo tu."
     },
     "who": {
       "title": "Per chi lavora con documenti che citano la legge.",
       "items": {
         "1": {
           "who": "Consulenti che seguono molte aziende",
-          "text": "Consulenti privacy e DPO, consulenti di compliance e di AI governance, avvocati. Per ogni cliente hai già informative, nomine, pareri e policy: NormaAI ne controlla i riferimenti agli atti dell'Unione e alle leggi italiane e ti avvisa quando una norma citata cambia. Non legge circolari, CCNL, decreti ministeriali né provvedimenti del Garante. La valutazione e la firma restano tue."
+          "text": "Consulenti privacy e DPO, consulenti di compliance e di AI governance, avvocati. Per ogni cliente hai già informative, nomine, pareri e policy: NormaAI ne controlla i riferimenti agli atti dell'Unione e alle leggi italiane. Non legge circolari, CCNL, decreti ministeriali né provvedimenti del Garante. La valutazione e la firma restano tue."
         },
         "2": {
           "who": "PMI e titolari d'azienda",
@@ -249,24 +249,25 @@
         },
         "3": {
           "who": "Compliance officer e uffici legali",
-          "text": "Una persona, {areas} ambiti normativi. Le policy interne citano decine di articoli: quando una norma cambia, sai quali documenti riaprire."
+          "text": "Una persona, {areas} ambiti normativi. Le policy interne citano decine di articoli: il confronto con il testo vigente ti dice quali riaprire."
         }
       }
     },
     "codex": {
       "kicker": "Guida gratuita in PDF, 19 pagine, versione 1.2 di dicembre 2026",
       "title": "Codex Post-Omnibus 2025-2029",
-      "lead": "La guida operativa per chi segue CSRD, CSDDD e Tassonomia dopo la direttiva Omnibus I: chi resta in ambito e da quando, che cosa può chiedere un cliente obbligato ai fornitori, i principi ESRS rivisti, il calendario fino al 2029. Ogni data e ogni soglia rimanda al testo ufficiale.",
+      "lead": "La guida operativa per chi segue CSRD, CSDDD e Tassonomia dopo la direttiva Omnibus I: chi resta in ambito e da quando, che cosa può chiedere un cliente obbligato ai fornitori, i principi ESRS rivisti, il calendario fino al 2029. Ogni data e ogni soglia rimanda al testo vigente.",
       "points": {
         "1": "Tre percorsi per verificare se un cliente è in ambito: CSRD, CSDDD, Tassonomia",
         "2": "ESRS rivisti: che cosa cambia con il regolamento delegato del 3 luglio 2026",
         "3": "Principi volontari e limite per la catena del valore: che cosa si può chiedere a una PMI",
         "4": "Calendario 2026-2029, con il recepimento italiano e il decreto-legge 193/2026"
-      }
+      },
+      "read": "Leggila nel browser"
     },
     "demo": {
       "title": "Prova la demo, oppure porta un documento vero.",
-      "lead": "La demo si apre subito, con dati di esempio. Il pilot è gratuito e su invito: scrivici e in 30 minuti guardiamo NormaAI su un tuo documento, anche senza i nomi. Se non ti è più utile di come lavori oggi, finisce lì."
+      "lead": "La demo si apre subito, con dati di esempio. Se vuoi provare il controllo su un tuo documento, scrivimi: lo guardiamo insieme in 30 minuti, gratis e senza account, anche con i nomi tolti."
     },
     "demoEntry": {
       "metaTitle": "Demo con dati di esempio",
@@ -297,11 +298,11 @@
       "forgotLink": "Password dimenticata?",
       "metaTitle": "Reimposta la password",
       "requestTitle": "Password dimenticata",
-      "requestLead": "Scrivi l’email del tuo account: ti mandiamo un link per sceglierne una nuova.",
+      "requestLead": "Scrivi l’email del tuo account: riceverai un link per sceglierne una nuova.",
       "email": "Email",
       "submitRequest": "Invia il link",
       "requestedTitle": "Controlla la posta",
-      "requestedBody": "Se {email} corrisponde a un account attivo, ti abbiamo mandato un’email con il link per scegliere una nuova password. Il link vale per poco tempo e una sola volta. Se non arriva, controlla lo spam o scrivi a info@normaai.org.",
+      "requestedBody": "Se {email} corrisponde a un account attivo, è partita un’email con il link per scegliere una nuova password. Il link vale per poco tempo e una sola volta. Se non arriva, controlla lo spam o scrivi a info@normaai.org.",
       "setTitle": "Scegli una nuova password",
       "setLead": "Quando la salvi, le sessioni aperte su altri dispositivi si chiudono.",
       "newPassword": "Nuova password",
@@ -322,7 +323,7 @@
     "demo": "Apri la demo con dati di esempio",
     "demoNote": "Nessun account necessario. Risposte, clienti e analisi sono esempi, non il corpus reale.",
     "terms": "Accedendo accetti i <terms>Termini di servizio</terms> e la <privacy>Privacy</privacy>.",
-    "claim": "Ogni citazione di un documento è cercata, parola per parola, nel testo ufficiale in vigore.",
+    "claim": "Le citazioni tra virgolette sono cercate, parola per parola, nel testo vigente.",
     "article": "art. 50, par. 1",
     "asideNote": "Codice aperto su GitHub. Il controllo dei documenti non usa modelli generativi.",
     "verifyEmail": {
@@ -379,7 +380,7 @@
     "home": {
       "title": "Che cosa controlli oggi?",
       "titleNamed": "Che cosa controlli oggi, {name}?",
-      "lead": "Carica un parere, un’informativa o una policy: NormaAI ne controlla i riferimenti di legge sul testo vigente, UE e italiano, e ti avvisa quando una norma citata cambia.",
+      "lead": "Carica un parere, un’informativa o una policy: NormaAI ne controlla i riferimenti di legge sul testo vigente, UE e italiano.",
       "check": "Controlla un documento",
       "askTitle": "Oppure fai una domanda",
       "askLead": "Una domanda sul diritto dell’Unione, una risposta con l’atto, l’articolo e il passaggio di legge.",
@@ -508,7 +509,7 @@
     "aiNotice": {
       "base": "Risposta generata da un sistema di IA.",
       "corpus": "Corpus al {date}.",
-      "corpusDemo": "Corpus al {date} (dati di esempio)."
+      "sample": "Risposta di esempio, scritta in anticipo."
     },
     "abstention": {
       "title": "NormaAI non risponde a questa domanda",
@@ -584,7 +585,7 @@
     },
     "form": {
       "title": "Nuovo controllo",
-      "lead": "NormaAI trova i riferimenti di legge nel documento, controlla che esistano nel testo ufficiale in vigore e confronta le citazioni parola per parola.",
+      "lead": "NormaAI trova i riferimenti di legge nel documento, controlla che esistano nel testo vigente e confronta le citazioni parola per parola.",
       "modeLabel": "Come dai il documento",
       "modeFile": "Carica un file",
       "modeText": "Incolla il testo",
@@ -607,10 +608,10 @@
       "date": "Data del documento",
       "dateHelp": "Facoltativa: con la data, NormaAI ti dice anche quali norme citate sono cambiate dopo che il documento è stato scritto.",
       "watch": "Sorveglia questo documento",
-      "watchHelp": "Le norme che cita vengono ricontrollate ogni settimana sul testo vigente. Se una cambia, il documento passa tra quelli da rivedere e in Monitoraggio compare un avviso.",
+      "watchHelp": "Quando il server è acceso, le norme che cita vengono ricontrollate ogni settimana sul testo vigente. Se una cambia, il documento passa tra quelli da rivedere e in Monitoraggio compare un avviso.",
       "submit": "Controlla il documento",
       "submitting": "Controllo in corso",
-      "progress": "Lettura del documento, ricerca dei riferimenti e confronto con i testi ufficiali: di solito da 30 secondi a 2 minuti.",
+      "progress": "Lettura del documento, ricerca dei riferimenti e confronto con i testi vigenti: di solito meno di 2 minuti. Con atti modificati molte volte può superare il limite di tempo e fermarsi.",
       "failedTitle": "Il controllo non è riuscito",
       "errors": {
         "chooseFile": "Scegli un file o trascinalo nel riquadro, oppure passa a «Incolla il testo».",
@@ -682,8 +683,8 @@
       "missingTitle": "Controllo non trovato",
       "missingDescription": "Questo controllo non esiste o è stato eliminato. Torna all'elenco per aprirne un altro.",
       "goToList": "Vai ai documenti controllati",
-      "metaWithDate": "Controllato il {checked}. Data del documento: {date}.",
-      "metaNoDate": "Controllato il {checked}. Data del documento non indicata.",
+      "metaWithDate": "Data del controllo: {checked}. Data del documento: {date}.",
+      "metaNoDate": "Data del controllo: {checked}. Data del documento non indicata.",
       "recheck": "Ricontrolla le norme citate",
       "rechecking": "Ricontrollo in corso",
       "recheckHelp": "Confronta le norme registrate con il testo vigente oggi. Il file non serve.",
@@ -702,7 +703,7 @@
       "summaryLabel": "Esito per gruppo",
       "noFindingsTitle": "Nessun riferimento di legge trovato",
       "noFindingsDescription": "NormaAI riconosce i riferimenti scritti nei modi più comuni, per esempio «art. 13 del GDPR». Se il documento ne contiene, controlla che il testo sia selezionabile oppure incollalo.",
-      "limits": "I testi consolidati di EUR-Lex sono documentazione: fa fede solo la Gazzetta ufficiale dell'Unione europea. I riferimenti sono trovati in automatico e uno scritto in modo insolito può sfuggire. Non è un parere legale."
+      "limits": "I testi consolidati di EUR-Lex e i testi di Normattiva non sono la versione ufficiale: fanno fede le due Gazzette. I riferimenti sono trovati in automatico e uno scritto in modo insolito può sfuggire. Non è un parere legale."
     },
     "review": {
       "title": "Da rivedere",
@@ -723,7 +724,7 @@
       },
       "a_posto": {
         "label": "A posto",
-        "description": "Riferimenti che esistono nel testo vigente e citazioni ritrovate parola per parola."
+        "description": "L’articolo esiste nel testo vigente e le parole citate sono le sue. Date, soglie, contenuto e scelta della norma restano da leggere."
       },
       "non_coperto": {
         "label": "Non coperto",
@@ -1771,7 +1772,8 @@
       "deletedTitle": "Cliente eliminato",
       "failed": "Eliminazione non riuscita. Riprova.",
       "question": "Vuoi eliminare <strong>{name}</strong>?",
-      "warning": "L’operazione non si può annullare."
+      "warning": "Vengono cancellati anche le analisi di ambito, gli avvisi e i controlli dei documenti di questo cliente. Le conversazioni restano, senza il collegamento al cliente. L’operazione non si può annullare.",
+      "warningDemo": "Nella demo il cliente sparisce solo in questa scheda del browser. Gli avvisi e i controlli di esempio restano."
     },
     "compliance": {
       "framework": "Framework",
@@ -1819,7 +1821,7 @@
     "history": "Report generati",
     "count": "{count, plural, =1 {# report} other {# report}}",
     "historyDemo": "Nella demo lo storico resta in questa sessione del browser.",
-    "historyNote": "Il server conserva i dati di ogni report, non il PDF: il download dei PDF già generati è in ricostruzione. Per averne uno nuovo, usa «Genera di nuovo».",
+    "historyNote": "Il server conserva i dati di ogni report, non il PDF: il download dei PDF già generati non è disponibile. Per averne uno nuovo, usa «Genera di nuovo».",
     "loadingHistory": "Caricamento dei report",
     "historyFailedTitle": "Lo storico non si è caricato",
     "emptyTitle": "Nessun report ancora",
@@ -1935,11 +1937,11 @@
       "options": {
         "it": {
           "label": "Italiano",
-          "hint": "Interfaccia, risposte e report in italiano."
+          "hint": "Interfaccia e risposte in italiano. Il report del controllo è in italiano, il PDF dell’analisi in inglese."
         },
         "en": {
           "label": "English",
-          "hint": "Interfaccia, risposte e report in inglese."
+          "hint": "Interfaccia e risposte in inglese. Il report del controllo resta in italiano."
         }
       },
       "note": "La scelta è salvata su questo browser per un anno. Nella pagina Chiedi puoi comunque scegliere la lingua di una singola risposta."
@@ -1958,7 +1960,7 @@
       "title": "I tuoi dati",
       "description": "Esportazione e cancellazione secondo il GDPR (artt. 15, 17 e 20 del Regolamento (UE) 2016/679).",
       "exportTitle": "Esporta i dati dell’organizzazione",
-      "exportLead": "Un file JSON con utenti, clienti, conversazioni, analisi e avvisi. Al massimo tre esportazioni all’ora.",
+      "exportLead": "Un file JSON con utenti, clienti, le tue conversazioni, analisi e avvisi. Non contiene le conversazioni degli altri utenti né gli inviti. Al massimo tre esportazioni all’ora.",
       "exportDemo": "Nella demo con dati di esempio non c’è nulla di tuo da esportare.",
       "exportAdminOnly": "L’esportazione è riservata agli amministratori dell’organizzazione: chiedi a loro, oppure scrivi a info@normaai.org.",
       "exporting": "Preparazione del file",
@@ -1978,7 +1980,7 @@
         "alerts": "avvisi"
       },
       "accountTitle": "Cancella l’account",
-      "accountLead": "La chiusura dell’account non è automatica: la chiedi per email e la confermiamo senza ingiustificato ritardo e comunque entro un mese dal ricevimento della richiesta, come prevede l’art. 12, par. 3, del GDPR.",
+      "accountLead": "La chiusura dell’account non è automatica: la chiedi per email e ricevi conferma senza ingiustificato ritardo e comunque entro un mese dal ricevimento della richiesta, come prevede l’art. 12, par. 3, del GDPR.",
       "accountMail": "Scrivi per cancellare l’account",
       "mailSubject": "Richiesta di cancellazione dell’account",
       "mailBody": "Chiedo la cancellazione dell’account {email}.",
@@ -2150,7 +2152,7 @@
     "backupOff": "Nessun backup è in corso.",
     "privacy": {
       "title": "Privacy Policy",
-      "intro": "Come NormaAI tratta i dati personali di chi usa l’applicazione, di chi visita il sito e di chi ci scrive, ai sensi del Regolamento (UE) 2016/679 (GDPR).",
+      "intro": "Come NormaAI tratta i dati personali di chi usa l’applicazione, di chi visita il sito e di chi scrive a info@normaai.org, ai sensi del Regolamento (UE) 2016/679 (GDPR).",
       "owner": {
         "title": "1. Titolare e Responsabile del trattamento",
         "p": {
@@ -2170,12 +2172,12 @@
           "5": "Documenti caricati per le risposte: il caricamento è chiuso e non se ne possono aggiungere di nuovi.",
           "6": "Documenti controllati: il file che carichi per controllarne i riferimenti di legge viene elaborato in memoria e non viene conservato. Restano il nome del file, la sua impronta SHA-256, le date, i riferimenti trovati (per ciascuno: al massimo 160 caratteri di contesto, le citazioni e l’esito) e le disposizioni di legge da cui il documento dipende.",
           "7": "Valutazioni (gap analysis) e avvisi generati per ciascun cliente.",
-          "8": "Registro degli eventi: azione, esito, utente, organizzazione, indirizzo IP, data e ora.",
+          "8": "Registro degli eventi: azione, esito, utente, organizzazione, indirizzo IP, data e ora e un dettaglio, che può essere l’inizio di una domanda (80 caratteri), il nome dell’azienda analizzata o l’email di un accesso fallito.",
           "9": "Il profilo aziendale compilato nei moduli è conservato nel browser (sessionStorage) e inviato all’API insieme alla domanda."
         },
         "intro2": "Sul sito pubblico:",
         "site": {
-          "1": "Richiesta del Codex o, dopo una verifica gratuita, dei passaggi di legge: modulo di provenienza e la tua scelta sul consenso al ricontatto; per le verifiche anche l’esito e, per l’AI Act, le situazioni spuntate; email, nome dell’organizzazione e ruolo solo quando servono, cioè per rispondere alla richiesta di una verifica o se hai dato il consenso. Senza consenso, per il Codex non è registrato nulla che ti identifichi: il PDF si scarica dalla pagina. La richiesta è ricevuta da una funzione serverless su Vercel: i dati sono scritti nei log della funzione e, quando l’invio delle email è configurato, inviati a info@normaai.org tramite Resend. Non sono salvati in un database dell’applicazione.",
+          "1": "Richiesta del Codex o, dopo una verifica gratuita, dei passaggi di legge: modulo di provenienza e la tua scelta sul consenso al ricontatto; se arrivi da un link ricevuto per email, il codice di quel link (<code>lead</code>); per le verifiche anche l’esito e, per l’AI Act, le situazioni spuntate; email, nome dell’organizzazione e ruolo solo quando servono, cioè per rispondere alla richiesta di una verifica o se hai dato il consenso. Senza consenso, per il Codex non è registrato nulla che ti identifichi: il PDF si scarica dalla pagina. La richiesta è ricevuta da una funzione serverless su Vercel: i dati sono scritti nei log della funzione e, quando l’invio delle email è configurato, inviati a info@normaai.org tramite Resend. Non sono salvati in un database dell’applicazione. L’indirizzo IP serve a contare le richieste (al massimo 10 all’ora): la funzione lo tiene in memoria e non lo scrive nei log.",
           "2": "Email: i dati contenuti nei messaggi inviati a info@normaai.org.",
           "3": "Statistiche di visita: Vercel Web Analytics, senza cookie e senza identificare il visitatore."
         }
@@ -2186,7 +2188,7 @@
           "1": "Erogazione del servizio e gestione dell’account: esecuzione del contratto (art. 6(1)(b) GDPR).",
           "2": "Sicurezza del servizio (registro degli eventi, blocco dei tentativi di accesso ripetuti, limiti di frequenza, controllo dello spam): legittimo interesse (art. 6(1)(f) GDPR).",
           "3": "Ricontatto commerciale per email su NormaAI, dopo il Codex o una verifica gratuita: solo con il tuo consenso, dato spuntando nel modulo la casella che parte vuota (art. 6(1)(a) GDPR e art. 130 del Codice privacy). Il consenso è facoltativo: il Codex si scarica comunque e la risposta a una verifica arriva comunque. Puoi ritirarlo in qualsiasi momento rispondendo all’email ricevuta o scrivendo a info@normaai.org; il ritiro non tocca ciò che è stato fatto prima. Risposta con i passaggi di legge chiesti dopo una verifica gratuita: misure adottate su tua richiesta (art. 6(1)(b) GDPR).",
-          "4": "Risposta a chi ci scrive: legittimo interesse o misure precontrattuali."
+          "4": "Risposta a chi scrive: legittimo interesse, cioè rispondere, o misure chieste da chi scrive prima di un contratto (art. 6(1)(f) e (b) GDPR)."
         },
         "p": "I dati non sono venduti né usati per profilazione pubblicitaria. Sono condivisi solo con i fornitori elencati nella sezione 4, per erogare il servizio."
       },
@@ -2195,7 +2197,7 @@
         "items": {
           "1": "<strong>Hetzner Online GmbH</strong> (Germania): il server previsto per l’API, il database e l’indice di ricerca. È lì che l’applicazione tiene i dati quando è in funzione; la domanda e i passaggi recuperati vanno invece al fornitore del modello linguistico (Anthropic, sotto).",
           "2": "<strong>Vercel Inc.</strong> (USA): hosting del sito e dell’interfaccia, con le funzioni lato server nella regione di Francoforte, compresa la funzione che riceve le richieste del Codex e delle verifiche gratuite. Statistiche di visita senza cookie.",
-          "3": "<strong>Anthropic PBC</strong> (USA): Claude, il modello linguistico che scrive le risposte nella configurazione misurata e prevista per il server. Riceve la domanda, il profilo aziendale eventualmente inserito e i passaggi normativi recuperati; non riceve i documenti sottoposti al controllo dei riferimenti, che non usa modelli linguistici. Il fornitore si sceglie in configurazione: il codice permette in alternativa Google (API Gemini, USA), Mistral AI (endpoint dell’Unione europea) e OpenRouter (USA). Se cambia, questa pagina lo dice.",
+          "3": "<strong>Anthropic PBC</strong> (USA): Claude, il modello linguistico che scrive le risposte nella configurazione misurata. Riceve la domanda, il profilo aziendale eventualmente inserito e i passaggi normativi recuperati; non riceve i documenti sottoposti al controllo dei riferimenti, che non usa modelli linguistici. Il fornitore si sceglie in configurazione: il codice permette in alternativa Google (API Gemini, USA), Mistral AI (endpoint dell’Unione europea) e OpenRouter (USA). Se cambia, questa pagina lo dice.",
           "4": "<strong>Resend, Inc.</strong> (USA): invio delle email transazionali: la notifica delle nuove richieste alla casella del gestore e, nell’applicazione, la conferma dell’indirizzo email e il riepilogo degli avvisi. Il sito non scrive all’indirizzo inserito nei moduli: il Codex si scarica dalla pagina.",
           "5": "<strong>Cloudflare, Inc.</strong> (USA): DNS del dominio normaai.org e instradamento della posta in arrivo: i messaggi scritti a info@normaai.org passano dai server di posta di Cloudflare prima di arrivare alla casella di destinazione. Il traffico del sito non passa dal proxy di Cloudflare."
         },
@@ -2215,8 +2217,8 @@
         "title": "6. Diritti dell’interessato",
         "p": {
           "1": "Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione scrivendo a <mail>info@normaai.org</mail>. Puoi anche proporre reclamo al Garante per la protezione dei dati personali.",
-          "2": "Nell’applicazione, senza scriverci: l’amministratore può esportare in formato JSON tutti i dati dell’organizzazione e cancellarne i contenuti; ogni utente può cancellare le proprie conversazioni.",
-          "3": "Se i tuoi dati sono stati inseriti da un’organizzazione che usa NormaAI (per esempio come azienda cliente analizzata), la richiesta va rivolta a quell’organizzazione, che ne è Titolare; se arriva a noi, la inoltriamo."
+          "2": "Nell’applicazione, senza scrivermi: l’amministratore può esportare in formato JSON i dati dell’organizzazione, tranne le conversazioni degli altri utenti e gli inviti, e cancellarne i contenuti; ogni utente può cancellare le proprie conversazioni.",
+          "3": "Se i tuoi dati sono stati inseriti da un’organizzazione che usa NormaAI (per esempio come azienda cliente analizzata), la richiesta va rivolta a quell’organizzazione, che ne è Titolare; se arriva a me, la inoltro."
         }
       },
       "ai": {
@@ -2253,11 +2255,11 @@
       },
       "ai": {
         "title": "3. Sistema di intelligenza artificiale (art. 50 AI Act)",
-        "intro": "Ai sensi dell’art. 50 del Regolamento (UE) 2024/1689 (AI Act) ti informiamo che:",
+        "intro": "Ai sensi dell’art. 50 del Regolamento (UE) 2024/1689 (AI Act) sappi che:",
         "items": {
           "1": "quando fai una domanda a NormaAI interagisci con un sistema di intelligenza artificiale, non con una persona;",
           "2": "le risposte, le gap analysis, le analisi del monitoraggio e i report della pagina Report sono generati automaticamente da un modello linguistico di un fornitore esterno (nella configurazione prevista, Claude di Anthropic) a partire dai testi normativi recuperati dal corpus; le verifiche di ambito applicano regole scritte a mano ai dati che inserisci, e il controllo dei documenti e i suoi avvisi confrontano le parole con il testo ufficiale senza modelli generativi. Nessuno scrive o rivede questi risultati prima che ti vengano mostrati;",
-          "3": "ogni risposta indica le fonti citate (atto, articolo, passaggio), per ciascuna se il passaggio è stato ritrovato alla lettera nel testo ufficiale, e un livello di affidabilità. Quando il sistema non trova sostegno sufficiente nel corpus, lo dichiara e segnala la necessità di una revisione esperta invece di rispondere;",
+          "3": "ogni risposta indica le fonti citate (atto, articolo, passaggio), per ciascuna se il passaggio è stato ritrovato alla lettera nel testo del corpus, e un livello di affidabilità. Se la ricerca non trova passaggi, il sistema non risponde e lo dice; se nessuna citazione è verificata, risponde con un avviso e segnala la necessità di una revisione esperta;",
           "4": "le risposte possono contenere errori, omissioni o citazioni imprecise. Verifica sempre il testo ufficiale su EUR-Lex o Normattiva e consulta un professionista prima di prendere decisioni."
         },
         "p": "Lo stesso avviso è riportato nell’applicazione e nei report generati."
@@ -2275,7 +2277,7 @@
       },
       "updates": {
         "title": "6. Aggiornamento normativo",
-        "p": "Le risposte si basano sul corpus, aggiornato alla data dell’ultima indicizzazione. Il corpus non si aggiorna da solo: viene reindicizzato con operazioni esplicite, e la data di riferimento è riportata nei metadati delle risposte dell’API e nei report in PDF. Il controllo dei documenti legge invece il testo vigente da EUR-Lex e Normattiva al momento del controllo; per il diritto dell’Unione il testo consolidato arriva su EUR-Lex di solito settimane dopo la pubblicazione di una modifica nella Gazzetta ufficiale. NormaAI non garantisce la completezza, l’accuratezza o la tempestività degli aggiornamenti."
+        "p": "Le risposte si basano sul corpus, aggiornato alla data dell’ultima indicizzazione. Il corpus non si aggiorna da solo: viene reindicizzato con operazioni esplicite, e la data di riferimento è riportata nei metadati delle risposte dell’API e nei report in PDF. Il controllo dei documenti legge invece il testo vigente da EUR-Lex e Normattiva al momento del controllo; per il diritto dell’Unione il testo consolidato arriva su EUR-Lex di solito settimane dopo la pubblicazione di una modifica nella Gazzetta ufficiale. I testi consolidati di EUR-Lex e i testi di Normattiva non hanno carattere ufficiale: fanno fede le Gazzette. NormaAI non garantisce la completezza, l’accuratezza o la tempestività degli aggiornamenti."
       },
       "data": {
         "title": "7. Dati personali e sicurezza",
@@ -2387,7 +2389,7 @@
       },
       "thirdParty": {
         "title": "4. Strumenti di terze parti",
-        "p1": "Il sito carica <strong>Vercel Web Analytics</strong>, che non usa cookie e raccoglie statistiche di visita in forma aggregata, senza identificare il visitatore. Non ci sono altri script di terze parti: niente Google Analytics, Tag Manager, pixel pubblicitari o social plugin. I caratteri tipografici sono serviti dal nostro dominio.",
+        "p1": "Il sito carica <strong>Vercel Web Analytics</strong>, che non usa cookie e raccoglie statistiche di visita in forma aggregata, senza identificare il visitatore. Non ci sono altri script di terze parti: niente Google Analytics, Tag Manager, pixel pubblicitari o social plugin. I caratteri tipografici sono serviti dal dominio del sito.",
         "p2": "Se in futuro venissero introdotti strumenti che usano cookie o identificatori, questa pagina verrà aggiornata e il consenso verrà chiesto prima dell’attivazione."
       },
       "basis": {
@@ -2405,7 +2407,7 @@
     },
     "security": {
       "title": "Sicurezza",
-      "intro": "Le misure di sicurezza presenti nel codice di NormaAI e quelle che mancano. Il codice è pubblico: ogni sezione indica i file da cui è presa, così chi deve valutarci può controllare invece di fidarsi.",
+      "intro": "Le misure di sicurezza presenti nel codice di NormaAI e quelle che mancano. Il codice è pubblico: ogni sezione indica i file da cui è presa, così puoi controllare invece di fidarti.",
       "hosting": {
         "title": "1. Dove girano il sito, l’API e i dati",
         "p1": "Il sito pubblico e l’interfaccia dell’applicazione sono ospitati su Vercel; le funzioni lato server girano nella regione fra1 (Francoforte). L’API e i database (PostgreSQL per i dati, Qdrant per l’indice di ricerca, Redis per cache e sessioni) sono progettati per girare su un server Hetzner in Germania.",
@@ -2413,14 +2415,14 @@
       },
       "model": {
         "title": "2. Il modello linguistico",
-        "p1": "Le risposte sono scritte da un modello linguistico di un fornitore esterno, scelto in configurazione (impostazione <code>llm_provider</code>). La configurazione misurata, e prevista per il server, è <code>anthropic</code>: Claude di Anthropic, una società statunitense. Per generare una risposta, la domanda, il profilo aziendale eventualmente inserito e i passaggi normativi recuperati dal corpus vengono inviati al fornitore del modello, che li elabora sui propri sistemi. Il controllo dei documenti non manda nulla a un modello linguistico.",
-        "p2": "Il fornitore si può cambiare in configurazione: il codice supporta anche Google Gemini, Mistral (con l’endpoint dell’Unione europea) e OpenRouter. Non esiste una modalità in cui le risposte sono generate interamente sui nostri server."
+        "p1": "Le risposte sono scritte da un modello linguistico di un fornitore esterno, scelto in configurazione (impostazione <code>llm_provider</code>). La configurazione misurata (<code>docs/MODELS.md</code>) è <code>anthropic</code>: Claude di Anthropic, una società statunitense. Per generare una risposta, la domanda, il profilo aziendale eventualmente inserito e i passaggi normativi recuperati dal corpus vengono inviati al fornitore del modello, che li elabora sui propri sistemi. Il controllo dei documenti non manda nulla a un modello linguistico.",
+        "p2": "Il fornitore si può cambiare in configurazione: il codice supporta anche Google Gemini, Mistral (con l’endpoint dell’Unione europea) e OpenRouter. Non esiste una modalità in cui le risposte sono generate senza un fornitore esterno."
       },
       "access": {
         "title": "3. Accesso e sessioni",
         "items": {
           "1": "Si entra con email e password. Le password sono conservate solo come hash bcrypt con salt individuale.",
-          "2": "Il controllo della password richiede lo stesso tempo anche quando l’email non esiste, così né i tempi di risposta né i codici di errore rivelano quali account esistono.",
+          "2": "Il controllo della password richiede lo stesso tempo anche quando l’email non esiste, così all’accesso né i tempi di risposta né i codici di errore rivelano quali account esistono. Alla registrazione, chi ha un invito valido legge un errore se l’email è già registrata.",
           "3": "Dopo 5 tentativi falliti, l’accesso a quell’email è bloccato per 5 minuti.",
           "4": "Le sessioni usano token JWT firmati con RS256: una chiave privata firma, una chiave pubblica verifica. In produzione l’applicazione si rifiuta di partire senza chiavi RSA. Il token di accesso dura 15 minuti, il token di rinnovo 7 giorni.",
           "5": "Ogni rinnovo invalida il token precedente. Se un token già usato viene ripresentato, l’intera famiglia di token viene revocata e l’utente deve rifare il login. Il logout revoca i token in uso.",
@@ -2434,36 +2436,36 @@
         "title": "4. Separazione tra organizzazioni",
         "p": "Ogni organizzazione vede solo i propri dati. Per le tabelle dei dati delle organizzazioni la separazione è applicata dal database, non solo dall’applicazione.",
         "items": {
-          "1": "PostgreSQL applica policy di Row Level Security alle tabelle dei dati delle organizzazioni (clienti, conversazioni, valutazioni, avvisi e inviti): ogni riga è visibile solo nella sessione dell’organizzazione a cui appartiene. Le tabelle degli utenti e delle organizzazioni non hanno queste policy, per scelta: l’accesso, il rinnovo dei token e la registrazione cercano l’utente prima che esista un contesto di organizzazione. Per queste due tabelle la separazione è applicata dalle query dell’applicazione.",
-          "2": "L’applicazione si collega con un ruolo dedicato non superuser (<code>normaai_app</code>), perché PostgreSQL ignora le policy per i superuser e per i proprietari delle tabelle. In produzione, se il ruolo connesso è superuser, l’applicazione si rifiuta di partire.",
+          "1": "PostgreSQL applica policy di Row Level Security alle tabelle dei dati delle organizzazioni (clienti, conversazioni, valutazioni, avvisi, inviti, controlli dei documenti con le disposizioni da cui dipendono, carta intestata): ogni riga è visibile solo nella sessione dell’organizzazione a cui appartiene. Le tabelle degli utenti e delle organizzazioni non hanno queste policy, per scelta: l’accesso, il rinnovo dei token e la registrazione cercano l’utente prima che esista un contesto di organizzazione. Per queste due tabelle la separazione è applicata dalle query dell’applicazione.",
+          "2": "In produzione l’applicazione si collega con un ruolo dedicato non superuser (<code>normaai_app</code>, <code>docker-compose.rls.yml</code>), perché PostgreSQL ignora le policy per i superuser e per i proprietari delle tabelle. In produzione, se il ruolo connesso è superuser, l’applicazione si rifiuta di partire.",
           "3": "Il contesto dell’organizzazione viene impostato a ogni transazione e azzerato quando la connessione torna nel pool: non può passare da una richiesta a quella successiva.",
           "4": "La cache delle risposte usa chiavi che includono l’organizzazione: una risposta calcolata per un cliente non viene mai servita a un altro.",
           "5": "Nel motore di ricerca ogni frammento di documento caricato porta l’identificativo dell’organizzazione. Una ricerca restituisce i frammenti dell’organizzazione più il corpus normativo condiviso; una ricerca senza organizzazione restituisce solo il corpus condiviso, mai i documenti di altri.",
-          "6": "Un test con due organizzazioni gira in CI su PostgreSQL con un ruolo non superuser e blocca la build se un’organizzazione vede i dati dell’altra."
+          "6": "Un test con due organizzazioni gira in CI su PostgreSQL con un ruolo non superuser, su una tabella creata per la prova con la stessa regola, e blocca la build se un’organizzazione vede i dati dell’altra. La prova sulle tabelle vere è uno script che si lancia a mano."
         }
       },
       "documents": {
         "title": "5. Documenti caricati",
         "p1": "Il caricamento di documenti per le risposte è chiuso: la richiesta risponde con un errore che indica il controllo dei riferimenti.",
-        "p2": "L’amministratore dell’organizzazione può esportare in JSON tutti i dati dell’organizzazione e cancellare in blocco clienti, conversazioni, valutazioni, avvisi e frammenti indicizzati. La cancellazione richiede una conferma esplicita ed è registrata nel registro degli eventi.",
+        "p2": "L’amministratore dell’organizzazione può esportare in JSON i dati dell’organizzazione, tranne le conversazioni degli altri utenti e gli inviti, e cancellare in blocco clienti, conversazioni di tutti, valutazioni, avvisi e frammenti indicizzati. La cancellazione richiede una conferma esplicita ed è registrata nel registro degli eventi.",
         "p3": "Un documento caricato per il controllo dei riferimenti di legge segue un’altra strada: il file viene elaborato in memoria e non viene conservato. Restano il nome del file, la sua impronta SHA-256, le date, i riferimenti trovati (per ciascuno: al massimo 160 caratteri di contesto, le citazioni e l’esito) e le disposizioni di legge da cui il documento dipende."
       },
       "headers": {
         "title": "6. Intestazioni HTTP, CORS e indirizzi IP",
         "items": {
-          "1": "Il sito invia Content-Security-Policy, X-Content-Type-Options, X-Frame-Options (DENY), Referrer-Policy, Permissions-Policy e Strict-Transport-Security. La Content-Security-Policy accetta script solo dal sito stesso e, se scritti nella pagina, solo con il nonce della richiesta, diverso a ogni richiesta, o con un’impronta SHA-256 dichiarata: niente <code>unsafe-inline</code> né <code>unsafe-eval</code> per gli script. Gli stili scritti nella pagina restano ammessi. L’API invia le stesse intestazioni (HSTS in produzione) e non espone il nome del server.",
+          "1": "Il sito invia Content-Security-Policy, X-Content-Type-Options, X-Frame-Options (DENY), Referrer-Policy, Permissions-Policy e Strict-Transport-Security. La Content-Security-Policy accetta script solo dal sito stesso e, se scritti nella pagina, solo con il nonce della richiesta, diverso a ogni richiesta, o con un’impronta SHA-256 dichiarata: niente <code>unsafe-inline</code> né <code>unsafe-eval</code> per gli script. Gli stili scritti nella pagina restano ammessi. L’API invia le stesse intestazioni, tranne la Content-Security-Policy (HSTS in produzione), e non espone il nome del server.",
           "2": "Il CORS accetta solo le origini elencate in configurazione. In produzione un’origine jolly impedisce l’avvio.",
-          "3": "L’indirizzo IP del client, usato per i limiti di frequenza e per il registro degli eventi, è letto dalla posizione aggiunta dal nostro proxy e non dal primo valore di X-Forwarded-For, che chiunque può falsificare."
+          "3": "L’indirizzo IP del client, usato per i limiti di frequenza e per il registro degli eventi, è letto dalla posizione aggiunta dal proxy del server e non dal primo valore di X-Forwarded-For, che chiunque può falsificare."
         }
       },
       "links": {
         "title": "7. Download del Codex",
-        "p": "Il Codex è un file PDF pubblico del sito: chi lo richiede dal modulo lo scarica dalla pagina, da un indirizzo che non è firmato e non scade. Le richieste passano da una funzione serverless sullo stesso dominio, che non scrive mai all’indirizzo inserito nel modulo: avvisa soltanto la casella del gestore. La funzione rifiuta i campi e i valori che i moduli non mandano, accetta al massimo 10 richieste l’ora da uno stesso indirizzo IP in ciascuna delle sue istanze attive e ha un campo esca che scarta in silenzio i moduli compilati da programmi automatici. L’API contiene anche un percorso con link firmati HMAC-SHA256 e validi 30 giorni, ma il sito non lo usa."
+        "p": "Il Codex è un file PDF pubblico del sito: chi lo richiede dal modulo lo scarica dalla pagina, da un indirizzo che non è firmato e non scade. Le richieste passano da una funzione serverless sullo stesso dominio, che non scrive mai all’indirizzo inserito nel modulo: avvisa soltanto la casella del gestore. La funzione ignora i campi che i moduli non mandano, rifiuta una provenienza sconosciuta, accetta al massimo 10 richieste l’ora da uno stesso indirizzo IP in ciascuna delle sue istanze attive e ha un campo esca: i moduli compilati da programmi automatici ricevono una risposta normale, non fanno partire nessuna email e lasciano nei log l’email e la provenienza. L’API contiene anche un percorso con link firmati HMAC-SHA256 e validi 30 giorni, ma il sito non lo usa."
       },
       "audit": {
         "title": "8. Registro degli eventi",
-        "p1": "Accessi riusciti e falliti, logout, rinnovi e riusi di token, creazione e cancellazione di clienti e conversazioni, domande, caricamenti di documenti, esportazioni e cancellazioni sono registrati come eventi strutturati con utente, organizzazione, indirizzo IP, data e ora ed esito.",
-        "p2": "Questi eventi finiscono nei log dell’applicazione sul server. Non esistono un archivio separato a lungo termine né un’esportazione pronta per i revisori: la conservazione è quella dei log del server."
+        "p1": "Accessi riusciti e falliti, logout, rinnovi e riusi di token, creazione e cancellazione di clienti e conversazioni, domande, caricamenti di documenti, esportazioni e cancellazioni sono registrati come eventi strutturati con esito, indirizzo IP, data e ora, un dettaglio (l’inizio della domanda, il nome dell’azienda, l’email di un accesso fallito) e, quando sono noti, utente e organizzazione.",
+        "p2": "Questi eventi finiscono nei log dell’applicazione sul server e si perdono quando il contenitore viene ricreato, per esempio a ogni aggiornamento. Non esistono un archivio separato né un’esportazione pronta per i revisori."
       },
       "backup": {
         "title": "9. Backup",
@@ -2474,7 +2476,7 @@
         "title": "10. Sviluppo e catena di fornitura",
         "items": {
           "1": "Il codice è pubblico su <github>GitHub</github> con licenza MIT.",
-          "2": "La CI esegue ruff (lint e formato), mypy (bloccante sui moduli di autenticazione, database e audit), i test del backend su PostgreSQL, Qdrant e Redis reali, type-check, test e build del frontend, la build dell’immagine Docker con scansione Trivy, Gitleaks sull’intera cronologia git, Bandit e la generazione di una SBOM CycloneDX.",
+          "2": "La CI esegue ruff (lint e formato), mypy (bloccante sui moduli di autenticazione, database e audit), i test del backend su PostgreSQL, Qdrant e Redis reali, type-check, test e build del frontend, la build dell’immagine Docker con scansione Trivy, Gitleaks sui commit di ogni push e di ogni pull request, Bandit e la generazione di una SBOM CycloneDX.",
           "3": "CodeQL analizza Python e JavaScript/TypeScript con le query security-extended a ogni push sul ramo principale e ogni settimana.",
           "4": "Non esiste una release pubblicata. Il workflow di release parte da un tag di versione: costruisce l’immagine, la blocca se Trivy trova vulnerabilità critiche o alte per le quali esiste una correzione, e allega la SBOM alla release. Dependabot propone gli aggiornamenti delle dipendenze.",
           "5": "I file <code>.env</code> e le chiavi <code>.pem</code> sono esclusi dal repository; la CI fallisce se trova chiavi API o chiavi private nei file tracciati."
@@ -2487,7 +2489,7 @@
           "2": "Nessuna certificazione SOC 2 o ISO 27001 e nessun penetration test formale di terze parti. Le scansioni automatiche in CI non lo sostituiscono.",
           "3": "Nessuna cifratura dei dati a riposo gestita dall’applicazione: la protezione dei dati sul disco è quella del server.",
           "4": "Nessun archivio a lungo termine del registro degli eventi. La copia di backup fuori dal server esiste solo quando il gestore configura restic e non è stata provata su un archivio reale.",
-          "5": "Il filtro contro le prompt injection registra i tentativi ma non blocca l’input. La difesa reale è strutturale: il testo dell’utente non entra mai nel prompt di sistema e le citazioni vengono controllate contro i passaggi recuperati.",
+          "5": "Il filtro contro le prompt injection registra i tentativi ma non blocca l’input. La domanda, il profilo dell’azienda e i passaggi di legge stanno nel prompt di sistema, dopo un’istruzione che dice al modello di trattarli come dati: riduce il rischio, non lo elimina. Nelle risposte di Chiedi le citazioni vengono poi controllate contro i passaggi recuperati.",
           "6": "Nessun programma di bug bounty."
         }
       },
@@ -2507,7 +2509,7 @@
       "metaTitle": "Metodo e trasparenza",
       "metaDescription": "Come nasce una risposta di NormaAI: corpus di atti dell’Unione scaricati da EUR-Lex con data dichiarata, ricerca ibrida, verifica letterale delle citazioni, astensione quando il testo non basta. Ogni affermazione rimanda al file del codice pubblico che la realizza.",
       "title": "Come nasce una risposta, e quando non arriva.",
-      "intro": "Pubblichiamo il metodo e il codice. Questa pagina descrive la pipeline così com’è oggi, senza contatori e senza promesse: ogni sezione rimanda ai file del repository pubblico che la realizzano, così si può verificare invece di credere.",
+      "intro": "Il metodo e il codice sono pubblici. Questa pagina descrive come è scritto il codice oggi e, dove la configurazione misurata è diversa da quella predefinita, lo dice. Ogni sezione rimanda ai file del repository pubblico che la realizzano, così si può verificare invece di credere. Oggi nessun server è acceso.",
       "corpus": {
         "title": "Il corpus: testi ufficiali, con data",
         "p1": "Il corpus delle risposte contiene 18 atti dell’Unione, in italiano e in inglese, scaricati da CELLAR, l’archivio dell’Ufficio delle pubblicazioni dell’Unione da cui attinge EUR-Lex. Quando esiste viene indicizzato il testo consolidato più recente, cioè l’atto con le modifiche successive già inserite. Il corpus non contiene leggi nazionali italiane. I testi sono suddivisi per articolo; ogni frammento conserva atto (CELEX), articolo, titolo della sezione, lingua e data.",
@@ -2546,7 +2548,7 @@
             "acts": "Reg. (UE) 2024/2847 e Reg. di esecuzione (UE) 2025/2392"
           }
         },
-        "p3": "Il corpus non si aggiorna da solo. Il ciclo periodico di acquisizione esiste nel codice ma è spento per impostazione predefinita: il corpus viene reindicizzato con operazioni esplicite, e la data di riferimento (<code>corpus_as_of</code>) viene impostata al momento del deploy, restituita nei metadati di ogni risposta dell’API e stampata a piè di pagina dei report. I testi superati da atti successivi sono esclusi dalla ricerca per impostazione predefinita."
+        "p3": "Il corpus non si aggiorna da solo. Il ciclo periodico di acquisizione esiste nel codice ma è spento per impostazione predefinita: il corpus viene reindicizzato con operazioni esplicite, e la data di riferimento (<code>corpus_as_of</code>) viene scritta quando il corpus è indicizzato, restituita nei metadati di ogni risposta dell’API e stampata a piè di pagina dei report. I testi superati da atti successivi sono esclusi dalla ricerca per impostazione predefinita."
       },
       "pipeline": {
         "title": "La pipeline, passo per passo",
@@ -2554,15 +2556,15 @@
         "steps": {
           "1": {
             "title": "Recupero ibrido",
-            "body": "La domanda viene cercata in due modi insieme: per significato, con vettori densi del modello multilingue paraphrase-multilingual-mpnet-base-v2 (768 dimensioni, scelto perché il corpus è in italiano e in inglese e le domande arrivano per lo più in italiano), e per termini esatti, con vettori sparsi in stile BM25 che catturano «articolo 29» o un numero CELEX. Le due classifiche sono fuse con Reciprocal Rank Fusion, senza pesi da tarare. I filtri escludono i testi superati e limitano la ricerca al corpus condiviso più i documenti dell’organizzazione. Un modello di riordino dei risultati esiste nel codice ed è spento per impostazione predefinita."
+            "body": "La domanda viene cercata in due modi insieme: per significato, con vettori densi di un modello multilingue, e per termini esatti, con vettori sparsi in stile BM25 che catturano «articolo 29» o un numero CELEX. Il modello della configurazione misurata è multilingual-e5-large (1024 dimensioni); quello predefinito nel codice è paraphrase-multilingual-mpnet-base-v2 (768). Le due classifiche, e una terza con gli articoli che la domanda nomina, sono fuse con Reciprocal Rank Fusion. I filtri escludono i testi superati e limitano la ricerca al corpus condiviso più i documenti dell’organizzazione. Un modello di riordino dei risultati esiste nel codice ed è spento per impostazione predefinita."
           },
           "2": {
             "title": "Redazione dal testo recuperato",
-            "body": "Il modello riceve la domanda, il profilo aziendale se inserito e i passaggi recuperati, con la consegna di citare atto e articolo e di non inventare atti o articoli che non esistono. Il testo dell’utente non entra mai nel prompt di sistema. Il modello è quello del fornitore esterno scelto in configurazione: nella configurazione misurata, Claude di Anthropic."
+            "body": "Il modello riceve la domanda, il profilo aziendale se inserito e i passaggi recuperati, con la consegna di citare atto e articolo e di non inventare atti o articoli che non esistono. La domanda, il profilo e i passaggi stanno nel prompt di sistema, dopo un’istruzione che dice al modello di trattarli come dati. Il modello è quello del fornitore esterno scelto in configurazione: nella configurazione misurata, Claude di Anthropic."
           },
           "3": {
             "title": "Controllo di aderenza alle fonti",
-            "body": "Ogni citazione della risposta è confrontata con i passaggi recuperati: la normativa, i numeri CELEX nel testo, il numero di articolo e la frase citata devono esistere nell’evidenza. Una citazione non supportata non blocca la risposta, ma la marca come «revisione esperta necessaria» e ne limita il livello di affidabilità."
+            "body": "Ogni citazione della risposta è confrontata con i passaggi recuperati: la normativa, i numeri CELEX nel testo e il numero di articolo devono essere in quei passaggi, e della frase citata deve esserci almeno metà delle parole. È un primo filtro: il controllo alla lettera è il passo successivo. Una citazione non supportata non blocca la risposta, ma la marca come «revisione esperta necessaria» e ne limita il livello di affidabilità."
           },
           "4": {
             "title": "Verifica letterale delle citazioni",
@@ -2574,7 +2576,7 @@
           },
           "6": {
             "title": "Chain-of-Verification, su richiesta",
-            "body": "Esiste una verifica a cinque fasi (estrazione delle affermazioni, domande di verifica, risposte alle domande, revisione, validazione dei riferimenti CELEX e URN), ma è spenta per impostazione predefinita e si attiva per singola richiesta, solo per le risposte con fiducia sotto 0,85. Non è applicata a ogni risposta."
+            "body": "Esiste una verifica a cinque fasi (estrazione delle affermazioni, domande di verifica, risposte alle domande, revisione, validazione dei numeri CELEX), ma è spenta per impostazione predefinita e si attiva per singola richiesta, solo per le risposte con fiducia sotto 0,85. Non è applicata a ogni risposta."
           }
         }
       },
@@ -2583,7 +2585,7 @@
         "items": {
           "1": "L’atto e l’articolo citati, il passaggio riportato e il link al testo ufficiale.",
           "2": "Per ogni citazione, lo stato: «Verificata» quando il passaggio è stato ritrovato alla lettera nel testo ufficiale, «Da verificare» quando non lo è.",
-          "3": "Un livello di affidabilità espresso a parole, non una percentuale.",
+          "3": "Nelle risposte, un livello di affidabilità espresso a parole, non una percentuale.",
           "4": "Il segnale «revisione esperta necessaria» quando il sistema si astiene, quando una citazione non è supportata o quando nessuna citazione è verificata.",
           "5": "L’avviso che le risposte sono generate da un sistema di intelligenza artificiale (Reg. (UE) 2024/1689, art. 50): nel piè di pagina dell’applicazione, nella pagina Chiedi e nei report."
         }
@@ -2594,13 +2596,13 @@
         "p2": "I dettagli, e ciò che manca (SSO, certificazioni, penetration test), sono nella pagina <securityPage>Sicurezza</securityPage>."
       },
       "ci": {
-        "title": "Come verifichiamo il codice",
-        "p1": "Lint e formato (ruff), type-check (mypy, bloccante sui moduli di sicurezza), test del backend su PostgreSQL, Qdrant e Redis reali, compreso un test con due organizzazioni che blocca la build se una vede i dati dell’altra; type-check, test e build del frontend; CodeQL, Gitleaks, Bandit, Trivy e una SBOM.",
-        "p2": "I conteggi dei test cambiano a ogni commit: per questo non li stampiamo qui. Si leggono nell’ultima esecuzione della CI sul repository."
+        "title": "Come è verificato il codice",
+        "p1": "Lint e formato (ruff), type-check (mypy, bloccante sui moduli di sicurezza), test del backend su PostgreSQL, Qdrant e Redis reali, compreso un test con due organizzazioni, su una tabella di prova, che blocca la build se una vede i dati dell’altra; type-check, test e build del frontend; CodeQL, Gitleaks, Bandit, Trivy e una SBOM.",
+        "p2": "I conteggi dei test cambiano a ogni commit: per questo non li stampo qui. Con un account GitHub si leggono nell’ultima esecuzione della CI sul repository; senza, si rilanciano sul proprio computer con pytest e vitest."
       },
       "choices": {
         "title": "Scelte che si leggono nel codice",
-        "lead": "Le decisioni che contano sono annotate accanto al codice che le realizza, anche quando correggono un errore nostro.",
+        "lead": "Le decisioni che contano sono annotate accanto al codice che le realizza, anche quando correggono un errore mio.",
         "items": {
           "1": {
             "title": "Modello di embedding multilingue",
@@ -2625,9 +2627,9 @@
         }
       },
       "cta": {
-        "title": "Giudica il metodo su una domanda vera.",
-        "lead": "Porta un caso reale del tuo lavoro. Se la risposta, citazioni alla mano, non è migliore della tua ricerca attuale, finisce lì.",
-        "demo": "Scrivi per una demo",
+        "title": "Giudica il metodo su un documento vero.",
+        "lead": "Porta un tuo documento: controlliamo insieme i suoi riferimenti di legge, in 30 minuti e gratis.",
+        "demo": "Scrivimi",
         "codex": "Scarica il Codex Post-Omnibus"
       }
     }

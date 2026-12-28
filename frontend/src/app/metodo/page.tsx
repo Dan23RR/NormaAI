@@ -19,7 +19,7 @@ const REPO = 'https://github.com/Dan23RR/NormaAI'
 async function InCode({ paths }: { paths: string[] }) {
   const t = await getTranslations('legal')
   return (
-    <p className="mt-4 text-small text-ink-3">
+    <p className="mt-4 break-words text-small text-ink-3">
       {t('inCode')}
       {paths.map((path, i) => (
         <span key={path}>

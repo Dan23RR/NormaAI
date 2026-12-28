@@ -4,10 +4,15 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Button, Dialog, useToast } from '@/components/ui'
 import { useErrorText } from '@/i18n/errors'
+import { isDemoMode } from '@/lib/auth'
 import type { Client } from '@/lib/types'
 import { deleteClient } from './clients-api'
 
-/** Confirmation before a deletion: the verb is the same on the button and in the title. */
+/**
+ * Confirmation before a deletion: the verb is the same on the button and in
+ * the title. The warning says what the database deletes with the client
+ * (src/api/routers/clients.py); the demo only hides the client.
+ */
 export function DeleteClientDialog({
   open,
   onClose,
@@ -64,7 +69,7 @@ export function DeleteClientDialog({
           strong: (chunks) => <span className="font-medium">{chunks}</span>,
         })}
       </p>
-      <p className="mt-2 text-small text-ink-2">{t('warning')}</p>
+      <p className="mt-2 text-small text-ink-2">{t(isDemoMode() ? 'warningDemo' : 'warning')}</p>
       {error && (
         <p role="alert" className="mt-3 rounded-md border border-bad/30 bg-bad/10 px-3 py-2 text-small text-bad">
           {error}

@@ -12,14 +12,14 @@ import { ButtonLink } from '@/components/ui/Button'
 import { FrameworkBadge } from '@/components/ui/Badge'
 import { Table, THead, TBody, TR, TH, TD } from '@/components/ui/Table'
 import { itemKeys } from '@/components/LegalLayout'
-import { eurlexLang } from '@/i18n/config'
+import { eurlexLang, languageOf } from '@/i18n/config'
 import { CORPUS_ACTS, CORPUS_AREAS, actsOf, corpusActName } from '@/lib/corpus-acts'
 import { BACKEND_CONFIGURED } from '@/lib/service-status'
 import { eurlexUrl } from '@/lib/sources'
 
 // Public landing page. It opens with the document check, the thing NormaAI
 // does that a general assistant does not: checking the legal references of a
-// document against the official text and saying when a cited provision
+// document against the text in force and saying when a cited provision
 // changes. Asking questions and the scope checks follow.
 //
 // Every claim must be true of the code as it ships (DESIGN.md, "stati
@@ -30,8 +30,8 @@ import { eurlexUrl } from '@/lib/sources'
 // shown only while this build has no backend (BACKEND_CONFIGURED).
 
 /**
- * The two actions that work today: the demo with sample data, and an email
- * for a pilot. The email button is a mailto link, which does nothing without
+ * The two actions that work today: the demo with sample data, and an email.
+ * The email button is a mailto link, which does nothing without
  * a mail client: the address follows in clear, with a button that copies it.
  */
 function Actions({ className }: { className?: string }) {
@@ -101,8 +101,19 @@ function CorpusTable() {
   )
 }
 
+const REPOSITORY = 'https://github.com/Dan23RR/NormaAI'
+
 export default function Home() {
   const t = useTranslations('landing')
+  const readme = languageOf(useLocale()) === 'en' ? `${REPOSITORY}#readme` : `${REPOSITORY}/blob/main/README.it.md`
+  const link = (href: string) =>
+    function StatusLink(chunks: React.ReactNode) {
+      return (
+        <a href={href} className="text-union underline hover:no-underline">
+          {chunks}
+        </a>
+      )
+    }
   const acts = CORPUS_ACTS.length
 
   return (
@@ -114,6 +125,7 @@ export default function Home() {
         <section className="mx-auto max-w-site px-6 pb-16 pt-12 md:pb-20 md:pt-16">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6 lg:pt-4">
+              <p className="mb-3 text-small text-ink-2">{t('hero.eyebrow')}</p>
               <h1 className="text-h1 sm:text-display">{t('hero.title')}</h1>
               <p className="mt-5 max-w-prose text-h4 text-ink md:text-h3">{t('hero.support')}</p>
               <p className="mt-4 max-w-prose text-read text-ink-2">{t('hero.lead')}</p>
@@ -122,6 +134,10 @@ export default function Home() {
                 <p className="mt-6 max-w-prose border-l-2 border-rule-2 pl-3 text-small text-ink-2">
                   {t.rich('hero.status', {
                     b: (chunks) => <span className="font-medium text-ink">{chunks}</span>,
+                    repo: link(readme),
+                    csrd: link('/scope-csrd.html'),
+                    aiact: link('/scope-aiact.html'),
+                    codex: link('/#codex'),
                   })}
                 </p>
               )}
@@ -272,6 +288,11 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-body">
+                <a href="/codex.html" className="text-union underline hover:no-underline">
+                  {t('codex.read')}
+                </a>
+              </p>
             </div>
             <div className="lg:col-span-5">
               <CodexForm />

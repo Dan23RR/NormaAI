@@ -35,10 +35,12 @@ describe('readFreshness', () => {
 
 describe('freshnessLine', () => {
   it('says the calendar is curated by hand when the server reports no automatic check', () => {
-    const line = freshnessLine(undefined, it_)
-    expect(line).toMatch(/^Calendario curato a mano/)
-    expect(line).toContain('non riporta un controllo automatico')
-    expect(freshnessLine(undefined, en)).toMatch(/^Hand-curated calendar/)
+    expect(freshnessLine(undefined, it_)).toBe(
+      'Calendario curato a mano: ogni voce indica la fonte e la data in cui il passaggio è stato ritrovato nel testo ufficiale.',
+    )
+    expect(freshnessLine(undefined, en)).toBe(
+      'Hand-curated calendar: every entry shows its source and the date the passage was found in the official text.',
+    )
   })
 
   it('says so when the check exists but never ran', () => {

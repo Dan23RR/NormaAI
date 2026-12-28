@@ -48,8 +48,7 @@ export default async function SecurityPage() {
     <LegalLayout title={t('title')} intro={t('intro')} lastUpdated={format.dateTime(LEGAL_UPDATED_ON, LONG_DATE)}>
       <LegalSection title={t('hosting.title')}>
         <p>{t('hosting.p1')}</p>
-        {/* The dated status line: shown while this build has no backend, so it
-            goes away by itself when the server is back. */}
+        {/* The dated status line: shown while this build has no backend. */}
         {!BACKEND_CONFIGURED && (
           <p className="rounded-md border border-warn/40 bg-warn/5 px-4 py-3 text-ink">
             {tl('status', { date: format.dateTime(SERVICE_STATUS_ON, LONG_DATE) })}

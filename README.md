@@ -19,8 +19,8 @@ provision it cites changes.
 NormaAI reads a document (a privacy notice, an AI policy, a contract clause, a note),
 finds every reference to EU or Italian law in it, and checks each one against the official
 text in force: the article must exist, and every quoted passage must be there word for word.
-It records the provisions the document relies on, so a later run (or a weekly job on the
-server) says which of them changed. A second surface answers questions on a corpus of 18 EU
+It records the provisions the document relies on, so a later run (or a weekly job) says
+which of them changed. A second surface answers questions on a corpus of 18 EU
 acts, and every citation in an answer is checked word for word against the retrieved text by
 deterministic code, not by a language model.
 
@@ -111,7 +111,7 @@ it): the interface and the report show the official passage in place.
 | Case law, authority guidance | not built | |
 | Lock file and re-check from the command line | wired | `scripts/check_document.py` |
 | Documents HTTP API: check, storage, re-check, HTML report, alerts | wired | `src/api/routers/documents.py`, `src/document_check/service.py` |
-| Weekly surveillance of watched documents, digest email | wired, runs as a cron job on the server | `src/document_check/surveillance.py`, `src/email_client.py` |
+| Weekly surveillance of watched documents, digest email | wired, a cron job | `src/document_check/surveillance.py`, `src/email_client.py` |
 | Web screen for the document check ("Controlla"): upload or paste, outcome by group, differing words, before and after, list with "da rivedere" | wired; works on sample data in the declared demo, needs the backend for real documents | `frontend/src/app/app/controlla/`, `frontend/src/components/controlla/` |
 | Q&A on 18 EU acts, IT and EN, with word-for-word citation check | wired | `src/agents/nodes.py`, `src/agents/citation_verifier.py` |
 | Abstention when retrieval finds nothing (decided in code, no model call) | wired | `_abstain_without_sources` in `src/agents/nodes.py` |
@@ -130,8 +130,7 @@ it): the interface and the report show the official passage in place.
 | Multi-factor authentication, single sign-on | not built | |
 
 Each scope rule and calendar date names the source it comes from, with the day it was last
-checked (`VERIFIED_ON` in `frontend/src/lib/scope/sources.ts`); in this branch that check was
-made against the repository's own pages, not yet against the official texts.
+checked (`frontend/src/lib/verification/sources.verified.json`).
 
 ## The Q&A corpus
 
@@ -224,7 +223,7 @@ and Jaeger.
 
 ### Scheduled jobs
 
-On the server these run from cron, not from the API process
+These run from cron, not from the API process
 ([docs/RUNBOOK.md](docs/RUNBOOK.md), section 10):
 
 ```bash
@@ -325,9 +324,21 @@ and, once configured, the API every 30 minutes.
 - **Tenant isolation in the database** needs the overlay `docker-compose.rls.yml`: without it
   the app connects as the database superuser, which bypasses row-level security, and isolation
   rests on the queries' `org_id` filters alone.
-- **Verifier.** The literal-wording rule (from 2026-11-11) has not been measured on the golden
-  set yet; it can only lower the share of verified citations. Gap-analysis and monitor answers
-  are not checked.
+- **Verifier.** Gap-analysis and monitor answers are not checked. The last measure on the
+  golden set ([docs/MODELS.md](docs/MODELS.md), section 2.6) ran on `3b2ed8c`, before the
+  last two changes to the verifier: the verifier on `main` is not measured.
+- **Document check, repealed acts.** Directive 95/46/EC, repealed by the GDPR, comes out
+  "fuori copertura", not as repealed.
+- **Document check, letters.** Letters are not checked: "lettera k)" of Article 21(2) of
+  NIS2, which has letters a) to j), comes out "a posto".
+- **Document check, "bis".** In "art. 29-quater bis" of Directive 2013/34/EU (Article 29ca)
+  the "bis" is lost: the reference is read as art. 29-quater and comes out "Non esiste nel
+  testo vigente".
+- **Document check, other limits:** [docs/DOCUMENT_CHECK.md](docs/DOCUMENT_CHECK.md),
+  "Known limits".
+- **CSRD checker.** In the revenue field, in millions of euros, "4.993 milioni" is read the
+  Italian way, as 4,993 million, without asking whether 4.993 million was meant; so is
+  "4.993" when the company has more than 1,000 employees.
 - **Models.** The EU-hosted option (`LLM_PROVIDER=mistral`) has never been called with a real
   key and is not measured. The measured configuration is the one of `.env.example` and the
   bootstrap, not the default of the code (see "The Q&A corpus").

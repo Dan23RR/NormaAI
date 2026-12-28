@@ -70,12 +70,12 @@ const VOLUNTARY_STANDARD_CAVEAT =
   'Delegated Regulation (EU) 2026/1560 on the voluntary standards is not one of the acts of the corpus: the citation to it still has to be checked on EUR-Lex.'
 
 const ITALIAN_LAW_CAVEAT =
-  'Italian national law is not in the corpus of Chiedi yet: the citation to it still has to be checked on Normattiva.'
+  'Italian national law is not in the corpus of Ask: the citation to it still has to be checked on Normattiva.'
 
 export const QA_EN: Record<DemoQAScenario, DemoQAResponse> = {
   csrd: {
     answer:
-      'After Omnibus I (Directive (EU) 2026/470, in force since 18 March 2026) sustainability reporting is mandatory only for undertakings that exceed both thresholds: a net turnover above EUR 450 million and more than 1,000 employees on average during the financial year [1]. The conditions are cumulative: a company with 600 employees stays outside the obligation, whatever its turnover. The new scope applies to financial years starting on or after 1 January 2027 [2]; for financial years 2025 and 2026 Member States may exempt first-wave undertakings that stay below even one of the new thresholds [3].\n\nA company below the thresholds can still receive data requests from a customer that has to report. The directive protects undertakings with up to 1,000 employees that are in the value chain of a reporting undertaking: they have the right to decline information that goes beyond the voluntary standards [4], set by Delegated Regulation (EU) 2026/1560 [5].\n\nIn Italy the CSRD is transposed by Legislative Decree 125/2024. Decree-Law No 193 of 23 October 2026 excluded from the decree, for financial years starting in 2026 and 2027, undertakings with a net turnover not above EUR 450 million or with no more than 1,000 employees [6]. The amendments to the directive must be transposed by 19 March 2027 [7].',
+      'After Omnibus I (Directive (EU) 2026/470, in force since 18 March 2026) sustainability reporting is mandatory only for undertakings that exceed both thresholds: a net turnover above EUR 450 million and more than 1,000 employees on average during the financial year [1]. The conditions are cumulative: a company with 600 employees stays outside the obligation, whatever its turnover. The new scope applies to financial years starting on or after 1 January 2027 [2]; for financial years 2025 and 2026 Member States may exempt first-wave undertakings that stay below even one of the new thresholds [3].\n\nA company below the thresholds can still receive data requests from a customer that has to report. The directive protects undertakings with up to 1,000 employees that are in the value chain of a reporting undertaking: they have the right to decline information that goes beyond the voluntary standards [4], set by Delegated Regulation (EU) 2026/1560 [5].\n\nIn Italy the CSRD is transposed by Legislative Decree 125/2024. Decree-Law No 193 of 23 October 2026, converted by Law No 235 of 21 December 2026, excluded from the decree, for financial years starting in 2026 and 2027, undertakings with a net turnover not above EUR 450 million or with no more than 1,000 employees [6]. The amendments to the directive must be transposed by 19 March 2027 [7].',
     citations: [
       {
         framework: 'CSRD',
@@ -131,7 +131,6 @@ export const QA_EN: Record<DemoQAScenario, DemoQAResponse> = {
     caveats: [
       VOLUNTARY_STANDARD_CAVEAT,
       ITALIAN_LAW_CAVEAT,
-      'Decree-Law 193/2026 has to be converted into law within sixty days of its publication, and its text may change.',
     ],
   },
   csddd: {

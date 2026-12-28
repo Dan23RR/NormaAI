@@ -9,10 +9,10 @@ import { Logo } from '@/components/Logo'
 import { Button } from '@/components/ui/Button'
 import { Field, Input, describedBy } from '@/components/ui/Field'
 import { LawQuote } from '@/components/ui/LawQuote'
-import { eurlexLang } from '@/i18n/config'
+import { eurlexLang, languageOf } from '@/i18n/config'
 import { useErrorText } from '@/i18n/errors'
 import { LONG_DATE } from '@/i18n/format'
-import { AI_ACT_ART_50_1_IT } from '@/lib/law-passages'
+import { ANSWER_PASSAGE } from '@/lib/landing-examples'
 import { API_CONFIGURED } from '@/lib/api'
 import { SERVICE_STATUS_ON } from '@/lib/service-status'
 import { eurlexUrl } from '@/lib/sources'
@@ -105,14 +105,7 @@ function LoginForm() {
         <div className="mt-5 rounded-md border border-warn/40 bg-warn/5 px-4 py-3" role="status">
           <h2 className="font-sans text-body font-medium text-ink">{t('unavailableTitle')}</h2>
           <p className="mt-1 text-small text-ink-2">
-            {t.rich('unavailableBody', {
-              date: format.dateTime(SERVICE_STATUS_ON, LONG_DATE),
-              mail: (chunks) => (
-                <a href="mailto:info@normaai.org" className="text-union underline hover:no-underline">
-                  {chunks}
-                </a>
-              ),
-            })}
+            {t('unavailableBody', { date: format.dateTime(SERVICE_STATUS_ON, LONG_DATE) })}
           </p>
         </div>
         {/* Outside the notice: the label must fit the column down to 360 px. */}
@@ -221,6 +214,7 @@ export default function LoginPage() {
   const t = useTranslations('login')
   const tu = useTranslations('ui')
   const locale = useLocale()
+  const passage = ANSWER_PASSAGE[languageOf(locale)]
   return (
     <div className="grid min-h-screen bg-surface lg:grid-cols-12">
       <aside className="hidden flex-col justify-between border-r border-rule bg-surface-2 p-10 lg:col-span-5 lg:flex">
@@ -229,13 +223,13 @@ export default function LoginPage() {
           <p className="text-h3 text-ink">{t('claim')}</p>
           <LawQuote
             className="mt-6"
-            quote={AI_ACT_ART_50_1_IT.quote}
-            before={AI_ACT_ART_50_1_IT.before}
-            lang={AI_ACT_ART_50_1_IT.lang}
+            quote={passage.quote}
+            before={passage.before}
+            lang={passage.lang}
             act={tu('acts.AI_ACT')}
             article={t('article')}
-            celex={AI_ACT_ART_50_1_IT.celex}
-            url={eurlexUrl(AI_ACT_ART_50_1_IT.celex, eurlexLang(locale))}
+            celex={passage.celex}
+            url={eurlexUrl(passage.celex, eurlexLang(locale))}
             origin="EUR-Lex"
           />
         </div>

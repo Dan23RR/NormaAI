@@ -44,9 +44,9 @@ describe('sign-in page', () => {
       const status = await screen.findByRole('status')
       expect(status).toHaveTextContent('Accesso agli account sospeso')
       expect(status).not.toHaveTextContent(/spostando|torna in linea|in corso/)
-      expect(status).toHaveTextContent('Ultimo aggiornamento di questo stato: 17 dicembre 2026.')
+      expect(status).toHaveTextContent('Ultimo aggiornamento di questo stato: 28 dicembre 2026.')
       expect(status).not.toHaveTextContent(/qualche giorno|tra pochi|a breve|domani/i)
-      expect(screen.getByRole('link', { name: 'info@normaai.org' })).toHaveAttribute('href', 'mailto:info@normaai.org')
+      expect(status).not.toHaveTextContent(/pilot|info@normaai\.org/)
     })
 
     it('shows no field and no submit button: there is nothing a visitor could send', async () => {
@@ -73,7 +73,32 @@ describe('sign-in page', () => {
       const status = await screen.findByRole('status')
       expect(status).toHaveTextContent('Account sign-in is suspended')
       expect(status).not.toHaveTextContent(/moving|back online|running pilots/)
-      expect(status).toHaveTextContent('This status was last updated on 17 December 2026.')
+      expect(status).toHaveTextContent('This status was last updated on 28 December 2026.')
+    })
+
+    it('quotes the law in the language of the page, with the official text in that language', async () => {
+      await renderLogin(false)
+      const italian = await screen.findByText(/I fornitori garantiscono/)
+      expect(italian.closest('blockquote')).toHaveAttribute('lang', 'it')
+      cleanup()
+      await renderLogin(false, 'en')
+      const english = await screen.findByText(/Providers shall ensure/)
+      expect(english.closest('blockquote')).toHaveAttribute('lang', 'en')
+      expect(screen.queryByText(/I fornitori garantiscono/)).not.toBeInTheDocument()
+    })
+
+    it('the side panel says where the code is and that the document check uses no generative model', async () => {
+      await renderLogin(false)
+      await screen.findByRole('status')
+      expect(screen.getByText(/^Codice aperto su GitHub\./)).toHaveTextContent(
+        /^Codice aperto su GitHub\. Il controllo dei documenti non usa modelli generativi\.$/,
+      )
+      cleanup()
+      await renderLogin(false, 'en')
+      await screen.findByRole('status')
+      expect(screen.getByText(/^Open source on GitHub\./)).toHaveTextContent(
+        /^Open source on GitHub\. The document check uses no generative model\.$/,
+      )
     })
   })
 

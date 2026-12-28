@@ -285,7 +285,7 @@ describe('CSRD checker verdicts', () => {
     check('600', '120')
     expect(resultText()).toContain('art. 17, comma 3-bis')
     expect(resultText()).toContain('26 luglio 2029')
-    expect($('#asof-line').textContent).toContain("Aggiornato all'11 novembre 2026")
+    expect($('#asof-line').textContent).toContain("Aggiornato al 28 dicembre 2026")
   })
 
   it('has a note for those who already report, different in and out of scope', () => {

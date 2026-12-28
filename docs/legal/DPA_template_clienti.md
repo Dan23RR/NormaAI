@@ -86,7 +86,7 @@ Ai sensi dell'art. 28, par. 3, GDPR, il Fornitore si impegna a:
 *Autenticazione e sessioni*
 - Password conservate solo come hash bcrypt; il controllo della password richiede lo stesso tempo anche per un'email che non esiste (`src/auth/security.py`, `src/auth/router.py`).
 - Blocco dell'accesso per 5 minuti dopo 5 tentativi falliti; limiti di frequenza per indirizzo IP su registrazione, accesso e rinnovo della sessione (`src/auth/brute_force.py`, `src/api/rate_limit.py`).
-- Token di sessione JWT firmati con RS256: in produzione l'applicazione non parte senza chiavi RSA. Il token di accesso dura 60 minuti, quello di rinnovo 7 giorni; ogni rinnovo invalida il token precedente e il riuso di un token già usato revoca l'intera famiglia di token. L'elenco dei token revocati è in Redis e, in produzione, se Redis non risponde i token sono rifiutati (`src/auth/security.py`, `src/auth/router.py`).
+- Token di sessione JWT firmati con RS256: in produzione l'applicazione non parte senza chiavi RSA. Il token di accesso dura 15 minuti, quello di rinnovo 7 giorni; ogni rinnovo invalida il token precedente e il riuso di un token già usato revoca l'intera famiglia di token. L'elenco dei token revocati è in Redis e, in produzione, se Redis non risponde i token sono rifiutati (`src/auth/security.py`, `src/auth/router.py`).
 - Registrazione su invito: codici monouso, con scadenza, conservati solo come hash SHA-256 (`src/auth/invites.py`).
 
 *Ambiente di esecuzione*

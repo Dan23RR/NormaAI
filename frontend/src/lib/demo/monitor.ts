@@ -135,13 +135,13 @@ function csrd({ profile, who }: Context): Scenario {
           (isProtected
             ? "Restano possibili le richieste di dati dei clienti obbligati: un'impresa fino a 1.000 dipendenti può rifiutare ciò che supera i principi volontari del Regolamento delegato (UE) 2026/1560. "
             : "Con più di 1.000 dipendenti l'impresa non è però tra quelle protette dal limite sulle richieste di dati dei clienti obbligati. ") +
-          'In Italia il D.L. 23 ottobre 2026, n. 193 ha escluso le imprese sotto soglia dal D.Lgs. 125/2024 per gli esercizi che iniziano nel 2026 e nel 2027; il decreto-legge va convertito entro il 22 dicembre 2026.',
+          'In Italia il D.L. 23 ottobre 2026, n. 193, convertito dalla L. 21 dicembre 2026, n. 235, ha escluso le imprese sotto soglia dal D.Lgs. 125/2024 per gli esercizi che iniziano nel 2026 e nel 2027.',
         en:
           'The thresholds are cumulative: more than 1,000 employees and a net turnover above EUR 450 million. ' +
           (isProtected
             ? 'Data requests from customers that have to report remain possible: an undertaking with up to 1,000 employees may decline what goes beyond the voluntary standards of Delegated Regulation (EU) 2026/1560. '
             : 'With more than 1,000 employees, however, the company is not among those protected by the limit on data requests from customers that have to report. ') +
-          'In Italy Decree-Law No 193 of 23 October 2026 excluded undertakings below the thresholds from Legislative Decree 125/2024 for financial years starting in 2026 and 2027; the decree-law has to be converted by 22 December 2026.',
+          'In Italy Decree-Law No 193 of 23 October 2026, converted by Law No 235 of 21 December 2026, excluded undertakings below the thresholds from Legislative Decree 125/2024 for financial years starting in 2026 and 2027.',
       },
       actions: {
         it: [

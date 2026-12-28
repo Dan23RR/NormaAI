@@ -385,6 +385,22 @@ describe('getMockMonitorResponse', () => {
     expect(result.applicability_reason).toContain('non ha riconosciuto')
     expect(JSON.stringify(result)).not.toMatch(/RAG|LLM/)
   })
+
+  it('names the sections of the app as the interface does, in each language', () => {
+    expect(JSON.stringify(QA_EN)).not.toMatch(/Chiedi/)
+    expect(JSON.stringify(QA_IT)).toMatch(/corpus di Chiedi/)
+  })
+
+  // Converted by law 235/2026 of 21 December 2026: a sentence that waits for the
+  // conversion would be out of date.
+  it('treats decree-law 193/2026 as converted, in the answers, the alerts and the news', () => {
+    const italian = JSON.stringify([QA_IT, getDemoAlerts('it'), getMockMonitorResponse(CSRD_CHANGE, SME, 'it')])
+    const english = JSON.stringify([QA_EN, getDemoAlerts('en'), getMockMonitorResponse(CSRD_CHANGE, SME, 'en')])
+    expect(italian.match(/21 dicembre 2026, n\. 235/g)?.length).toBeGreaterThanOrEqual(3)
+    expect(english.match(/Law No 235 of 21 December 2026/g)?.length).toBeGreaterThanOrEqual(3)
+    expect(italian).not.toMatch(/va convertito|se non è convertito|legge di conversione/)
+    expect(english).not.toMatch(/has to be converted|unless converted|conversion law/)
+  })
 })
 
 describe('getMockQAResponse', () => {

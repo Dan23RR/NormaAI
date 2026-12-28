@@ -112,7 +112,7 @@ describe('AI Act checker', () => {
     expect(html).toContain('2 dicembre 2026')
     expect(html).toContain('regolamento (UE) 2026/1744')
     expect(html).toContain('02024R1689-20260727')
-    expect(html).toMatch(/Aggiornato all\\?.11 novembre 2026/)
+    expect(html).toMatch(/Aggiornato al 28 dicembre 2026/)
     for (const stale of ['il 2 agosto ti riguarda', 'scadenza 2 agosto', 'entro agosto', '12 luglio 2026', 'via libera']) {
       expect(html, stale).not.toContain(stale)
     }
@@ -124,6 +124,11 @@ describe('CSRD checker', () => {
 
   it('sends the same source values as before', () => {
     expect(html).toContain("role:'scope_checker', source:'scope_checker:'+band, lead_ref:'scope-csrd'")
+  })
+
+  it('says the Italian decree-law was converted into law', () => {
+    expect(html).toContain('n. 193, convertito dalla legge 21 dicembre 2026, n. 235)')
+    expect(html).not.toContain('non ancora convertito')
   })
 
   it('keeps the thresholds and the classification rule', () => {

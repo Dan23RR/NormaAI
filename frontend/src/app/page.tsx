@@ -24,11 +24,10 @@ import { eurlexUrl } from '@/lib/sources'
 //
 // Every claim must be true of the code as it ships (DESIGN.md, "stati
 // onesti"). The sections say what each capability checks and on which text;
-// what a visitor cannot reach yet is said once, in the dated status line of
+// what a visitor cannot reach is said once, in the dated status line of
 // the hero (`landing.hero.status`): update that line when it changes. Like
-// the status line of the sign-in, security and method pages, it is shown only
-// while this build has no backend (BACKEND_CONFIGURED), so it goes away by
-// itself when the server is back.
+// the status line of the sign-in, privacy, security and method pages, it is
+// shown only while this build has no backend (BACKEND_CONFIGURED).
 
 /**
  * The two actions that work today: the demo with sample data, and an email

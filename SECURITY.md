@@ -8,15 +8,12 @@ public GitHub issue for security reports.
 
 - Acknowledgement: within **48 hours**
 - Triage & severity assessment: within **5 business days**
-- Fix or mitigation for confirmed critical/high findings: within **30 days**
 
-No bug bounty is offered at this stage; credit is given in release notes
-unless you prefer otherwise.
+No bug bounty is offered.
 
 ## Supported Versions
 
-Only the latest `main` branch and the most recent tagged release receive
-security fixes.
+Security fixes go to `main`. No release has been published.
 
 ## Security Architecture (summary)
 

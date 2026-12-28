@@ -143,7 +143,7 @@ export default async function MetodoPage() {
             <h2 className="text-h2">{t('data.title')}</h2>
             <div className="mt-5 max-w-prose space-y-4 text-read text-ink-2">
               <p>{t('data.p1')}</p>
-              {/* Same dated status line as the security and sign-in pages,
+              {/* Same dated status line as the privacy and security pages,
                   shown only while this build has no backend. */}
               {!BACKEND_CONFIGURED && (
                 <p className="rounded-md border border-warn/40 bg-warn/5 px-4 py-3 text-ink">

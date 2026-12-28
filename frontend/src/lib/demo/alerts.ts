@@ -2,7 +2,8 @@
  * The alerts of the demo, as they stood on the demo date (acts.ts). Dates
  * are fixed: an alert never claims to be "of yesterday", and a deadline that
  * has passed is shown as passed. Every date and reference was read on the
- * official text (EUR-Lex, Normattiva) on 2026-11-11; `source` names it.
+ * official text (EUR-Lex, Normattiva) on 2026-11-11, the alert on Decree-Law
+ * 193/2026 on 2026-12-28; `source` names it.
  */
 import type { Language } from '@/i18n/config'
 import type { Severity } from '../types'
@@ -68,28 +69,28 @@ const ALERTS: AlertRecord[] = [
     framework: 'CSRD',
     client_id: null,
     is_read: false,
-    created_at: '2026-10-26T08:00:00Z',
-    deadline: '2026-12-22',
+    created_at: '2026-12-22T08:00:00Z',
+    deadline: null,
     text: {
       it: {
-        title: 'CSRD in Italia: il D.L. 193/2026 esclude le imprese sotto soglia per gli esercizi 2026 e 2027',
+        title: 'CSRD in Italia: convertito il D.L. 193/2026, che esclude le imprese sotto soglia per gli esercizi 2026 e 2027',
         description:
-          "Il decreto-legge 23 ottobre 2026, n. 193 ha aggiunto il comma 3-bis all'articolo 17 del D.Lgs. 125/2024: per gli esercizi che iniziano tra il 1° gennaio 2026 e il 31 dicembre 2027 il decreto non si applica alle imprese con ricavi netti non superiori a 450 milioni di euro o con non più di 1.000 dipendenti. È un decreto-legge: decade se non è convertito entro sessanta giorni dalla pubblicazione, cioè entro il 22 dicembre 2026.",
+          "La legge 21 dicembre 2026, n. 235 ha convertito il decreto-legge 23 ottobre 2026, n. 193 senza cambiare l'articolo 10, che ha aggiunto il comma 3-bis all'articolo 17 del D.Lgs. 125/2024: per gli esercizi che iniziano tra il 1° gennaio 2026 e il 31 dicembre 2027 il D.Lgs. 125/2024 non si applica alle imprese con ricavi netti non superiori a 450 milioni di euro o con non più di 1.000 dipendenti.",
         actions_required: [
           'Individuare i clienti che stavano preparando la rendicontazione per il 2026',
-          'Seguire la legge di conversione e rileggere il testo quando esce',
+          "Rileggere l'articolo 17 del D.Lgs. 125/2024 nel testo vigente",
         ],
-        source: 'Normattiva: D.L. 23 ottobre 2026, n. 193, art. 10; Costituzione, art. 77',
+        source: 'Normattiva: D.L. 23 ottobre 2026, n. 193, art. 10; L. 21 dicembre 2026, n. 235, art. 1',
       },
       en: {
-        title: 'CSRD in Italy: Decree-Law 193/2026 excludes companies below the thresholds for financial years 2026 and 2027',
+        title: 'CSRD in Italy: Decree-Law 193/2026, which excludes companies below the thresholds for financial years 2026 and 2027, is converted into law',
         description:
-          'Decree-Law No 193 of 23 October 2026 added paragraph 3-bis to Article 17 of Legislative Decree 125/2024: for financial years starting between 1 January 2026 and 31 December 2027 the decree does not apply to undertakings with a net turnover not above EUR 450 million or with no more than 1,000 employees. It is a decree-law: it lapses unless converted into law within sixty days of publication, that is by 22 December 2026.',
+          'Law No 235 of 21 December 2026 converted Decree-Law No 193 of 23 October 2026 without changing Article 10, which added paragraph 3-bis to Article 17 of Legislative Decree 125/2024: for financial years starting between 1 January 2026 and 31 December 2027 Legislative Decree 125/2024 does not apply to undertakings with a net turnover not above EUR 450 million or with no more than 1,000 employees.',
         actions_required: [
           'Identify the clients that were preparing their report for 2026',
-          'Follow the conversion law and read the text again when it is published',
+          'Read Article 17 of Legislative Decree 125/2024 again in the text in force',
         ],
-        source: 'Normattiva: Decree-Law No 193 of 23 October 2026, Art. 10; Italian Constitution, Art. 77',
+        source: 'Normattiva: Decree-Law No 193 of 23 October 2026, Art. 10; Law No 235 of 21 December 2026, Art. 1',
       },
     },
   },

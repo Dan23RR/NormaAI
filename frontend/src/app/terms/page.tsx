@@ -3,14 +3,14 @@ import { getFormatter, getTranslations } from 'next-intl/server'
 import { LEGAL_TAGS, LegalLayout, LegalSection, itemKeys } from '@/components/LegalLayout'
 import { Imprint } from '@/components/site/Imprint'
 import { LONG_DATE } from '@/i18n/format'
-import { LEGAL_UPDATED_ON } from '@/lib/legal-dates'
+import { TERMS_UPDATED_ON } from '@/lib/legal-dates'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('legal.terms')
   return { title: t('title'), description: t('intro') }
 }
 
-// LAWYER REVIEW REQUIRED before the service is offered beyond the free pilot.
+// LAWYER REVIEW REQUIRED.
 // The wording of `legal.terms` (messages/it.json, en.json) corrects what was
 // void or false on 2026-11-18: a blanket exclusion of liability (void for
 // wilful misconduct and gross negligence, art. 1229 c.c.), a cap equal to the
@@ -19,10 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
 // - the provider is the identity already public on the site (site.imprint:
 //   Daniel Culotta, natural person, Inverigo). [GAP: update it, and add the VAT
 //   number and any company, before the first invoice.]
-// - clauses that limit liability, allow withdrawal or end the pilot, or set a
+// - clauses that limit liability or set a
 //   court are "clausole vessatorie" in standard terms: with professionals they
 //   must be approved specifically in writing (artt. 1341-1342 c.c.). There is
-//   no UI for that separate approval today: it has to be collected apart.
+//   no UI for that separate approval: it has to be collected apart.
 // - with consumers: art. 33 and art. 66-bis of the Codice del consumo, the
 //   one-sided "Modifiche" clause, and whether a liability cap for professionals
 //   is wanted at all.
@@ -33,7 +33,7 @@ export default async function TermsPage() {
   const rich = (key: string) => t.rich(key, LEGAL_TAGS)
 
   return (
-    <LegalLayout title={t('title')} intro={t('intro')} lastUpdated={format.dateTime(LEGAL_UPDATED_ON, LONG_DATE)}>
+    <LegalLayout title={t('title')} intro={t('intro')} lastUpdated={format.dateTime(TERMS_UPDATED_ON, LONG_DATE)}>
       <LegalSection title={t('nature.title')}>
         {/* The imprint: who runs the service, how to reach them and, when one
             is configured for the build, the VAT number. */}

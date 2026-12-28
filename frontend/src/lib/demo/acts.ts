@@ -1,9 +1,11 @@
 /**
- * The example corpus date shown by the demo. Not a real corpus: a fixed day
- * on which every statement of the demo data was checked on the official
- * texts (EUR-Lex for EU law, Normattiva for Italian law).
+ * The example corpus date shown by the demo. Not a real corpus. On this day
+ * scripts/check_demo_quotes.py found every quote in the official text and
+ * CELLAR listed no newer amendment of the EU acts quoted. The statements were
+ * read one by one on 2026-11-11, those on Decree-Law 193/2026 on 2026-12-28
+ * (EUR-Lex for EU law, Normattiva for Italian law).
  */
-export const DEMO_CORPUS_AS_OF = '2026-11-10'
+export const DEMO_CORPUS_AS_OF = '2026-12-28'
 
 /**
  * The consolidated text each amended act is quoted from, by CELEX of the

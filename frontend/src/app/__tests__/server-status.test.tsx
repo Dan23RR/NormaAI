@@ -39,7 +39,7 @@ async function pageText(name: keyof typeof PAGES, backendConfigured: boolean): P
   vi.resetModules()
   vi.doMock('@/lib/service-status', () => ({
     BACKEND_CONFIGURED: backendConfigured,
-    SERVICE_STATUS_ON: new Date(Date.UTC(2026, 11, 17)),
+    SERVICE_STATUS_ON: new Date(Date.UTC(2026, 11, 28)),
   }))
   const { default: Page } = (await PAGES[name]()) as { default: () => ReactElement | Promise<ReactElement> }
   setServerLanguage('it')
@@ -49,10 +49,10 @@ async function pageText(name: keyof typeof PAGES, backendConfigured: boolean): P
 }
 
 const SUSPENDED = 'Gli account sono sospesi. Il sito pubblico, le due verifiche gratuite e la demo con dati di esempio funzionano.'
-const BACKUP_OFF = 'Nessun backup è in corso: riprenderanno quando il nuovo server sarà attivo.'
+const BACKUP_OFF = 'Nessun backup è in corso.'
 // Words that are true only while the server is off ("spento per impostazione
 // predefinita" describes settings, not the server, and stays).
-const SERVER_OFF = /server di produzione (oggi )?è spento|sono sospesi|sospeso|Stato all'11 novembre 2026/
+const SERVER_OFF = /server di produzione (oggi )?è spento|sono sospesi|sospeso|Stato al(l'| )\d/
 
 afterEach(() => {
   cleanup()
@@ -62,14 +62,14 @@ afterEach(() => {
 describe('without a backend', () => {
   it('the home page carries its dated status line', async () => {
     const text = await pageText('home', false)
-    expect(text).toContain("Stato all'11 novembre 2026.")
-    expect(text).toContain('gli account, e con loro le risposte sul corpus reale, sono sospesi')
+    expect(text).toContain('Stato al 28 dicembre 2026.')
+    expect(text).toContain('Gli account, e con loro le risposte sul corpus reale, sono sospesi.')
   })
 
   it.each(['privacy', 'security'] as const)('%s says that accounts are suspended and no backup runs', async (name) => {
     const text = await pageText(name, false)
     expect(text).toContain(SUSPENDED)
-    expect(text).toContain('Ultimo aggiornamento di questo stato: 17 dicembre 2026.')
+    expect(text).toContain('Ultimo aggiornamento di questo stato: 28 dicembre 2026.')
     expect(text).toContain(BACKUP_OFF)
   })
 
@@ -91,7 +91,7 @@ describe('in either state', () => {
   it.each(Object.keys(PAGES) as Array<keyof typeof PAGES>)('%s claims no server running today', async (name) => {
     for (const configured of [false, true]) {
       const text = await pageText(name, configured)
-      expect(text).not.toMatch(/girano su un server Hetzner|Oggi questi eventi|È lì che l’applicazione conserva i dati/)
+      expect(text).not.toMatch(/girano su un server Hetzner|Oggi questi eventi|È lì che l’applicazione conserva i dati|nuovo server|riprenderanno/)
       cleanup()
     }
   })

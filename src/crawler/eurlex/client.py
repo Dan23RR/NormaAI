@@ -14,7 +14,7 @@ Ontology: CDM (Common Data Model) - FRBR-compliant OWL
 import logging
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import httpx
 from SPARQLWrapper import JSON, SPARQLWrapper
@@ -461,9 +461,9 @@ class EurLexClient:
         CELLAR publishes each consolidated version of ``32022L2464`` as its own
         work with CELEX ``02022L2464-YYYYMMDD``; the id suffix is the
         consolidation date, so the lexicographically greatest id is the most
-        recent text. The lookup is a prefix match on ``resource_legal_id_celex``
-        (verified live against the endpoint - the consolidation relation
-        properties do not resolve reliably).
+        recent text. An id with a date after today is left out. The lookup is a
+        prefix match on ``resource_legal_id_celex`` (verified live against the
+        endpoint - the consolidation relation properties do not resolve reliably).
 
         Degrades gracefully: any network/endpoint failure, a malformed answer or
         an act that simply has no consolidated text all yield None (and the
@@ -502,7 +502,12 @@ class EurLexClient:
                     if celex_utils.is_consolidated_celex(b.get("celex", {}).get("value", ""))
                 }
             )
-            latest = candidates[-1] if candidates else None
+            # CELLAR lists consolidated texts ahead of their date (the Accounting
+            # Directive of 30 January 2027 was there in December 2026): such a
+            # text is not in force yet, as the document check already knows.
+            today = date.today().strftime("%Y%m%d")
+            applicable = [c for c in candidates if c.rsplit("-", 1)[-1] <= today]
+            latest = applicable[-1] if applicable else None
         except Exception as e:  # offline / endpoint down / throttled
             logger.warning(
                 f"Consolidated-version lookup failed for {base}: {e}; using the original act"

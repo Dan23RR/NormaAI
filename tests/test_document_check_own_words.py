@@ -249,6 +249,16 @@ def test_the_title_of_a_document_is_not_an_altered_italian_article():
     assert found.status is VALID and [q.why for q in check.loose_quotes] == [TITLE]
 
 
+def test_a_sentence_that_begins_as_a_title_is_no_title():
+    """It has a verb: "Registro delle ... che il titolare deve tenere" is a rule, and a wrong one."""
+    text = (
+        "L'art. 33 del GDPR è chiaro. «Registro delle violazioni dei dati che il titolare deve "
+        "tenere per dieci anni» è l'obbligo."
+    )
+    [found] = _check(text).findings
+    assert found.status is NOT_FOUND
+
+
 def test_a_wrong_quote_of_an_italian_article_is_seen_whoever_recalls_it():
     wrong = EXEMPTION.replace("nullo", "valido")
     [found] = _of_the_code(f"Il tribunale ricorda che «{wrong}» (art. 1229 c.c.).").findings

@@ -976,6 +976,7 @@ class _Placement:
     kind: str
     result: VerificationResult | None = None
     finding: Finding | None = None  # verified: the finding of the provision that has it
+    text: str = ""  # verified: that provision, in the language of the quote
     version: Version | None = None  # outdated: the version that has it
     then: ArticleText | None = None  # outdated: the provision in that version
     now: ArticleText | None = None  # outdated: the provision in force
@@ -1007,7 +1008,7 @@ def _place(
             continue
         r = _verify(quote, f.provision, act, current, cited)
         if r.verified:
-            return _Placement("verified", r, finding=f)
+            return _Placement("verified", r, finding=f, text="\n".join(a.text for a in cited))
         if r.differences and near_cited is None:
             near_cited = r
     provision = first.provision or Provision("art:0")
@@ -1120,14 +1121,14 @@ def _denied(lead: str) -> bool:
     return bool(_DENIES_RE.search(clause))
 
 
-def _note_cut_negation(finding: Finding, quote: str) -> None:
-    """A quote that leaves out a "non" of the official text, right before it or under its
+def _note_cut_negation(finding: Finding, quote: str, official: str) -> None:
+    """A quote that leaves out a "non" of the ``official`` text, right before it or under its
     "[...]", or that follows a "non" of the document that the official text does not have:
     word for word, and the opposite of what the provision says."""
-    article, words = finding.article, finding.official_quote
-    if article is None or not words or finding.status.group != "a_posto":
+    words = finding.official_quote
+    if not words or finding.status.group != "a_posto":
         return
-    text, end, cut = " ".join(article.text.split()), 0, None
+    text, end, cut = " ".join(official.split()), 0, None
     lead = finding.reference.leads.get(quote, "")
     denied = _denied(lead)
     negated = False  # the official text has a negation right before the quote
@@ -1194,7 +1195,7 @@ def _apply(
                 # which paragraph cited it does not have, not "in par. 1".
                 other = None
             _mark_verified(found, result, other, name, points=read is not None and read.points)
-            _note_cut_negation(found, quote)
+            _note_cut_negation(found, quote, placement.text)
     elif placement.kind == "elsewhere" and result is not None:
         first.status = _worse(first.status, ELSEWHERE)
         first.official_quote = result.official_quote
@@ -1621,6 +1622,30 @@ def _doubt_the_deduced_act(ref: Reference, findings: list[Finding]) -> list[Find
         finding.read_in, finding.status, finding.act = finding.act, NO_ACT, None
         finding.version = finding.article = finding.before = finding.before_version = None
     return findings
+
+
+_SEVERAL_PARTS_RE = re.compile(
+    r"(?:parr\.|paragrafi|paragraphs|commi|lettere|letters|punti|points|nn\.)", re.IGNORECASE
+)
+
+
+def _note_parts_not_read(ref: Reference, findings: Sequence[Finding]) -> None:
+    """Name next to the outcome the parts written with ``ref`` that no rule has read.
+
+    "art. 33, nono paragrafo, GDPR": the article is there, and nobody looked at the paragraph.
+    """
+    if not ref.unread:
+        return
+    quoted = [f"«{part}»" for part in ref.unread]
+    parts = " e ".join(filter(None, [", ".join(quoted[:-1]), quoted[-1]]))
+    many = len(quoted) > 1 or bool(_SEVERAL_PARTS_RE.match(ref.unread[0]))
+    for finding in findings:
+        if finding.status in (NO_ACT, NOT_COVERED, UNAVAILABLE, ACT_UNCLEAR):
+            continue  # no text was read: the whole reference is to be looked at by hand
+        finding.notes.append(f"{parts} non controllat{'i' if many else 'o'}")
+        finding.messages.append(
+            f"Il controllo non ha letto {parts}: da guardare a mano sul testo ufficiale."
+        )
 
 
 def _check_reference(
@@ -2318,7 +2343,7 @@ def _check_italian_quotes(
                     _mark_in_repealed(finding, result)
                 else:
                     _mark_verified(finding, result, other)
-                    _note_cut_negation(finding, quote)
+                    _note_cut_negation(finding, quote, now.article.text)
                 done = True
                 break
             if result.differences and near is None:
@@ -2590,6 +2615,7 @@ def check_text(
     in_parts, own_in_parts = part_references(text, parts, references)
     for ref in references + in_parts:
         checked = _check_reference(ref, source, lang, document_date, today, searches)
+        _note_parts_not_read(ref, checked)
         findings.extend(_doubt_the_deduced_act(ref, checked))
     findings.extend(_check_statements(body, references, source, lang, document_date, today))
     if parts:

@@ -15,7 +15,14 @@ from io import BytesIO
 import pytest
 from pypdf import PdfReader
 
-from src.document_check.check import ALTERED, NEGATION, VALID, VERIFIED, check_text
+from src.document_check.check import (
+    ALTERED,
+    NEGATION,
+    NEGATION_ADDED,
+    VALID,
+    VERIFIED,
+    check_text,
+)
 from src.document_check.extract import Part, extract_references, loose_quotes
 from src.document_check.official import ArticleText, Version
 from src.document_check.pdf import render_pdf
@@ -234,6 +241,47 @@ def test_a_quote_cut_after_a_negation_is_not_in_order(text):
     [found] = _check(text).findings
     assert found.status is NEGATION and found.status.group == "controllare"
     assert "«Non»" in found.messages[-1] or "«non»" in found.messages[-1]
+
+
+# Article 33(1) of the English text, read on CELLAR on 29 December 2026 (shortened).
+ART_33_EN = (
+    "Article 33\nNotification of a personal data breach to the supervisory authority\n"
+    "1. In the case of a personal data breach, the controller shall without undue delay and, where "
+    "feasible, not later than 72 hours after having become aware of it, notify the personal data "
+    "breach to the supervisory authority competent in accordance with Article 55."
+)
+
+
+@pytest.mark.parametrize(
+    ("text", "status"),
+    [
+        (
+            "L'art. 33 del GDPR vuole la notifica “72 hours after having become aware of it”.",
+            NEGATION,
+        ),
+        (
+            "L'art. 33 del GDPR vuole la notifica “not later than 72 hours after having become aware "
+            "of it”.",
+            VERIFIED,
+        ),
+        (
+            "Il titolare non deve “notify the personal data breach to the supervisory authority” "
+            "(art. 33 GDPR).",
+            NEGATION_ADDED,
+        ),
+    ],
+)
+def test_a_negation_is_looked_for_in_the_language_of_the_quote(text, status):
+    """A quote in English in an Italian document: the "not" was looked for in the Italian text."""
+
+    class _Both(_Gdpr):
+        def articles(self, version: Version, lang: str) -> list[ArticleText]:
+            if lang == "EN":
+                return [ArticleText("art:33", "Art. 33", ART_33_EN, ("1",))]
+            return super().articles(version, lang)
+
+    [found] = check_text(text, _Both(), lang="IT", today="2026-12-29").findings
+    assert found.status is status
 
 
 @pytest.mark.parametrize(

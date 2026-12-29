@@ -92,11 +92,23 @@ def _outcomes(text: str) -> list[tuple[str, bool]]:
         ("Vale il GDPR. L'art. 5 del Regolamento, par. 9, lo dice.", "art. 5, par. 9"),
         ("Vale il GDPR. L'art. 5 dello stesso, par. 9, lo dice.", "art. 5, par. 9"),
         ("I sistemi sono all'allegato III AI Act, punto 9.", "allegato III, punto 9"),
+        # What comes next is the sentence, not the owner of the paragraph.
+        ("Vale l'art. 5 GDPR, par. 9, in caso di violazione.", "art. 5, par. 9"),
+        ("Vale l'art. 5 GDPR, par. 9, che impone un termine.", "art. 5, par. 9"),
+        ("Vale l'art. 5 GDPR, par. 9, di cui il titolare è a conoscenza.", "art. 5, par. 9"),
+        ("We notify under Article 5 GDPR, paragraph 9, to the authority.", "art. 5, par. 9"),
+        ("Si applica l'art. 24 del D.Lgs. 138/2024, comma 9, in caso di incidente.",)
+        + ("art. 24, comma 9",),
+        # The letter alone: the paragraph is written before the act.
+        ("The basis is Article 6(1) GDPR, point (z).", "art. 6, par. 1, lett. z)"),
+        ("La base è l'art. 6, par. 1, del GDPR, lett. z).", "art. 6, par. 1, lett. z)"),
+        ("La base è l'art. 6, par. 1 (lett. z) del GDPR.", "art. 6, par. 1, lett. z)"),
     ],
 )
 def test_a_part_written_after_the_act_is_looked_for(text, cited):
     assert _outcomes(text) == [(cited, False)]
-    right = re.sub(r"\b(par\.|comma|punto|n\.) 9\b", r"\1 1", text).replace("punto 27", "punto 26")
+    right = re.sub(r"\b(par\.|paragraph|comma|punto|n\.) 9\b", r"\1 1", text)
+    right = right.replace("punto 27", "punto 26")
     right = right.replace("lett. z", "lett. a").replace("(z)", "(a)")
     assert [fine for _, fine in _outcomes(right)] == [True]
 
@@ -110,10 +122,118 @@ def test_a_part_written_after_the_act_is_looked_for(text, cited):
         "Vale l'art. 5 GDPR (b) secondo punto dell'elenco.",
         "Vale l'art. 5 GDPR\npar. 9 della relazione.",
         "Vale l'art. 5 GDPR, par. 9.4 della relazione.",
+        "Vale l'art. 5 GDPR, paragrafo 9 (Subfornitori) dell'accordo.",
+        "Vale l'art. 5 GDPR, par. 9 e seguenti dell'accordo.",
+        "Vale l'art. 5 GDPR, parr. 9 e ss. dell'accordo.",
+        "Article 5 GDPR, paragraph 9 of the DPA, applies.",
+        "Article 5 GDPR, paragraph 9 in our privacy notice, applies.",
+        "Vale l'art. 5 GDPR e il par. 9 che segue.",
     ],
 )
 def test_the_part_of_something_else_is_not_given_to_the_article(text):
     assert _outcomes(text) == [("art. 5", True)]
+    [found] = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert outcome(found) == "Riferimento valido"
+
+
+@pytest.mark.parametrize(
+    ("text", "part"),
+    [
+        ("CJEU on Article 5 GDPR, paragraph 134 (Schrems II).", "paragraph 134"),
+        ("Corte di giustizia sull'art. 5 GDPR, punto 38 (causa C-210/16).", "punto 38"),
+        ("Corte di giustizia, art. 5 GDPR, punto 38, C-210/16.", "punto 38"),
+    ],
+)
+def test_what_may_be_a_part_of_a_judgment_is_no_mistake_and_is_said(text, part):
+    [found] = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert outcome(found) == f"Riferimento valido («{part}» non controllato)"
+
+
+# ─── What no rule has read ───────────────────────────────────────────
+
+
+@pytest.mark.parametrize(
+    ("text", "parts"),
+    [
+        ("Vale l'art. 5, nono paragrafo, GDPR.", "«nono paragrafo» non controllato"),
+        ("The ninth paragraph of Article 5 GDPR applies.", "«ninth paragraph» non controllato"),
+        ("Article 5 GDPR, 9th paragraph, applies.", "«9th paragraph» non controllato"),
+        ("Vale l'art. 5, par. 1, secondo comma, GDPR.", "«secondo comma» non controllato"),
+        ("Vale l'art. 5, par. 1, nono comma, GDPR.", "«nono comma» non controllato"),
+        ("Vale il secondo periodo dell'art. 5, par. 1, GDPR.", "«secondo periodo» non controllato"),
+        ("Article 5(1), second sentence, GDPR applies.", "«second sentence» non controllato"),
+        ("Vale l'art. 5, ultimo comma, GDPR.", "«ultimo comma» non controllato"),
+        ("Vale l'art. 5 GDPR - par. 9.", "«par. 9» non controllato"),
+        ("Vale l'art. 5 (Principi applicabili), par. 9, GDPR.", "«par. 9» non controllato"),
+        ("Vale l'art. 5 GDPR, in particolare il par. 9.", "«par. 9» non controllato"),
+        ("Vale l'art. 6, par. 1, lett. a) e lett. z), GDPR.", "«lett. z)» non controllato"),
+        ("Vale il n. 9 del secondo comma dell'art. 5 GDPR.", "«n. 9» non controllato"),
+        (
+            "Vale l'art. 5 GDPR (primo e nono paragrafo).",
+            "«primo e nono paragrafo» non controllato",
+        ),
+        ("Article 5(1), point (h)(iv), of the AI Act.", "«point (h)(iv)» non controllato"),
+        ("The legal basis is Article 6 GDPR (1)(z).", "«(1)(z)» non controllato"),
+        (
+            "Vale l'art. 6, primo paragrafo, lett. z), GDPR.",
+            "«primo paragrafo» e «lett. z)» non controllati",
+        ),
+        (
+            "Così la Corte sull'art. 5 GDPR, punti 32 e 42 (causa C-300/21).",
+            "«punti 32 e 42» non controllati",
+        ),
+    ],
+)
+def test_a_part_that_no_rule_reads_is_named_next_to_the_outcome(text, parts):
+    """Until 29 December 2026 the outcome was "Riferimento valido", and nothing else."""
+    [found] = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert outcome(found).endswith(f"({parts})")
+    named = parts.replace(" non controllati", "").replace(" non controllato", "")
+    assert f"Il controllo non ha letto {named}: da guardare" in found.messages[-1]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Paragraph 2 of Articles 5 and 6 GDPR applies.",
+        "Vale il paragrafo 2 degli artt. 5 e 6 GDPR.",
+    ],
+)
+def test_a_paragraph_before_two_articles_is_named_for_both(text):
+    findings = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert [f.provision.cited for f in findings] == ["art. 5", "art. 6"]
+    assert all(f.notes == [f.notes[0]] and "2» non controllato" in f.notes[0] for f in findings)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Vale l'art. 5, parr. 1 e 2, del GDPR.",
+        "Vale l'art. 5 GDPR, par. 1, lett. a).",
+        "Vale l'art. 6, par. 1, lettere da a) a f), GDPR.",
+        "Vale il par. 1, lett. a), dell'art. 5 GDPR e il comma 2 dell'art. 24 del D.Lgs. 138/2024.",
+        "Point (a) of Article 5(1) GDPR and points (a) and (f) of Article 6(1) GDPR.",
+        "Articles 5(1) and 6(1)(a) GDPR apply.",
+        "Valgono i punti 7 e 8 dell'art. 4 GDPR.",
+        "Vale l'art. 5, par. 1, lett. h), punti i) e iii), dell'AI Act.",
+        "Vale l'allegato III, punto 1, dell'AI Act.",
+        "Vale l'art. 5 GDPR; par. 9: durata.",
+        "Le basi sono: a) art. 5 GDPR b) art. 6 GDPR.",
+        "Our Article 5 GDPR, 30 days after the request.",
+        "Vale l'art. 5 GDPR, n. 9 copie.",
+    ],
+)
+def test_a_part_that_was_read_or_is_no_part_is_not_named(text):
+    findings = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert findings and all(f.reference.unread == [] for f in findings)
+    assert all(f.status is VALID for f in findings)
+
+
+def test_a_reference_whose_act_is_not_read_has_no_such_note():
+    [found] = check_text(
+        "Vale l'art. 5, nono comma, della L.R. Lombardia 5/2020.", _Source(), today="2026-12-29"
+    ).findings
+    assert found.status.group == "non_coperto" and found.notes == []
 
 
 def test_the_part_after_the_act_is_not_taken_from_the_next_reference():
@@ -166,6 +286,10 @@ def test_a_second_paragraph_given_to_another_article():
 
 @pytest.mark.parametrize("words", ["e par. 9", "e il par. 9", "e il paragrafo 9"])
 def test_a_second_paragraph_of_the_same_article(words):
+    """The act comes next, whatever it is called."""
+    for act in ("del GDPR", "del Regolamento (UE) 2016/679", "del medesimo Regolamento"):
+        text = f"Vale il GDPR. L'art. 5, par. 1, lett. a), {words} {act}, lo dice."
+        assert _outcomes(text) == [("art. 5, par. 1, lett. a)", True), ("art. 5, par. 9", False)]
     assert _outcomes(f"Vale l'art. 5, par. 1, lett. a), {words}, del GDPR.") == [
         ("art. 5, par. 1, lett. a)", True),
         ("art. 5, par. 9", False),
@@ -179,6 +303,14 @@ def test_a_second_paragraph_of_the_same_article(words):
         "GDPR records.",
         "Vale l'art. 6, par. 1, lett. a), e § 8 della presente relazione, sul GDPR.",
         "Come detto (art. 6, par. 1, lett. a), e par. 9 del presente parere) vale il GDPR.",
+        # The second paragraph is of another text, whatever its name: the whole reference was
+        # given to that text, and was not checked.
+        "Vale il GDPR. Vedi l'art. 6, par. 1, lett. a), e par. 9 della nomina.",
+        "Vale il GDPR. Vedi l'art. 6, par. 1, lett. a), e par. 9 dell'accordo.",
+        "Vale il GDPR. Vedi l'art. 6, par. 1, lett. a), e par. 9 delle Linee guida 07/2020.",
+        "The GDPR applies. See Article 6(1)(a) and paragraph 9 of the EDPB Guidelines.",
+        "Vale l'art. 6 GDPR (par. 1, lett. a), e par. 9 delle condizioni generali).",
+        "Vale l'art. 6 GDPR, par. 1, lett. a), e par. 9 della nomina.",
     ],
 )
 def test_the_next_item_of_a_list_is_no_paragraph(text):
@@ -232,6 +364,18 @@ def test_how_long_or_how_many_is_no_article(text):
         ("Vale l'art. 24 D.Lgs. 138/2024 (comma 9).", [("art. 24, comma 9", False)]),
         ("Vale l'allegato III (punto 9) dell'AI Act.", [("allegato III, punto 9", False)]),
         ("Vale l'allegato III AI Act (punto 1).", [("allegato III, punto 1", True)]),
+        (
+            "Vale l'allegato III AI Act (punto 1, lett. z).",
+            [("allegato III, punto 1, lett. z)",) + (False,)],
+        ),
+        (
+            "Vale l'allegato III AI Act, punto 1, lett. z).",
+            [("allegato III, punto 1, lett. z)",) + (False,)],
+        ),
+        (
+            "Annex III to the AI Act, point 1(z), applies.",
+            [("allegato III, punto 1, lett. z)",) + (False,)],
+        ),
         # A list, each with its own; it stopped at the first bracket.
         (
             "Valgono gli artt. 5 (par. 1) e 6 (par. 9) del GDPR.",
@@ -322,6 +466,61 @@ def test_a_roman_point_in_brackets(written, fine):
     assert there is fine
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Vale l'art. 5 dell'AI Act, par. 1, lett. h), punto {}).",
+        "Vale l'art. 5 (par. 1, lett. h), punto {}) dell'AI Act.",
+        "Vale il par. 1, lett. h), punto {}), dell'art. 5 dell'AI Act.",
+        "Article 5 of the AI Act, paragraph 1, point (h)({}), applies.",
+        "Article 5 of the AI Act, paragraph 1(h)({}), applies.",
+        "Vale il punto {}) dell'art. 5, par. 1, lett. h), dell'AI Act.",
+    ],
+)
+def test_a_roman_point_wherever_it_is_written(text):
+    for number, fine in (("iii", True), ("iv", False)):
+        assert _outcomes(text.format(number)) == [
+            (f"art. 5, par. 1, lett. h), punto {number}", fine)
+        ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Vale l'art. 5, par. 1, lett. h), punti i) e iv), dell'AI Act.",
+        "Vale l'art. 5 dell'AI Act, par. 1, lett. h), punti i) e iv).",
+        "Article 5(1)(h), points (i) and (iv), of the AI Act applies.",
+    ],
+)
+def test_a_list_of_roman_points(text):
+    assert _outcomes(text) == [
+        ("art. 5, par. 1, lett. h), punto i", True),
+        ("art. 5, par. 1, lett. h), punto iv", False),
+    ]
+
+
+def test_letters_that_look_like_roman_points():
+    """No letter comes before them: "points (i) and (j)" are the letters i and j."""
+    [ref] = extract_references("Article 5(1), points (i) and (j), of the AI Act")
+    assert [(p.letters, p.point) for p in ref.provisions] == [(("i", "j"), "")]
+
+
+@pytest.mark.parametrize("sign", ["°", " °", "º", "o"])
+@pytest.mark.parametrize(
+    ("article", "act", "word", "cited"),
+    [("24", "del D.Lgs. 138/2024", "comma", "comma"), ("5", "del GDPR", "paragrafo", "par.")],
+)
+def test_a_paragraph_with_the_sign_of_the_ordinal(article, act, word, cited, sign):
+    """The 2 of "art. 24, 2° comma" was one more article of the list: "artt. 24 e 2"."""
+    for number, fine in ((2, True), (9, False)):
+        for text in (
+            f"Vale l'art. {article}, {number}{sign} {word}, {act}.",
+            f"Vale l'art. {article} {act}, {number}{sign} {word}.",
+            f"Vale il {number}{sign} {word} dell'art. {article} {act}.",
+        ):
+            assert _outcomes(text) == [(f"art. {article}, {cited} {number}", fine)], text
+
+
 def test_a_roman_point_that_cannot_be_checked_is_said():
     """Letter a) has no inner list."""
     text = "Vale l'art. 5, par. 1, lett. a), punto ii), dell'AI Act."
@@ -370,10 +569,16 @@ def test_a_list_that_is_not_in_order_proves_nothing():
         "art. 5 GDPR (par. 9" + ", 9" * 20_000,
         "art. 5 (par. 1, lett. a) " * 3_000,
         "artt. " + "5 (par. 1), " * 3_000 + "6 GDPR",
+        "art. 5 GDPR, " + "nono comma, " * 10_000,
+        "art. 5 GDPR, lett. " + "a, " * 20_000,
+        "nono comma, " * 10_000 + "dell'art. 5 GDPR",
+        "art. 5 GDPR, par. 9 " + "- x " * 20_000,
+        "art. 5 GDPR, secondo periodo, " * 3_000,
+        "art. 5 (" + "x " * 100 + ") par. 9 " * 5_000 + "GDPR",
     ],
     ids=["number", "paragraph", "roman", "letter", "constitution", "converted", "letter first"]
     + ["points", "commi", "letters", "acts", "bracket", "open bracket", "brackets"]
-    + ["list of brackets"],
+    + ["list of brackets", "nths", "bare letters", "nths first", "dashes", "sentences", "titles"],
 )
 def test_a_long_run_of_signs_takes_no_time(text):
     start = time.perf_counter()

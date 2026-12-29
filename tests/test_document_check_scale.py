@@ -305,6 +305,25 @@ ADVERSARIAL = {
     "a paragraph and a run of spaces": lambda: _repeat(
         "art. 5, commi da 1" + " " * 5000 + "a, paragraph 2" + " " * 5000 + "of "
     ),
+    # The word that joins the items of a list, read before all the rules since 29 December 2026.
+    "articles joined by every word and sign": lambda: _repeat(
+        "artt. 5 o 6 nonché 7 oppure 8 e/o 9, artt. 10; 11; 12, art. 13/14 & 15 del GDPR, "
+    ),
+    "one list of articles that never ends": lambda: ("artt. 5" + _repeat(" o 6 oppure 7"))[:SIZE],
+    "a joint between two runs of spaces": lambda: _repeat(
+        "artt. 5" + " " * 3000 + "o" + " " * 3000 + "6 del GDPR, "
+    ),
+    "one list of letters with semicolons": lambda: ("art. 6, par. 1, lett. a)" + _repeat("; b)"))[
+        :SIZE
+    ],
+    "articles of a list, each with its parts": lambda: _repeat(
+        "dell'articolo 6, paragrafo 1, lettera a), punto 2), "
+    ),
+    "one list of annexes that never ends": lambda: ("Annexes I" + _repeat(", II and III"))[:SIZE],
+    "numbers that may be quantities": lambda: _repeat(
+        "art. 5 o 6 (dati non raccolti; art. 5 o 120 interessati e 72h dopo; artt. 5, par. 1; 6, par. 2, "
+    ),
+    "a number and a run of spaces": lambda: _repeat("artt. 5 o 6" + " " * 5000 + "x "),
     # Another code named in the sentence of a bare «Codice», before it, leaves it without act:
     # a rule that read the sentence back to that code at each reference would read the whole
     # line again at each one.

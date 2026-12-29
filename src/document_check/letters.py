@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from string import ascii_lowercase
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -33,13 +34,20 @@ _ADVERB_PLACE = {word: place for place, word in enumerate(_ADVERBS, start=1)}
 _NAME = rf"[a-z]{{1,2}}(?:[ -]?(?:{_ADVERB}))?"
 _LETTER = rf"\(?\s?{_NAME}\s?\)"
 _LETTER_RE = re.compile(rf"\(?\s?({_NAME})\s?\)", re.IGNORECASE)
-_WORD = r"\b(?:lettere|lettera|lett\.|lett\b|letters|letter|litt?\.|lit\b|points|point)"
+# Where the word is left out, "par. 1, b) GDPR", the reader puts this sign in the place of the
+# space before the letter: "\s" matches it too, so every other rule reads a space there.
+NO_WORD = "\x1f"
+_WORD = (
+    r"(?:\b(?:lettere|lettera|lett\.|lett\b|let\.|l\.(?=\s?[a-z]\))|letters|letter|litt?\.|lit\b"
+    rf"|points|point)|{NO_WORD})"
+)
 # Between two letters: ", ", " e ", ", e ", " to ", " a ", "-". After the first sign or
 # word nothing but a word can follow, so a run of spaces is read in one way only.
 _AND = r"\b(?:ed|e|o|and|or)\b"
-_BETWEEN = rf"\s*(?:,|;|-|–|\b(?:ed|e|o|a|and|or|to)\b)\s*(?:{_AND}\s*)?"
-_LIST = rf"{_LETTER}(?:{_BETWEEN}{_LETTER})*"
-_MORE_RE = re.compile(rf"(?:{_BETWEEN}{_LETTER})+", re.IGNORECASE)
+_BETWEEN = rf"\s*(?:,|/|-|–|\b(?:ed|e|o|a|and|or|to)\b)\s*(?:{_AND}\s*)?"
+_NEXT = rf"(?:{_BETWEEN}{_LETTER})"
+_LIST = rf"{_LETTER}{_NEXT}*"
+_MORE_RE = re.compile(rf"{_NEXT}+", re.IGNORECASE)
 # "lett. f del GDPR", "lett. f GDPR", "lett. f d.lgs. 81/2008": one letter without its
 # bracket, only where the reference goes on or an act is named right after.
 _BARE = (
@@ -64,12 +72,30 @@ _AFTER_RE = re.compile(
     rf"\s*(?:,\s*)?(?:{_UNIT}\s*(?:,\s*)?)?{_WORD}\s*{_FROM}(?:(?P<list>{_LIST})|{_BARE})",
     re.IGNORECASE,
 )
-# Right after the number of a paragraph or of an article: "6(1)(f)", "9(a)".
-_BRACKETS_RE = re.compile(
-    rf"\s*(?P<list>\(\s*[a-z]{{1,2}}\s*\)(?:{_BETWEEN}\(\s*[a-z]{{1,2}}\s*\))*)", re.IGNORECASE
+# Between brackets and without its word, what comes after a space is often a note of whoever
+# writes: "art. 32 (IT)", "par. 3 (ok)", "art. 17 (DL)", "art. 30 (X)", "art. 1175 (cc)". It is a
+# point when it is like the names in the official texts: "a", "aa", "zz", "ba", "ia", a roman
+# number. Joined to its number, "6(1)(f)", only two capitals are a note.
+_LIKE_A_POINT = (
+    rf"(?!cc|ue|ce|ec)(?:{'|'.join(2 * c for c in ascii_lowercase)}|[a-z][a-f]|iv|vi|ix|xi|xv)"
 )
-# "point (c) of Article 24(3)", after another reference: the letter is of the next one.
-_OF_THE_NEXT_RE = re.compile(rf"\s*(?:,\s*)?{OF_THE}(?:article|articolo|art\b)", re.IGNORECASE)
+A_NOTE = rf"(?:(?-i:[A-Z]{{2}})|(?!{_LIKE_A_POINT})[a-z]{{2}})"
+BRACKET = (
+    r"(?:\(\s*(?!(?-i:[A-Z]{2})\s*\))[a-z]{1,2}\s*\)"
+    rf"|\s+\(\s*(?!(?:{A_NOTE}|(?-i:[A-Z])|x)\s*\))[a-z]{{1,2}}\s*\))"
+)
+# Right after the number of a paragraph or of an article: "6(1)(f)", "9(a)". The spaces before
+# the second bracket are of _BETWEEN only.
+_BRACKETS_RE = re.compile(
+    rf"(?P<list>{BRACKET}(?:{_BETWEEN}\(\s*(?!{A_NOTE}\s*\))[a-z]{{1,2}}\s*\))*)", re.IGNORECASE
+)
+# "point (c) of Article 24(3)", "point (aa) of the second subparagraph of Article 34(1)", after
+# another reference: the letter is of the next one.
+_OF_THE_NEXT_RE = re.compile(
+    rf"\s*(?:,\s*)?(?:(?:del|of)\s+(?:the\s+)?(?:{_UNIT}|(?:paragrafo|comma|paragraph)\s+\d{{1,3}})"
+    rf"\s*(?:,\s*)?)?{OF_THE}(?:article|articolo|art\b)",
+    re.IGNORECASE,
+)
 # Before a reference: "point (f) of Article 6(1)", "la lettera f) del paragrafo 1".
 _BEFORE_RE = re.compile(
     rf"{_WORD}\s*{_FROM}(?P<list>{_LIST})\s*(?:,\s*)?"

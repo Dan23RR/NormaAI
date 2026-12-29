@@ -140,8 +140,7 @@ Tried on the same day or on the next, and still missed:
 - In these forms a paragraph is not looked for and no note says so; the column «Norma» of the report
   shows what was read: "GDPR art. 5(1)(f), (9) il titolare risponde" (the "(9)" may be the next item of
   a list) and "art. 33 Reg. (UE) 2016/679 - GDPR, comma 9". The same for the points of a section of an
-  annex ("allegato XI, sezione 1, punti 1 e 2, dell'AI Act"). In "artt. 6 (par. 1, lett. a)) e 200 del
-  GDPR" the list stops at the double bracket, and Article 200 is not read.
+  annex ("allegato XI, sezione 1, punti 1 e 2, dell'AI Act").
 - A paragraph of another text, written right after the act with no word that says whose it is, is taken
   for the article's: "art. 28 GDPR, paragrafo 14 accordo quadro" and "informativa ex art. 13 GDPR, par.
   8" are false "Non esiste nel testo vigente".
@@ -158,8 +157,8 @@ Tried on the same day or on the next, and still missed:
 ## Added on 29 December 2026
 
 The reviews, the trials from the command line and the blind test of 28 and 29 December found these
-faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._names_and_numbers.py`,
-`..._own_words.py`, `..._command.py`).
+faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._lists.py`,
+`..._names_and_numbers.py`, `..._own_words.py`, `..._command.py`).
 
 - **Points of a definition and of an Italian article.** "art. 4, punto 27, del GDPR" does not exist
   (the definitions are 26), also written "n. 27" or "numero 27", and in a list ("punti 7 e 27",
@@ -170,16 +169,59 @@ faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.p
 - **Parts written after the act, before the article or between brackets.** "art. 33 GDPR, par. 9", "art.
   640 c.p., comma 9", "il comma 9, lett. a), dell'art. 24 del D.Lgs. 138/2024", "il par. 9 dello stesso art.
   5 del GDPR", "Paragraph 9(a) of Article 6 GDPR", "art. 33 (par. 9) del GDPR" and "Article 33 GDPR
-  (paragraph 9)" do not exist. Before, only the article was read, and the report did not say it. A paragraph that the next words give to another text
-  is left alone ("art. 28 GDPR, paragrafo 14 (Subfornitori) dell'accordo"); one that may be of a judgment
-  is not looked for, and is named next to the outcome ("Article 46 GDPR, paragraph 134 (Schrems II)").
+  (paragraph 9)" do not exist. Before, only the article was read, and the report did not say it. A
+  paragraph that the next words give to another text is left alone ("art. 28 GDPR, paragrafo 14
+  (Subfornitori) dell'accordo"); one that may be of a judgment is not looked for, and is named next to the
+  outcome ("Article 46 GDPR, paragraph 134 (Schrems II)").
 - **A part that no rule reads is named.** "art. 33, nono paragrafo, GDPR", "art. 6, paragrafo 1, nono
   comma, GDPR", "Article 5(1), second sentence, GDPR" and "paragraph 2 of Articles 13 and 14 GDPR" are
   "Riferimento valido («nono paragrafo» non controllato)", each with its words: the article is there, and
   that part is to be looked at by hand. Before, the outcome was "Riferimento valido" and nothing else.
+- **The last item of a list** is read also after "o", "oppure", "e/o", "e anche", "nonché", "or", "as well
+  as", "&" and "/". "Artt. 13 o 140 del GDPR", "art. 33, par. 1, o par. 9, GDPR", "art. 13/140 GDPR", "art.
+  33, par. 1 / 9, GDPR", "art. 24, commi 1° e 9°, del D.Lgs. 138/2024", "allegati III e XV dell'AI Act" and
+  "recitals 47 to 247 of the GDPR" name a provision that does not exist.
+  Before, only the first items were read, and the outcome was "Riferimento valido". After ";" an article
+  or a letter is read only if the act comes right after the list, on the same line ("artt. 13; 140 del
+  GDPR", "lett. a); z), GDPR"): in "artt. 13, 14; 23. Foro competente" and "lett. f); g) codice etico" it is
+  the next item of the document's own list. Each article of a list keeps its own parts: "dell'articolo 6,
+  paragrafo 1, lettera a), dell'articolo 9, paragrafo 2, lettera a), del GDPR".
+- **The points of the document's own lists** are not taken for letters of an article: in "(i) act on
+  instructions, Article 28(3)(a), (ii) keep the data confidential" the "(ii)" comes after "(i)", and is the
+  next point. In "(f) the processor shall: (i) act on instructions, (ii) help, Article 28(3)(a), (g) audits"
+  the "(g)" comes after the "(f)" of the list outside. So is a letter or a number at the start of a line a
+  point, unless what follows it goes on with the reference, as when "Article 6(1)" is at the end of a line
+  and "(z) GDPR" on the next one. A "(9)" that starts a line after "Article 33" is its paragraph, when no
+  line near it starts with "(8)" or "(10)". After a space, or after "e" or "and", a letter or a number that
+  comes next may be a part of the article too, and it is named: "g) marketing, GDPR, art. 6, par. 1, lett. f)
+  e h) per finalità di marketing" is "Riferimento valido («e h)» non controllato)". So it is after a comma,
+  when what follows may go on with the reference: the "b)" of "a) avviso, GDPR, art. 33, par. 1, b), ove
+  previsto, registro", and the "z)" of "y) marketing, GDPR, art. 6, par. 1, a), z): consenso". A roman
+  number, as the "(ii)" of "and (ii) for profiling", is not named. Where there is no doubt the letters are
+  read: when the list ends with its act, a full stop or one more article, and when a letter comes right
+  after a plural and another one. "(a) consent, Article 6(1)(a), (b) or (z) of the GDPR" and "y) GDPR, art.
+  6, par. 1, lettere a) e z), compresa la profilazione" name a letter that does not exist.
+- **A letter without its word** is read right after the number, when whose it is comes next ("art. 6, par.
+  1, z) GDPR", "art. 6(1) z) del GDPR", "Article 6, paragraph 1, (z), GDPR", "art. 6, primo comma, z) GDPR"),
+  when a sign, "e" or nothing does ("GDPR, art. 6, par. 1, z).", "GDPR, art. 6, par. 1, z): consenso"), or when a
+  word joins another to it ("GDPR, art. 6, par. 1, a) oppure z)"). All these name a letter that does not
+  exist. Before, the letter was lost and the outcome was "Riferimento valido". "Art. 6.1, lett. z), GDPR" and
+  "art. 6.1.z GDPR" were taken for an article of the document itself, and now are read. After a space, what
+  stands between brackets is a letter only if it is like those of the official texts: "GDPR, art. 32 (IT)",
+  "D.Lgs. 81/2008, art. 17 (DL)" and "GDPR, art. 28, par. 3 (ok)" hold a note of whoever writes. So do "(x)"
+  and a capital letter alone: the "(Z)" of "GDPR, art. 6(1) (Z)" is not read, and nothing says so.
+- **How long and how much are not items**: "par. 1 o 72 ore dopo", "Article 33(1) or 72h after the breach",
+  "o 30 (trenta) giorni", "Article 83(5) or 4 % of the turnover". What may be a quantity is not read and is
+  named: "GDPR, artt. 13 e 14 o 120 interessati" is "Riferimento valido («o 120» non controllato)". So is a
+  number with its own act: "art. 13 GDPR o 140 GDPR" is "Riferimento valido («o 140» non controllato)".
 - **A second paragraph after a letter** ("art. 6, par. 1, lett. f), e par. 9", "Article 6(1)(f) and
   (4)"), "§ 9", "cc. 1 e 2", "c. 99" and the articles after "ss." or "ff." in a list ("artt. 44 ss. e 49")
-  are read.
+  are read. A number alone after a letter may be a paragraph or an article. After one letter it is read as an
+  article when the list starts with "artt." or "Articles"; and after "art." when it is higher than the article
+  before it, has no letter of its own, is joined by a comma or by a word and not by both, and does not come
+  after "parr." or "commi": the 140 of "GDPR, art. 6, par. 1, lett. f), 5 e 140" does not exist. Elsewhere it
+  is not read and is named, like the 5 there and the 140 of "lett. a) e f), 140" and "lett. f), e 140": "GDPR,
+  art. 13, par. 1, lett. f) e 2, lett. f)" is "Riferimento valido («e 2, lett. f)» non controllato)".
 - **What is not a quote of the law.** The check looks at the words around the quote, and at the quote:
   - the title of a document: "La procedura «Registro delle attività di trattamento aziendali» attua
     l'art. 30 del GDPR", "La «Procedura per la gestione dei fornitori» recepisce l'art. 33 del GDPR";
@@ -1071,9 +1113,31 @@ changes = recheck(build_lock(check), default_source())
   too.
 - **Do not check a PDF from somebody you do not trust.** A file of 1 KB made on purpose can take about
   620 MB of memory (tried on 28 December 2026 with pypdf 7.2.0). The command has no limit of its own.
-- "direttiva quadro sulle acque", without its number, is not read. "Art. 6.1.h GDPR" is not read as a
-  reference, and in "articoli 13 GDPR e 200 GDPR" only the first article is. In "lett. h), ii)" the
-  roman number, without the word "punto", is taken for a letter and is to be checked.
+- "direttiva quadro sulle acque", without its number, is not read. A letter is lost, and nothing says so, when
+  it has no space before it ("art. 6(1)z GDPR", "par. 1z) GDPR"), when it has neither its word nor a bracket
+  ("art. 6, par. 1, z, GDPR", "Article 6(1) z GDPR") and right after another one ("Article 6(1)(b)(z) GDPR").
+  In "lett. h), ii)" the roman number, without the word "punto", is taken for a letter and is to be checked.
+  In "artt. 13, par. 1, 33, par. 9, e 34 del GDPR" the 33 is taken for a paragraph of Article 13.
+- Some items of a list are still lost, and nothing says so: after ";", unless they are articles or letters
+  with their act right after the list on the same line (the 14 in "art. 28 GDPR, parr. 3; 14", the 140 in
+  "GDPR, artt. 13; 140", the letter z) in "lett. a); z) GDPR"); after other words ("artt. 13, 14 e, per i
+  trasferimenti, 144 del GDPR"); and in rare forms ("artt. 13, 14 / 140", "primo - nono comma"). So is a
+  letter without its word when other words follow it: "GDPR, art. 6, par. 1, z) consenso", "GDPR, art. 6, par.
+  1, a), z) si applicano". So is a letter at the start of a line, when "(z) is the basis" comes after a line
+  that ends with "Article 6(1)", and a letter or a number that after a comma has the name of the next point
+  of the document's list: the "(h)" in "(g) marketing, GDPR, Article 6(1)(f), (h) for marketing", the "9)" in
+  "8) avviso, GDPR, art. 33, paragrafi 1, 2, 9) per i titolari".
+- On the other side, what is not an item can still be taken for one, and be "Non esiste nel testo vigente":
+  a quantity that the check does not know after a plural, a comma or a dash ("GDPR, artt. 28 o 120
+  interessati", "GDPR, art. 33, par. 1 - 120 interessati"), a letter of the document's own list when the one
+  before it is not in the text ("GDPR, art. 6, par. 1, lett. f), g) codice etico"), when it is an "a-bis)" and
+  a comma or a bracket comes after it ("a) avviso, GDPR, art. 33, par. 1, a-bis), ove previsto, registro"),
+  when a comma and an article do ("a) avviso, GDPR, art. 33, par. 1, b), art. 34, comunicazione") or a word
+  that may be of an article ("a) avviso, GDPR, art. 33, par. 1, b) e primo riscontro"), and the number of its
+  next point before a capital letter in the middle of a line ("8. Registro, GDPR, art. 33, par. 1, 9.
+  Formazione"), or before a number or a dash ("8. Avviso, GDPR, art. 33, par. 1, 9. 72 ore").
+- "Article 113(3), point (a), of the AI Act" is "Non esiste nel testo vigente": Article 113 does not number
+  its paragraphs. Article 111(1) of the act writes it in this way. "Art. 113, terzo comma, lett. a)" is fine.
 - "Il Garante ricorda che «...»" gives the words of the law, and the check compares them with the law. A
   guideline recalled in this way is "Citazione non trovata". So is the clause of a contract given next to
   an article: "Ai sensi dell'art. 28 del GDPR il contratto dice: «...»".
@@ -1089,7 +1153,8 @@ none is "da correggere", 12 are "da controllare", 39 "a posto", 2 not covered an
 before those corrections gave 14, 16, 26 and 7 (1 not covered) and, on the right ones, 3 "da correggere",
 12 "da controllare", 35 "a posto", 3 not covered and 15 not read. The 26 are a provision that exists and is not
 the right one (17), a date or an amount in the words of the document (6), a rule that has moved to another
-article (1), and two references written "comma 5 dello stesso art. 1-bis", whose paragraph was not read. That was
+article (1), and two references written "comma 5 dello stesso art. 1-bis" and "comma 2 dello stesso art. 2-octies",
+whose comma was not read. That was
 corrected after the measure: one of the two is now "da correggere", and the numbers above are those of
 the first reading. Of the 26 errors of the kinds that the check looks for (a provision that does not exist,
 4; one repealed or deleted, 8; a quote with other words, 11; one from an old text, 3) 15 are "da

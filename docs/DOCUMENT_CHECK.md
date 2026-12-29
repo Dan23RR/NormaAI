@@ -139,7 +139,8 @@ Tried on the same day or on the next, and still missed:
 
 - In these forms a paragraph is not looked for and no note says so; the column «Norma» of the report
   shows what was read: "GDPR art. 5(1)(f), (9) il titolare risponde" (the "(9)" may be the next item of
-  a list) and "art. 33 Reg. (UE) 2016/679 - GDPR, comma 9". In "artt. 6 (par. 1, lett. a)) e 200 del
+  a list) and "art. 33 Reg. (UE) 2016/679 - GDPR, comma 9". The same for the points of a section of an
+  annex ("allegato XI, sezione 1, punti 1 e 2, dell'AI Act"). In "artt. 6 (par. 1, lett. a)) e 200 del
   GDPR" the list stops at the double bracket, and Article 200 is not read.
 - A paragraph of another text, written right after the act with no word that says whose it is, is taken
   for the article's: "art. 28 GDPR, paragrafo 14 accordo quadro" and "informativa ex art. 13 GDPR, par.
@@ -161,7 +162,8 @@ one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._name
 `..._own_words.py`, `..._command.py`).
 
 - **Points of a definition and of an Italian article.** "art. 4, punto 27, del GDPR" does not exist
-  (the definitions are 26), also written "n. 27" or "numero 27", and in a list ("punti 7 e 27").
+  (the definitions are 26), also written "n. 27" or "numero 27", and in a list ("punti 7 e 27",
+  "allegato III, punti 4 e 9, dell'AI Act", "Article 5(1)(h)(i) and (iv)").
   "art. 640, secondo comma, n. 2-bis, c.p." is repealed. A point under a letter is looked for under that
   letter ("lett. a), n. 9"), and so are the roman points of the AI Act ("lett. h), punto iv)"). When the
   check cannot tell whether a point is there, the outcome says so: "(punto 9 non controllato)".
@@ -789,9 +791,9 @@ non si può fermare, quindi è il lavoro stesso a dover finire presto.
   quadrato. Un testo di 400.000 caratteri fatto per essere lento (migliaia di atti con nomi
   definiti, riferimenti, citazioni e atti modificativi sulla stessa riga, oppure lunghe file
   di spazi dopo un riferimento o dopo le virgolette che aprono una citazione) si legge in un
-  tempo da uno a tre secondi (le regole di «Di chi è un articolo» leggono più parole attorno a
-  ogni riferimento: prima di loro bastavano uno o due secondi); prima ancora ne servivano da 40
-  secondi a più di 19 minuti, e 20 KB fatti di spazi bastavano per 55 secondi. Un nome definito
+  tempo da uno a sette secondi (54 testi, misurati il 29 dicembre 2026 su un portatile). Prima di
+  questi limiti ne servivano da 40 secondi a più di 19 minuti, e 20 KB fatti di spazi bastavano
+  per 55 secondi. Un elenco di oltre 600 caratteri si mostra accorciato. Un nome definito
   («di seguito "Regolamento"») indica l'atto della sua ultima definizione che lo precede.
   `tests/test_document_check_scale.py` lo controlla in CI con un limite di 15 secondi per
   testo.

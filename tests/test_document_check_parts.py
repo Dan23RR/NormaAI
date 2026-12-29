@@ -137,6 +137,57 @@ def test_the_part_of_something_else_is_not_given_to_the_article(text):
 
 
 @pytest.mark.parametrize(
+    "text",
+    [
+        "Vale l'art. 5 GDPR, par. {}, e il par. 8 dell'informativa.",
+        "Vale l'art. 5 GDPR, par. {}, e il paragrafo 14 (Subfornitori) dell'accordo.",
+        "Article 5 GDPR, paragraph {}, and paragraph 14 of the DPA apply.",
+    ],
+)
+def test_the_last_part_only_is_of_the_other_text(text):
+    for number, fine in ((1, True), (9, False)):
+        assert _outcomes(text.format(number)) == [(f"art. 5, par. {number}", fine)]
+
+
+def test_without_the_comma_the_first_part_is_not_judged():
+    """In "par. 9 e par. 8 dell'informativa" both may be of the notice."""
+    text = "Vale l'art. 5 GDPR, par. 9 e par. 8 dell'informativa."
+    [found] = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert outcome(found) == "Riferimento valido («par. 9» non controllato)"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Il giudice ha applicato l'art. 5 GDPR, punto 9 della motivazione.",
+        "Il giudice ha applicato l'art. 5 GDPR (punto 9 della motivazione).",
+        "Vale l'art. 5 GDPR, punto 9 del verbale.",
+        "Vale l'art. 5 GDPR (punto 12 dell'ordine del giorno).",
+    ],
+)
+def test_the_part_of_a_text_that_is_no_act_has_no_note(text):
+    [found] = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert outcome(found) == "Riferimento valido"
+
+
+def test_a_part_given_to_an_act_with_a_common_word_is_named():
+    """Which regulation it is, the check does not tell: nobody has looked for the paragraph."""
+    for words in ("del Regolamento", "dello stesso regolamento", "della direttiva"):
+        text = f"Vale l'art. 5 GDPR, par. 9 {words}."
+        [found] = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+        assert outcome(found) == "Riferimento valido («par. 9» non controllato)"
+
+
+def test_the_title_of_an_article_in_brackets_is_no_judgment():
+    assert _outcomes("Vale l'art. 5 GDPR, par. 1 (Principi applicabili).") == [
+        ("art. 5, par. 1", True)
+    ]
+    assert _outcomes("Vale l'art. 5 GDPR, par. 9 (Principi applicabili).") == [
+        ("art. 5, par. 9", False)
+    ]
+
+
+@pytest.mark.parametrize(
     ("text", "part"),
     [
         ("CJEU on Article 5 GDPR, paragraph 134 (Schrems II).", "paragraph 134"),
@@ -164,6 +215,7 @@ def test_what_may_be_a_part_of_a_judgment_is_no_mistake_and_is_said(text, part):
         ("Article 5(1), second sentence, GDPR applies.", "«second sentence» non controllato"),
         ("Vale l'art. 5, ultimo comma, GDPR.", "«ultimo comma» non controllato"),
         ("Vale l'art. 5 GDPR - par. 9.", "«par. 9» non controllato"),
+        ("Vale l'art. 5 GDPR: par. 9.", "«par. 9» non controllato"),
         ("Vale l'art. 5 (Principi applicabili), par. 9, GDPR.", "«par. 9» non controllato"),
         ("Vale l'art. 5 GDPR, in particolare il par. 9.", "«par. 9» non controllato"),
         ("Vale l'art. 6, par. 1, lett. a) e lett. z), GDPR.", "«lett. z)» non controllato"),
@@ -282,6 +334,27 @@ def test_a_second_paragraph_given_to_another_article():
         ("art. 5, par. 1, lett. a)", True),
         ("art. 6, par. 1, lett. f)", True),
     ]
+
+
+@pytest.mark.parametrize(
+    "words",
+    ["del GDPR", "del nuovo Regolamento (UE) 2016/679", "di tale Regolamento (UE) 2016/679"]
+    + ["dello stesso", "di detto Regolamento", "di tale regolamento"],
+)
+def test_a_second_paragraph_whatever_word_names_the_act(words):
+    text = f"Il GDPR si applica. Vale l'art. 5, par. 1, lett. a), e par. 9 {words}."
+    findings = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert [f.provision.cited for f in findings if f.provision] == ["art. 5, par. 1, lett. a)"] + [
+        "art. 5, par. 9"
+    ] * (len(findings) - 1)
+    assert [f.status is VALID for f in findings] == [True, False]
+
+
+def test_a_second_paragraph_of_another_text():
+    whose = ("della nomina", "dell'accordo", "dello stesso accordo", "della medesima nomina")
+    for words in (*whose, "che segue", "seguente"):
+        text = f"Vale l'art. 5, par. 1, lett. a), e il par. 14 {words}, GDPR."
+        assert _outcomes(text) == [("art. 5, par. 1, lett. a)", True)], words
 
 
 @pytest.mark.parametrize("words", ["e par. 9", "e il par. 9", "e il paragrafo 9"])
@@ -490,6 +563,8 @@ def test_a_roman_point_wherever_it_is_written(text):
         "Vale l'art. 5, par. 1, lett. h), punti i) e iv), dell'AI Act.",
         "Vale l'art. 5 dell'AI Act, par. 1, lett. h), punti i) e iv).",
         "Article 5(1)(h), points (i) and (iv), of the AI Act applies.",
+        "Article 5(1)(h)(i) and (iv) of the AI Act applies.",
+        "Article 5(1)(h)(i), (iv) of the AI Act applies.",
     ],
 )
 def test_a_list_of_roman_points(text):
@@ -497,6 +572,20 @@ def test_a_list_of_roman_points(text):
         ("art. 5, par. 1, lett. h), punto i", True),
         ("art. 5, par. 1, lett. h), punto iv", False),
     ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Vale l'allegato III, punti 1 e 9, dell'AI Act.",
+        "Vale l'allegato III dell'AI Act, punti 1 e 9.",
+        "Vale l'allegato III (punti 1 e 9) dell'AI Act.",
+        "Annex III, points 1 and 9, of the AI Act applies.",
+    ],
+)
+def test_every_point_of_an_annex_is_looked_for(text):
+    """The first one only was, and nothing said it."""
+    assert _outcomes(text) == [("allegato III, punto 1", True), ("allegato III, punto 9", False)]
 
 
 def test_letters_that_look_like_roman_points():
@@ -519,6 +608,15 @@ def test_a_paragraph_with_the_sign_of_the_ordinal(article, act, word, cited, sig
             f"Vale il {number}{sign} {word} dell'art. {article} {act}.",
         ):
             assert _outcomes(text) == [(f"art. {article}, {cited} {number}", fine)], text
+
+
+def test_two_paragraphs_with_the_sign_of_the_ordinal():
+    """ "1° e 9° comma" was read as Article 1 too."""
+    for numbers, fine in (("1° e 2°", True), ("1° e 9°", False), ("1°, 2° e 9°", False)):
+        [ref] = extract_references(f"Vale l'art. 24, {numbers} comma, del D.Lgs. 138/2024.")
+        assert [p.key for p in ref.provisions] == ["art:24"]
+        [(_, there)] = _outcomes(f"Vale l'art. 24, {numbers} comma, del D.Lgs. 138/2024.")
+        assert there is fine
 
 
 def test_a_roman_point_that_cannot_be_checked_is_said():
@@ -568,7 +666,7 @@ def test_a_list_that_is_not_in_order_proves_nothing():
         "art. 5 GDPR (" + " " * 60_000 + "par. 9)",
         "art. 5 GDPR (par. 9" + ", 9" * 20_000,
         "art. 5 (par. 1, lett. a) " * 3_000,
-        "artt. " + "5 (par. 1), " * 3_000 + "6 GDPR",
+        "artt. " + "5 (par. 1), " * 8_000 + "6 GDPR",
         "art. 5 GDPR, " + "nono comma, " * 10_000,
         "art. 5 GDPR, lett. " + "a, " * 20_000,
         "nono comma, " * 10_000 + "dell'art. 5 GDPR",

@@ -112,7 +112,8 @@ The rule is in `src/agents/citation_verifier.py`: plain functions, no network, n
 
 A quote can be literal and still mislead, because of what comes before it. When a "not" ("non") stands
 just before the quote in the law and not in your document, the report says it. It says it also when your
-document puts a "not" before an obligation of the law (`Il titolare non «notifica la violazione ...»`).
+document puts a "not" before an obligation of the law (`Il titolare non «notifica la violazione
+all'autorità di controllo»`).
 
 Not everything between quotation marks is a quote of the law. The check tries to recognise the title of
 a document, the words of an authority and your own words. When it does, and the words are not in the
@@ -148,7 +149,8 @@ were written by AI agents, and no lawyer has reviewed them.
   An article of the first NIS Directive, (EU) 2016/1148, comes out as fine. Directive 95/46/EC, which
   the GDPR repealed, is listed for a check by hand, without saying why.
 - **The report is only in Italian**, also for a document in English.
-- **References written in an unusual way** can be missed. The report shows what it read.
+- **References written in an unusual way** can be missed. The report shows what it read, and next to
+  the outcome it names a part that it did not look for ("nono paragrafo", "second sentence").
 - **CSRD checker on the website.** In the revenue field, in millions of euros, "4.993 milioni" is read
   the Italian way, as 4,993 million, without asking whether 4.993 million was meant.
 - The other limits are in [docs/DOCUMENT_CHECK.md](docs/DOCUMENT_CHECK.md), "Known limits".

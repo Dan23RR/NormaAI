@@ -97,7 +97,7 @@ law was read has no `fonte`: its entries are EU provisions.
 | Modifica pubblicata, non ancora in vigore | da controllare | Italian law: the wording in force already has its last day set (a repeal or an amendment published) |
 | Sentenza della Corte costituzionale in nota | da controllare | Italian law: Normattiva reports a ruling of unconstitutionality under the article; the text is unchanged |
 | Atto non indicato | da controllare | A reference whose act cannot be told: the document names two acts it could belong to, has an article of its own with that number, writes next to it a name the check does not recognise, or says "dello Statuto" where it names the workers' statute and may mean the company's (the message says which, when the words give a reason). Also a provision that is missing from an act the document never wrote for it: the only act it names among those the check reads, the act of the line that opens the list, or the act named earlier on the line for another article or in another sentence (the message says where it was looked for, and what was found there) |
-| Riferimento valido, Citazione verificata | a posto | The provision exists; the quote is in the text in force, word for word. The table says "(atto dedotto dal contesto)" when the act was not written next to the reference, and "(1 passo tra virgolette non giudicato)" when words quoted next to it were listed apart |
+| Riferimento valido, Citazione verificata | a posto | The provision exists; the quote is in the text in force, word for word. The table says "(atto dedotto dal contesto)" when the act was not written next to the reference, "(1 passo tra virgolette non giudicato)" when words quoted next to it were listed apart, and "(«nono paragrafo» non controllato)" when a part written with the article was not looked for |
 | Atto che il controllo non legge | fuori copertura | Regional laws, ministerial decrees, d.P.C.M., circulars, annexes of Italian acts; the EU treaties, the Charter of Fundamental Rights and the ECHR; and anything the check does not know, under the name the document gives it (a collective agreement, a company regulation, another contract, a foreign code) |
 
 **What "a posto" means.** The provision exists in the text read, and a quote long enough to be
@@ -137,10 +137,13 @@ Normattiva.
 
 Tried on the same day or on the next, and still missed:
 
-- In these forms only the article, or its first paragraph, is checked, and the column «Norma» of the
-  report shows what was read: "paragraph 2 of Articles 13 and 14", "the ninth paragraph of Article
-  33", "GDPR art. 5(1)(f), (2)". In "artt. 6 (par. 1, lett. a)) e 200 del GDPR" the list stops at the
-  double bracket, and Article 200 is not read.
+- In these forms a paragraph is not looked for and no note says so; the column «Norma» of the report
+  shows what was read: "GDPR art. 5(1)(f), (9) il titolare risponde" (the "(9)" may be the next item of
+  a list) and "art. 33 Reg. (UE) 2016/679 - GDPR, comma 9". In "artt. 6 (par. 1, lett. a)) e 200 del
+  GDPR" the list stops at the double bracket, and Article 200 is not read.
+- A paragraph of another text, written right after the act with no word that says whose it is, is taken
+  for the article's: "art. 28 GDPR, paragrafo 14 accordo quadro" and "informativa ex art. 13 GDPR, par.
+  8" are false "Non esiste nel testo vigente".
 - A quote between single straight apostrophes, or set apart without quotation marks (a block quote in
   Markdown), is not compared, and the report does not list it.
 - Article 33(1) of the GDPR requires notice “72 hours after having become aware of it”: the outcome is
@@ -153,8 +156,8 @@ Tried on the same day or on the next, and still missed:
 
 ## Added on 29 December 2026
 
-Two reviews and two trials from the command line, on 28 and 29 December, found these faults. Each one
-has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._names_and_numbers.py`,
+Three reviews and two trials from the command line, on 28 and 29 December, found these faults. Each
+one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._names_and_numbers.py`,
 `..._own_words.py`, `..._command.py`).
 
 - **Points of a definition and of an Italian article.** "art. 4, punto 27, del GDPR" does not exist
@@ -165,7 +168,13 @@ has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._names_an
 - **Parts written after the act, before the article or between brackets.** "art. 33 GDPR, par. 9", "art.
   640 c.p., comma 9", "il comma 9, lett. a), dell'art. 24 del D.Lgs. 138/2024", "Paragraph 9(a) of Article
   6 GDPR", "art. 33 (par. 9) del GDPR" and "Article 33 GDPR (paragraph 9)" do not exist. Before, only the
-  article was read, and the outcome was "Riferimento valido".
+  article was read, and the report did not say it. A paragraph that the next words give to another text
+  is left alone ("art. 28 GDPR, paragrafo 14 (Subfornitori) dell'accordo"); one that may be of a judgment
+  is not looked for, and is named next to the outcome ("Article 46 GDPR, paragraph 134 (Schrems II)").
+- **A part that no rule reads is named.** "art. 33, nono paragrafo, GDPR", "art. 6, paragrafo 1, nono
+  comma, GDPR", "Article 5(1), second sentence, GDPR" and "paragraph 2 of Articles 13 and 14 GDPR" are
+  "Riferimento valido («nono paragrafo» non controllato)", each with its words: the article is there, and
+  that part is to be looked at by hand. Before, the outcome was "Riferimento valido" and nothing else.
 - **A second paragraph after a letter** ("art. 6, par. 1, lett. f), e par. 9", "Article 6(1)(f) and
   (4)"), "§ 9", "cc. 1 e 2", "c. 99" and the articles after "ss." or "ff." in a list ("artt. 44 ss. e 49")
   are read.
@@ -184,7 +193,7 @@ has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._names_an
   law: with one word changed it is "Citazione diversa dal testo ufficiale". A title that the check does
   not recognise stays "Citazione non trovata".
 - **A "non" of the document right before the quote** is "Citazione dopo un «non» del documento" when it
-  turns the obligation round: "Il titolare non «notifica la violazione»", "non deve «notificare ...»".
+  turns the obligation round: "Il titolare non «notifica la violazione all'autorità di controllo»".
   Not when the document tells a fact ("La società non ha notificato «...»") or says that the law was
   broken, nor when the law itself prohibits ("È vietato trattare ..." and "Il titolare non può «trattare
   ...»"). A "non" said of something else in the sentence no longer hides one that the quote leaves out.

@@ -108,7 +108,8 @@ Found in the review of 28 December 2026 and left as they are:
   are many, but it is hard to change for anybody who did not write it.
 - About 620 lines of Python are never used by the product: `src/agents/workflow_presets_loader.py` and
   `src/nlp/chunking/parent_retriever.py`. Another 650, in `src/nlp/processing/`, read the documents
-  uploaded for the answers, a function that is closed: only `GET /processors` still calls them.
+  uploaded for the answers, a function that is closed: the pipeline builds their processor when it
+  starts and `GET /processors` says which engines are there, but only the tests give it a document.
   `normaai_test_framework/` is not used either. The scheduler (`src/crawler/scheduler.py`) starts only when
   `ACQUISITION_SCHEDULER_ENABLED` is on, and then updates nothing.
 - `docling` brings more than 50 packages and about 850 MB, for that closed function. The document check

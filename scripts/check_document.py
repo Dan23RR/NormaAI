@@ -30,11 +30,11 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
-from typing import NoReturn
+from typing import Any, NoReturn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.document_check.check import build_lock, check_text, recheck  # noqa: E402
+from src.document_check.check import UNAVAILABLE, build_lock, check_text, recheck  # noqa: E402
 from src.document_check.extract import (  # noqa: E402
     DocumentTextError,
     UnsupportedFormatError,
@@ -49,6 +49,11 @@ from src.document_check.report import (  # noqa: E402
 from src.document_check.sources import default_cache_dir, default_source  # noqa: E402
 
 LOCK_SUFFIX = ".norma-lock.json"
+
+NOT_REACHED = (
+    "Non ho potuto leggere nessun testo ufficiale: controlla la connessione a internet e rilancia "
+    "il comando."
+)
 
 EPILOG = """\
 esiti:
@@ -126,6 +131,40 @@ def _writable(path: Path, what: str) -> None:
         _stop(f"non posso scrivere {what} {path}: la cartella {path.parent} non esiste")
 
 
+def _shown(path: Path) -> str:
+    """``path`` as it is written in a command: between quotation marks when it needs them."""
+    return f'"{path}"' if re.search(r"[^\w.:/\\-]", str(path)) else str(path)
+
+
+def _recheck_command(lock_path: Path) -> str:
+    """The command that checks ``lock_path`` again, with the Python that runs this one."""
+    python = Path(sys.executable)
+    try:
+        shown = _shown(python.relative_to(Path.cwd()).with_suffix(""))
+    except ValueError:
+        shown = "python"  # not in a .venv of this folder: the one the reader calls
+    script = Path(sys.argv[0])
+    if script.name != "check_document.py":
+        script = Path("scripts") / "check_document.py"
+    return f"{shown} {_shown(script)} --ricontrolla {_shown(lock_path)}"
+
+
+def _keep_the_older(lock_path: Path, lock: dict[str, Any], unreachable: set[str]) -> bool:
+    """Whether the file already at ``lock_path`` holds provisions of acts that could not be
+    read today: written over, it would forget them."""
+    try:
+        older = json.loads(lock_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not _is_a_lock(older):
+        return False
+    now = {(entry["nome"], entry["chiave"]) for entry in lock["dipendenze"]}
+    return any(
+        entry["nome"] in unreachable and (entry["nome"], entry["chiave"]) not in now
+        for entry in older["dipendenze"]
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -161,6 +200,11 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(errors="replace")
     source = default_source(args.cache)
     today = date.today().isoformat()
+    # The PDF reader logs what it finds wrong before it gives up: the line below says it.
+    logging.getLogger("pypdf").setLevel(logging.CRITICAL)
+    # A text that could not be read is said in the report, where it matters.
+    logging.getLogger("src.crawler").setLevel(logging.CRITICAL)
+    logging.getLogger("src.nlp").setLevel(logging.ERROR)
 
     if args.ricontrolla:
         if not args.ricontrolla.is_file():
@@ -180,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"- {entry['nome']}, {entry['articolo']}: {change.code}")
         if not changes:
             print("Il file non registra nessuna disposizione: niente da ricontrollare.")
+        elif all(change.code == "non_disponibile" for change in changes):
+            print(NOT_REACHED)
         print(f"Report: {report}")
         return 0
 
@@ -197,11 +243,6 @@ def main(argv: list[str] | None = None) -> int:
     lock_path = args.lock or _beside(args.documento, LOCK_SUFFIX)
     _writable(report, "il report")
     _writable(lock_path, "il file delle disposizioni")
-    # The PDF reader logs what it finds wrong before it gives up: the line below says it.
-    logging.getLogger("pypdf").setLevel(logging.CRITICAL)
-    # A version without text (404) is said in the report, where it matters.
-    logging.getLogger("src.crawler").setLevel(logging.ERROR)
-    logging.getLogger("src.nlp").setLevel(logging.ERROR)
     suffix = args.documento.suffix.lower()
     try:
         document = load_document(args.documento)
@@ -237,16 +278,34 @@ def main(argv: list[str] | None = None) -> int:
         parts=document.parts,
         unread=document.unread,
     )
-    lock_path.write_text(
-        json.dumps(build_lock(check), ensure_ascii=False, indent=2), encoding="utf-8"
+    lock = build_lock(check)
+    not_read = [f for f in check.findings if f.status == UNAVAILABLE]
+    kept = _keep_the_older(lock_path, lock, {f.act_name for f in not_read})
+    # With no text read, a file that says "nothing to watch" would be false.
+    written = not kept and bool(lock["dipendenze"] or not not_read)
+    if written:
+        lock_path.write_text(json.dumps(lock, ensure_ascii=False, indent=2), encoding="utf-8")
+    report.write_text(
+        render_html(
+            check,
+            _shown(lock_path) if written else None,
+            _recheck_command(lock_path) if written else None,
+        ),
+        encoding="utf-8",
     )
-    report.write_text(render_html(check, lock_path.name), encoding="utf-8")
     print("\n".join(summary_lines(check)))
     if check.own_articles:
         own = ", ".join(f"{ref.raw} ({where(ref)})" for ref in check.own_articles)
         print(f"Articoli del documento, non controllati: {own}")
+    if not_read and not any(f.version for f in check.findings):
+        print(NOT_REACHED)
     print(f"Report: {report}")
-    print(f"Disposizioni citate: {lock_path}")
+    if written:
+        print(f"Disposizioni citate: {lock_path}")
+    elif kept:
+        print(f"Disposizioni citate: non ho riscritto {lock_path}, perché oggi mancano dei testi")
+    else:
+        print("Disposizioni citate: nessun file, perché non ho letto nessun testo")
     return 0
 
 

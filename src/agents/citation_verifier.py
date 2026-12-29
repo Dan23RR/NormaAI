@@ -506,7 +506,7 @@ def parse_article(reference: Any) -> str | None:
 _INSERTED_RE = re.compile(r"(\d+|[IVXLCDM]+)([a-z]{3,})")
 
 
-def _canonical_article(key: str) -> str:
+def canonical_article(key: str) -> str:
     kind, _, number = key.partition(":")
     if kind in ("art", "annex"):
         m = _INSERTED_RE.fullmatch(number)
@@ -518,7 +518,7 @@ def _canonical_article(key: str) -> str:
 
 def same_article(a: str | None, b: str | None) -> bool:
     """True when two parse_article keys name the same provision ("art:19a" = "art:19bis")."""
-    return a is not None and b is not None and _canonical_article(a) == _canonical_article(b)
+    return a is not None and b is not None and canonical_article(a) == canonical_article(b)
 
 
 def article_label(key: str | None) -> str | None:

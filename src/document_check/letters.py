@@ -33,14 +33,19 @@ _ADVERB_PLACE = {word: place for place, word in enumerate(_ADVERBS, start=1)}
 _NAME = rf"[a-z]{{1,2}}(?:[ -]?(?:{_ADVERB}))?"
 _LETTER = rf"\(?\s?{_NAME}\s?\)"
 _LETTER_RE = re.compile(rf"\(?\s?({_NAME})\s?\)", re.IGNORECASE)
-_WORD = r"\b(?:lettere|lettera|lett\.|lett\b|letters|letter|points|point)"
+_WORD = r"\b(?:lettere|lettera|lett\.|lett\b|letters|letter|litt?\.|lit\b|points|point)"
 # Between two letters: ", ", " e ", ", e ", " to ", " a ", "-". After the first sign or
 # word nothing but a word can follow, so a run of spaces is read in one way only.
 _AND = r"\b(?:ed|e|o|and|or)\b"
 _BETWEEN = rf"\s*(?:,|;|-|–|\b(?:ed|e|o|a|and|or|to)\b)\s*(?:{_AND}\s*)?"
 _LIST = rf"{_LETTER}(?:{_BETWEEN}{_LETTER})*"
-# "lett. f del GDPR": one letter without its bracket, only where the reference goes on.
-_BARE = r"(?P<bare>[a-z])(?=\s*(?:[,;.)]|$|(?:del|dello|della|of)\b|dell['’]))"
+_MORE_RE = re.compile(rf"(?:{_BETWEEN}{_LETTER})+", re.IGNORECASE)
+# "lett. f del GDPR", "lett. f GDPR", "lett. f d.lgs. 81/2008": one letter without its
+# bracket, only where the reference goes on or an act is named right after.
+_BARE = (
+    r"(?P<bare>[a-z])(?=\s*(?:[,;.)]|$|(?:del|dello|della|of)\b|dell['’])"
+    r"|\s+(?:(?-i:[A-Z])|d\.\s?l|d\.\s?p\.|c\.\s?[cp]|cod\.|reg\.|dir\.|t\.\s?u\.|l\.\s*(?:n\.|\d)))"
+)
 _UNIT = (
     r"(?:(?:primo|secondo|terzo|quarto)\s+(?:comma|capoverso)"
     r"|(?:first|second|third|fourth)\s+sub-?paragraph)"
@@ -97,6 +102,12 @@ def cited(text: str, start: int | None, numbers_end: int) -> tuple[str, ...]:
         if before:
             found += _letters(before.group("list"))
     return tuple(dict.fromkeys(found))
+
+
+def end_of_list(text: str, position: int) -> int:
+    """Where the letters after the first end: "lett. a), b) e c)", read up to "a)"."""
+    m = _MORE_RE.match(text, position)
+    return m.end() if m else position
 
 
 def _letters(text: str) -> list[str]:

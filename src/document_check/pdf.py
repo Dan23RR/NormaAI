@@ -70,6 +70,7 @@ from src.document_check.report import (
     checked_line,
     loose_quote_line,
     loose_quotes_line,
+    older_answers_line,
     outcome,
     unread_line,
     where_column,
@@ -692,6 +693,9 @@ def render_pdf(
     groups = {name: check.group(name) for name in GROUPS}
     _heading(pdf, check, rechecked_on)
     _summary(pdf, {name: len(found) for name, found in groups.items()})
+    older = older_answers_line(check.findings)
+    if older:
+        _paragraph(pdf, older)
     if check.unread:
         _paragraph(pdf, f"{unread_line(check.unread)} {UNREAD_ADVICE}")
     if check.loose_quotes:

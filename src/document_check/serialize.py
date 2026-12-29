@@ -20,9 +20,11 @@ with no database and no network:
 A stored finding is the API finding. Besides the fields of the contract it has
 ``altered_quote``, ``provision.paragraphs``, ``before.version_id``,
 ``before.as_of``, ``act_inferred`` (the report needs them), ``dependency``: the
-provision of ``dependencies`` it relies on, as ``{"source", "act", "key"}``, and
+provision of ``dependencies`` it relies on, as ``{"source", "act", "key"}``,
 ``rule``: for a sentence that states a rule as it was before an amendment, the
-``stale_facts`` rule it matched ("R1"); null for a reference.
+``stale_facts`` rule it matched ("R1"); null for a reference, ``notes``: what to know
+next to the outcome ("punto 7 non controllato"), and ``read_on``: the day of the older
+text used when the official source did not answer, null otherwise.
 
 ``line`` is the line of the body of the document, 0 for a finding outside it: a
 footnote, a header, a text box. ``part`` says where that is, as
@@ -285,6 +287,8 @@ def _finding_json(finding: Finding, number: int, entry: dict[str, Any] | None) -
             else None
         ),
         "rule": finding.rule,
+        "notes": list(finding.notes),
+        "read_on": finding.read_on,
     }
 
 
@@ -634,6 +638,8 @@ def _finding_from_json(item: dict[str, Any], lang: str) -> Finding:
         altered_quote=item.get("altered_quote"),
         differences=[dict(d) for d in item.get("differences") or [] if isinstance(d, dict)],
         rule=str(item["rule"]) if item.get("rule") else None,
+        notes=[str(note) for note in item.get("notes") or []],
+        read_on=str(item["read_on"]) if item.get("read_on") else None,
         stored_url=item.get("url"),
         stored_act_name=str(act_json.get("name") or NO_ACT_NAME),
     )

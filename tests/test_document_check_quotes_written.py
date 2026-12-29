@@ -139,12 +139,12 @@ def test_the_report_the_pdf_and_the_terminal_say_it():
     text, _ = SAID_SO["too short"]
     check = _check(text)
     html = render_html(check, "nota.norma-lock.json")
-    assert "1 passo tra virgolette non confrontato con un testo ufficiale." in html
+    assert "1 passo tra virgolette non giudicato: il motivo è nel rapporto." in html
     assert "Riga 1 (troppo breve): «48 ore»" in html
-    assert summary_lines(check)[-1].startswith("1 passo tra virgolette non confrontato")
+    assert summary_lines(check)[-1].startswith("1 passo tra virgolette non giudicato")
     whole = _check(COMPARED["guillemets"])
-    assert "non confrontat" not in render_html(whole, "nota.norma-lock.json").lower()
-    assert "non confrontat" not in "\n".join(summary_lines(whole))
+    assert "non giudicat" not in render_html(whole, "nota.norma-lock.json").lower()
+    assert "non giudicat" not in "\n".join(summary_lines(whole))
 
 
 def test_a_longer_quote_than_the_check_compares_is_said_so():
@@ -273,5 +273,5 @@ def test_a_quote_that_keeps_its_negation_is_verified(text):
 def test_the_pdf_lists_the_quotes_not_compared():
     data = render_pdf(_check(SAID_SO["too short"][0]), Letterhead(name="Studio Rossi"))
     words = " ".join(" ".join(p.extract_text() for p in PdfReader(BytesIO(data)).pages).split())
-    assert "Passi tra virgolette non confrontati" in words
+    assert "Passi tra virgolette non giudicati" in words
     assert "Riga 1 (troppo breve): «48 ore»" in words

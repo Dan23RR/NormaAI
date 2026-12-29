@@ -210,7 +210,9 @@ class CellarTextSource:
             ids = self._client.list_consolidated_celex(base)
         except Exception as e:
             if cached is None:
-                raise TextUnavailableError(f"elenco delle versioni di {base} non disponibile: {e}")
+                raise TextUnavailableError(
+                    f"CELLAR non ha risposto: manca l'elenco delle versioni di {base}"
+                ) from e
             # CELLAR cannot be asked now: yesterday's list is better than no check,
             # and the report says which list was used.
             self.stale[base] = asked.date().isoformat()

@@ -51,7 +51,9 @@ LATIN = rf"(?:(?:{'|'.join(_BEFORE_TENS)})?(?:{'|'.join(_TENS)})|{'|'.join(_UNIT
 AFTER_LATIN = r"(?:bis|ter|quater|quinquies|sexies)"
 # Two letters joined to the number: "29ca", "325bp". Not a word that lost its space ("art.
 # 13ed", "art. 5co. 2", "artt. 13ss"): the number alone is read then.
-_WORDS = "ad al cc co cp da di ed ex il in is la le lo nd no od of on or rd se si ss st su th to un"
+_WORDS = (
+    "ad al cc co cp da di ed ex ff il in is la le lo nd no od of on or rd se si ss st su th to un"
+)
 TWO_LETTERS = rf"(?!(?:{'|'.join(_WORDS.split())})(?![a-z]))[a-z]{{2}}"
 
 _ADVERBS_RE = re.compile(rf"({LATIN})[\s-]?({AFTER_LATIN})?", re.IGNORECASE)

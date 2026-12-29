@@ -140,4 +140,5 @@ bootstrap_git.ps1
 
 # Written by the document check next to the example documents
 examples/*.controllo.html
+examples/*.ricontrollo.html
 examples/*.norma-lock.json

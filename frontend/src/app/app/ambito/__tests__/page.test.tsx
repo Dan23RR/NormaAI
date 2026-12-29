@@ -4,7 +4,10 @@ import { renderWithIntl } from '@/test/i18n'
 import { ToastProvider } from '@/components/ui/Toast'
 import AmbitoPage from '../page'
 
-vi.mock('@/components/ambito/clients', () => ({ loadClients: () => Promise.resolve([]) }))
+vi.mock('@/components/ambito/clients', () => ({
+  loadClients: () =>
+    Promise.resolve([{ id: 'c1', name: 'Beta Srl', employee_count: 251, revenue_eur: 20_000_000, jurisdictions: ['IT'] }]),
+}))
 
 function type(label: string, value: string) {
   fireEvent.change(screen.getByLabelText(label), { target: { value } })
@@ -43,6 +46,14 @@ describe('scope page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Verifica l’ambito' }))
     expect(screen.queryByText('Hai cambiato i dati')).toBeNull()
     expect(answered()).toContain('10 dipendenti')
+  })
+
+  it('does not keep the balance sheet total of another company when a client is loaded', () => {
+    type('Totale di bilancio', '5.000.000')
+    fireEvent.change(document.getElementById('scope-client') as HTMLSelectElement, { target: { value: 'c1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Verifica l’ambito' }))
+    expect(answered()).toContain('Beta Srl: 251 dipendenti')
+    expect(answered()).not.toContain('5.000.000')
   })
 
   it('writes the answers after the "#", the part of the address that no server receives', async () => {

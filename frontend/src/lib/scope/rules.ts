@@ -35,7 +35,7 @@ import type {
   WorkAiAnswers,
   WorkKey,
 } from './types'
-import { AI_KEY_FIELD, MACHINERY_KEY_FIELD, NIS_ANNEX_I, NIS_ANNEX_II, WORK_KEY_FIELD } from './types'
+import { AI_KEY_FIELD, MACHINERY_KEY_FIELD, NIS_ANNEX_I, NIS_ANNEX_II, WORK_KEY_FIELD, isThirdCountry } from './types'
 
 /** The provisions the rules rely on, by what each one carries: ids of src/lib/verification/sources.json. */
 export const RULE_SOURCES = {
@@ -192,8 +192,9 @@ export const CSRD_RULES = {
   turnoverMarginEur: { min: 380_000_000, max: 550_000_000 },
   nonEuTurnoverEur: 450_000_000,
   nonEuSubsidiaryTurnoverEur: 200_000_000,
-  /** Legislative Decree 125/2024, Art. 1(1)(n): a large company exceeds two limits out of three. The third one, a
-   *  balance sheet total of EUR 25 million, is not among the questions. */
+  /** Legislative Decree 125/2024, Art. 1(1)(n): a large company exceeds two limits out of three, as a rule for two
+   *  consecutive years. The third one is a balance sheet total of EUR 25 million: above one of these two the outcome is
+   *  already "it depends", and the figures of one year would not be enough to exclude a large company. */
   italyLarge: { employees: 250, turnoverEur: 50_000_000 },
 } as const
 
@@ -289,7 +290,7 @@ function nearBorder(employees: number, turnoverEur: number): boolean {
 function csrdNotes(input: ScopeInput, ctx: TextContext, band?: CsrdBand): { notes: string[]; keys: Keys } {
   const notes: string[] = []
   const keys: Keys = []
-  if (input.listedEu && !input.nonEu && band !== 'in') {
+  if (input.listedEu && !isThirdCountry(input) && band !== 'in') {
     notes.push(ctx.t('ambito.rules.csrd.noteListed'))
   }
   if (input.wave1Reporter) {
@@ -310,7 +311,9 @@ function csrdNotes(input: ScopeInput, ctx: TextContext, band?: CsrdBand): { note
       'csrdItalyListedSubsidiary',
     )
   }
-  if (!input.nonEu) {
+  if (isThirdCountry(input)) {
+    notes.push(ctx.t('ambito.rules.eea'))
+  } else {
     notes.push(ctx.t('ambito.rules.csrd.noteLegalForm'))
     keys.push('csrdItalyLegalForm')
   }
@@ -323,7 +326,7 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
   const firstYear = formatDate(SCOPE_DATES.csrdFirstYear, ctx)
   const fromLabel = t('ambito.rules.csrd.fromLabel', { date: firstYear })
 
-  if (input.nonEu) {
+  if (isThirdCountry(input)) {
     const extra = csrdNotes(input, ctx)
     const keys: Keys = ['csrdThirdCountryUnion', 'csrdThirdCountrySubsidiary']
     if (input.euTurnoverEur == null) return notAssessed(framework, t('ambito.rules.csrd.nonEuMissing'), keys, ctx)
@@ -366,13 +369,17 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
         sources: sourcesOf(['csrdIssuers', 'csrdIssuerExemption', ...keys, ...extra.keys], ctx),
       }
     }
+    // Without its size a listed company cannot be told that it is not an issuer in scope.
+    if (input.listedEu && (input.employees == null || input.turnoverEur == null)) {
+      return notAssessed(framework, t('ambito.rules.csrd.missing'), [...keys, 'csrdIssuers'], ctx)
+    }
     return {
       framework,
       status: 'out_of_scope',
       headline: t('ambito.rules.csrd.nonEuUnderHeadline'),
       reasons: [t('ambito.rules.csrd.nonEuUnderReason1', amounts), t('ambito.rules.csrd.nonEuUnderReason2')],
       notes: extra.notes,
-      sources: sourcesOf([...keys, 'csrdThresholds', ...extra.keys], ctx),
+      sources: sourcesOf([...keys, 'csrdThresholds', 'csrdItalyThirdCountry', ...extra.keys], ctx),
     }
   }
 
@@ -423,7 +430,16 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
           ? t('ambito.rules.csrd.borderTurnover')
           : t('ambito.rules.csrd.borderMargin')
     const near = nearBorder(employees, turnover)
-    const headline = near ? 'borderHeadline' : empOver || revOver ? 'borderHeadlineOne' : 'borderHeadlineMargin'
+    // A subsidiary may have to publish the report of a parent outside the Union: a headline on its own duty alone would
+    // reassure it too much.
+    const headline =
+      input.groupRole === 'subsidiary'
+        ? 'subsidiaryHeadline'
+        : near
+          ? 'borderHeadline'
+          : empOver || revOver
+            ? 'borderHeadlineOne'
+            : 'borderHeadlineMargin'
     return {
       framework,
       status: 'conditional',
@@ -478,7 +494,7 @@ function assessCsddd(input: ScopeInput, ctx: TextContext): ScopeResult {
   const inKeys: Keys = ['csdddTwoYears', 'csdddPenalties', 'csdddGuidelines']
   const fromLabel = t('ambito.rules.csddd.inFromLabel', { date: firstCompliance })
 
-  if (input.nonEu) {
+  if (isThirdCountry(input)) {
     if (input.euTurnoverEur == null) {
       return notAssessed(framework, t('ambito.rules.csddd.nonEuMissing'), ['csdddThirdCountry'], ctx)
     }
@@ -494,7 +510,7 @@ function assessCsddd(input: ScopeInput, ctx: TextContext): ScopeResult {
         from: SCOPE_DATES.csdddFirstCompliance,
         fromLabel,
         reasons: [t('ambito.rules.csddd.nonEuInReason', amounts), calendar],
-        notes: inNotes,
+        notes: [...inNotes, t('ambito.rules.eea')],
         sources: sourcesOf(['csdddThirdCountry', ...dates, ...inKeys], ctx),
       }
     }
@@ -506,6 +522,7 @@ function assessCsddd(input: ScopeInput, ctx: TextContext): ScopeResult {
       notes: [
         t('ambito.rules.csddd.nonEuNoteParent'),
         t('ambito.rules.csddd.outNote', { threshold: formatInt(CSDDD_RULES.employees, locale) }),
+        t('ambito.rules.eea'),
       ],
       sources: sourcesOf(['csdddThirdCountry', 'csdddThirdCountryParent', ...dates, 'csdddPartners'], ctx),
     }

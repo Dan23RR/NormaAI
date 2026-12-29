@@ -105,6 +105,10 @@ describe('query string round trip', () => {
     const input = { ...EMPTY_INPUT, nonEu: true, euTurnoverEur: 500_000_000 }
     expect(queryToInput(inputToQuery(input))).toEqual(input)
   })
+  it('keeps the turnover in the Union of a company whose country is not a Member State', () => {
+    const input = { ...EMPTY_INPUT, country: 'ALTRO', euTurnoverEur: 500_000_000 }
+    expect(queryToInput(inputToQuery(input))).toEqual(input)
+  })
   it('encodes "none of these" as an answered question in every group', () => {
     const q = inputToQuery({ ...EMPTY_INPUT, ai: NO_AI, work: NO_WORK_AI, nis: NO_NIS, machinery: NO_MACHINERY })
     expect(q.get('ia')).toBe('nessuna')

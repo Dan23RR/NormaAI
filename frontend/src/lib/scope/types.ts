@@ -108,6 +108,14 @@ export const MACHINERY_KEY_FIELD: Record<MachineryKey, keyof MachineryAnswers> =
   mod: 'modifier',
 }
 
+/** The country of a company that is not in a Member State: the list of the form has all twenty-seven. */
+export const OTHER_COUNTRY = 'ALTRO'
+
+/** A company of a third country: the box says so, or the country chosen is not a Member State. */
+export function isThirdCountry(input: Pick<ScopeInput, 'nonEu' | 'country'>): boolean {
+  return input.nonEu || input.country === OTHER_COUNTRY
+}
+
 export interface ScopeInput {
   name?: string
   /** Average number of employees in the year. */
@@ -123,10 +131,10 @@ export interface ScopeInput {
   groupRole: GroupRole
   /** Company domiciled outside the EU. */
   nonEu: boolean
-  /** Net turnover generated in the EU, used only when nonEu is true. */
+  /** Net turnover generated in the EU, used only for a third-country company: see isThirdCountry. */
   euTurnoverEur: number | null
   sector?: string
-  /** ISO 3166-1 alpha-2 country code. */
+  /** ISO 3166-1 alpha-2 code of a Member State, or OTHER_COUNTRY. */
   country?: string
   /** null means the questions were not answered: the rule set is then not assessed. */
   ai: AiActAnswers | null

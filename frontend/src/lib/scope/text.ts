@@ -8,6 +8,7 @@ import { formatDate, formatEur, formatInt } from '@/i18n/format'
 import type { TextContext, Translate } from '@/i18n/types'
 import { LAST_CHECK_ON, latestVerifiedOn } from '@/lib/verification'
 import { sourceLine } from './sources'
+import { OTHER_COUNTRY, isThirdCountry } from './types'
 import type { ScopeAssessment, ScopeFramework, ScopeInput, ScopeResult, ScopeStatus } from './types'
 
 export const STATUS_TONE: Record<ScopeStatus, BadgeTone> = {
@@ -50,7 +51,7 @@ export function inputSummary(input: ScopeInput, ctx: TextContext): string {
   if (input.balanceSheetEur != null) {
     parts.push(t('ambito.summary.balanceSheet', { amount: formatEur(input.balanceSheetEur, locale) }))
   }
-  if (input.nonEu) {
+  if (isThirdCountry(input)) {
     parts.push(t('ambito.summary.nonEu'))
     if (input.euTurnoverEur != null) parts.push(t('ambito.summary.euTurnover', { amount: formatEur(input.euTurnoverEur, locale) }))
   }
@@ -61,7 +62,7 @@ export function inputSummary(input: ScopeInput, ctx: TextContext): string {
     parts.push(t('ambito.summary.nisSector', { sector: t(`ambito.nis.sectors.${input.nis.sector}`) }))
   }
   if (input.sector?.trim()) parts.push(input.sector.trim())
-  if (input.country) parts.push(input.country)
+  if (input.country && input.country !== OTHER_COUNTRY) parts.push(input.country)
   const name = input.name?.trim()
   return name ? `${name}: ${parts.join(', ')}` : parts.join(', ')
 }

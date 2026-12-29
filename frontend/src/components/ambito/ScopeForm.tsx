@@ -19,7 +19,7 @@ import {
   workToKeys,
 } from '@/lib/scope/query'
 import type { AiKey, GroupRole, MachineryKey, NisSector, ScopeInput, WorkKey } from '@/lib/scope/types'
-import { NIS_ANNEX_I, NIS_ANNEX_II, NIS_SECTORS } from '@/lib/scope/types'
+import { NIS_ANNEX_I, NIS_ANNEX_II, NIS_SECTORS, OTHER_COUNTRY, isThirdCountry } from '@/lib/scope/types'
 import { NumberField } from './NumberField'
 import type { ClientOption } from './clients'
 
@@ -233,7 +233,7 @@ export function ScopeForm({
                 {c.name}
               </option>
             ))}
-            <option value="ALTRO">{tu('countries.other')}</option>
+            <option value={OTHER_COUNTRY}>{tu('countries.other')}</option>
           </Select>
         </Field>
       </div>
@@ -338,10 +338,11 @@ export function ScopeForm({
           id="scope-noneu"
           label={t('nonEu')}
           description={t('nonEuHelp')}
-          checked={value.nonEu}
+          checked={isThirdCountry(value)}
+          disabled={value.country === OTHER_COUNTRY}
           onChange={(e) => set('nonEu', e.target.checked)}
         />
-        {value.nonEu && (
+        {isThirdCountry(value) && (
           <NumberField
             id="scope-eu-turnover"
             label={t('euTurnover')}

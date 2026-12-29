@@ -41,6 +41,19 @@ describe('ScopeForm', () => {
     }
   })
 
+  it('asks the turnover in the Union when the country is not a Member State, and the box follows the country', () => {
+    renderForm()
+    const box = () => screen.getByLabelText(/^Sede fuori dall’Unione europea/) as HTMLInputElement
+    expect(box()).not.toBeChecked()
+    expect(box()).toBeEnabled()
+    expect(document.getElementById('scope-eu-turnover')).toBeNull()
+    cleanup()
+    renderForm({ ...EMPTY_INPUT, country: 'ALTRO' })
+    expect(box()).toBeChecked()
+    expect(box()).toBeDisabled()
+    expect(document.getElementById('scope-eu-turnover')).not.toBeNull()
+  })
+
   it('lists every sector of the annexes of the NIS decree, in both languages', () => {
     renderForm()
     const select = screen.getByLabelText('Settore dell’allegato') as HTMLSelectElement

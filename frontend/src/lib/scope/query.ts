@@ -17,7 +17,7 @@ import type {
   WorkAiAnswers,
   WorkKey,
 } from './types'
-import { AI_KEY_FIELD, MACHINERY_KEY_FIELD, NIS_SECTORS, WORK_KEY_FIELD } from './types'
+import { AI_KEY_FIELD, MACHINERY_KEY_FIELD, NIS_SECTORS, WORK_KEY_FIELD, isThirdCountry } from './types'
 
 export const EMPTY_INPUT: ScopeInput = {
   name: '',
@@ -124,10 +124,8 @@ export function inputToQuery(input: ScopeInput): URLSearchParams {
   if (input.listedEu) p.set('quotata', '1')
   if (input.wave1Reporter) p.set('wave1', '1')
   if (input.groupRole !== 'standalone') p.set('gruppo', input.groupRole)
-  if (input.nonEu) {
-    p.set('extraue', '1')
-    if (input.euTurnoverEur != null) p.set('ricaviue', String(Math.round(input.euTurnoverEur)))
-  }
+  if (input.nonEu) p.set('extraue', '1')
+  if (isThirdCountry(input) && input.euTurnoverEur != null) p.set('ricaviue', String(Math.round(input.euTurnoverEur)))
   if (input.sector?.trim()) p.set('settore', input.sector.trim())
   if (input.country) p.set('paese', input.country)
   if (input.ai) p.set('ia', listParam(aiToKeys(input.ai)))

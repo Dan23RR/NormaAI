@@ -129,6 +129,8 @@ export default function AmbitoPage() {
       name: c.name,
       employees: c.employee_count ?? prev.employees,
       turnoverEur: c.revenue_eur ?? prev.turnoverEur,
+      // A client has no balance sheet total: the one written for another company does not hold.
+      balanceSheetEur: null,
       sector: c.sector ?? prev.sector,
       country: country ?? prev.country,
     }))

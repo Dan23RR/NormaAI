@@ -157,8 +157,8 @@ Tried on the same day or on the next, and still missed:
 
 ## Added on 29 December 2026
 
-Three reviews and two trials from the command line, on 28 and 29 December, found these faults. Each
-one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._names_and_numbers.py`,
+The reviews, the trials from the command line and the blind test of 28 and 29 December found these
+faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._names_and_numbers.py`,
 `..._own_words.py`, `..._command.py`).
 
 - **Points of a definition and of an Italian article.** "art. 4, punto 27, del GDPR" does not exist
@@ -168,9 +168,9 @@ one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._name
   letter ("lett. a), n. 9"), and so are the roman points of the AI Act ("lett. h), punto iv)"). When the
   check cannot tell whether a point is there, the outcome says so: "(punto 9 non controllato)".
 - **Parts written after the act, before the article or between brackets.** "art. 33 GDPR, par. 9", "art.
-  640 c.p., comma 9", "il comma 9, lett. a), dell'art. 24 del D.Lgs. 138/2024", "Paragraph 9(a) of Article
-  6 GDPR", "art. 33 (par. 9) del GDPR" and "Article 33 GDPR (paragraph 9)" do not exist. Before, only the
-  article was read, and the report did not say it. A paragraph that the next words give to another text
+  640 c.p., comma 9", "il comma 9, lett. a), dell'art. 24 del D.Lgs. 138/2024", "il par. 9 dello stesso art.
+  5 del GDPR", "Paragraph 9(a) of Article 6 GDPR", "art. 33 (par. 9) del GDPR" and "Article 33 GDPR
+  (paragraph 9)" do not exist. Before, only the article was read, and the report did not say it. A paragraph that the next words give to another text
   is left alone ("art. 28 GDPR, paragrafo 14 (Subfornitori) dell'accordo"); one that may be of a judgment
   is not looked for, and is named next to the outcome ("Article 46 GDPR, paragraph 134 (Schrems II)").
 - **A part that no rule reads is named.** "art. 33, nono paragrafo, GDPR", "art. 6, paragrafo 1, nono
@@ -1061,6 +1061,11 @@ changes = recheck(build_lock(check), default_source())
   it is outdated: the rules prefer missing a statement to flagging a right one.
 - No case law and no guidance of authorities: a ruling cited in the document is not read, and the
   report does not list it.
+- An act cited without an article ("il D.Lgs. 231/2001", "Regulation (EU) 2023/2854") is not checked, and
+  the report does not list it: a wrong number is not seen there. The same is true of a reference that
+  points back without a number of its article: "il comma 4 del medesimo articolo", "la lett. d) dello
+  stesso comma", "point (b) of the same paragraph", "Ibidem, par. 11". Written after a reference to a
+  letter, "e la lett. d) dello stesso comma" is named as a part that was not checked.
 - "art. 4, GDPR", with a comma, in a document that has an article 4 of its own: the reference is left
   without act ("Atto non indicato"). "Allegato III" alone, with no act on the line, is left without act
   too.
@@ -1076,6 +1081,21 @@ changes = recheck(build_lock(check), default_source())
   "((6))", and the comma is not found. In article 1 of some codes the title of the code is counted as
   a comma.
 - Scanned PDFs (no text layer) give no text: the command and the API stop and say so.
+
+Measured on 2026-12-29 on six documents that the code had never seen (three in Italian, three in English;
+132 references, 64 of them wrong on purpose), opened only after the corrections of 28 and 29 December: of the
+64, 16 are "da correggere", 15 "da controllare", 26 "a posto" and 7 are not read; of the 68 right ones
+none is "da correggere", 12 are "da controllare", 39 "a posto", 2 not covered and 15 not read. The code
+before those corrections gave 14, 16, 26 and 7 (1 not covered) and, on the right ones, 3 "da correggere",
+12 "da controllare", 35 "a posto", 3 not covered and 15 not read. The 26 are a provision that exists and is not
+the right one (17), a date or an amount in the words of the document (6), a rule that has moved to another
+article (1), and two references written "comma 5 dello stesso art. 1-bis", whose paragraph was not read. That was
+corrected after the measure: one of the two is now "da correggere", and the numbers above are those of
+the first reading. Of the 26 errors of the kinds that the check looks for (a provision that does not exist,
+4; one repealed or deleted, 8; a quote with other words, 11; one from an old text, 3) 15 are "da
+correggere", 8 "da controllare", 2 "a posto" and 1 is not read. Those not read are acts cited without an article and references that point back without a
+number. The author of the documents and of their key was an AI agent that had not read the code; no lawyer
+has reviewed them.
 
 Measured on 2026-12-29 on ten documents written for the test (six in Italian, four in English; 215
 references, 102 of them wrong on purpose): 80 of the 102 are "da correggere", 8 "da controllare" and

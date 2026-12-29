@@ -122,19 +122,33 @@ recognise them, it says that the quote was not found, and you have to look.
 
 ## How well it works
 
-Measured on 29 December 2026, on 10 documents written for the test, six in Italian and four in
-English, with 215 references, 102 of them wrong on purpose:
+Two measures of 29 December 2026. AI agents wrote the documents and the answers, and no lawyer has
+reviewed them.
+
+**Documents that the code had never seen.** Six documents, three in Italian and three in English, with
+132 references, 64 of them wrong on purpose:
+
+| | To correct | To check by hand | Fine | Not checked |
+|---|---|---|---|---|
+| 64 wrong references | 16 | 15 | 26 | 7 |
+| 68 right references | 0 | 12 | 39 | 17 |
+
+It accused no right reference, and it found one error in four. Only 26 of the 64 errors are of the kinds
+that it looks for: a provision that does not exist or is repealed, a quote with other words or from an
+old text. Of these it found 15, asked you to look at 8 and missed 3. The other 38 are mostly provisions
+that exist but are not the right ones, and wrong dates or amounts. The check does not read what your
+sentence says, and it called 24 of these fine. One defect that the test showed was corrected afterwards.
+The table keeps the first result.
+
+**Documents used to correct the code.** Ten documents, six in Italian and four in English, with 215
+references, 102 of them wrong on purpose. The code was corrected with these errors in view: before, it
+found 69 of them and called 25 fine. So this table shows the kinds of error that it was made to find,
+and not what to expect on your document:
 
 | | To correct | To check by hand | Fine |
 |---|---|---|---|
 | 102 wrong references | 80 | 8 | 14 |
 | 113 right references | 0 | 4 | 109 |
-
-Of the 14 errors that it calls fine, 12 are a wrong date, a wrong threshold, or an article that exists
-but is not the right one, and 2 are articles of a repealed directive. The check does not read what your sentence says. Before the
-corrections of December, the same documents gave 69 errors found and 25 called fine: the code was
-corrected with these errors in view, so the table is not a blind test. The documents and the answers
-were written by AI agents, and no lawyer has reviewed them.
 
 ## Limits and known gaps
 
@@ -144,7 +158,8 @@ were written by AI agents, and no lawyer has reviewed them.
   whether the article is the right one for your case.
 - **Not read:** regional laws, ministerial decrees, the EU Treaties and the annexes of Italian acts:
   the report lists them as not covered. Court rulings and guidelines of authorities are not read, and
-  the report does not list them.
+  the report does not list them. The same is true of an act cited without an article ("Regulation (EU)
+  2023/2854"), so a wrong number is not seen there.
 - **Repealed acts of the Union.** The check does not know when an act of the Union has been repealed.
   An article of the first NIS Directive, (EU) 2016/1148, comes out as fine. Directive 95/46/EC, which
   the GDPR repealed, is listed for a check by hand, without saying why.

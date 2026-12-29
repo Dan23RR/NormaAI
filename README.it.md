@@ -63,19 +63,33 @@ Legge file `.docx`, `.pdf` (solo con il testo, non le scansioni), `.html`, `.txt
 
 ## Quanto funziona
 
-Misura del 29 dicembre 2026 su 10 documenti scritti per la prova, sei in italiano e quattro in
-inglese, con 215 riferimenti, 102 dei quali sbagliati apposta:
+Due misure del 29 dicembre 2026. Documenti e risposte li hanno scritti agenti IA, e nessun giurista li
+ha riletti.
+
+**Documenti mai visti dal codice.** Sei documenti, tre in italiano e tre in inglese, con 132
+riferimenti, 64 dei quali sbagliati apposta:
+
+| | Da correggere | Da controllare a mano | A posto | Non controllati |
+|---|---|---|---|---|
+| 64 riferimenti sbagliati | 16 | 15 | 26 | 7 |
+| 68 riferimenti giusti | 0 | 12 | 39 | 17 |
+
+Non ha accusato nessun riferimento giusto, e ha trovato un errore su quattro. Solo 26 dei 64 errori sono
+dei tipi che cerca: una disposizione che non esiste o è abrogata, una citazione con parole diverse o da
+un testo vecchio. Di questi ne ha trovati 15, 8 li ha segnalati da controllare e 3 gli sono sfuggiti. Gli
+altri 38 sono soprattutto disposizioni che esistono ma non sono quelle giuste, e date o importi
+sbagliati. Il controllo non legge che cosa dice la tua frase, e di questi ne ha dati per buoni 24. Un
+difetto mostrato dalla prova è stato corretto dopo: la tabella tiene il primo risultato.
+
+**Documenti usati per correggere il codice.** Dieci documenti, sei in italiano e quattro in inglese, con
+215 riferimenti, 102 dei quali sbagliati apposta. Il codice è stato corretto conoscendo questi errori:
+prima ne trovava 69 e ne dava per buoni 25. La tabella mostra quindi i tipi di errore che è stato fatto
+per trovare, non che cosa aspettarsi sul tuo documento:
 
 | | Da correggere | Da controllare a mano | A posto |
 |---|---|---|---|
 | 102 riferimenti sbagliati | 80 | 8 | 14 |
 | 113 riferimenti giusti | 0 | 4 | 109 |
-
-Dei 14 errori dati per buoni, 12 sono una data sbagliata, una soglia sbagliata o un articolo che
-esiste ma non è quello giusto, e 2 sono articoli di una direttiva abrogata. Il controllo non legge che cosa dice la tua
-frase. Il codice è stato corretto conoscendo questi errori (prima ne trovava 69 e ne dava per buoni
-25): la tabella non è quindi una prova alla cieca. Documenti e risposte li hanno scritti agenti IA, e
-nessun giurista li ha riletti.
 
 ## Limiti
 
@@ -83,7 +97,8 @@ nessun giurista li ha riletti.
   Date, importi e soglie scritti con parole tue non sono controllati, tranne quattro regole dell'AI
   Act cambiate dal regolamento (UE) 2026/1744. Non dice se l'articolo è quello giusto per il tuo caso.
 - **Non legge** sentenze, linee guida delle autorità, leggi regionali, decreti ministeriali, i
-  trattati dell'Unione e gli allegati degli atti italiani.
+  trattati dell'Unione e gli allegati degli atti italiani. Un atto citato senza articolo («Regolamento
+  (UE) 2023/2854») non è controllato, e il report non lo dice.
 - I testi consolidati di EUR-Lex e i testi di Normattiva non sono quelli che fanno fede: valgono la
   Gazzetta ufficiale dell'Unione europea e la Gazzetta Ufficiale.
 - Non è un parere legale.

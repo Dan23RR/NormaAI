@@ -111,11 +111,13 @@ The rule is in `src/agents/citation_verifier.py`: plain functions, no network, n
    not "72 hours", and "probabile" is not "improbabile". The report shows the words that differ.
 
 A quote can be literal and still mislead, because of what comes before it. When a "not" ("non") stands
-just before the quote in the law and not in your document, or the other way round, the report says it.
+just before the quote in the law and not in your document, the report says it. It says it also when your
+document puts a "not" before an obligation of the law (`Il titolare non «notifica la violazione ...»`).
 
-Not everything between quotation marks is a quote of the law. The title of a document, the words of
-an authority or your own words, when they are not in the official text, are listed apart and are not
-called mistakes. The report says why.
+Not everything between quotation marks is a quote of the law. The check tries to recognise the title of
+a document, the words of an authority and your own words. When it does, and the words are not in the
+official text, it lists them apart with the reason, and it does not call them mistakes. When it does not
+recognise them, it says that the quote was not found, and you have to look.
 
 ## How well it works
 

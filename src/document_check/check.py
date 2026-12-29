@@ -826,6 +826,9 @@ _NUMBERED_POINT_RE = re.compile(
     rf"(?m)^[ \t]*\(?(\d{{1,3}})(?:[ \t]?[)°]|[ \t-]?((?i:{LATIN}))[ \t]?[).]|([a-z])[ \t]?\))"
     r"(?=\s|$)"
 )
+# The points of an inner list with roman numbers: "ii) ...", "(ii) ...".
+_ROMAN_POINT_RE = re.compile(r"(?m)^[ \t]*\(?([ivx]{1,5})\)(?=\s|$)")
+_ROMAN = "i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx".split()
 # What Normattiva writes in the place of a repealed point.
 _POINT_REPEALED_RE = re.compile(r"\s*NUMERO\s+(?:ABROGAT|SOPPRESS)O\b")
 
@@ -840,6 +843,13 @@ def _check_point(finding: Finding, provision: Provision, text: str, where: str) 
         return
     label = Provision(provision.key).label
     named = f"punto {paragraph_label(provision.point)}"
+    # The points under the letter cited, where it can be found: "lett. a), n. 3)".
+    under = letters.official(text).part(provision.letters[0]) if len(provision.letters) == 1 else ""
+    if under:
+        text, label = under, f"{provision.label}, lett. {letters.label(provision.letters[0])}"
+    if provision.point in _ROMAN:
+        _check_roman_point(finding, provision.point, text if under else "", label, where)
+        return
     points = [
         (m.group(1).lstrip("0") + (m.group(2) or m.group(3) or "").lower(), m.end())
         for m in _NUMBERED_POINT_RE.finditer(text)
@@ -862,6 +872,27 @@ def _check_point(finding: Finding, provision: Provision, text: str, where: str) 
         finding.notes.append(f"{named} non controllato")
         finding.messages.append(
             f"Il {named} non è stato controllato: guarda l'elenco a mano sul testo ufficiale."
+        )
+
+
+def _check_roman_point(finding: Finding, point: str, text: str, label: str, where: str) -> None:
+    """Whether the inner list of a letter has the point cited: "lett. h), punto iii)".
+
+    ``text`` is the text of that letter, empty when it was not found. Missing only where
+    the list goes i, ii, iii to its end and stops before it.
+    """
+    points = _ROMAN_POINT_RE.findall(text)
+    if point in points:
+        finding.messages.append(f"Il punto {point} è nell'elenco dell'{label}.")
+    elif len(points) > 1 and points == _ROMAN[: len(points)]:
+        finding.status = _worse(finding.status, MISSING)
+        finding.messages.append(
+            f"Il punto {point} non esiste {where}: l'elenco dell'{label} arriva al punto {points[-1]}."
+        )
+    else:
+        finding.notes.append(f"punto {point} non controllato")
+        finding.messages.append(
+            f"Il punto {point} non è stato controllato: guarda l'elenco a mano sul testo ufficiale."
         )
 
 
@@ -1052,6 +1083,27 @@ _CLAUSE_RE = re.compile(
     r"|recit|sanc|afferm|dic|impon|richied|chied|states?|provides?|requires?|says?|reads?))",
     re.IGNORECASE,
 )
+# The words that turn an obligation round, right before its words: "il titolare non «notifica
+# ...»", "non deve «notificare ...»". Not a fact: "la società non ha adottato «misure ...»", "i
+# dati non erano «adeguati ...»", "the company did not notify "without undue delay ..."".
+_TURNS_ROUND_RE = re.compile(
+    rf"(?<!\bwas )(?<!\bwere )(?<!\bis )(?<!\bare )(?<!\bhas )(?<!\bhave )(?<!\bhad )(?<!\bdid )"
+    rf"\b({_NEGATION})\s+(?:(?:deve|devono|dovrà|dovranno|può|possono|è\s+tenut[oa]\s+a|sono\s+tenut[ie]\s+a"
+    r"|shall|must|may|can|should|need|needs\s+to|has\s+to|have\s+to|be)\s+)?$",
+    re.IGNORECASE,
+)
+# Who says that the law was broken says "non" and quotes it right: "in violazione dell'art.
+# 33". Not the breach the law speaks of ("notifica la violazione dei dati").
+_BREACH_RE = re.compile(
+    r"\b(?:in\s+violazione\s+d|violazione\s+dell['’]\s*art|viola(?:to|ta|ti|te|no|ndo|va|vano)?\s+(?:l['’]|gli?\s|il\s|le\s|la\s)"
+    r"|contrariamente|in\s+contrasto|inadempi\w+|contesta\w*|sanziona\w*"
+    r"|(?:in\s+)?(?:breach|violation|infringement)\s+of\s+(?:article|the\s+(?:gdpr|regulation|directive|act|law))"
+    r"|breache[sd]\s+article|infringe[sd]?\s|contrary\s+to)",
+    re.IGNORECASE,
+)
+_PROHIBITED_RE = re.compile(
+    r"\b(?:viet\w+|divieto|proibi\w+|prohibit\w*|forbid\w*)\b", re.IGNORECASE
+)
 # The document's own "non" that denies nothing: "se il titolare non «...»", "chi non «...»",
 # "il titolare che non «...»", "non solo «...»".
 _NO_DENIAL_RE = re.compile(
@@ -1084,8 +1136,10 @@ def _note_cut_negation(finding: Finding, quote: str) -> None:
         if at < 0:
             return
         left = text[end:at] if n else text[max(0, at - 120) : at]
-        cut = _NEGATION_BEFORE_RE.search(re.split(r"[.;:]\s", left)[-1])
-        negated = negated or (cut is not None and not n)
+        before = re.split(r"[.;]\s", left)[-1]
+        cut = _NEGATION_BEFORE_RE.search(re.split(r":\s", before)[-1])
+        # "È vietato «trattare dati ...»": who says "non si può" says the same.
+        negated = negated or (not n and bool(cut or _PROHIBITED_RE.search(before)))
         if cut is not None and (n or not denied):
             break
         cut, end = None, at + len(part)
@@ -1096,8 +1150,9 @@ def _note_cut_negation(finding: Finding, quote: str) -> None:
             "che il documento non dica il contrario."
         )
         return
-    added = _NEGATION_BEFORE_RE.search(lead)
-    if added is not None and not negated and not _NO_DENIAL_RE.search(lead):
+    added = _TURNS_ROUND_RE.search(f"{lead} ")
+    breach = _BREACH_RE.search(finding.reference.context.replace(quote, " "))
+    if added is not None and not negated and not breach and not _NO_DENIAL_RE.search(lead):
         finding.status = NEGATION_ADDED
         finding.messages.append(
             f"Nel documento, prima delle parole citate c'è «{added.group().strip()}», che nel testo "
@@ -1178,14 +1233,20 @@ def _apply(
         _not_placed(first, quote, result, provision, f"{where}.", placement.unsearched, name)
 
 
+_NOT_JUDGED = "tra virgolette non giudicato"
+
+
 def _set_aside(finding: Finding, quote: str) -> None:
     """A quote that is not in the text, and that the document does not give as its words: it
-    is listed apart, with the reason, and is no mistake."""
+    is listed apart, with the reason, and is no mistake. The outcome says so."""
     ref = finding.reference
     ref.set_aside[quote] = ref.own_words[quote]
     ref.quotes.remove(quote)
     short = quote if len(quote) <= 80 else quote[:80].rsplit(" ", 1)[0] + " [...]"
     finding.messages.append(f"«{short}» {ref.own_words[quote]}: non è stato giudicato.")
+    aside = len(ref.set_aside)
+    finding.notes = [n for n in finding.notes if not n.endswith(_NOT_JUDGED)]
+    finding.notes.append(f"{aside} pass{'o' if aside == 1 else 'i'} {_NOT_JUDGED}")
 
 
 def _check_quotes(
@@ -1528,8 +1589,8 @@ def _doubt_the_deduced_act(ref: Reference, findings: list[Finding]) -> list[Find
             finding.status = _worse(finding.status, ACT_UNCLEAR)
             finding.messages.insert(
                 0,
-                f"Il documento scrive «{name}» e, accanto, «{number}», che è il numero di un "
-                f"altro atto. Il controllo ha letto {name}: uno dei due è sbagliato.",
+                f"Il documento scrive «{name}» e, accanto, «{number}», che non è il suo numero. "
+                f"Il controllo ha letto {name}: uno dei due è sbagliato.",
             )
         return findings
     if ref.inferred_by not in ("only", "list", "after", "introduced"):

@@ -68,6 +68,7 @@ h3 { font-size: 1rem; margin: 0; }
 .unread { margin: 16px 0 0; padding: 10px 12px; border-radius: 8px; background: #f2f4f7;
   color: #344054; }
 mark { background: #fff1b8; padding: 0 2px; border-radius: 2px; }
+code { overflow-wrap: anywhere; }
 blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #d0d5dd; color: #374151; }
 .card ul { margin: 8px 0; padding-left: 20px; }
 .official { color: #374151; }
@@ -81,6 +82,7 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid #e4e7ec;
   overflow-wrap: anywhere; }
 th { overflow-wrap: normal; white-space: nowrap; }
+td:last-child { overflow-wrap: normal; }
 footer { margin-top: 48px; color: #4b5563; font-size: .9rem; }
 .correggere { border-color: #b42318; } .correggere .pill, .tile.correggere { background: #fef3f2;
   color: #912018; }
@@ -466,8 +468,9 @@ def render_html(
         command = recheck_command or f"python scripts/check_document.py --ricontrolla {lock_name}"
         body.append(
             "<section><h2>Sorveglianza</h2>"
-            f"<p>{registered} nel file <code>{escape(lock_name)}</code>, con il "
-            "testo di oggi. Per sapere più avanti quali sono cambiate: "
+            f"<p>{registered} nel file <code>{escape(lock_name)}</code>, con il testo "
+            f"{'che il controllo ha letto' if older else 'di oggi'}. Per sapere più avanti quali "
+            "sono cambiate: "
             f"<code>{escape(command)}</code>.</p>"
             "</section>"
         )

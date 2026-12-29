@@ -12,6 +12,7 @@ import importlib.util
 import json
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -209,6 +210,8 @@ def test_without_a_network_the_file_of_the_provisions_is_not_emptied(command, tm
     assert lock.read_text(encoding="utf-8") == good
     out = capsys.readouterr().out
     assert "controlla la connessione a internet" in out and "non ho riscritto" in out
+    # The network may be there, and Normattiva answer with an error (seen on 29 December 2026).
+    assert "sono EUR-Lex o Normattiva a non rispondere" in out
 
 
 def test_without_a_network_no_empty_file_is_written(command, tmp_path, capsys):
@@ -266,6 +269,50 @@ def test_the_command_of_the_re_check_has_the_path_of_the_file(command, tmp_path)
     html = (folder / "nota.controllo.html").read_text(encoding="utf-8")
     path = str(folder / "nota.norma-lock.json")
     assert f"--ricontrolla &quot;{path}&quot;" in html
+
+
+def _command_with(command, monkeypatch, python: Path, on_path: Path | None) -> str:
+    monkeypatch.setattr(command.sys, "executable", str(python))
+    monkeypatch.setattr(command.shutil, "which", lambda name: on_path and str(on_path))
+    return command._recheck_command(Path("nota.norma-lock.json"))
+
+
+def test_the_command_of_the_re_check_names_a_python_that_has_the_packages(
+    command, tmp_path, monkeypatch
+):
+    """Until 29 December 2026 it said "python" for any Python outside the folder: for who had
+    called another one by its path, the command did not work."""
+    monkeypatch.chdir(tmp_path)
+    called = tmp_path.parent / "altrove" / "python.exe"
+    # In the folder: from the folder.
+    here = _command_with(command, monkeypatch, tmp_path / ".venv" / "Scripts" / "python.exe", None)
+    assert here.startswith(f"{Path('.venv') / 'Scripts' / 'python'} ")
+    # The one that "python" calls.
+    assert _command_with(command, monkeypatch, called, called).startswith("python ")
+    # Any other: the whole path, also when "python" calls another one.
+    whole = f"{called.with_suffix('')} "
+    assert _command_with(command, monkeypatch, called, None).startswith(whole)
+    assert _command_with(command, monkeypatch, called, tmp_path / "python.exe").startswith(whole)
+
+
+@pytest.mark.parametrize(("system", "start"), [("nt", "& "), ("posix", "")])
+def test_a_python_whose_path_has_a_space_can_be_run(command, monkeypatch, system, start):
+    """PowerShell only prints a path between quotation marks, unless "&" is before it."""
+    python = Path.cwd().parent / "i miei programmi" / "python.exe"
+    monkeypatch.setattr(command, "os", SimpleNamespace(name=system))
+    shown = _command_with(command, monkeypatch, python, None)
+    assert shown.startswith(f'{start}"{python.with_suffix("")}" ')
+
+
+def test_the_report_says_which_text_was_registered(tmp_path):
+    """Not "il testo di oggi" when EUR-Lex did not answer and an older one was read."""
+    source = FakeSource()
+    source.stale = {"32016R0679": "2026-11-20"}  # type: ignore[attr-defined]
+    older = check_text("Vedi l'art. 13 del GDPR.", source, today="2026-12-29")
+    html = render_html(older, lock_name="nota.norma-lock.json")
+    assert "con il testo che il controllo ha letto" in html and "testo di oggi" not in html
+    fresh = check_text("Vedi l'art. 13 del GDPR.", FakeSource(), today="2026-12-29")
+    assert "con il testo di oggi" in render_html(fresh, lock_name="nota.norma-lock.json")
 
 
 @pytest.mark.parametrize(

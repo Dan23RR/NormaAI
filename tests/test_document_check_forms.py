@@ -97,7 +97,7 @@ def _cited(text: str) -> list[tuple[str | None, str, tuple[str, ...], tuple[str,
 def test_the_name_of_an_act_with_the_number_of_another(text):
     [found] = _findings(text)
     assert found.status is ACT_UNCLEAR
-    assert "altro atto" in found.messages[0]
+    assert "non è il suo numero" in found.messages[0]
 
 
 @pytest.mark.parametrize(

@@ -63,7 +63,7 @@ _BRACKETS_RE = re.compile(
 )
 # "point (c) of Article 24(3)", after another reference: the letter is of the next one.
 _OF_THE_NEXT_RE = re.compile(
-    r"\s*,?\s*(?:of\s+|dell['’]\s*)(?:article|articolo|art\b)", re.IGNORECASE
+    r"\s*(?:,\s*)?(?:of\s+|dell['’]\s*)(?:article|articolo|art\b)", re.IGNORECASE
 )
 # Before a reference: "point (f) of Article 6(1)", "la lettera f) del paragrafo 1".
 _BEFORE_RE = re.compile(
@@ -102,6 +102,15 @@ def cited(text: str, start: int | None, numbers_end: int) -> tuple[str, ...]:
         if before:
             found += _letters(before.group("list"))
     return tuple(dict.fromkeys(found))
+
+
+def after(text: str, position: int) -> tuple[tuple[str, ...], int]:
+    """The letters written from ``position`` on, and where they end: "2, lett. a), dell'art."."""
+    m = _BRACKETS_RE.match(text, position) or _AFTER_RE.match(text, position)
+    if m is None:
+        return (), position
+    bare = m.groupdict().get("bare")
+    return ((bare.lower(),) if bare else tuple(_letters(m.group("list")))), m.end()
 
 
 def end_of_list(text: str, position: int) -> int:
@@ -173,6 +182,15 @@ class Official:
         inside = [x for x in missing if (o := _order(x)) and last and o < last]
         without = f", senza {', '.join(label(x) for x in inside)}" if inside else ""
         return f"ha le lettere da {label(self.letters[0])} a {label(self.letters[-1])}{without}"
+
+    def part(self, letter: str) -> str | None:
+        """The text of a letter, up to the next one; None when it is not there, or is twice."""
+        starts = [i for i, (found, _) in enumerate(self.points) if found == letter]
+        if len(starts) != 1:
+            return None
+        i = starts[0]
+        end = self.points[i + 1][1] if i + 1 < len(self.points) else len(self.text)
+        return self.text[self.points[i][1] : end]
 
     def repeal_note(self, letter: str) -> str | None:
         """Normattiva's note when the point holds nothing else; None when it is in force."""

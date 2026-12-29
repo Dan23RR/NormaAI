@@ -26,7 +26,9 @@ not read: comments, images, embedded objects, text deleted with tracked changes.
 import argparse
 import json
 import logging
+import os
 import re
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -52,7 +54,8 @@ LOCK_SUFFIX = ".norma-lock.json"
 
 NOT_REACHED = (
     "Non ho potuto leggere nessun testo ufficiale: controlla la connessione a internet e rilancia "
-    "il comando."
+    "il comando. Se internet funziona, sono EUR-Lex o Normattiva a non rispondere: riprova più "
+    "tardi."
 )
 
 EPILOG = """\
@@ -139,10 +142,16 @@ def _shown(path: Path) -> str:
 def _recheck_command(lock_path: Path) -> str:
     """The command that checks ``lock_path`` again, with the Python that runs this one."""
     python = Path(sys.executable)
-    try:
-        shown = _shown(python.relative_to(Path.cwd()).with_suffix(""))
-    except ValueError:
-        shown = "python"  # not in a .venv of this folder: the one the reader calls
+    name = python.with_suffix("") if python.suffix.lower() == ".exe" else python
+    called = shutil.which("python")
+    if name.is_relative_to(Path.cwd()):
+        shown = _shown(name.relative_to(Path.cwd()))
+    elif called and Path(called).resolve() == python.resolve():
+        shown = "python"  # the one the reader calls
+    else:
+        shown = _shown(name)  # "python" alone would be one without the packages
+    if shown.startswith('"') and os.name == "nt":
+        shown = f"& {shown}"  # or PowerShell only prints a path between quotation marks
     script = Path(sys.argv[0])
     if script.name != "check_document.py":
         script = Path("scripts") / "check_document.py"

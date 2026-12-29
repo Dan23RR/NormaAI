@@ -89,7 +89,7 @@ per trovare, non che cosa aspettarsi sul tuo documento:
 
 | | Da correggere | Da controllare a mano | A posto |
 |---|---|---|---|
-| 102 riferimenti sbagliati | 80 | 8 | 14 |
+| 102 riferimenti sbagliati | 84 | 6 | 12 |
 | 113 riferimenti giusti | 0 | 4 | 109 |
 
 ## Limiti

@@ -82,6 +82,9 @@ class _Cellar:
     def fetch_regulation_metadata(self, celex: str) -> None:
         raise RuntimeError("no metadata")
 
+    def fetch_validity(self, celex: str) -> None:
+        raise RuntimeError("not asked")
+
     def download_full_text_html(self, celex: str, lang: str) -> str:
         return self.html if celex == self.act and lang == "IT" else ""
 

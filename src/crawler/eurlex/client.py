@@ -580,6 +580,69 @@ class EurLexClient:
             )
         )
 
+    def fetch_validity(self, celex: str) -> dict[str, list[dict[str, str]]]:
+        """What CELLAR says of the end of an act: the rows ``validity.decide`` reads.
+
+        ``ends``: whether the act is in force, each date of end of validity and the codes
+        written on it. ``acts``: the acts that repeal it and the judgments that declare it
+        void, with their Italian title. Like ``list_consolidated_celex`` it does not
+        degrade: a failure raises.
+        """
+        params = {"celex": celex_utils.base_celex(self._sanitize_celex(celex))}
+
+        def rows(template: str) -> list[dict[str, str]]:
+            found = self._execute_sparql(self._build_sparql_query(template, params))
+            return [
+                {name: str(cell.get("value", "")) for name, cell in binding.items()}
+                for binding in found.get("results", {}).get("bindings", [])
+            ]
+
+        ends = rows(
+            """
+        SELECT DISTINCT ?inForce ?target ?comment WHERE {{
+            ?work cdm:resource_legal_id_celex "{{celex}}"^^xsd:string .
+            OPTIONAL {{ ?work cdm:resource_legal_in-force ?inForce }}
+            OPTIONAL {{
+                ?work cdm:resource_legal_date_end-of-validity ?target .
+                OPTIONAL {{
+                    ?note owl:annotatedSource ?work .
+                    ?note owl:annotatedProperty cdm:resource_legal_date_end-of-validity .
+                    ?note owl:annotatedTarget ?target .
+                    ?note <http://publications.europa.eu/ontology/annotation#comment_on_date>
+                        ?comment .
+                }}
+            }}
+        }}
+        ORDER BY ?target
+        LIMIT 200
+        """
+        )
+        acts = rows(
+            """
+        SELECT DISTINCT ?rel ?otherCelex ?otherInForce ?otherTitle WHERE {{
+            ?work cdm:resource_legal_id_celex "{{celex}}"^^xsd:string .
+            {{
+                ?other cdm:resource_legal_repeals_resource_legal ?work .
+                BIND("repeals" AS ?rel)
+            }} UNION {{
+                ?other cdm:case-law_declares_void_by_preliminary_ruling_resource_legal ?work .
+                BIND("voids" AS ?rel)
+            }}
+            ?other cdm:resource_legal_id_celex ?otherCelex .
+            OPTIONAL {{ ?other cdm:resource_legal_in-force ?otherInForce }}
+            OPTIONAL {{
+                ?text cdm:expression_belongs_to_work ?other .
+                ?text cdm:expression_uses_language
+                    <http://publications.europa.eu/resource/authority/language/ITA> .
+                ?text cdm:expression_title ?otherTitle .
+            }}
+        }}
+        ORDER BY ?rel ?otherCelex
+        LIMIT 200
+        """
+        )
+        return {"ends": ends, "acts": acts}
+
     def resolve_download_celex(self, celex: str, prefer_consolidated: bool = True) -> str:
         """The CELEX to download for an act: its latest consolidated text when
         available and wanted, else the original act."""

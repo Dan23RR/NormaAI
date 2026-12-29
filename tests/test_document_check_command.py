@@ -21,6 +21,7 @@ from src.document_check import extract
 from src.document_check.check import at_provision, check_text, recheck
 from src.document_check.official import CellarTextSource, TextUnavailableError
 from src.document_check.report import render_html, render_recheck_html
+from src.document_check.validity import UNREACHABLE
 from tests.documents_support import FakeSource
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,6 +115,7 @@ def test_the_cache_writes_only_the_files_of_an_act(tmp_path, act):
     source = CellarTextSource(tmp_path / "cache", client)
     with pytest.raises(TextUnavailableError):
         source.versions(act)
+    assert source.validity(act, "2026-12-28").state == UNREACHABLE
     client.list_consolidated_celex.assert_not_called()
     assert list((tmp_path / "vittima").iterdir()) == []
 

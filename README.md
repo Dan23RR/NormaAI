@@ -148,7 +148,7 @@ and not what to expect on your document:
 
 | | To correct | To check by hand | Fine |
 |---|---|---|---|
-| 102 wrong references | 80 | 8 | 14 |
+| 102 wrong references | 84 | 6 | 12 |
 | 113 right references | 0 | 4 | 109 |
 
 ## Limits and known gaps
@@ -161,9 +161,11 @@ and not what to expect on your document:
   the report lists them as not covered. Court rulings and guidelines of authorities are not read, and
   the report does not list them. The same is true of an act cited without an article ("Regulation (EU)
   2023/2854"), so a wrong number is not seen there.
-- **Repealed acts of the Union.** The check does not know when an act of the Union has been repealed.
-  An article of the first NIS Directive, (EU) 2016/1148, comes out as fine. Directive 95/46/EC, which
-  the GDPR repealed, is listed for a check by hand, without saying why.
+- **Repealed acts of the Union.** The check asks CELLAR whether an act is still in force, and an
+  article of Directive 95/46/EC is reported as a mistake, with the act that repealed it. This happens
+  also when your document says that the directive is repealed. When CELLAR does not answer, or its data
+  are not clear, an article of a repealed act can come out as fine: the report says next to it that it
+  does not know.
 - **The report is only in Italian**, also for a document in English.
 - **References written in an unusual way** can be missed. The report shows what it read, and next to
   the outcome it names a part that it did not look for ("nono paragrafo", "second sentence").

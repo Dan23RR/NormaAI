@@ -126,6 +126,9 @@ export function FindingBody({ finding, dependency, checkedAt, lang }: FindingPro
   const elsewhere = ['altro_articolo', 'altro_paragrafo', 'altro_comma'].includes(finding.status.code)
   const celex = finding.act?.source === 'eurlex' ? finding.act.id : undefined
   const showLaw = !!official && !stale
+  // Of an act of the Union no longer in force, or of an article that is gone, the link opens the last text that has it.
+  const lastText = !!celex && !finding.version && !!finding.before
+  const linkKey = finding.group === 'non_coperto' ? 'openSource' : lastText ? 'openLast' : 'openOfficial'
 
   return (
     <div className="space-y-4">
@@ -250,7 +253,7 @@ export function FindingBody({ finding, dependency, checkedAt, lang }: FindingPro
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-small font-medium text-union hover:underline"
           >
-            {origin ? t(finding.group === 'non_coperto' ? 'openSource' : 'openOfficial', { origin }) : t('openGeneric')}
+            {origin ? t(linkKey, { origin }) : t('openGeneric')}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </p>

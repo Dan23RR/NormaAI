@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 from src.document_check.normattiva import NormattivaTextSource
 from src.document_check.official import CellarTextSource
+from src.document_check.validity import Validity
 
 if TYPE_CHECKING:
     from src.document_check.normattiva import ItalianTextSource
@@ -69,6 +70,11 @@ class OfficialSources:
         """The articles of a text that the reader did not take: none when the source is silent."""
         ask = getattr(self.eu, "not_read", None)
         return ask(version, lang) if ask is not None else frozenset()
+
+    def validity(self, celex: str, today: str) -> Validity:
+        """Whether an EU act is still in force; ``UNKNOWN`` when the source cannot tell."""
+        ask = getattr(self.eu, "validity", None)
+        return ask(celex, today) if ask is not None else Validity()
 
     @property
     def stale(self) -> dict[str, str]:

@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING, Protocol
 from src.agents.citation_verifier import parse_article, same_article
 from src.crawler.eurlex import celex as celex_utils
 from src.crawler.eurlex.client import EurLexClient, get_tracked_act
+from src.document_check.validity import UNREACHABLE, Validity, decide
 from src.nlp.chunking.legal_chunker import EURLexHTMLChunker
 
 if TYPE_CHECKING:
@@ -163,6 +164,20 @@ def titles_not_read(
     return frozenset(key for key in found if key and not any(same_article(key, r) for r in read))
 
 
+def _read_validity(path: Path) -> tuple[dict[str, list[dict[str, str]]] | None, datetime]:
+    """The rows kept in the cache for ``validity`` and when they were asked for."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        asked = datetime.fromisoformat(str(data["asked_at"]))
+        rows = {
+            name: [{str(k): str(v) for k, v in row.items()} for row in data[name]]
+            for name in ("ends", "acts")
+        }
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None, datetime.now(UTC)
+    return rows, asked
+
+
 # A CELEX identifier: it names the files of the cache, and a lock file received from
 # somebody else may hold anything in its place ("../elsewhere/x").
 _CELEX_RE = re.compile(r"[0-9A-Z][0-9A-Z()_-]{4,39}")
@@ -190,6 +205,39 @@ class CellarTextSource:
         # base CELEX -> ISO date of the list of versions used, when CELLAR could
         # not be asked today and an older list was read from the cache.
         self.stale: dict[str, str] = {}
+        # Questions in a row about the end of an act that CELLAR did not answer: after two it
+        # is not asked again in this run, because each one that fails takes seconds.
+        self._unanswered = 0
+
+    def validity(self, celex: str, today: str) -> Validity:
+        """Whether the act is still in force on ``today`` (ISO), as CELLAR says."""
+        base = celex_utils.base_celex(celex)
+        if not _CELEX_RE.fullmatch(base):
+            return Validity(UNREACHABLE)
+        path = self.cache_dir / f"{base}.validity.json"
+        rows, asked = _read_validity(path)
+        answered = rows is not None and datetime.now(UTC) - asked < self.VERSIONS_TTL
+        if not answered:
+            fresh = self._ask_validity(base)
+            if fresh is not None:
+                rows, answered = fresh, True
+                data = {"asked_at": datetime.now(UTC).isoformat(), **fresh}
+                path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        found = Validity(UNREACHABLE) if rows is None else decide(rows, base, today)
+        # An older answer is still good for a repeal, which is not undone. That some days ago the
+        # act was in force, or was not in CELLAR, does not say how it is today.
+        return found if answered or found.ended or found.limited else Validity(UNREACHABLE)
+
+    def _ask_validity(self, base: str) -> dict[str, list[dict[str, str]]] | None:
+        if self._unanswered >= 2:
+            return None
+        try:
+            rows = self._client.fetch_validity(base)
+        except Exception:  # noqa: BLE001 - the check says that CELLAR did not answer
+            self._unanswered += 1
+            return None
+        self._unanswered = 0
+        return rows
 
     def versions(self, celex: str) -> list[Version]:
         base = celex_utils.base_celex(celex)

@@ -14,11 +14,13 @@ from src.document_check.check import (
     ACT_UNCLEAR,
     MISSING,
     PARAGRAPH_UNCHECKED,
+    UNAVAILABLE,
     VALID,
     check_text,
 )
 from src.document_check.extract import extract_references
 from src.document_check.official import ArticleText, TextUnavailableError, Version
+from src.document_check.validity import ABSENT, Validity
 
 AI_ACT, GDPR, NIS2 = "32024R1689", "32016R0679", "32022L2555"
 # 02024R1689-20260727, article 113, cut short.
@@ -69,6 +71,9 @@ class _Acts:
             ArticleText("annex:III", "Annex III", ANNEX_III, ()),
             ArticleText("annex:X", "Annex X", "ALLEGATO X\nParte A\n1. Uno\nParte B\n1. Due", ()),
         ]
+
+    def validity(self, celex: str, today: str) -> Validity:
+        return Validity() if celex in (AI_ACT, GDPR, NIS2) else Validity(ABSENT)
 
 
 def _findings(text: str):
@@ -126,6 +131,20 @@ def test_the_civil_code_is_the_royal_decree_that_approves_it():
         assert ref.two_acts is None
     [ref] = extract_references("L'art. 2-ter del Codice privacy (d.lgs. 169/2003) si applica.")
     assert ref.two_acts == ("Codice privacy", "d.lgs. 169/2003")
+
+
+def test_an_act_that_does_not_exist_is_not_a_text_out_of_reach():
+    [found] = _findings("L'art. 26 del regolamento (UE) 2024/1698 si applica.")
+    assert found.status is ACT_UNCLEAR
+    assert "nessun atto" in found.messages[0]
+
+    class _Silent(_Acts):
+        def validity(self, celex: str, today: str) -> Validity:
+            return Validity()
+
+    text = "L'art. 26 del regolamento (UE) 2024/1698 si applica."
+    [found] = check_text(text, _Silent(), lang="IT", today="2026-12-28").findings
+    assert found.status is UNAVAILABLE
 
 
 # ─── Lists, ranges, and the paragraph written first ──────────────────

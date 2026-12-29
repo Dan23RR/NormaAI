@@ -17,7 +17,14 @@ from difflib import SequenceMatcher
 from html import escape
 from typing import TYPE_CHECKING
 
-from src.document_check.check import GROUPS, Change, DocumentCheck, Finding, at_provision
+from src.document_check.check import (
+    GROUPS,
+    VALIDITY_NOT_SAID,
+    Change,
+    DocumentCheck,
+    Finding,
+    at_provision,
+)
 from src.document_check.extract import Provision
 
 if TYPE_CHECKING:
@@ -259,6 +266,28 @@ def older_answers_line(findings: Sequence[Finding]) -> str:
     )
 
 
+def validity_not_said_line(findings: Sequence[Finding]) -> str:
+    """That CELLAR did not say whether the act of some references called fine is still in force
+    ("" when it did)."""
+    found = [f for f in findings if f.status.group == "a_posto" and VALIDITY_NOT_SAID in f.notes]
+    if not found:
+        return ""
+    one = len(found) == 1
+    return (
+        f"Per {len(found)} {'riferimento' if one else 'riferimenti'} a posto EUR-Lex non ha detto se "
+        "l'atto è ancora in vigore: l'articolo di un atto abrogato può sembrare valido. Rilancia "
+        "il controllo, oppure guarda l'atto su EUR-Lex."
+    )
+
+
+def link_text(finding: Finding) -> str:
+    """The words of the link to the official text. Of an act of the Union no longer in force,
+    or of an article that is gone, it opens the last text that has the provision."""
+    if finding.act and not finding.act.eu:
+        return "Testo vigente su Normattiva"
+    return f"{'Testo vigente' if finding.version else 'Ultimo testo'} su EUR-Lex"
+
+
 def _card(finding: Finding) -> str:
     ref = finding.reference
     parts = [
@@ -299,8 +328,7 @@ def _card(finding: Finding) -> str:
             f"<p>{lines}</p></div>"
         )
     if finding.url:
-        where = "su Normattiva" if finding.act and not finding.act.eu else "su EUR-Lex"
-        parts.append(f'<p><a href="{escape(finding.url)}">Testo vigente {where}</a></p>')
+        parts.append(f'<p><a href="{escape(finding.url)}">{link_text(finding)}</a></p>')
     parts.append("</article>")
     return "".join(parts)
 
@@ -415,9 +443,9 @@ def render_html(
         f"Data del documento: {_italian_date(check.document_date)}.</p></header>",
         f'<section class="summary" aria-label="Riepilogo">{tiles}</section>',
     ]
-    older = older_answers_line(check.findings)
-    if older:
-        body.append(f'<p class="unread">{escape(older)}</p>')
+    for line in (older_answers_line(check.findings), validity_not_said_line(check.findings)):
+        if line:
+            body.append(f'<p class="unread">{escape(line)}</p>')
     if check.unread:
         body.append(f'<p class="unread">{escape(unread_line(check.unread))} {UNREAD_ADVICE}</p>')
     if check.loose_quotes:
@@ -466,6 +494,7 @@ def render_html(
             "1 disposizione registrata" if watched == 1 else f"{watched} disposizioni registrate"
         )
         command = recheck_command or f"python scripts/check_document.py --ricontrolla {lock_name}"
+        older = older_answers_line(check.findings)
         body.append(
             "<section><h2>Sorveglianza</h2>"
             f"<p>{registered} nel file <code>{escape(lock_name)}</code>, con il testo "
@@ -560,9 +589,9 @@ def summary_lines(check: DocumentCheck) -> list[str]:
         if f.status.group in ("correggere", "controllare"):
             words = f" («{f.reference.raw}»)" if f.rule else ""
             lines.append(f"- {where(f.reference)}, {_title(f)}: {f.status.label}{words}")
-    older = older_answers_line(check.findings)
-    if older:
-        lines.append(older)
+    for line in (older_answers_line(check.findings), validity_not_said_line(check.findings)):
+        if line:
+            lines.append(line)
     if check.unread:
         lines.append(unread_line(check.unread))
     if check.loose_quotes:

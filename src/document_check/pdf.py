@@ -68,6 +68,7 @@ from src.document_check.report import (
     _official_label,
     _title,
     checked_line,
+    link_text,
     loose_quote_line,
     loose_quotes_line,
     older_answers_line,
@@ -488,8 +489,7 @@ def _diff(pdf: _ReportPDF, heading: str, before: str, after: str) -> None:
 def _link_line(pdf: _ReportPDF, finding: Finding) -> None:
     if not finding.url:
         return
-    where = "su Normattiva" if finding.act and not finding.act.eu else "su EUR-Lex"
-    _runs(pdf, [(f"Testo vigente {where}", "U", _LINK, finding.url)], size=9)
+    _runs(pdf, [(link_text(finding), "U", _LINK, finding.url)], size=9)
 
 
 def _card(pdf: _ReportPDF, finding: Finding) -> None:

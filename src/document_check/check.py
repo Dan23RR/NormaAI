@@ -129,6 +129,7 @@ from src.document_check.official import (
     find_article,
 )
 from src.document_check.stale_facts import Rule, Statement, find_statements, official_passage
+from src.document_check.validity import ABSENT, UNREACHABLE, VOID, Validity
 from src.nlp.article_numbers import LATIN
 
 if TYPE_CHECKING:
@@ -168,6 +169,8 @@ NEGATION = Status("senza_negazione", "Citazione senza il «non» che la precede"
 NEGATION_ADDED = Status(
     "negazione_del_documento", "Citazione dopo un «non» del documento", "controllare"
 )
+# The act is repealed, and some of it still applies (validity.Validity.limited).
+TRANSITIONAL = Status("abrogato_transitorio", "Abrogato, con regime transitorio", "controllare")
 UNAVAILABLE = Status("non_disponibile", "Testo ufficiale non raggiungibile", "controllare")
 UNREAD = Status("versione_non_letta", "Versione più recente non leggibile", "controllare")
 NO_ACT = Status("atto_mancante", "Atto non indicato", "controllare")
@@ -203,6 +206,7 @@ _ORDER = (
     LETTER_UNCHECKED,
     NEGATION,
     NEGATION_ADDED,
+    TRANSITIONAL,
     UNAVAILABLE,
     UNREAD,
     STALE_UNCONFIRMED,
@@ -466,10 +470,12 @@ WIDE_SEARCHES = 60
 
 @dataclass
 class _Searches:
-    """The searches in whole versions of acts that a check makes, and how many are left."""
+    """What a check asks once: the searches in whole versions of acts, and how many are
+    left, and whether each act is still in force."""
 
     left: int = field(default_factory=lambda: WIDE_SEARCHES)
     done: dict[tuple[str, ...], VerificationResult] = field(default_factory=dict)
+    validity: dict[str, Validity] = field(default_factory=dict)
 
     def run(
         self,
@@ -1706,13 +1712,18 @@ def _check_reference(
         return findings
 
     searches = searches or _Searches()
+    validity = _validity(source, act.key, today, searches.validity)
+    if validity.ended:
+        return _check_ended(ref, act, validity, source, lang, today)
 
     def unavailable(reason: str) -> list[Finding]:
+        status = ACT_UNCLEAR if validity.state == ABSENT else UNAVAILABLE
         out = [
-            Finding(ref, provision, act, UNAVAILABLE, [f"{reason}."], lang=lang)
+            Finding(ref, provision, act, status, [f"{reason}."], lang=lang)
             for provision in ref.provisions
         ]
         out[0].shows_quotes = True
+        _note_validity(out, validity)
         return out
 
     try:
@@ -1768,7 +1779,103 @@ def _check_reference(
     if ref.act_inferred:
         for finding in findings:
             finding.messages.append(_inferred_note(ref, act))
+    if validity.state == ABSENT:  # its text was read: the empty answer says nothing
+        validity = Validity(UNREACHABLE)
+    _note_validity(findings, validity)
     return findings
+
+
+def _validity(source: TextSource, celex: str, today: str, known: dict[str, Validity]) -> Validity:
+    """Whether the act is still in force, asked once per act (``known``).
+
+    A source that cannot tell (the one of a test) says nothing.
+    """
+    if celex not in known:
+        ask = getattr(source, "validity", None)
+        known[celex] = ask(celex, today) if ask is not None else Validity()
+    return known[celex]
+
+
+# Next to the outcome when CELLAR did not say whether the act still is law: the last text of
+# a repealed act is there, and its articles look valid.
+VALIDITY_NOT_SAID = "non so se l'atto è ancora in vigore"
+
+
+def _note_validity(findings: list[Finding], validity: Validity) -> None:
+    """What CELLAR says of an act that is not, or not wholly, out of force: before the rest."""
+    for finding in findings:
+        if validity.not_said:
+            finding.notes.append(VALIDITY_NOT_SAID)
+        if validity.limited:
+            finding.status = _worse(finding.status, TRANSITIONAL)
+        if validity.message:
+            finding.messages.insert(0, validity.message)
+
+
+def _check_ended(
+    ref: Reference, act: Act, validity: Validity, source: TextSource, lang: str, today: str
+) -> list[Finding]:
+    """The findings of a reference to an act repealed, expired or declared void.
+
+    Nothing of it is in the text in force, whatever its last consolidated text, which
+    CELLAR keeps, still says: that text is given as the wording before.
+    """
+    findings = [
+        Finding(ref, provision, act, MISSING, [validity.message], lang=lang, ended=True)
+        for provision in ref.provisions
+    ]
+    findings[0].shows_quotes = True
+    last: list[tuple[Finding, ArticleText]] = []
+    if validity.state != VOID:  # a void act has no last wording: it never was law
+        try:
+            versions, _ = _applicable(source.versions(act.key), today)
+        except TextUnavailableError:
+            versions = []
+        for finding in findings:
+            found = _last_with(finding, versions, source, lang)
+            if found is not None:
+                last.append((finding, found))
+    for quote in ref.quotes:
+        findings[0].messages.append(_quote_of_ended(quote, act, last))
+    if ref.act_inferred:
+        for finding in findings:
+            finding.messages.append(_inferred_note(ref, act))
+    return findings
+
+
+# The newest texts of an ended act that are looked at for an article: the last one may be
+# a page that says only by what the act was repealed.
+_LAST_TEXTS = 3
+
+
+def _last_with(
+    finding: Finding, versions: list[Version], source: TextSource, lang: str
+) -> ArticleText | None:
+    """The provision in the newest text that has it, kept as the wording before."""
+    if finding.provision is None:
+        return None
+    for version in list(reversed(versions))[:_LAST_TEXTS]:
+        try:
+            article = find_article(source.articles(version, lang), finding.provision.key)
+        except TextUnavailableError:
+            continue
+        if article is not None:
+            finding.before, finding.before_version = article.text, version
+            return article
+    return None
+
+
+def _quote_of_ended(quote: str, act: Act, last: list[tuple[Finding, ArticleText]]) -> str:
+    if not _specific_enough(quote):
+        return "Citazione troppo breve per una verifica parola per parola."
+    if not last:
+        return "Citazione non controllata: l'ultimo testo dell'atto non è stato letto."
+    for finding, article in last:
+        if finding.before_version and _verify_in(quote, act, article).verified:
+            return (
+                f"La citazione corrisponde al {finding.before_version.label}, l'ultimo in vigore."
+            )
+    return "La citazione non corrisponde all'ultimo testo in vigore dell'atto."
 
 
 # ─── Italian law (Normattiva) ────────────────────────────────────────
@@ -2811,11 +2918,23 @@ def _not_asked_today(change: Change, source: TextSource) -> Change:
 
 def _recheck(lock: dict[str, Any], source: TextSource, today: str) -> list[Change]:
     changes: list[Change] = []
+    # What to add to a change: its act is repealed and still applied in part, or CELLAR did
+    # not say whether it is in force.
+    limited: dict[int, str] = {}
+    known: dict[str, Validity] = {}
     for entry in lock.get("dipendenze", []):
         if entry.get("fonte") == "normattiva":
             changes.append(_recheck_italian(entry, getattr(source, "italian", None)))
             continue
         lang = str(entry.get("lingua") or "IT")
+        validity = _validity(source, str(entry["atto"]), today, known)
+        if validity.ended:
+            changes.append(Change(entry, "soppresso", validity.message, before=entry.get("testo")))
+            continue
+        if validity.state == ABSENT:  # it was read for the check: the empty answer says nothing
+            validity = Validity(UNREACHABLE)
+        if validity.limited or validity.not_said:
+            limited[len(changes)] = validity.message
         try:
             versions, later = _applicable(source.versions(entry["atto"]), today)
             if not versions:
@@ -2886,4 +3005,6 @@ def _recheck(lock: dict[str, Any], source: TextSource, today: str) -> list[Chang
                     current,
                 )
             )
+    for index, message in limited.items():
+        changes[index] = replace(changes[index], message=f"{changes[index].message} {message}")
     return changes

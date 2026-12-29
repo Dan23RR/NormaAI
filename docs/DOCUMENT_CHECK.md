@@ -89,6 +89,7 @@ law was read has no `fonte`: its entries are EU provisions.
 | Lettera da controllare | da controllare | The article is there, but the text read does not tell whether the letter is. A letter, or a point of an annex, that is surely not there is "Non esiste nel testo vigente" |
 | Citazione senza il «non» che la precede | da controllare | The words quoted are in the text, but a negation stands just before them and the document leaves it out |
 | Citazione dopo un «non» del documento | da controllare | The words quoted are in the text, but the document writes a negation just before them that turns the obligation round, and that the text does not have |
+| Abrogato, con regime transitorio | da controllare | EU law: the act is repealed, and part of it still applies |
 | Testo ufficiale non raggiungibile | da controllare | CELLAR or Normattiva did not answer and nothing is cached |
 | Versione più recente non leggibile | da controllare | EU law: a later consolidated text exists but could not be read; the check used an older one |
 | Affermazione da controllare | da controllare | A sentence states an old rule, but the text in force that was read does not confirm the change (older than the change, or changed again) |
@@ -133,6 +134,15 @@ Normattiva.
 - **Acts whose articles come after a table of contents or an annex** (REACH, the VAT Directive and
   others) are read. When no article can be read in a text, the outcome is "Testo ufficiale non
   raggiungibile", never "Non esiste nel testo vigente".
+- **Repealed acts of the Union** (`validity.py`). An article of an act that CELLAR gives as repealed is
+  "Non esiste nel testo vigente", with the act that repealed it and the date: the first NIS Directive
+  (EU) 2016/1148, repealed from 18 October 2024. The report gives the last wording when CELLAR has it as
+  text (not for Directive 95/46/EC). An act that still applies in part, such as Directive 2006/66/EC on
+  batteries, is "Abrogato, con regime transitorio". When CELLAR does not answer this question, or its data are not
+  clear, the article can still come out as valid, and the report says so next to it ("non so se l'atto è
+  ancora in vigore"), at the top and in the terminal. The outcome is the same when the document says
+  itself that the act is repealed ("l'art. 7 della direttiva 95/46/CE, oggi abrogata"), as it is for a
+  repealed article of an Italian law.
 - The texts of EUR-Lex are downloaded over HTTPS. Texts already in the cache are not downloaded again.
 
 Tried on the same day or on the next, and still missed:
@@ -1240,12 +1250,12 @@ number. The author of the documents and of their key was an AI agent that had no
 has reviewed them.
 
 Measured on 2026-12-29 on ten documents written for the test (six in Italian, four in English; 215
-references, 102 of them wrong on purpose): 80 of the 102 are "da correggere", 8 "da controllare" and
-14 "a posto"; of the 113 right ones none is "da correggere", 4 are "da controllare" and 109 "a posto".
+references, 102 of them wrong on purpose): 84 of the 102 are "da correggere", 6 "da controllare" and
+12 "a posto"; of the 113 right ones none is "da correggere", 4 are "da controllare" and 109 "a posto".
 The code before the corrections of 28 and 29 December gave 69, 5 and 25 (3 not covered) and, on the
 right ones, 2 "da correggere", 4 "da controllare" and 105 "a posto" (2 not covered). The code was corrected with
-these errors in view, so the second measure is not blind. Of the 14, 12 are a date or a threshold out of
-date, or an article that exists and is not the right one, and 2 are articles of a repealed directive. The documents and their key were written by AI
+these errors in view, so the second measure is not blind. The 12 are a date or a threshold out of date,
+or an article that exists and is not the right one. The documents and their key were written by AI
 agents; no lawyer has reviewed them.
 
 Measured on 2026-10-28 on a sample AI policy (12 provisions cited, 3 planted errors: an

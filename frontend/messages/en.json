@@ -59,33 +59,6 @@
       "body": "The address you opened matches no page: it may have been mistyped, or the page may have moved.",
       "home": "Go to the home page",
       "elsewhere": "Or open"
-    },
-    "codexForm": {
-      "invalidEmail": "Enter a valid email address.",
-      "successDefault": "Request recorded.",
-      "tooMany": "Too many recent requests from the same address. Try again in an hour, or open the PDF at normaai.org/codex-post-omnibus-2025-2029.pdf.",
-      "invalidData": "Invalid data. Check the email and the organisation name.",
-      "unexpected": "Unexpected error ({status}). Try again or write to info@normaai.org.",
-      "unreachable": "The server could not be reached. Try again in a few minutes, or write to info@normaai.org with the subject \"Codex\" and I will send it by hand.",
-      "received": "Request received",
-      "download": "Download the Codex (PDF)",
-      "talk": "Want to talk it through for thirty minutes? <mail>Write to info@normaai.org</mail>.",
-      "email": "Work email",
-      "emailHelp": "Needed only if you tick the box below.",
-      "emailPlaceholder": "name@company.com",
-      "org": "Organisation",
-      "orgPlaceholder": "E.g. Rossi S.p.A.",
-      "role": "Role",
-      "roles": {
-        "compliance": "Compliance officer / DPO",
-        "cfo": "CFO / Risk manager",
-        "lawyer": "Lawyer / Consultant",
-        "other": "Other"
-      },
-      "consent": "You may email me about NormaAI: a message written by hand by Daniel Culotta, no newsletter.",
-      "consentHelp": "Optional: the Codex downloads either way. You can withdraw your consent at any time by writing to info@normaai.org.",
-      "submit": "Download the Codex",
-      "noNewsletter": "No newsletter and no sharing with third parties. Without the box your email, organisation and role do not leave the browser: you just get the PDF."
     }
   },
   "landing": {
@@ -99,7 +72,7 @@
     "cta": {
       "tryDemo": "Try the demo",
       "pilot": "Write to me",
-      "pilotFree": "If you like, we can try the check together on one of your documents: 30 minutes, free, no account. If the button does not open your mail, write to",
+      "pilotFree": "I read the mail at least once a month. If the button does not open your mail, write to",
       "mailto": "mailto:info@normaai.org?subject=NormaAI"
     },
     "example": {
@@ -263,11 +236,13 @@
         "3": "Voluntary standards and the value-chain cap: what can be asked of an SME",
         "4": "2026-2029 timeline, with the Italian transposition and Decree-Law 193/2026"
       },
-      "read": "Read it in the browser (in Italian)"
+      "read": "Read it in the browser (in Italian)",
+      "download": "Download the Codex (PDF)",
+      "noForm": "The PDF, in Italian, opens straight away: no form, no registration."
     },
     "demo": {
-      "title": "Try the demo, or bring a real document.",
-      "lead": "The demo opens straight away, with sample data. If you want to try the check on one of your documents, write to me: we look at it together in 30 minutes, free and with no account, with the names removed if you prefer."
+      "title": "Try the demo, or check a document on your own computer.",
+      "lead": "The demo opens straight away, with sample data. To check one of your documents there is the command-line program, which runs on your own computer: the <repo>instructions are on GitHub</repo>. If you find a mistake, write to me."
     },
     "demoEntry": {
       "metaTitle": "Demo with sample data",
@@ -2168,7 +2143,7 @@
         "p": {
           "1": "NormaAI is a project by Daniel Culotta, a natural person, Inverigo (CO), Italy, not incorporated as a company. For any request about personal data write to <mail>info@normaai.org</mail>.",
           "2": "For the data an organisation enters in the application (users, companies analysed, documents, conversations) the organisation is the controller and Daniel Culotta is the processor under Art. 28 GDPR. A template data processing agreement is published in the code repository (folder <code>docs/legal/</code>) and can be requested at the same address.",
-          "3": "For the data of those who visit the site, request the Codex or write by email, the controller is Daniel Culotta."
+          "3": "For the data of those who visit the site or write by email, the controller is Daniel Culotta."
         }
       },
       "data": {
@@ -2187,7 +2162,7 @@
         },
         "intro2": "On the public site:",
         "site": {
-          "1": "Request for the Codex or, after a free check, for the passages of law: originating form and your choice on consent to be contacted; if you come from a link received by email, the code of that link (<code>lead</code>); for the checkers also the outcome and, for the AI Act, the situations ticked; email, organisation name and role only when they are needed, that is to reply to the request of a checker or if you gave consent. Without consent, nothing that identifies you is recorded for the Codex: the PDF is downloaded from the page. The request is received by a serverless function on Vercel: the data is written to the function logs and, when email sending is configured, emailed to info@normaai.org through Resend. It is not saved in an application database. The IP address is used to count the requests (at most 10 an hour): the function keeps it in memory and does not write it to the logs.",
+          "1": "Codex and free checkers: they need no data from you. The Codex is downloaded from the page; the numbers and the answers given to the checkers stay in the browser.",
           "2": "Email: the data contained in the messages sent to info@normaai.org.",
           "3": "Visit statistics: Vercel Web Analytics, without cookies and without identifying the visitor."
         }
@@ -2196,8 +2171,8 @@
         "title": "3. Legal basis and purposes",
         "items": {
           "1": "Providing the service and managing the account: performance of a contract (Art. 6(1)(b) GDPR).",
-          "2": "Security of the service (event log, blocking of repeated sign-in attempts, rate limits, spam control): legitimate interest (Art. 6(1)(f) GDPR).",
-          "3": "Commercial follow-up by email about NormaAI, after the Codex or a free check: only with your consent, given by ticking the box of the form, which starts unticked (Art. 6(1)(a) GDPR and Art. 130 of the Italian Privacy Code). Consent is optional: the Codex downloads anyway and the reply to a check comes anyway. You can withdraw it at any time by replying to the email received or by writing to info@normaai.org; withdrawal does not affect what was done before. Reply with the passages of law requested after a free check: steps taken at your request (Art. 6(1)(b) GDPR).",
+          "2": "Security of the service (event log, blocking of repeated sign-in attempts, rate limits): legitimate interest (Art. 6(1)(f) GDPR).",
+          "3": "Requests that came from the forms of the site, before they were removed: steps taken at the request of the person who wrote (Art. 6(1)(b) GDPR). Follow-up by email about NormaAI: only the consent of whoever gave it in those forms (Art. 6(1)(a) GDPR and Art. 130 of the Italian Privacy Code). You can withdraw it at any time by writing to info@normaai.org; withdrawal does not affect what was done before.",
           "4": "Replying to the people who write: legitimate interest, that is giving an answer, or steps taken at their request before a contract (Art. 6(1)(f) and (b) GDPR)."
         },
         "p": "The data is neither sold nor used for advertising profiling. It is shared only with the providers listed in section 4, to deliver the service."
@@ -2206,9 +2181,9 @@
         "title": "4. Sub-processors and providers",
         "items": {
           "1": "<strong>Hetzner Online GmbH</strong> (Germany): the server intended for the API, the database and the search index. That is where the application keeps its data when it is running; the question and the retrieved passages go instead to the language-model provider (Anthropic, below).",
-          "2": "<strong>Vercel Inc.</strong> (USA): hosting of the site and the interface, with the server-side functions in the Frankfurt region, including the function that receives the Codex and free-checker requests. Visit statistics without cookies.",
+          "2": "<strong>Vercel Inc.</strong> (USA): hosting of the site and the interface, with the server-side functions in the Frankfurt region. Visit statistics without cookies.",
           "3": "<strong>Anthropic PBC</strong> (USA): Claude, the language model that writes the answers in the configuration measured. It receives the question, the company profile if entered and the retrieved passages of law; it does not receive the documents submitted to the reference check, which uses no language model. The provider is a configuration setting: the code also allows Google (Gemini API, USA), Mistral AI (European Union endpoint) and OpenRouter (USA). If it changes, this page says so.",
-          "4": "<strong>Resend, Inc.</strong> (USA): sending of transactional emails: the notification of new requests to the operator’s inbox and, in the application, the confirmation of the email address, the link for a new password and the digest of alerts. The site does not write to the address entered in its forms: the Codex is downloaded from the page.",
+          "4": "<strong>Resend, Inc.</strong> (USA): sending of the transactional emails of the application: the confirmation of the email address, the link for a new password and the digest of alerts. Before the forms of the site were removed, it was also meant to notify the operator’s inbox of new requests.",
           "5": "<strong>Cloudflare, Inc.</strong> (USA): DNS of the normaai.org domain and routing of incoming mail: messages written to info@normaai.org pass through Cloudflare’s mail servers before reaching the destination mailbox, which is held by an email provider. Site traffic does not go through Cloudflare’s proxy."
         },
         "p": "For providers based in the United States, transfers rely on the standard contractual clauses included in their data processing agreements."
@@ -2218,7 +2193,7 @@
         "items": {
           "1": "Application data: for the whole duration of the relationship. There is no automatic deletion on expiry. The organisation’s administrator can export the data and delete clients, conversations, assessments, alerts and indexed chunks from the application at any time; every user can delete their own conversations. To close the accounts and the organisation write to info@normaai.org.",
           "2": "Backups: the backup script is designed to copy the database every night and keep the copies for 30 days. When the operator configures an external repository with restic, the copy also leaves the server, encrypted before it is sent, and is kept for the same period. Deleted data may remain in a backup for up to 30 days.",
-          "3": "Free-checker requests, and Codex requests made with consent: they stay in the info@normaai.org mailbox until you ask for deletion, and in the serverless function logs for Vercel’s retention period. The Codex is a public file: its address does not expire.",
+          "3": "Requests that came from the forms of the site, before they were removed: they stay in the info@normaai.org mailbox until you ask for deletion, and in the serverless function logs for Vercel’s retention period.",
           "4": "Event log: in the server logs.",
           "5": "Data in the browser: see the <cookie>cookie policy</cookie>."
         }
@@ -2470,7 +2445,7 @@
       },
       "links": {
         "title": "7. Codex download",
-        "p": "The Codex is a public PDF file of the site: whoever requests it through the form downloads it from the page, from an address that is neither signed nor expiring. Requests go through a serverless function on the same domain, which never writes to the address entered in the form: it only notifies the operator’s inbox. The function ignores the fields the forms do not send, refuses an unknown origin, accepts at most 10 requests an hour from the same IP address in each of its running instances and has a honeypot field: forms filled in by automated programs get a normal response, send no email and leave the email and the origin in the logs. The API also contains a route with HMAC-SHA256 signed links valid for 30 days, but the site does not use it."
+        "p": "The Codex is a public PDF file of the site: it is downloaded from the page, with no form to fill in, from an address that is neither signed nor expiring. The API also contains a route with HMAC-SHA256 signed links valid for 30 days, but the site does not use it."
       },
       "audit": {
         "title": "8. Event log",
@@ -2507,9 +2482,8 @@
         "title": "12. Reporting a vulnerability",
         "p1": "Write to <security>info@normaai.org</security> with the subject <code>[SECURITY] NormaAI</code>, explaining how to reproduce the problem and its impact. Do not open a public issue on GitHub.",
         "items": {
-          "1": "Acknowledgement within 48 hours.",
-          "2": "Severity assessment within 5 working days.",
-          "3": "No monetary reward."
+          "1": "The mail is read at least once a month. For security reports no time for an answer is promised; for requests about personal data the time set by law applies, one month from receipt of the request (Art. 12(3) GDPR).",
+          "2": "No monetary reward."
         },
         "p2": "No release has been published.",
         "p3": "For security questionnaires or for the template data processing agreement (Art. 28 GDPR, in the <code>docs/legal/</code> folder of the repository) write to the same address."
@@ -2638,7 +2612,7 @@
       },
       "cta": {
         "title": "Judge the method on a real document.",
-        "lead": "Bring one of your documents: we check its legal references together, in 30 minutes and for free.",
+        "lead": "The reference check runs on your own computer, from the command line: the instructions are on GitHub. If you find a mistake, write to me: I read the mail at least once a month.",
         "demo": "Write to me",
         "codex": "Download the Codex Post-Omnibus"
       }

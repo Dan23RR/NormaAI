@@ -23,7 +23,7 @@ The report is in Italian; this table gives it in English.
 **Who made it.** Daniel Culotta, Inverigo, Italy. I work on NormaAI alone, and I write the code
 with an AI assistant, Claude Code.
 
-Contact: info@normaai.org
+Contact: info@normaai.org, read at least once a month.
 
 **Status on 28 December 2026.** This is a prototype, not a company and not a service. No server is
 running and accounts are suspended. You can run the check on your own computer (below), or look at

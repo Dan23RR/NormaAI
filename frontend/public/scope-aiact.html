@@ -136,25 +136,8 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   .later{ margin-top:20px; padding:14px 16px; border:1px solid var(--rule-2); border-radius:6px; background:var(--surface); font-size:15px; line-height:1.5; color:var(--ink-2); }
   .asof{ margin-top:20px; padding-top:16px; border-top:1px solid var(--rule); font-size:13px; line-height:1.45; color:var(--ink-2); }
 
-  .lead{ margin-top:24px; border:1px solid var(--rule); border-radius:10px; padding:24px; background:var(--surface); }
-  .lead h3{ font-size:20px; line-height:1.3; }
-  .lead .why{ margin-top:8px; font-size:15px; line-height:1.5; color:var(--ink-2); }
-  .fields{ margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:560px){ .fields{ grid-template-columns:1fr; } .verdict,.lead{ padding:16px; } .ob{ padding:16px; } }
-  .field label{ display:block; margin-bottom:6px; font-size:13px; line-height:1.45; font-weight:500; color:var(--ink); }
-  .field input{ width:100%; height:40px; padding:0 12px; border:1px solid var(--rule-2); border-radius:6px; background:var(--surface); color:var(--ink); font-family:var(--font-sans); font-size:16px; }
-  .field input::placeholder{ color:var(--ink-3); }
-  .field input:focus{ outline:2px solid var(--union); outline-offset:1px; border-color:var(--union); }
-  .lead .btn{ margin-top:16px; }
-  .fine{ margin-top:14px; font-size:12px; line-height:1.4; color:var(--ink-2); }
-  .fine.err{ color:var(--bad); }
-  .hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
-  .consent{ margin-top:16px; display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45; color:var(--ink-2); cursor:pointer; }
-  .consent input{ flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--union); }
-  .lead-ok{ display:none; }
-  .lead.done .lead-form{ display:none; }
-  .lead.done .lead-ok{ display:block; }
-  .lead-ok p{ margin-top:8px; font-size:15px; line-height:1.5; color:var(--ink-2); }
+  @media (max-width:560px){ .verdict{ padding:16px; } .ob{ padding:16px; } }
+  .fine{ margin-top:16px; font-size:13px; line-height:1.4; color:var(--ink-2); }
 
   .disclaimer{ margin:24px 0 0; font-size:13px; line-height:1.45; color:var(--ink-2); }
 
@@ -194,7 +177,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
   <section class="block" aria-labelledby="calc-h">
     <h2 id="calc-h">Che cosa fa l'IA nella tua organizzazione?</h2>
-    <p class="hint">Spunta le situazioni che ti riguardano, sia che il sistema lo fornisca tu, sia che tu lo usi: il risultato distingue i due casi. Le risposte restano nel tuo browser finché non decidi di inviarle.</p>
+    <p class="hint">Spunta le situazioni che ti riguardano, sia che il sistema lo fornisca tu, sia che tu lo usi: il risultato distingue i due casi. Le risposte restano nel tuo browser.</p>
 
     <form id="calc" novalidate>
       <div class="checks">
@@ -324,7 +307,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
     resultEl.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block:'start' });
   }
 
-  // shown: a verdict is on the page, with the form that sends its answers.
+  // shown: a verdict is on the page.
   var shown = false;
 
   function renderNeutral(){
@@ -335,17 +318,12 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   }
 
   // The answers changed after a verdict (customer test of 15/12/2026): the
-  // verdict and its form go at the first change, so that the form cannot send
-  // old answers. A request already on its way, or arrived, stays under the
-  // notice with its own outcome.
+  // verdict goes at the first change.
   function stale(){
     if (!shown) return;
     shown = false;
-    var cta = $('cta');
-    var keep = cta && (cta.classList.contains('sending') || cta.classList.contains('done'));
     resultEl.innerHTML = '<div class="verdict"><span class="badge">Risposte cambiate</span>'
       + '<p class="v-body">Hai cambiato le risposte: premi <strong>Verifica gli obblighi</strong> per vedere il risultato aggiornato.</p></div>';
-    if (keep){ cta.classList.add('old'); resultEl.appendChild(cta); }
   }
 
   function render(keys){
@@ -386,18 +364,6 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         + '</ul>';
     }
 
-    // What a person writes back is the text in force, never a reading of the
-    // case: saying which exceptions apply to a company or what it must do is
-    // legal advice (L. 247/2012, art. 2, c. 6), the consultant's job.
-    var ctaH, ctaP;
-    if (band === 'in'){
-      ctaH = "Vuoi i passaggi di legge sulle situazioni che hai spuntato?";
-      ctaP = "Ti mando i passaggi di legge che riguardano le situazioni che hai spuntato e le domande da fare al tuo consulente. Non è un parere: è quello che dice il testo vigente. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus su CSRD e CSDDD (PDF).";
-    } else {
-      ctaH = "Vuoi le date dell'AI Act nel testo vigente?";
-      ctaP = "Ti mando i passaggi di legge con le date di applicazione dell'AI Act, quelle già passate e quelle del 2027 e del 2028, e le domande da fare al tuo consulente. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus su CSRD e CSDDD (PDF).";
-    }
-
     var html =
       '<div class="verdict">'
         + '<span class="badge ' + tone + '">' + tag + '</span>'
@@ -408,74 +374,11 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         + later
         + '<p class="asof">Aggiornato al 28 dicembre 2026. Citazioni dal testo consolidato del regolamento (UE) 2024/1689 al 27 luglio 2026 (CELEX 02024R1689-20260727), che comprende le modifiche del regolamento (UE) 2026/1744.</p>'
       + '</div>'
-      + '<div class="lead" id="cta">'
-        + '<div class="lead-form">'
-          + '<h3>' + ctaH + '</h3><p class="why">' + ctaP + '</p>'
-          + '<form id="lead" novalidate>'
-            + '<div class="fields">'
-              + '<div class="field"><label for="org">Nome dell\'impresa</label><input type="text" id="org" autocomplete="organization"></div>'
-              + '<div class="field"><label for="email">Email di lavoro</label><input type="email" id="email" autocomplete="email" placeholder="nome@impresa.it" required></div>'
-            + '</div>'
-            + '<input class="hp" type="text" id="contact_time" name="contact_time" tabindex="-1" autocomplete="off" aria-hidden="true">'
-            // Consent to be written to about NormaAI (art. 130 Codice privacy):
-            // unticked, optional, and the reply asked for comes either way.
-            + '<label class="consent" for="marketing_consent"><input type="checkbox" id="marketing_consent" name="marketing_consent">'
-            + '<span>Potete scrivermi anche su NormaAI, oltre alla risposta che ho chiesto: un messaggio scritto a mano da Daniel Culotta, niente newsletter. Facoltativo; posso ritirare il consenso quando voglio scrivendo a info@normaai.org.</span></label>'
-            + '<button class="btn btn-primary" type="submit">Invia la richiesta</button>'
-            + '<p class="fine" id="lead-msg">Ti scrivo io, Daniel Culotta, con i passaggi di legge che hai chiesto. Niente newsletter e nessuna cessione a terzi: su NormaAI ti scrivo solo se spunti la casella. Vedi la <a href="/privacy">privacy policy</a>.</p>'
-          + '</form>'
-        + '</div>'
-        + '<div class="lead-ok"><h3>Richiesta inviata</h3>'
-          + '<p>Ti scrivo al più presto con i passaggi di legge. Intanto puoi <a id="dl" href="/codex-post-omnibus-2025-2029.pdf" target="_blank" rel="noopener">scaricare il Codex Post-Omnibus su CSRD e CSDDD (PDF)</a>.</p></div>'
-      + '</div>';
+      + '<p class="fine">Hai trovato un errore in questa verifica? Scrivi a <a href="mailto:info@normaai.org">info@normaai.org</a>: Daniel Culotta legge la posta almeno una volta al mese.</p>';
 
     resultEl.innerHTML = html;
-    wireLead(band, keys);
     shown = true;
     reveal();
-  }
-
-  function wireLead(band, keys){
-    var form = $('lead'); if (!form) return;
-    // This verdict's box and link, kept here: the outcome of a request lands
-    // on them even when the page shows something else by then.
-    var cta = $('cta'), dl = $('dl');
-    form.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var email = ($('email').value||'').trim();
-      var org = ($('org').value||'').trim();
-      var hp = ($('contact_time').value||'').trim();
-      var consent = !!($('marketing_consent') && $('marketing_consent').checked);
-      var msg = $('lead-msg');
-      var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (!re.test(email)){ msg.textContent = 'Inserisci un indirizzo email valido.'; msg.className = 'fine err'; return; }
-      var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Invio in corso';
-      // The selections travel in the source (e.g. aiact_checker:in:chat+gen) so
-      // the notification says which situations were ticked: the passages of
-      // law promised above can be sent without asking the questions again.
-      var src = 'aiact_checker:' + band + ((keys && keys.length) ? ':' + keys.join('+') : '');
-      cta.classList.add('sending');
-      fetch('/api/leads', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email:email, org_name:org, role:'aiact_checker', source:src, lead_ref:'scope-aiact', contact_time:hp, marketing_consent:consent })
-      }).then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-      .then(function(data){
-        cta.classList.remove('sending'); cta.classList.add('done');
-        if (dl && data && data.download_url){ dl.setAttribute('href', data.download_url); }
-      })
-      .catch(function(){
-        cta.classList.remove('sending');
-        // The answers changed meanwhile: the old ones are not sent again,
-        // not even in the email.
-        if (cta.classList.contains('old')){
-          msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>, oppure premi <strong>Verifica gli obblighi</strong> e invia la richiesta dal risultato aggiornato.';
-          msg.className = 'fine err'; btn.textContent = 'Invia la richiesta';
-          return;
-        }
-        msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org?subject=Check%20AI%20Act%20(scope-aiact)&body=Vorrei%20i%20passaggi%20di%20legge%20dell%27art.%2050%20sulle%20situazioni%20spuntate%20(' + encodeURIComponent(src) + ').">info@normaai.org</a>.';
-        msg.className = 'fine err'; btn.disabled = false; btn.textContent = 'Riprova a inviare';
-      });
-    });
   }
 
   var IDS = { chat:'q-chat', gen:'q-gen', emo:'q-emo', deep:'q-deep' };

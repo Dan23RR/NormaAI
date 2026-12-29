@@ -15,7 +15,7 @@ describe('the language chosen by a link', () => {
     expect(cookie).toMatch(/SameSite=lax/i)
   })
 
-  it.each(['/metodo', '/metodo?lang=fr', '/metodo?lang=', '/api/leads?lang=en'])('%s goes on as usual', (path) => {
+  it.each(['/metodo', '/metodo?lang=fr', '/metodo?lang=', '/api/health?lang=en'])('%s goes on as usual', (path) => {
     const res = open(path)
     expect(res.status).toBe(200)
     expect(res.headers.get('set-cookie')).toBeNull()

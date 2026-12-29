@@ -19,7 +19,7 @@ Sono i risultati veri del 28 dicembre 2026 su [examples/nota_it.txt](examples/no
 **Chi l'ha fatto.** Daniel Culotta, Inverigo (Como). Lavoro a NormaAI da solo e scrivo il codice con
 un assistente IA, Claude Code.
 
-Contatto: info@normaai.org
+Contatto: info@normaai.org, posta letta almeno una volta al mese.
 
 **Stato al 28 dicembre 2026.** È un prototipo, non una società e non un servizio. Nessun server è
 acceso e gli account sono sospesi. Puoi lanciare il controllo sul tuo computer (qui sotto) oppure

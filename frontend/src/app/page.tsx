@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, FileText } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
-import { CodexForm } from '@/components/site/CodexForm'
 import { EmailCopy } from '@/components/site/EmailCopy'
 import { AnswerExample } from '@/components/landing/AnswerExample'
 import { DocumentCheckExample } from '@/components/landing/DocumentCheckExample'
@@ -273,7 +272,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Codex (the words of this block belong to the Codex stream: `landing.codex`, `site.codexForm`) */}
+        {/* Codex (the guide is a public file: no form, nothing to send) */}
         <section id="codex" className="scroll-mt-16 border-t border-rule">
           <div className="mx-auto grid max-w-site gap-12 px-6 py-16 md:py-20 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
@@ -294,17 +293,26 @@ export default function Home() {
                 </a>
               </p>
             </div>
-            <div className="lg:col-span-5">
-              <CodexForm />
+            <div className="min-w-0 rounded-lg border border-rule bg-surface p-6 lg:col-span-5">
+              <ButtonLink
+                href="/codex-post-omnibus-2025-2029.pdf"
+                external
+                size="lg"
+                className="w-full"
+                iconLeft={<FileText className="h-4 w-4" aria-hidden="true" />}
+              >
+                {t('codex.download')}
+              </ButtonLink>
+              <p className="mt-3 text-small text-ink-2">{t('codex.noForm')}</p>
             </div>
           </div>
         </section>
 
-        {/* Demo and pilot: the two actions again */}
+        {/* The two actions again */}
         <section id="demo" className="scroll-mt-16 border-t border-rule bg-surface-2">
           <div className="mx-auto max-w-site px-6 py-16 md:py-20">
             <h2 className="max-w-3xl text-h2 md:text-h1">{t('demo.title')}</h2>
-            <p className="mt-4 max-w-prose text-read text-ink-2">{t('demo.lead')}</p>
+            <p className="mt-4 max-w-prose text-read text-ink-2">{t.rich('demo.lead', { repo: link(readme) })}</p>
             <Actions className="mt-8" />
           </div>
         </section>

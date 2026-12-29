@@ -59,33 +59,6 @@
       "body": "L’indirizzo che hai aperto non corrisponde a nessuna pagina: può essere stato scritto male, oppure la pagina è stata spostata.",
       "home": "Vai alla pagina principale",
       "elsewhere": "Oppure apri"
-    },
-    "codexForm": {
-      "invalidEmail": "Inserisci un indirizzo email valido.",
-      "successDefault": "Richiesta registrata.",
-      "tooMany": "Troppe richieste recenti dallo stesso indirizzo. Riprova tra un’ora, oppure apri il PDF da normaai.org/codex-post-omnibus-2025-2029.pdf.",
-      "invalidData": "Dati non validi. Controlla email e nome organizzazione.",
-      "unexpected": "Errore inatteso ({status}). Riprova o scrivi a info@normaai.org.",
-      "unreachable": "Impossibile contattare il server. Riprova tra qualche minuto, oppure scrivi a info@normaai.org con oggetto \"Codex\" e te lo mando a mano.",
-      "received": "Richiesta ricevuta",
-      "download": "Scarica il Codex (PDF)",
-      "talk": "Vuoi parlarne trenta minuti? <mail>Scrivi a info@normaai.org</mail>.",
-      "email": "Email di lavoro",
-      "emailHelp": "Serve solo se spunti la casella qui sotto.",
-      "emailPlaceholder": "nome@azienda.it",
-      "org": "Organizzazione",
-      "orgPlaceholder": "Es. Rossi S.p.A.",
-      "role": "Ruolo",
-      "roles": {
-        "compliance": "Compliance officer / DPO",
-        "cfo": "CFO / Risk manager",
-        "lawyer": "Avvocato / Consulente",
-        "other": "Altro"
-      },
-      "consent": "Potete scrivermi per email su NormaAI: un messaggio scritto a mano da Daniel Culotta, niente newsletter.",
-      "consentHelp": "Facoltativo: il Codex si scarica comunque. Puoi ritirare il consenso quando vuoi, scrivendo a info@normaai.org.",
-      "submit": "Scarica il Codex",
-      "noNewsletter": "Niente newsletter e nessuna cessione a terzi. Senza la casella email, organizzazione e ruolo non partono dal browser: ricevi solo il PDF."
     }
   },
   "landing": {
@@ -99,7 +72,7 @@
     "cta": {
       "tryDemo": "Prova la demo",
       "pilot": "Scrivimi",
-      "pilotFree": "Se vuoi, proviamo il controllo insieme su un tuo documento: 30 minuti, gratis, senza account. Se il pulsante non apre la posta, scrivi a",
+      "pilotFree": "Leggo la posta almeno una volta al mese. Se il pulsante non apre la posta, scrivi a",
       "mailto": "mailto:info@normaai.org?subject=NormaAI"
     },
     "example": {
@@ -263,11 +236,13 @@
         "3": "Principi volontari e limite per la catena del valore: che cosa si può chiedere a una PMI",
         "4": "Calendario 2026-2029, con il recepimento italiano e il decreto-legge 193/2026"
       },
-      "read": "Leggila nel browser"
+      "read": "Leggila nel browser",
+      "download": "Scarica il Codex (PDF)",
+      "noForm": "Il PDF si apre subito: nessun modulo, nessuna registrazione."
     },
     "demo": {
-      "title": "Prova la demo, oppure porta un documento vero.",
-      "lead": "La demo si apre subito, con dati di esempio. Se vuoi provare il controllo su un tuo documento, scrivimi: lo guardiamo insieme in 30 minuti, gratis e senza account, anche con i nomi tolti."
+      "title": "Prova la demo, oppure controlla un documento sul tuo computer.",
+      "lead": "La demo si apre subito, con dati di esempio. Per controllare un tuo documento c'è il programma da riga di comando, che gira sul tuo computer: le <repo>istruzioni sono su GitHub</repo>. Se trovi un errore, scrivimi."
     },
     "demoEntry": {
       "metaTitle": "Demo con dati di esempio",
@@ -2168,7 +2143,7 @@
         "p": {
           "1": "NormaAI è un progetto di Daniel Culotta, persona fisica, Inverigo (CO), Italia, non costituito in società. Per ogni richiesta sui dati personali scrivi a <mail>info@normaai.org</mail>.",
           "2": "Per i dati che un’organizzazione inserisce nell’applicazione (utenti, aziende analizzate, documenti, conversazioni) l’organizzazione è Titolare del trattamento e Daniel Culotta è Responsabile ai sensi dell’art. 28 GDPR. Un modello di accordo sul trattamento è pubblicato nel repository del codice (cartella <code>docs/legal/</code>) e si può richiedere allo stesso indirizzo.",
-          "3": "Per i dati di chi visita il sito, richiede il Codex o scrive via email, Titolare è Daniel Culotta."
+          "3": "Per i dati di chi visita il sito o scrive via email, Titolare è Daniel Culotta."
         }
       },
       "data": {
@@ -2187,7 +2162,7 @@
         },
         "intro2": "Sul sito pubblico:",
         "site": {
-          "1": "Richiesta del Codex o, dopo una verifica gratuita, dei passaggi di legge: modulo di provenienza e la tua scelta sul consenso al ricontatto; se arrivi da un link ricevuto per email, il codice di quel link (<code>lead</code>); per le verifiche anche l’esito e, per l’AI Act, le situazioni spuntate; email, nome dell’organizzazione e ruolo solo quando servono, cioè per rispondere alla richiesta di una verifica o se hai dato il consenso. Senza consenso, per il Codex non è registrato nulla che ti identifichi: il PDF si scarica dalla pagina. La richiesta è ricevuta da una funzione serverless su Vercel: i dati sono scritti nei log della funzione e, quando l’invio delle email è configurato, inviati a info@normaai.org tramite Resend. Non sono salvati in un database dell’applicazione. L’indirizzo IP serve a contare le richieste (al massimo 10 all’ora): la funzione lo tiene in memoria e non lo scrive nei log.",
+          "1": "Codex e verifiche gratuite: si usano senza lasciare dati. Il Codex si scarica dalla pagina; i numeri e le risposte dati alle verifiche restano nel browser.",
           "2": "Email: i dati contenuti nei messaggi inviati a info@normaai.org.",
           "3": "Statistiche di visita: Vercel Web Analytics, senza cookie e senza identificare il visitatore."
         }
@@ -2196,8 +2171,8 @@
         "title": "3. Base giuridica e finalità",
         "items": {
           "1": "Erogazione del servizio e gestione dell’account: esecuzione del contratto (art. 6(1)(b) GDPR).",
-          "2": "Sicurezza del servizio (registro degli eventi, blocco dei tentativi di accesso ripetuti, limiti di frequenza, controllo dello spam): legittimo interesse (art. 6(1)(f) GDPR).",
-          "3": "Ricontatto commerciale per email su NormaAI, dopo il Codex o una verifica gratuita: solo con il tuo consenso, dato spuntando nel modulo la casella che parte vuota (art. 6(1)(a) GDPR e art. 130 del Codice privacy). Il consenso è facoltativo: il Codex si scarica comunque e la risposta a una verifica arriva comunque. Puoi ritirarlo in qualsiasi momento rispondendo all’email ricevuta o scrivendo a info@normaai.org; il ritiro non tocca ciò che è stato fatto prima. Risposta con i passaggi di legge chiesti dopo una verifica gratuita: misure adottate su tua richiesta (art. 6(1)(b) GDPR).",
+          "2": "Sicurezza del servizio (registro degli eventi, blocco dei tentativi di accesso ripetuti, limiti di frequenza): legittimo interesse (art. 6(1)(f) GDPR).",
+          "3": "Richieste arrivate dai moduli del sito, prima che fossero tolti: misure adottate su richiesta di chi ha scritto (art. 6(1)(b) GDPR). Ricontatto per email su NormaAI: solo il consenso di chi lo aveva dato in quei moduli (art. 6(1)(a) GDPR e art. 130 del Codice privacy). Puoi ritirarlo in qualsiasi momento scrivendo a info@normaai.org; il ritiro non tocca ciò che è stato fatto prima.",
           "4": "Risposta a chi scrive: legittimo interesse, cioè rispondere, o misure chieste da chi scrive prima di un contratto (art. 6(1)(f) e (b) GDPR)."
         },
         "p": "I dati non sono venduti né usati per profilazione pubblicitaria. Sono condivisi solo con i fornitori elencati nella sezione 4, per erogare il servizio."
@@ -2206,9 +2181,9 @@
         "title": "4. Sub-responsabili e fornitori",
         "items": {
           "1": "<strong>Hetzner Online GmbH</strong> (Germania): il server previsto per l’API, il database e l’indice di ricerca. È lì che l’applicazione tiene i dati quando è in funzione; la domanda e i passaggi recuperati vanno invece al fornitore del modello linguistico (Anthropic, sotto).",
-          "2": "<strong>Vercel Inc.</strong> (USA): hosting del sito e dell’interfaccia, con le funzioni lato server nella regione di Francoforte, compresa la funzione che riceve le richieste del Codex e delle verifiche gratuite. Statistiche di visita senza cookie.",
+          "2": "<strong>Vercel Inc.</strong> (USA): hosting del sito e dell’interfaccia, con le funzioni lato server nella regione di Francoforte. Statistiche di visita senza cookie.",
           "3": "<strong>Anthropic PBC</strong> (USA): Claude, il modello linguistico che scrive le risposte nella configurazione misurata. Riceve la domanda, il profilo aziendale eventualmente inserito e i passaggi normativi recuperati; non riceve i documenti sottoposti al controllo dei riferimenti, che non usa modelli linguistici. Il fornitore si sceglie in configurazione: il codice permette in alternativa Google (API Gemini, USA), Mistral AI (endpoint dell’Unione europea) e OpenRouter (USA). Se cambia, questa pagina lo dice.",
-          "4": "<strong>Resend, Inc.</strong> (USA): invio delle email transazionali: la notifica delle nuove richieste alla casella del gestore e, nell’applicazione, la conferma dell’indirizzo email, il link per una nuova password e il riepilogo degli avvisi. Il sito non scrive all’indirizzo inserito nei moduli: il Codex si scarica dalla pagina.",
+          "4": "<strong>Resend, Inc.</strong> (USA): invio delle email transazionali dell’applicazione: la conferma dell’indirizzo email, il link per una nuova password e il riepilogo degli avvisi. Prima che i moduli del sito fossero tolti, era previsto anche per avvisare la casella del gestore delle nuove richieste.",
           "5": "<strong>Cloudflare, Inc.</strong> (USA): DNS del dominio normaai.org e instradamento della posta in arrivo: i messaggi scritti a info@normaai.org passano dai server di posta di Cloudflare prima di arrivare alla casella di destinazione, tenuta da un fornitore di posta elettronica. Il traffico del sito non passa dal proxy di Cloudflare."
         },
         "p": "Per i fornitori con sede negli Stati Uniti i trasferimenti si basano sulle clausole contrattuali standard previste dai loro accordi sul trattamento dei dati."
@@ -2218,7 +2193,7 @@
         "items": {
           "1": "Dati dell’applicazione: per tutta la durata del rapporto. Non esiste una cancellazione automatica a scadenza. L’amministratore dell’organizzazione può in qualsiasi momento esportare i dati e cancellare clienti, conversazioni, valutazioni, avvisi e frammenti indicizzati dall’applicazione; ogni utente può cancellare le proprie conversazioni. Per chiudere gli account e l’organizzazione scrivi a info@normaai.org.",
           "2": "Copie di backup: lo script di backup è progettato per copiare il database ogni notte e conservare le copie per 30 giorni. Quando il gestore configura un archivio esterno con restic, la copia lascia anche il server, cifrata prima dell'invio, ed è conservata per lo stesso periodo. Un dato cancellato può restare in una copia di backup fino a 30 giorni.",
-          "3": "Richieste delle verifiche gratuite e richieste del Codex fatte con il consenso: restano nella casella info@normaai.org finché non ne chiedi la cancellazione, e nei log della funzione serverless per il periodo di conservazione di Vercel. Il Codex è un file pubblico: il suo indirizzo non scade.",
+          "3": "Richieste arrivate dai moduli del sito, prima che fossero tolti: restano nella casella info@normaai.org finché non ne chiedi la cancellazione, e nei log della funzione serverless per il periodo di conservazione di Vercel.",
           "4": "Registro degli eventi: nei log del server.",
           "5": "Dati nel browser: vedi la <cookie>cookie policy</cookie>."
         }
@@ -2470,7 +2445,7 @@
       },
       "links": {
         "title": "7. Download del Codex",
-        "p": "Il Codex è un file PDF pubblico del sito: chi lo richiede dal modulo lo scarica dalla pagina, da un indirizzo che non è firmato e non scade. Le richieste passano da una funzione serverless sullo stesso dominio, che non scrive mai all’indirizzo inserito nel modulo: avvisa soltanto la casella del gestore. La funzione ignora i campi che i moduli non mandano, rifiuta una provenienza sconosciuta, accetta al massimo 10 richieste l’ora da uno stesso indirizzo IP in ciascuna delle sue istanze attive e ha un campo esca: i moduli compilati da programmi automatici ricevono una risposta normale, non fanno partire nessuna email e lasciano nei log l’email e la provenienza. L’API contiene anche un percorso con link firmati HMAC-SHA256 e validi 30 giorni, ma il sito non lo usa."
+        "p": "Il Codex è un file PDF pubblico del sito: si scarica dalla pagina, senza compilare un modulo, da un indirizzo che non è firmato e non scade. L’API contiene anche un percorso con link firmati HMAC-SHA256 e validi 30 giorni, ma il sito non lo usa."
       },
       "audit": {
         "title": "8. Registro degli eventi",
@@ -2507,9 +2482,8 @@
         "title": "12. Segnalare una vulnerabilità",
         "p1": "Scrivi a <security>info@normaai.org</security> con oggetto <code>[SECURITY] NormaAI</code>, indicando come riprodurre il problema e l’impatto. Non aprire una issue pubblica su GitHub.",
         "items": {
-          "1": "Conferma di ricezione entro 48 ore.",
-          "2": "Valutazione della gravità entro 5 giorni lavorativi.",
-          "3": "Nessuna ricompensa economica."
+          "1": "La posta è letta almeno una volta al mese. Per le segnalazioni di sicurezza nessun tempo di risposta è promesso; per le richieste sui dati personali vale il termine di legge, un mese da quando la richiesta arriva (art. 12(3) GDPR).",
+          "2": "Nessuna ricompensa economica."
         },
         "p2": "Non esiste una release pubblicata.",
         "p3": "Per questionari di sicurezza o per il modello di accordo sul trattamento dei dati (art. 28 GDPR, nella cartella <code>docs/legal/</code> del repository) scrivi allo stesso indirizzo."
@@ -2638,7 +2612,7 @@
       },
       "cta": {
         "title": "Giudica il metodo su un documento vero.",
-        "lead": "Porta un tuo documento: controlliamo insieme i suoi riferimenti di legge, in 30 minuti e gratis.",
+        "lead": "Il controllo dei riferimenti gira sul tuo computer, da riga di comando: le istruzioni sono su GitHub. Se trovi un errore, scrivimi: leggo la posta almeno una volta al mese.",
         "demo": "Scrivimi",
         "codex": "Scarica il Codex Post-Omnibus"
       }

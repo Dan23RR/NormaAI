@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { classifyCsrd } from '@/lib/scope/rules'
@@ -7,7 +7,7 @@ import { classifyCsrd } from '@/lib/scope/rules'
  * The two static checkers decide in the browser, with a script inside the
  * page. This suite loads each page into the test DOM, runs that same script
  * and walks every verdict, so the rule logic cannot change unnoticed. The
- * lead form is never submitted: `fetch` is a spy that must stay silent.
+ * pages send nothing: `fetch` is a spy that must stay silent.
  */
 
 const PUBLIC = join(__dirname, '..', '..', '..', 'public')
@@ -34,21 +34,6 @@ function tick(id: string, checked = true): void {
   box.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
-/** The lead form of the verdict on the page, filled in and sent. */
-function sendLead(): void {
-  $<HTMLInputElement>('#lead #email').value = 'ada@example.test'
-  $<HTMLFormElement>('#lead').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-}
-
-const codex = () => new Response(JSON.stringify({ download_url: '/codex-post-omnibus-2025-2029.pdf' }))
-
-/** A request on its way: fetch answers only when the test says so. */
-function holdFetch(): (response: Response) => void {
-  let answer: (response: Response) => void = () => {}
-  fetchSpy.mockReturnValue(new Promise<Response>((resolve) => (answer = resolve)))
-  return (response) => answer(response)
-}
-
 let fetchSpy: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
@@ -56,6 +41,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchSpy)
   Element.prototype.scrollIntoView = vi.fn()
 })
+
+afterEach(() => expect(fetchSpy).not.toHaveBeenCalled())
 
 describe('AI Act checker verdicts', () => {
   beforeEach(() => mount('scope-aiact.html'))
@@ -150,56 +137,27 @@ describe('AI Act checker verdicts', () => {
     expect(badge()).toBe("Nessun obbligo dell'articolo 50 individuato")
   })
 
-  it('offers the lead form with a real verdict and sends nothing by itself', () => {
+  it('asks for nothing after a verdict: it gives an address to write to', () => {
     $('.chip[data-set="chat,gen"]').click()
-    expect($('#lead #org')).not.toBeNull()
-    expect($<HTMLInputElement>('#lead #email').type).toBe('email')
-    expect($<HTMLInputElement>('#lead #contact_time').name).toBe('contact_time')
-    expect($<HTMLInputElement>('#lead #marketing_consent').type).toBe('checkbox')
-    expect($<HTMLInputElement>('#lead #marketing_consent').checked).toBe(false)
-    expect(resultText()).toContain('30 minuti')
-    expect(fetchSpy).not.toHaveBeenCalled()
-  })
-
-  it('sends the consent as it is: false unless the box is ticked', async () => {
-    fetchSpy.mockResolvedValue(new Response(JSON.stringify({ download_url: '/codex-post-omnibus-2025-2029.pdf' })))
-    $('.chip[data-set="chat"]').click()
-    const send = () => {
-      $<HTMLInputElement>('#lead #email').value = 'ada@example.test'
-      $<HTMLFormElement>('#lead').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-    }
-    send()
-    expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({
-      email: 'ada@example.test',
-      source: 'aiact_checker:in:chat',
-      marketing_consent: false,
-    })
-    $('.chip[data-set="chat"]').click()
-    $<HTMLInputElement>('#lead #marketing_consent').checked = true
-    send()
-    expect(JSON.parse(fetchSpy.mock.calls[1][1].body)).toMatchObject({ marketing_consent: true })
+    expect($('#result form, #result input')).toBeNull()
+    expect($('#result .fine a').getAttribute('href')).toBe('mailto:info@normaai.org')
   })
 
   // A verdict answers the boxes ticked when it was given: at the first change
-  // the verdict and its form go, so that the form cannot send old answers
-  // (customer test of 15/12/2026).
+  // the verdict goes (customer test of 15/12/2026).
   describe('answers changed after a verdict', () => {
-    it('takes the verdict and its form away when a box changes, and sends only the new answers', () => {
-      fetchSpy.mockResolvedValue(codex())
+    it('takes the verdict away when a box changes', () => {
       $('.chip[data-set="chat"]').click()
       expect(all('#result .ob')).toHaveLength(1)
       tick('q-chat', false)
       expect(badge()).toBe('Risposte cambiate')
       expect(resultText()).toBe('Risposte cambiateHai cambiato le risposte: premi Verifica gli obblighi per vedere il risultato aggiornato.')
-      expect($('#lead')).toBeNull()
       expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
       tick('q-emo')
       expect($('#q-emo').closest('label')?.className).toBe('chk on')
       expect(badge()).toBe('Risposte cambiate')
       submit()
       expect($('#result .ob .badge').textContent).toBe('Obbligo del deployer')
-      sendLead()
-      expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({ source: 'aiact_checker:in:emo' })
     })
 
     it('reacts to the input event as well', () => {
@@ -212,23 +170,6 @@ describe('AI Act checker verdicts', () => {
       submit()
       tick('q-chat')
       expect(badge()).toBe('Nessuna risposta')
-    })
-
-    it('does not put the old answers in the email when a request on its way fails', async () => {
-      const answer = holdFetch()
-      $('.chip[data-set="chat"]').click()
-      sendLead()
-      tick('q-emo')
-      expect(badge()).toBe('Risposte cambiate')
-      expect($('#result #cta.sending')).not.toBeNull()
-      answer(new Response('', { status: 503 }))
-      await vi.waitFor(() => expect($('#lead-msg').className).toBe('fine err'))
-      expect($('#lead-msg').textContent).toBe(
-        'Invio non riuscito. Scrivimi a info@normaai.org, oppure premi Verifica gli obblighi e invia la richiesta dal risultato aggiornato.',
-      )
-      expect($('#lead-msg a').getAttribute('href')).toBe('mailto:info@normaai.org')
-      expect($<HTMLButtonElement>('#lead button').disabled).toBe(true)
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
     })
   })
 })
@@ -400,9 +341,8 @@ describe('CSRD checker verdicts', () => {
     expect(badge()).toBe('Fuori ambito oggi, vicino al confine')
     $('.chip[data-e="1500"]').click()
     expect(badge()).toBe('In ambito')
-    expect($<HTMLInputElement>('#lead #contact_time').name).toBe('contact_time')
-    expect(resultText()).toContain('30 minuti')
-    expect(fetchSpy).not.toHaveBeenCalled()
+    expect($('#result form, #result input')).toBeNull()
+    expect($('#result .fine a').getAttribute('href')).toBe('mailto:info@normaai.org')
   })
 
   // A number is read only when its form is clear. When it may mean different
@@ -702,8 +642,7 @@ describe('CSRD checker verdicts', () => {
   })
 
   // A verdict answers the numbers it was given: at the first change the
-  // verdict and its form go, so that the form cannot send old answers
-  // (customer test of 15/12/2026).
+  // verdict goes (customer test of 15/12/2026).
   describe('answers changed after a verdict', () => {
     function type(id: string, value: string, inputType = 'insertText'): void {
       const field = $<HTMLInputElement>(`#${id}`)
@@ -712,22 +651,18 @@ describe('CSRD checker verdicts', () => {
     }
     const CHANGED = "Risposte cambiateHai cambiato le risposte: premi Verifica l'ambito per vedere il risultato aggiornato."
 
-    it.each(['insertText', 'insertFromPaste', 'historyUndo'])('takes the verdict and its form away at the first change (%s)', (inputType) => {
+    it.each(['insertText', 'insertFromPaste', 'historyUndo'])('takes the verdict away at the first change (%s)', (inputType) => {
       $('.chip[data-e="1500"]').click()
       expect(badge()).toBe('In ambito')
       type('emp', '30', inputType)
       expect(resultText()).toBe(CHANGED)
-      expect($('#lead')).toBeNull()
       expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
       type('emp', '300')
       expect(resultText()).toBe(CHANGED)
     })
 
-    it('reacts to the two boxes, not to the email form', () => {
+    it('reacts to the two boxes', () => {
       check('1500', '620')
-      const email = $<HTMLInputElement>('#lead #email')
-      email.value = 'ada'
-      email.dispatchEvent(new Event('input', { bubbles: true }))
       expect(badge()).toBe('In ambito')
       tick('wave1')
       expect(badge()).toBe('Risposte cambiate')
@@ -736,15 +671,11 @@ describe('CSRD checker verdicts', () => {
       expect(badge()).toBe('Risposte cambiate')
     })
 
-    it('gives the new verdict on request, and its form sends the new answers', () => {
-      fetchSpy.mockResolvedValue(codex())
+    it('gives the new verdict on request', () => {
       $('.chip[data-e="1500"]').click()
       type('emp', '30')
       submit()
       expect(badge()).toBe(ONE)
-      sendLead()
-      expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({ source: 'scope_checker:filo' })
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
     })
 
     it('goes back to the same answers only on request', () => {
@@ -765,67 +696,6 @@ describe('CSRD checker verdicts', () => {
       check('', '')
       type('emp', '1')
       expect(badge()).toBe('Dati mancanti')
-    })
-
-    it('drops the form of a request that failed before the change', async () => {
-      fetchSpy.mockResolvedValue(new Response('', { status: 503 }))
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      await vi.waitFor(() => expect($<HTMLButtonElement>('#lead button').disabled).toBe(false))
-      type('emp', '30')
-      expect($('#lead')).toBeNull()
-    })
-
-    it('keeps a request that arrived, with the link to the Codex', async () => {
-      fetchSpy.mockResolvedValue(codex())
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      await vi.waitFor(() => expect($('#cta').classList.contains('done')).toBe(true))
-      type('emp', '30')
-      expect(badge()).toBe('Risposte cambiate')
-      expect($('#result #cta.done #dl')).not.toBeNull()
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
-    })
-
-    it('keeps a request on its way, and shows how it ends', async () => {
-      const answer = holdFetch()
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      type('emp', '30')
-      expect(badge()).toBe('Risposte cambiate')
-      expect($('#result #cta.sending')).not.toBeNull()
-      answer(codex())
-      await vi.waitFor(() => expect($('#result #cta.old.done #dl')).not.toBeNull())
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
-    })
-
-    it('does not send the old answers again when a request on its way fails', async () => {
-      const answer = holdFetch()
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      type('emp', '30')
-      answer(new Response('', { status: 503 }))
-      await vi.waitFor(() => expect($('#lead-msg').className).toBe('fine err'))
-      expect($('#lead-msg').textContent).toBe(
-        "Invio non riuscito. Scrivimi a info@normaai.org, oppure premi Verifica l'ambito e invia la richiesta dal risultato aggiornato.",
-      )
-      expect($<HTMLButtonElement>('#lead button').disabled).toBe(true)
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
-    })
-
-    it('confirms a request only on the verdict it was sent from', async () => {
-      const answer = holdFetch()
-      $('.chip[data-e="1500"]').click()
-      const first = $('#cta')
-      sendLead()
-      $('.chip[data-e="600"]').click()
-      expect(badge()).toBe('Fuori ambito')
-      answer(codex())
-      await vi.waitFor(() => expect(first.classList.contains('done') || $('#cta').classList.contains('done')).toBe(true))
-      expect(first.classList.contains('done')).toBe(true)
-      expect($('#cta').classList.contains('done')).toBe(false)
-      expect($<HTMLButtonElement>('#lead button').disabled).toBe(false)
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
     })
   })
 })

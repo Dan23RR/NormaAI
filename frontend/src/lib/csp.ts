@@ -30,9 +30,9 @@ export const STATIC_PAGE_SCRIPT_HASHES = [
   // scope-aiact.html and scope-csrd.html: the theme script in <head>
   "'sha256-N3jFt6F0dDjB47XUo8XF80lV7u7Y/XQ9ifJ3z5CtNwg='",
   // scope-aiact.html: the checker
-  "'sha256-NKzSZsc7G9UvzT0s7yUYaeIyJKJXC6eMJ9lzZKq1SfI='",
+  "'sha256-N3JgIyLrdxd3/pr/FYYLZaJtiUAgRLfSM9u7LnxwYAU='",
   // scope-csrd.html: the checker
-  "'sha256-VGm6uNbb49M6bcWjkf812wgldjUalKBl3vgdcxha+MY='",
+  "'sha256-QgRK31rIFPskBhh6qOdym3DFcdU81DZT1yea9mDjMSI='",
 ] as const
 
 /** A fresh nonce: 128 random bits in base64, the alphabet Next.js reads. */

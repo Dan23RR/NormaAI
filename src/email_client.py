@@ -97,8 +97,7 @@ def _codex_email_html(recipient_name: str, download_url: str) -> str:
           <li>Glossario con riferimenti normativi</li>
         </ul>
         <p style="color:#aab3c0;font-size:13px;line-height:1.6;margin:16px 0 0;">
-          Se vuoi 30 minuti per parlare di un caso reale, rispondi a questa email.
-          La call è gratuita e niente seguito se NormaAI non vi serve davvero.
+          Se trovi un errore nella guida, rispondi a questa email.
         </p>
       </td></tr>
       <tr><td style="padding:24px 0 0;color:#6f7a8a;font-size:11px;">
@@ -127,8 +126,7 @@ Cosa trovi nel Codex:
 - Dieci errori da evitare
 - Glossario con riferimenti normativi
 
-Se vuoi 30 minuti per parlare di un caso reale, rispondi a questa email.
-La call è gratuita.
+Se trovi un errore nella guida, rispondi a questa email.
 
 Daniel Culotta
 NormaAI · info@normaai.org

@@ -233,13 +233,14 @@ docker compose restart redis   # recovery cache: immediato; nessun dato critico 
 
 ## 7. Deliverability email (Resend)
 
-- Le email transazionali (consegna del Codex ai lead) passano da Resend.
+- Passano da Resend la conferma dell'indirizzo, il link per una nuova password, il riepilogo degli
+  avvisi e gli avvisi a `OPS_ALERT_EMAIL`. Il Codex si scarica dal sito, senza email:
+  `POST /api/v1/leads`, che lo mandava, è ancora nel codice, ma il sito non lo chiama.
 - Bounce/spam rate su → controlla la dashboard Resend e la configurazione
   DKIM/SPF del dominio mittente.
-- Le email di oggi (consegna del Codex, verifica dell'indirizzo) sono transazionali: non
-  hanno un'intestazione List-Unsubscribe né un footer privacy, e `src/email_client.py` non ne
-  aggiunge. Un'email periodica (per esempio un riepilogo degli avvisi) deve dare un modo di
-  smettere di riceverla prima di partire.
+- La conferma dell'indirizzo e il link per la password sono email transazionali: non hanno
+  un'intestazione List-Unsubscribe né un footer privacy. Il riepilogo degli avvisi, che è periodico,
+  ha l'intestazione List-Unsubscribe e il collegamento per non riceverlo più.
 
 ## 8. Incidente di sicurezza
 

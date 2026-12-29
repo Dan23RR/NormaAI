@@ -45,7 +45,7 @@
   "redirects": [
     {
       "source": "/codex",
-      "destination": "/?codex=open#codex",
+      "destination": "/#codex",
       "permanent": false
     }
   ]

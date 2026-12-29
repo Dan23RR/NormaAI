@@ -81,7 +81,9 @@ describe('landing page', () => {
     // A mailto link does nothing on a computer without a mail client.
     expect(main.getAllByRole('link', { name: 'info@normaai.org' })).toHaveLength(2)
     expect(main.getAllByRole('button', { name: 'Copia l’indirizzo' })).toHaveLength(2)
-    expect(main.getAllByText(/30 minuti, gratis, senza account/).length).toBeGreaterThanOrEqual(2)
+    // How often the mail is read is said there, and no call and no time for an answer is promised.
+    expect(main.getAllByText(/Leggo la posta almeno una volta al mese/)).toHaveLength(2)
+    expect(screen.getByRole('main')).not.toHaveTextContent(/30 minuti|proviamo il controllo insieme/)
     expect(screen.getByRole('main')).not.toHaveTextContent(/€|euro al mese|\/mese/)
   })
 
@@ -272,20 +274,12 @@ describe('landing page', () => {
     }
   })
 
-  it('keeps the Codex block and its form in place', () => {
-    renderLanding()
-    // The words of this block belong to another stream: read them from the messages.
-    const messages = MESSAGES.it as unknown as {
-      landing: { codex: { title: string } }
-      site: { codexForm: { email: string; org: string; role: string; submit: string } }
-    }
-    const form = messages.site.codexForm
+  it('gives the Codex with one link, and asks for nothing', () => {
+    const { container } = renderLanding()
     const codex = within(document.getElementById('codex') as HTMLElement)
-    expect(codex.getByRole('heading', { level: 2, name: messages.landing.codex.title })).toBeInTheDocument()
-    expect(codex.getByRole('textbox', { name: new RegExp(form.email) })).toHaveAttribute('type', 'email')
-    expect(codex.getByRole('textbox', { name: form.org })).toBeInTheDocument()
-    expect(codex.getByRole('combobox', { name: form.role })).toBeInTheDocument()
-    expect(codex.getByRole('button', { name: form.submit })).toHaveAttribute('type', 'submit')
+    expect(codex.getByRole('heading', { level: 2, name: 'Codex Post-Omnibus 2025-2029' })).toBeInTheDocument()
+    expect(codex.getByRole('link', { name: 'Scarica il Codex (PDF)' })).toHaveAttribute('href', '/codex-post-omnibus-2025-2029.pdf')
+    expect(container.querySelector('form, input')).toBeNull()
   })
 
   it.each(LANGUAGES)('finds every message it asks for (%s)', (language) => {

@@ -6,9 +6,7 @@ Email **info@normaai.org** with subject `[SECURITY] NormaAI`.
 Please include reproduction steps and impact assessment. Do not open a
 public GitHub issue for security reports.
 
-- Acknowledgement: within **48 hours**
-- Triage & severity assessment: within **5 business days**
-
+The mailbox is read at least once a month: no time for an answer is promised.
 No bug bounty is offered.
 
 ## Supported Versions

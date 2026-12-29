@@ -77,9 +77,12 @@ describe('legal and method pages', () => {
     expect(main).toHaveTextContent('solo con il nonce della richiesta, diverso a ogni richiesta')
     expect(main).toHaveTextContent('niente unsafe-inline né unsafe-eval per gli script')
     expect(main).toHaveTextContent('con tutte le capability Linux tolte salvo NET_BIND_SERVICE')
-    // the lead route writes to nobody but the operator, and limits each address
-    expect(main).toHaveTextContent('che non scrive mai all’indirizzo inserito nel modulo')
-    expect(main).toHaveTextContent('al massimo 10 richieste l’ora da uno stesso indirizzo IP')
+    // the site has no form, and promises no time for an answer
+    expect(main).toHaveTextContent('si scarica dalla pagina, senza compilare un modulo')
+    expect(main).toHaveTextContent('Per le segnalazioni di sicurezza nessun tempo di risposta è promesso')
+    // about personal data the law sets the time (Art. 12(3) GDPR)
+    expect(main).toHaveTextContent('per le richieste sui dati personali vale il termine di legge, un mese da quando la richiesta arriva')
+    expect(main).not.toHaveTextContent(/48 ore|giorni lavorativi/)
     expect(main).toHaveTextContent('Il token di accesso dura 15 minuti, il token di rinnovo 7 giorni.')
     // what a document check keeps
     expect(main).toHaveTextContent('il file viene elaborato in memoria e non viene conservato')
@@ -110,11 +113,11 @@ describe('legal and method pages', () => {
     expect(main).toHaveTextContent('Anthropic PBC (USA): Claude, il modello linguistico che scrive le risposte')
     expect(main).toHaveTextContent('il codice permette in alternativa Google (API Gemini, USA), Mistral AI')
     expect(main).not.toHaveTextContent(/predefinit[oa]\W+Google|Google Gemini\) per scrivere/)
-    // commercial follow-up rests on an unticked box, not on legitimate interest
-    expect(main).toHaveTextContent('solo con il tuo consenso, dato spuntando nel modulo la casella che parte vuota')
+    // the site has no form any more; follow-up rests on the consent given in the old ones
+    expect(main).toHaveTextContent('Codex e verifiche gratuite: si usano senza lasciare dati.')
+    expect(main).toHaveTextContent('solo il consenso di chi lo aveva dato in quei moduli')
     expect(main).toHaveTextContent('art. 130 del Codice privacy')
     expect(main).not.toHaveTextContent('Invio del Codex e ricontatto sullo stesso tema a chi lo ha richiesto: legittimo interesse')
-    expect(main).toHaveTextContent('Senza consenso, per il Codex non è registrato nulla che ti identifichi')
     expect(main).not.toHaveTextContent(/scade dopo 30 giorni|EUR-Lex e Normattiva/)
     expect(main).toHaveTextContent('Ultimo aggiornamento: 29 dicembre 2026')
     // what the code is designed to do, and nothing said of a server that is not there

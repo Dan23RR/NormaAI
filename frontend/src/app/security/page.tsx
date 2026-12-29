@@ -125,7 +125,7 @@ export default async function SecurityPage() {
 
       <LegalSection title={t('links.title')}>
         <p>{t('links.p')}</p>
-        <InCode paths={['frontend/src/app/api/leads/route.ts', 'src/api/routers/leads.py']} />
+        <InCode paths={['frontend/public/codex-post-omnibus-2025-2029.pdf', 'src/api/routers/leads.py']} />
       </LegalSection>
 
       <LegalSection title={t('audit.title')}>

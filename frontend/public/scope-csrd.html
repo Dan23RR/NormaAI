@@ -144,21 +144,8 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   ul.notes li{ margin-top:10px; font-size:15px; line-height:1.5; }
   .asof{ margin-top:20px; padding-top:16px; border-top:1px solid var(--rule); font-size:13px; line-height:1.45; color:var(--ink-2); }
 
-  .lead{ margin-top:24px; border:1px solid var(--rule); border-radius:10px; padding:24px; background:var(--surface); }
-  .lead h3{ font-size:20px; line-height:1.3; }
-  .lead .why{ margin-top:8px; font-size:15px; line-height:1.5; color:var(--ink-2); }
-  .fields{ margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:560px){ .grid,.fields,.axes{ grid-template-columns:1fr; } .verdict,.lead{ padding:16px; } }
-  .lead .btn{ margin-top:16px; }
-  .fine{ margin-top:14px; font-size:12px; line-height:1.4; color:var(--ink-2); }
-  .fine.err{ color:var(--bad); }
-  .hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
-  .consent{ margin-top:16px; display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45; color:var(--ink-2); cursor:pointer; }
-  .consent input{ flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--union); }
-  .lead-ok{ display:none; }
-  .lead.done .lead-form{ display:none; }
-  .lead.done .lead-ok{ display:block; }
-  .lead-ok p{ margin-top:8px; font-size:15px; line-height:1.5; color:var(--ink-2); }
+  @media (max-width:560px){ .grid,.axes{ grid-template-columns:1fr; } .verdict{ padding:16px; } }
+  .fine{ margin-top:16px; font-size:13px; line-height:1.4; color:var(--ink-2); }
 
   .disclaimer{ margin:24px 0 0; font-size:13px; line-height:1.45; color:var(--ink-2); }
 
@@ -198,7 +185,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
   <section class="block" aria-labelledby="calc-h">
     <h2 id="calc-h">La tua impresa</h2>
-    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. L'obbligo riguarda le società di capitali e le società di persone i cui soci hanno tutti responsabilità limitata; banche e assicurazioni in qualunque forma. Fondazioni, associazioni ed enti pubblici di regola non rientrano. La verifica vale per le imprese con sede nell'Unione. Per quelle di paesi terzi contano i ricavi fatti nell'Unione (direttiva 2013/34/UE, art. 40 bis) e, se sono quotate nell'Unione, anche queste due soglie (direttiva (UE) 2022/2464, art. 5, par. 2). Le risposte restano nel tuo browser finché non decidi di inviarle.</p>
+    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. L'obbligo riguarda le società di capitali e le società di persone i cui soci hanno tutti responsabilità limitata; banche e assicurazioni in qualunque forma. Fondazioni, associazioni ed enti pubblici di regola non rientrano. La verifica vale per le imprese con sede nell'Unione. Per quelle di paesi terzi contano i ricavi fatti nell'Unione (direttiva 2013/34/UE, art. 40 bis) e, se sono quotate nell'Unione, anche queste due soglie (direttiva (UE) 2022/2464, art. 5, par. 2). Le risposte restano nel tuo browser.</p>
 
     <form id="calc" novalidate>
       <div class="grid">
@@ -510,14 +497,6 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
     var axisRev = '<div class="axis"><div class="k">Ricavi netti</div><div class="val">' + fmtNum(rev) + ' milioni di euro</div>'
       + '<div class="cmp' + (revOver?' over':'') + '">' + (revOver?'Oltre la soglia di 450 milioni':'Entro la soglia di 450 milioni') + '</div></div>';
 
-    // What a person writes back is the text in force, never an analysis of
-    // the case: saying whether a company is in scope or what it must do is
-    // legal advice (L. 247/2012, art. 2, c. 6), the consultant's job.
-    var ctaH, ctaP;
-    if (band === 'in'){ ctaH = "Vuoi i passaggi di legge sulle soglie e sulle date?"; ctaP = "Ti mando i passaggi della direttiva e del decreto italiano su soglie, gruppi e date di applicazione, nel testo vigente, e le domande da fare al tuo consulente o al revisore. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus (PDF)."; }
-    else if (band === 'filo'){ ctaH = "Vuoi i passaggi di legge per valutare il confine?"; ctaP = "Il confine si valuta sui dati di bilancio, con il tuo consulente. Ti mando i passaggi di legge che servono, nel testo vigente (soglie, consolidamento, regime transitorio italiano), e le domande da fargli. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus (PDF)."; }
-    else { ctaH = "Vuoi il testo su che cosa possono chiederti i clienti?"; ctaP = "Ti mando i passaggi di legge su che cosa un'impresa obbligata può chiedere alle imprese della sua catena del valore, nel testo vigente, e le domande da fare al tuo consulente. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus (PDF)."; }
-
     var html =
       '<div class="verdict">'
         + '<span class="badge ' + tone + '">' + tag + '</span>'
@@ -531,77 +510,18 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
         + notes + csdddNote
         + '<p class="asof" id="asof-line">Aggiornato al 28 dicembre 2026. Direttiva 2013/34/UE nel testo consolidato al 18 marzo 2026 (CELEX 02013L0034-20260318); D.Lgs. 125/2024 nel testo vigente su Normattiva al 28 dicembre 2026.</p>'
       + '</div>'
-      + '<div class="lead" id="cta">'
-        + '<div class="lead-form">'
-          + '<h3>' + ctaH + '</h3><p class="why">' + ctaP + '</p>'
-          + '<form id="lead" novalidate>'
-            + '<div class="fields">'
-              + '<div class="field"><label for="org">Nome dell\'impresa</label><input type="text" id="org" autocomplete="organization"></div>'
-              + '<div class="field"><label for="email">Email di lavoro</label><input type="email" id="email" autocomplete="email" placeholder="nome@impresa.it" required></div>'
-            + '</div>'
-            + '<input class="hp" type="text" id="contact_time" name="contact_time" tabindex="-1" autocomplete="off" aria-hidden="true">'
-            // Consent to be written to about NormaAI (art. 130 Codice privacy):
-            // unticked, optional, and the reply asked for comes either way.
-            + '<label class="consent" for="marketing_consent"><input type="checkbox" id="marketing_consent" name="marketing_consent">'
-            + '<span>Potete scrivermi anche su NormaAI, oltre alla risposta che ho chiesto: un messaggio scritto a mano da Daniel Culotta, niente newsletter. Facoltativo; posso ritirare il consenso quando voglio scrivendo a info@normaai.org.</span></label>'
-            + '<button class="btn btn-primary" type="submit">Invia la richiesta</button>'
-            + '<p class="fine" id="lead-msg">Ti scrivo io, Daniel Culotta, con i passaggi di legge che hai chiesto. Niente newsletter e nessuna cessione a terzi: su NormaAI ti scrivo solo se spunti la casella. Vedi la <a href="/privacy">privacy policy</a>.</p>'
-          + '</form>'
-        + '</div>'
-        + '<div class="lead-ok"><h3>Richiesta inviata</h3>'
-          + '<p>Ti scrivo al più presto con i passaggi di legge. Intanto puoi <a id="dl" href="/codex-post-omnibus-2025-2029.pdf" target="_blank" rel="noopener">scaricare il Codex Post-Omnibus (PDF)</a>.</p></div>'
-      + '</div>';
+      + '<p class="fine">Hai trovato un errore in questa verifica? Scrivi a <a href="mailto:info@normaai.org">info@normaai.org</a>: Daniel Culotta legge la posta almeno una volta al mese. Chi resta in ambito e da quando è spiegato anche nel <a href="/codex-post-omnibus-2025-2029.pdf" target="_blank" rel="noopener">Codex Post-Omnibus (PDF)</a>.</p>';
 
     resultEl.innerHTML = html;
-    wireLead(band);
     shown = true;
     reveal();
   }
 
-  function wireLead(band){
-    var form = $('lead'); if (!form) return;
-    // This verdict's box and link, kept here: the outcome of a request lands
-    // on them even when the page shows something else by then.
-    var cta = $('cta'), dl = $('dl');
-    form.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var email = ($('email').value||'').trim();
-      var org = ($('org').value||'').trim();
-      var hp = ($('contact_time').value||'').trim();
-      var consent = !!($('marketing_consent') && $('marketing_consent').checked);
-      var msg = $('lead-msg');
-      var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (!re.test(email)){ msg.textContent = 'Inserisci un indirizzo email valido.'; msg.className = 'fine err'; return; }
-      var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Invio in corso';
-      cta.classList.add('sending');
-      fetch('/api/leads', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email:email, org_name:org, role:'scope_checker', source:'scope_checker:'+band, lead_ref:'scope-csrd', contact_time:hp, marketing_consent:consent })
-      }).then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-      .then(function(data){
-        cta.classList.remove('sending'); cta.classList.add('done');
-        if (dl && data && data.download_url){ dl.setAttribute('href', data.download_url); }
-      })
-      .catch(function(){
-        cta.classList.remove('sending');
-        // Never lose the request: fall back to a direct email. When the
-        // answers changed meanwhile, the old ones are not sent again.
-        if (cta.classList.contains('old')){
-          msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>, oppure premi <strong>Verifica l\'ambito</strong> e invia la richiesta dal risultato aggiornato.';
-          msg.className = 'fine err'; btn.textContent = 'Invia la richiesta';
-          return;
-        }
-        msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>.';
-        msg.className = 'fine err'; btn.disabled = false; btn.textContent = 'Riprova a inviare';
-      });
-    });
-  }
-
-  // shown: a verdict is on the page, with the form that sends its answers.
+  // shown: a verdict is on the page.
   var shown = false;
   var MISSING = 'Inserisci il numero di dipendenti e i ricavi netti (in milioni di euro) per calcolare l\'ambito.';
 
-  // A box with no verdict and no form: nothing in it can be sent.
+  // A box with no verdict.
   function box(tag, lines){
     var html = '<div class="verdict"><span class="badge">' + tag + '</span>';
     for (var i = 0; i < lines.length; i++) html += '<p class="v-body">' + lines[i] + '</p>';
@@ -611,15 +531,10 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   }
 
   // The answers changed after a verdict (customer test of 15/12/2026): the
-  // verdict and its form go at the first change, so that the form cannot send
-  // old answers. A request already on its way, or arrived, stays under the
-  // notice with its own outcome.
+  // verdict goes at the first change.
   function stale(){
     if (!shown) return;
-    var cta = $('cta');
-    var keep = cta && (cta.classList.contains('sending') || cta.classList.contains('done'));
     box('Risposte cambiate', ['Hai cambiato le risposte: premi <strong>Verifica l\'ambito</strong> per vedere il risultato aggiornato.']);
-    if (keep){ cta.classList.add('old'); resultEl.appendChild(cta); }
   }
 
   function run(){

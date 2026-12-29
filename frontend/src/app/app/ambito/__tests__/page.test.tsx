@@ -4,12 +4,6 @@ import { renderWithIntl } from '@/test/i18n'
 import { ToastProvider } from '@/components/ui/Toast'
 import AmbitoPage from '../page'
 
-// The address bar: the page writes the answers there, and reads them back when it changes from outside.
-const address = vi.hoisted(() => ({ params: new URLSearchParams() }))
-vi.mock('next/navigation', () => {
-  const router = { replace: (url: string) => { address.params = new URLSearchParams(url.split('?')[1] ?? '') } }
-  return { usePathname: () => '/app/ambito', useRouter: () => router, useSearchParams: () => address.params }
-})
 vi.mock('@/components/ambito/clients', () => ({ loadClients: () => Promise.resolve([]) }))
 
 function type(label: string, value: string) {
@@ -19,16 +13,20 @@ function type(label: string, value: string) {
 /** The line under the title of the result: the figures it answers. */
 const answered = () => document.getElementById('scope-results-title')?.parentElement?.textContent
 
+async function open(address: string) {
+  window.history.replaceState(null, '', address)
+  Element.prototype.scrollIntoView = vi.fn()
+  renderWithIntl(
+    <ToastProvider>
+      <AmbitoPage />
+    </ToastProvider>,
+  )
+  await act(async () => {}) // the list of clients has arrived
+}
+
 describe('scope page', () => {
   beforeEach(async () => {
-    address.params = new URLSearchParams()
-    Element.prototype.scrollIntoView = vi.fn()
-    renderWithIntl(
-      <ToastProvider>
-        <AmbitoPage />
-      </ToastProvider>,
-    )
-    await act(async () => {}) // the list of clients has arrived
+    await open('/app/ambito')
     type('Dipendenti', '1500')
     type('Ricavi netti annui', '620.000.000')
     fireEvent.click(screen.getByRole('button', { name: 'Verifica l’ambito' }))
@@ -47,10 +45,47 @@ describe('scope page', () => {
     expect(answered()).toContain('10 dipendenti')
   })
 
+  it('writes the answers after the "#", the part of the address that no server receives', async () => {
+    expect(window.location.search).toBe('')
+    expect(window.location.hash).toBe('#dip=1500&ricavi=620000000&paese=IT')
+
+    const writeText = vi.fn(() => Promise.resolve())
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    fireEvent.click(screen.getByRole('button', { name: 'Copia il link' }))
+    await act(async () => {})
+    vi.unstubAllGlobals()
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/app/ambito#dip=1500&ricavi=620000000&paese=IT`)
+  })
+
+  it('keeps the result when the address jumps inside the page, and follows a link with other answers', () => {
+    act(() => {
+      window.location.hash = '#main-content'
+      window.dispatchEvent(new Event('hashchange'))
+    })
+    expect(answered()).toContain('1.500 dipendenti')
+    act(() => {
+      window.location.hash = '#dip=2000&ricavi=620000000'
+      window.dispatchEvent(new Event('hashchange'))
+    })
+    expect(answered()).toContain('2.000 dipendenti')
+  })
+
   it('gives for each field an example of its own when the text is not a number', () => {
     type('Dipendenti', 'abc')
     type('Ricavi netti annui', '4.993 milioni')
     expect(screen.getByText('Scrivi il numero per intero, solo in cifre: per esempio 1.200.')).toBeInTheDocument()
     expect(screen.getByText('Scrivi il numero per intero, solo in cifre: per esempio 4.993.000.000.')).toBeInTheDocument()
   })
+})
+
+describe('scope page opened from a copied link', () => {
+  // The second form is the one of the links copied until December 2026.
+  it.each(['/app/ambito#dip=1500&ricavi=620000000&nome=Alfa+Srl', '/app/ambito?dip=1500&ricavi=620000000&nome=Alfa+Srl'])(
+    'reads the answers in %s',
+    async (address) => {
+      await open(address)
+      expect(answered()).toContain('1.500 dipendenti')
+      expect(screen.getByLabelText('Dipendenti')).toHaveValue('1.500')
+    },
+  )
 })

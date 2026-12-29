@@ -47,7 +47,7 @@ describe('the first page after sign-in', () => {
     const ask = screen.getByRole('region', { name: 'Oppure fai una domanda' })
     await user.type(within(ask).getByLabelText('La tua domanda'), 'Che cosa dice l’art. 50?')
     await user.click(within(ask).getByRole('button', { name: 'Invia la domanda' }))
-    expect(push).toHaveBeenCalledWith(`/app/chiedi?q=${encodeURIComponent('Che cosa dice l’art. 50?')}`)
+    expect(push).toHaveBeenCalledWith(`/app/chiedi#q=${encodeURIComponent('Che cosa dice l’art. 50?')}`)
   })
 
   it('reads the same in English', () => {

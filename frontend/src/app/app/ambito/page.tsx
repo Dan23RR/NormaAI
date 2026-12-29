@@ -1,12 +1,10 @@
 'use client'
 
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ListChecks } from 'lucide-react'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { Skeleton } from '@/components/ui/Skeleton'
 import { useToast } from '@/components/ui/Toast'
 import { EU_COUNTRY_CODES, ScopeForm } from '@/components/ambito/ScopeForm'
 import { SCOPE_RESULTS_TITLE, ScopeResults } from '@/components/ambito/ScopeResults'
@@ -32,47 +30,45 @@ function canAssess(input: ScopeInput): boolean {
   )
 }
 
-export default function AmbitoPage() {
-  const t = useTranslations('ambito')
-  return (
-    <Suspense fallback={<Skeleton className="h-64" label={t('loading')} />}>
-      <AmbitoView />
-    </Suspense>
-  )
+/** The answers in the address, after the "#". Links copied until December 2026 have them after the "?". */
+function inputInAddress(): ScopeInput | null {
+  return queryToInput(window.location.hash.slice(1)) ?? queryToInput(window.location.search)
 }
 
-function AmbitoView() {
+/**
+ * The address with the answers after the "#": a browser keeps that part for itself, so the name and the figures of a
+ * company reach no server, neither now nor when the link is opened.
+ */
+function addressOf(input: ScopeInput): string {
+  return `${window.location.origin}${window.location.pathname}#${inputToQuery(input)}`
+}
+
+export default function AmbitoPage() {
   const t = useTranslations('ambito')
   const ctx = useTextContext()
-  const params = useSearchParams()
-  const router = useRouter()
-  const pathname = usePathname()
   const { toast } = useToast()
 
-  const [input, setInput] = useState<ScopeInput>(() => queryToInput(params.toString()) ?? EMPTY_INPUT)
-  const [assessment, setAssessment] = useState<ScopeAssessment | null>(() => {
-    const fromUrl = queryToInput(params.toString())
-    return fromUrl ? assessScope(fromUrl, ctx) : null
-  })
+  const [input, setInput] = useState<ScopeInput>(EMPTY_INPUT)
+  const [assessment, setAssessment] = useState<ScopeAssessment | null>(null)
   const [formError, setFormError] = useState<string | undefined>()
   const [clients, setClients] = useState<ClientOption[]>([])
   const [clientsLoading, setClientsLoading] = useState(true)
-  const lastQuery = useRef(params.toString())
+  const lastAnswers = useRef('')
 
-  // Follow the URL when it changes from outside this page (back, forward, a shared link).
+  // Follow the address when it comes with answers or changes from outside this page (back, forward, a copied link).
   useEffect(() => {
-    const q = params.toString()
-    if (q === lastQuery.current) return
-    lastQuery.current = q
-    const next = queryToInput(q)
-    if (next) {
+    const read = () => {
+      const next = inputInAddress()
+      // Without answers it is the plain page, or a jump inside it ("#main-content").
+      if (!next || inputToQuery(next).toString() === lastAnswers.current) return
+      lastAnswers.current = inputToQuery(next).toString()
       setInput(next)
       setAssessment(assessScope(next, ctx))
-    } else {
-      setInput(EMPTY_INPUT)
-      setAssessment(null)
     }
-  }, [params, ctx])
+    read()
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [ctx])
 
   // A language change re-words the result that is on screen.
   useEffect(() => {
@@ -112,17 +108,17 @@ function AmbitoView() {
       title?.scrollIntoView({ block: 'start' })
       title?.focus({ preventScroll: true })
     })
-    const q = inputToQuery(input).toString()
-    lastQuery.current = q
-    router.replace(`${pathname}?${q}`, { scroll: false })
-  }, [ctx, input, pathname, router, t])
+    lastAnswers.current = inputToQuery(input).toString()
+    // Not with the router, which would ask the server for the page.
+    window.history.replaceState(null, '', addressOf(input))
+  }, [ctx, input, t])
 
   const reset = useCallback(() => {
     setAssessment(null)
     setFormError(undefined)
-    lastQuery.current = ''
-    router.replace(pathname, { scroll: false })
-  }, [pathname, router])
+    lastAnswers.current = ''
+    window.history.replaceState(null, '', window.location.pathname)
+  }, [])
 
   const loadClient = (id: string) => {
     const c = clients.find((x) => x.id === id)
@@ -149,7 +145,8 @@ function AmbitoView() {
   }
 
   const copyLink = async () => {
-    const ok = await copyText(window.location.href)
+    if (!assessment) return
+    const ok = await copyText(addressOf(assessment.input))
     toast(
       ok
         ? { kind: 'ok', title: t('copy.ok') }

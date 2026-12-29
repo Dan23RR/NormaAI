@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('title') }
 }
 
-// useSearchParams (the ?q= prefill) needs a Suspense boundary above it.
+// useSearchParams (the ?q= of an older link) needs a Suspense boundary above it.
 export default async function Page() {
   const t = await getTranslations('chiedi')
   return (

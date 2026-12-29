@@ -95,6 +95,17 @@ describe('ChiediPage (demo mode)', () => {
     mocks.token = 'demo.jwt.token'
   })
 
+  it('sends the question that the home page leaves after the "#", once', async () => {
+    mocks.post.mockResolvedValue(ANSWER)
+    window.location.hash = `#q=${encodeURIComponent('Quando si applica l’art. 50, par. 1?')}`
+    renderPage()
+    await screen.findByText(/Sì\. L'articolo 50, paragrafo 1/)
+    window.location.hash = ''
+    expect(mocks.post).toHaveBeenCalledTimes(1)
+    expect((mocks.post.mock.calls[0] as [string, { question: string }])[1].question).toBe('Quando si applica l’art. 50, par. 1?')
+    expect(mocks.replace).toHaveBeenCalledWith('/app/chiedi', { scroll: false })
+  })
+
   it('sends a question and shows the answer with its sources in the margin', async () => {
     mocks.post.mockResolvedValue(ANSWER)
     const user = userEvent.setup()

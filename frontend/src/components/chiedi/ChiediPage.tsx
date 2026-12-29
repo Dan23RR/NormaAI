@@ -327,10 +327,10 @@ export function ChiediPage() {
     composerRef.current?.focus()
   }, [stopStream])
 
-  // The home page links here with ?q=: the question is sent once.
+  // The home page links here with the question after the "#" (an older link has ?q=): it is sent once.
   const autoSentRef = useRef<string | null>(null)
   useEffect(() => {
-    const q = searchParams.get('q')?.trim()
+    const q = (new URLSearchParams(window.location.hash.slice(1)).get('q') ?? searchParams.get('q'))?.trim()
     if (!q || autoSentRef.current === q) return
     autoSentRef.current = q
     send(q)

@@ -1,6 +1,7 @@
 /**
- * The scope form state travels in the query string so a result can be
- * shared internally as a link. Keys are short Italian words; numbers are
+ * The scope form state travels in the address, after the "#", so a result
+ * can be shared internally as a link and no server receives the answers.
+ * It is written as a query string: keys are short Italian words; numbers are
  * plain integers; each group of answers is a comma list of keys, or
  * "nessuna" when the question was answered with "none of these".
  */

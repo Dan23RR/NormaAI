@@ -67,8 +67,8 @@ Disposizioni citate: examples/note_en.norma-lock.json
 ```
 
 The first line counts the provisions cited. The second one gives the outcome: to correct, to check
-by hand, fine, not covered. The HTML report lists every reference with a link to its text in force,
-and next to a wrong quote it shows the official words. The lock file (`.norma-lock.json`) keeps the
+by hand, fine, not covered. The HTML report lists every reference, with a link to the official text
+when there is one, and next to a wrong quote it shows the official words. The lock file (`.norma-lock.json`) keeps the
 provisions that the document cites. With it you can ask later what has changed (on Linux and macOS,
 write `.venv/bin/python` and `/`):
 
@@ -119,7 +119,7 @@ called mistakes. The report says why.
 
 ## How well it works
 
-Measured on 28 December 2026, on 10 documents written for the test, six in Italian and four in
+Measured on 29 December 2026, on 10 documents written for the test, six in Italian and four in
 English, with 215 references, 102 of them wrong on purpose:
 
 | | To correct | To check by hand | Fine |
@@ -175,7 +175,7 @@ npm ci
 npx vitest run
 ```
 
-`poetry install` installs the whole project, about 2 GB. The tests of the database and of the search
+`poetry install` installs the whole project, about 2 GB, and needs Python 3.11 or 3.12. The tests of the database and of the search
 need the services of `docker-compose.yml`. On every pull request to `main` the
 [CI](.github/workflows/ci.yml) runs the whole suite, the type checks, the frontend build and the
 security scans.

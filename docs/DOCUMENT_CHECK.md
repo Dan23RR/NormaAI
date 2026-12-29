@@ -1034,11 +1034,11 @@ changes = recheck(build_lock(check), default_source())
   a comma.
 - Scanned PDFs (no text layer) give no text: the command and the API stop and say so.
 
-Measured on 2026-12-28 on ten documents written for the test (six in Italian, four in English; 215
+Measured on 2026-12-29 on ten documents written for the test (six in Italian, four in English; 215
 references, 102 of them wrong on purpose): 80 of the 102 are "da correggere", 8 "da controllare" and
 14 "a posto"; of the 113 right ones none is "da correggere", 4 are "da controllare" and 109 "a posto".
-The code before the corrections of that day gave 69, 5 and 25 (3 not covered) and, on the right ones,
-2 "da correggere", 4 "da controllare" and 105 "a posto" (2 not covered). The code was corrected with
+The code before the corrections of 28 and 29 December gave 69, 5 and 25 (3 not covered) and, on the
+right ones, 2 "da correggere", 4 "da controllare" and 105 "a posto" (2 not covered). The code was corrected with
 these errors in view, so the second measure is not blind. Of the 14, 12 are a date or a threshold out of
 date, or an article that exists and is not the right one, and 2 are articles of a repealed directive. The documents and their key were written by AI
 agents; no lawyer has reviewed them.

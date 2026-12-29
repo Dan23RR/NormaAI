@@ -51,9 +51,9 @@ python3 -m venv .venv
 ```
 
 Il comando scrive accanto al documento un report da aprire nel browser. Il report elenca ogni
-riferimento con il collegamento al testo in vigore, e accanto a una citazione sbagliata mostra le
-parole ufficiali. Scrive anche un file con le disposizioni citate (`.norma-lock.json`). Con quel file
-chiedi più avanti che cosa è cambiato (su Linux e macOS scrivi `.venv/bin/python` e `/`):
+riferimento, con il collegamento al testo ufficiale quando c'è, e accanto a una citazione sbagliata
+mostra le parole ufficiali. Scrive anche un file con le disposizioni citate (`.norma-lock.json`). Con
+quel file chiedi più avanti che cosa è cambiato (su Linux e macOS scrivi `.venv/bin/python` e `/`):
 
 ```powershell
 .venv\Scripts\python scripts\check_document.py --ricontrolla examples\nota_it.norma-lock.json
@@ -63,7 +63,7 @@ Legge file `.docx`, `.pdf` (solo con il testo, non le scansioni), `.html`, `.txt
 
 ## Quanto funziona
 
-Misura del 28 dicembre 2026 su 10 documenti scritti per la prova, sei in italiano e quattro in
+Misura del 29 dicembre 2026 su 10 documenti scritti per la prova, sei in italiano e quattro in
 inglese, con 215 riferimenti, 102 dei quali sbagliati apposta:
 
 | | Da correggere | Da controllare a mano | A posto |

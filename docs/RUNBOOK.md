@@ -47,9 +47,10 @@ compose crea da `PROMETHEUS_BEARER_TOKEN` del `.env` (`infra/prometheus.yml`, `c
 
 Chi avvisa:
 
-- il controllo esterno `.github/workflows/uptime.yml`, ogni 30 minuti dai runner di GitHub (sito,
-  certificati e, con la variabile `API_BASE_URL` del repository, `/readyz`, CORS del login e DNS
-  dell'API). Un controllo fallito fa fallire il run e apre o aggiorna una issue «Uptime: <host>»,
+- il controllo esterno `.github/workflows/uptime.yml`, dai runner di GitHub: chiede un run ogni 30
+  minuti, ma GitHub ne avvia circa tre al giorno (DEPLOY_CHECKLIST, §8). Guarda il sito, i
+  certificati e, con la variabile `API_BASE_URL` del repository, `/readyz`, il CORS del login e il
+  DNS dell'API. Un controllo fallito fa fallire il run e apre o aggiorna una issue «Uptime: <host>»,
   che il primo run riuscito chiude. `/readyz` chiede al provider del modello se accetta la
   chiave e il modello configurati (§4): una chiave revocata o un modello inesistente lo fanno
   diventare rosso, senza riavviare l'app. GitHub sospende lo schedule dopo 60 giorni senza
@@ -300,7 +301,7 @@ docker compose run --rm migrate alembic downgrade -1
 |---|---|
 | Giornaliera (auto) | Backup alle 02:00 (`bash scripts/backup.sh`, cron installato dal bootstrap, log in `/var/log/normaai-backup.log`): dump Postgres, snapshot di ogni collection Qdrant e `.env`, cifrati con restic e inviati a `RESTIC_REPOSITORY`; senza restic solo un dump in chiaro sul disco del server, con un avviso a ogni run ([BACKUP_STRATEGY.md](BACKUP_STRATEGY.md)). Un run fallito avvisa l'operatore (§1). In locale `scripts/backup_postgres.ps1` |
 | Giornaliera (auto) | 03:30, `python -m src.pipeline --action check-freshness` dentro il container dell'app (cron del bootstrap, log in `/var/log/normaai-jobs.log`): confronta la versione consolidata indicizzata di ogni atto con l'ultima di CELLAR |
-| Ogni 30 minuti (auto) | Controllo esterno `.github/workflows/uptime.yml` (§1) |
+| Circa tre volte al giorno (auto) | Controllo esterno `.github/workflows/uptime.yml` (§1) |
 | Settimanale (auto) | Lunedì alle 04:00, `python -m src.pipeline --action recheck-documents` dentro il container dell'app (cron del bootstrap, log in `/var/log/normaai-jobs.log`): ricontrolla le disposizioni dei documenti sorvegliati, scrive gli avvisi e invia il riepilogo |
 | Settimanale | Controlla Dependabot PR + alert CodeQL/Trivy in GitHub Security tab |
 | Settimanale (a mano), o quando `check-freshness` segnala atti superati | Aggiornamento del corpus: `docker compose run --rm app python -m src.pipeline --action update` (lo scheduler interno è spento, `ACQUISITION_SCHEDULER_ENABLED=false`). Confronta il testo di ogni atto seguito (`TRACKED_ACTS`), in EN e IT, con quello indicizzato, re-indicizza solo i testi cambiati e scrive nella collection la data del corpus, quella che vedono gli utenti; non aggiunge atti fuori dall'elenco. Con e5 ogni testo cambiato richiede minuti di CPU. Poi un nuovo snapshot della collection (§3) |

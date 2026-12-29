@@ -204,6 +204,12 @@ faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.p
   "D.P.R. 357/1997 (Regolamento recante attuazione della direttiva 92/43/CEE), art. 5" the article is of the
   decree. These years, in two digits, are read now, and before the check often did not see such an act at
   all.
+- **An act in the brackets after an article** that has its own right before it is not the act of that
+  article: in "GDPR, art. 33 (NIS2, art. 23)" article 33 is of the GDPR and article 23 of NIS2, and in
+  "D.Lgs. 231/2001, art. 25-septies (D.Lgs. 81/2008)" the article is of decree 231. Before, the act in the
+  brackets took the article too. It still does after a colon or a dash, when the brackets hold only an act,
+  and not one of the Union of before 1999: "Reati presupposto del D.Lgs. 231/2001: art. 640-ter (c.p.), art.
+  2621 (c.c.)".
 - **The points of the document's own lists** are not taken for letters of an article: in "(i) act on
   instructions, Article 28(3)(a), (ii) keep the data confidential" the "(ii)" comes after "(i)", and is the
   next point. In "(f) the processor shall: (i) act on instructions, (ii) help, Article 28(3)(a), (g) audits"
@@ -1123,6 +1129,12 @@ changes = recheck(build_lock(check), default_source())
   the terms", "Il GDPR riprende l'art. 7 della direttiva 95/46/CE e l'art. 8 sui dati sensibili".
   It goes to none in "Directive 1996/71/EC was amended by Directive (EU) 2018/957.
   Article 3 now refers to remuneration".
+- An act named alone and followed by an article takes it, also when the brackets after the article
+  say whose it is: in "Si applicano GDPR, art. 50 (AI Act) e art. 21 (NIS2)" article 50 is looked
+  for in the GDPR. In "Si applicano GDPR, AI Act (art. 50) e NIS2 (art. 21)" each has its own.
+- After another article on the same line, an act followed by its short name in brackets does not keep its
+  article from the act in the next brackets: in "art. 5 dell'AI Act; Regolamento (UE) 2016/679 (GDPR), art. 33
+  (NIS2, art. 23)" article 33 is looked for in NIS2.
 - How often: on 29 December 2026 the 852 titles on CELLAR, Italian and English counted apart, of
   the regulations and directives that name Parliament and Council and repeal or replace an act
   were each written in "Visto il [...], in particolare l'articolo 5." or "Having regard to [...],

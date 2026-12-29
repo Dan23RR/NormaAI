@@ -4612,6 +4612,9 @@ _BEFORE_GAP = (
     r"(?:(?:su[oa]|suoi|sue|its|their)[^\S\n]+)?)?"
 )
 _BEFORE_GAP_RE = re.compile(_BEFORE_GAP, re.IGNORECASE)
+_A_BRACKET_ENDS_RE = re.compile(r"[)\]]")
+_ALONE_IN_IT_RE = re.compile(r"[^\S\n]*[)\]]")
+_A_LIST_OPENS_RE = re.compile(r"[:\-–]")
 # Not a comma, a dash or a bracket that opens: "D.P.R. 357/1997 (Regolamento recante attuazione
 # della direttiva 92/43/CEE), art. 5" has the article after the bracket the directive is in.
 _NOT_TIED_RE = re.compile(r"[:)\]\w]")
@@ -5416,6 +5419,24 @@ _COMPANY_RE = re.compile(
 )
 
 
+def _in_a_bracket(text: str, start: int, end: int) -> bool:
+    """Whether a bracket that opens after ``start`` is still open at ``end``."""
+    between = text[start:end]
+    return between.count("(") > between.count(")") or between.count("[") > between.count("]")
+
+
+def _is_a_note(text: str, first: _Mention, ref: Reference, inside: _Mention) -> bool:
+    """Whether ``inside`` is in brackets after an article that has ``first`` right before it, and
+    is not the act of that article: "GDPR, art. 33 (NIS2, art. 23)". It is its act after a colon
+    or a dash, when the brackets hold nothing else: "Reati presupposto del D.Lgs. 231/2001: art.
+    640-ter (c.p.), art. 2621 (c.c.)"."""
+    return _in_a_bracket(text, ref.end, inside.start) and not (
+        _A_LIST_OPENS_RE.search(text, first.end, ref.start)
+        and _ALONE_IN_IT_RE.match(text, inside.end)
+        and not _of_before_1999(inside.act)
+    )
+
+
 def _said_after(doc: _Doc, ref: Reference, heading: bool, start: int | None = None) -> _Said | None:
     """What the words right after a reference say of the act it belongs to.
 
@@ -5903,6 +5924,7 @@ def _link_acts(
     possessive = [False] * count  # "al suo art. 1"
     said_after = [False] * count  # "art. 5 del presente Contratto": the words come after it
     said_of: dict[int, _Said | None] = {}  # what the words after each reference say
+    in_note: dict[int, int] = {}  # the act in the brackets after a reference, when not its act
 
     def set_raw(i: int, start: int, end: int) -> None:
         raw_end[i] = max(end, refs[i].end)
@@ -5930,8 +5952,45 @@ def _link_acts(
             opens = refs[i].start - begins[i] <= _HEADING_INDENT and bool(
                 _HEADING_BEFORE_RE.fullmatch(text, begins[i], refs[i].start)
             )
-            said_of[i] = _said_after(doc, refs[i], opens)
+            said = _said_after(doc, refs[i], opens)
+            if said and said.what == "mention":
+                first = right_before(i)
+                if first is not None and in_a_note(i, first, mentions[said.k]):
+                    in_note[i], said = said.k, None
+            said_of[i] = said
         return said_of[i]
+
+    def in_a_note(i: int, first: _Mention, inside: _Mention) -> bool:
+        """``_is_a_note`` for reference ``i``. An act in the brackets after the article before is
+        not right before this one: "art. 33 [NIS2], art. 19 [DORA]"."""
+        if (
+            i > 0
+            and refs[i - 1].start >= begins[i]
+            and _in_a_bracket(text, refs[i - 1].end, first.start)
+            and _A_BRACKET_ENDS_RE.search(text, first.end, refs[i].start)
+        ):
+            return False
+        return _is_a_note(text, first, refs[i], inside)
+
+    def right_before(i: int) -> _Mention | None:
+        """The act right before reference ``i``, on the same line: "GDPR, art. 13", also when
+        it is the last of acts named side by side ("del Regolamento (UE) 2016/679 e del d.lgs.
+        196/2003, art. 2-ter"). Not the act of the article before ("Article 1229 of the Civil
+        Code, Article 3"), nor the one written after it as "(NIS2)". With "[NIS2]" or "(cfr.
+        NIS2)" it is, and ``in_a_note`` says what follows."""
+        start = refs[i].start
+        k = bisect_right(ends, start) - 1
+        while k >= 0 and ends[k] >= max(begins[i], start - _BEFORE_WINDOW):
+            if _BEFORE_GAP_RE.fullmatch(text, ends[k], start):
+                if i > 0 and refs[i - 1].start >= begins[i]:
+                    said = says(i - 1)
+                    if said and said.what == "mention" and said.k == k:
+                        return None
+                    if in_note.get(i - 1) == k and _A_BRACKET_ENDS_RE.search(text, ends[k], start):
+                        return None
+                return mentions[k]
+            k -= 1
+        return None
 
     def kind_said(i: int, said: _Said, after: bool = True) -> None:
         """Reference ``i`` is written with a bare kind of act: "art. 13 del Regolamento",
@@ -5968,6 +6027,8 @@ def _link_acts(
         state[i] = what
 
     # ── What is written at each reference ──
+    for i in range(count):
+        says(i)  # in this order: each one asks what the words after the one before it say
     for i in range(count - 1, -1, -1):
         ref = refs[i]
         set_raw(i, ref.start, ref.end)
@@ -6095,20 +6156,9 @@ def _link_acts(
                 after = None
             gap = _GAP_RE.match(text, tail_end)
             written = after is not None and after.start == (gap.end() if gap else tail_end)
-        # The act right before it, on the same line: "GDPR, art. 13", also when it is the
-        # last of acts named side by side ("del Regolamento (UE) 2016/679 e del d.lgs.
-        # 196/2003, art. 2-ter"). Not the act of the article before: "Article 1229 of
-        # the Civil Code, Article 3".
         before: _Mention | None = None
         if not written and not arabic:
-            k = bisect_right(ends, ref.start) - 1
-            while k >= 0 and ends[k] >= max(line_start, ref.start - _BEFORE_WINDOW):
-                if _BEFORE_GAP_RE.fullmatch(text, ends[k], ref.start):
-                    taken = i > 0 and refs[i - 1].start >= line_start and says(i - 1)
-                    if not (taken and taken.what == "mention" and taken.k == k):
-                        before = mentions[k]
-                    break
-                k -= 1
+            before = right_before(i)
             # "Regulation (EU) 2016/679, repealing Directive 95/46/EC, Article 33(1)": of the
             # regulation (see ``_named_by_titles``). "Il D.Lgs. 138/2024, di recepimento della
             # direttiva (UE) 2022/2555, art. 21, par. 2" is written as the directive's.
@@ -6141,7 +6191,15 @@ def _link_acts(
         possessive[i] = bool(_POSSESSIVE_BEFORE_RE.search(words_before))
         # "Codice privacy, art. 2-ter, e la Direttiva ...": the closer act wins. "Il GDPR
         # nel suo art. 5 e il Codice privacy": the article is of the act just named.
-        if after and before and (possessive[i] or ref.start - before.end < after.start - ref.end):
+        if (
+            after
+            and before
+            and (
+                possessive[i]
+                or ref.start - before.end < after.start - ref.end
+                or in_a_note(i, before, after)
+            )
+        ):
             after = None
         by_of[i] = by
         if not written and not before:

@@ -198,7 +198,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
   <section class="block" aria-labelledby="calc-h">
     <h2 id="calc-h">La tua impresa</h2>
-    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. L'obbligo riguarda le società di capitali e le società di persone i cui soci hanno tutti responsabilità limitata; banche e assicurazioni in qualunque forma. Fondazioni, associazioni ed enti pubblici di regola non rientrano. La verifica vale per le imprese con sede nell'Unione: per quelle di paesi terzi, anche quotate nell'Unione, le regole sono altre (direttiva 2013/34/UE, art. 40 bis; direttiva (UE) 2022/2464, art. 5, par. 2). Le risposte restano nel tuo browser finché non decidi di inviarle.</p>
+    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. L'obbligo riguarda le società di capitali e le società di persone i cui soci hanno tutti responsabilità limitata; banche e assicurazioni in qualunque forma. Fondazioni, associazioni ed enti pubblici di regola non rientrano. La verifica vale per le imprese con sede nell'Unione. Per quelle di paesi terzi contano i ricavi fatti nell'Unione (direttiva 2013/34/UE, art. 40 bis) e, se sono quotate nell'Unione, anche queste due soglie (direttiva (UE) 2022/2464, art. 5, par. 2). Le risposte restano nel tuo browser finché non decidi di inviarle.</p>
 
     <form id="calc" novalidate>
       <div class="grid">
@@ -434,7 +434,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
 
   // Art. 40 bis of directive 2013/34/EU as amended by directive (EU) 2026/470, and art. 5
   // of D.Lgs. 125/2024, not yet amended (Normattiva, 2026-12-28).
-  var THIRD = "<li><strong>Gruppi di paesi terzi.</strong> Se la tua società o succursale fa capo a un'impresa con sede fuori dall'Unione, l'obbligo può nascere anche sotto queste soglie: quando il gruppo ha superato 450 milioni di euro di ricavi nell'Unione in ciascuno degli ultimi due esercizi, e la società o la succursale 200 milioni nell'esercizio precedente. Vale dagli esercizi che iniziano dal 1° gennaio 2028 (direttiva 2013/34/UE, art. 40 bis). Finché l'Italia non recepisce la direttiva (UE) 2026/470, il D.Lgs. 125/2024, art. 5, indica soglie più basse: 150 milioni per il gruppo, 40 per la succursale e nessuna per la società figlia, se è una grande impresa o una PMI quotata.</li>";
+  var THIRD = "<li><strong>Gruppi di paesi terzi.</strong> Se la tua società o succursale fa capo a un'impresa con sede fuori dall'Unione, l'obbligo può nascere anche sotto queste soglie: quando il gruppo ha superato 450 milioni di euro di ricavi nell'Unione in ciascuno degli ultimi due esercizi, e la società o la succursale 200 milioni nell'esercizio precedente. La succursale è obbligata solo se il gruppo non ha una società figlia nell'Unione. Vale dagli esercizi che iniziano dal 1° gennaio 2028 (direttiva 2013/34/UE, art. 40 bis). Finché l'Italia non recepisce la direttiva (UE) 2026/470, il D.Lgs. 125/2024, art. 5, indica soglie più basse: 150 milioni per il gruppo, 40 per la succursale e nessuna per la società figlia, se è una grande impresa o una PMI quotata.</li>";
 
   // Who already reported: the Italian exclusion starts with the financial years of 2026.
   var WAVE1 = "<li><strong>Rendiconti già dall'esercizio 2024.</strong> La direttiva lascia agli Stati membri la possibilità di esentare, per gli esercizi che iniziano tra il 1° gennaio 2025 e il 31 dicembre 2026, chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma). In Italia l'esclusione parte dagli esercizi iniziati dal 1° gennaio 2026: per l'esercizio iniziato nel 2025 l'obbligo di chi rendicontava già resta.</li>";
@@ -474,7 +474,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       var reason;
       if (empOver && !revOver) reason = "Superi la soglia dei dipendenti ma non quella dei ricavi. Le due soglie valgono insieme, quindi " + outNow + ". Ci entri se anche i ricavi superano i 450 milioni di euro, per crescita o per un cambio di perimetro.";
       else if (revOver && !empOver) reason = "Superi la soglia dei ricavi ma non quella dei dipendenti. Le due soglie valgono insieme, quindi " + outNow + ". Ci entri se anche i dipendenti medi superano i 1.000, per assunzioni o per un consolidamento.";
-      else reason = "Sei sotto entrambe le soglie, quindi " + outNow + ", ma a ridosso di una delle due. Per entrare dovresti superare insieme 1.000 dipendenti medi e 450 milioni di euro di ricavi netti.";
+      else reason = "Non superi nessuna delle due soglie, quindi " + outNow + ", ma sei a ridosso di almeno una. Per entrare dovresti superare insieme 1.000 dipendenti medi e 450 milioni di euro di ricavi netti.";
       title = (wave1 ? "Con le nuove soglie" : "Oggi") + " sei fuori dall'obbligo CSRD"
         + (near ? ", ma vicino al confine." : over ? ": superi una sola delle due soglie." : ", ma vicino a una delle due soglie.");
       body = reason;

@@ -55,6 +55,7 @@ export const RULE_SOURCES = {
   csrdItalyLegalForm: 'dlgs-125-2024-2-1',
   csrdItalyListedSubsidiary: 'dlgs-125-2024-7-5',
   csrdItalyThirdCountry: 'dlgs-125-2024-5-2',
+  csrdItalyLarge: 'dlgs-125-2024-1-1-n',
 
   csdddThresholds: 'csddd-2-1-a',
   csdddParent: 'csddd-2-1-b',
@@ -191,6 +192,9 @@ export const CSRD_RULES = {
   turnoverMarginEur: { min: 380_000_000, max: 550_000_000 },
   nonEuTurnoverEur: 450_000_000,
   nonEuSubsidiaryTurnoverEur: 200_000_000,
+  /** Legislative Decree 125/2024, Art. 1(1)(n): a large company exceeds two limits out of three. The third one, a
+   *  balance sheet total of EUR 25 million, is not among the questions. */
+  italyLarge: { employees: 250, turnoverEur: 50_000_000 },
 } as const
 
 export const CSDDD_RULES = {
@@ -302,6 +306,7 @@ function csrdNotes(input: ScopeInput, ctx: TextContext, band?: CsrdBand): { note
       'csrdThirdCountryUnion',
       'csrdThirdCountrySubsidiary',
       'csrdItalyThirdCountry',
+      'csrdItalyLarge',
       'csrdItalyListedSubsidiary',
     )
   }
@@ -438,9 +443,12 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
     }
   }
 
-  // Below the thresholds on its own, but large enough to publish the report of a parent outside the Union: the seat of
-  // the parent is not among the questions, so the outcome depends on it.
-  const mayReportForParent = input.groupRole === 'subsidiary' && turnover > CSRD_RULES.nonEuSubsidiaryTurnoverEur
+  // Below the thresholds on its own, but it may have to publish the report of a parent outside the Union: the seat of
+  // the parent is not among the questions, so the outcome depends on it. Until transposition the Italian decree has no
+  // turnover threshold for the subsidiary, if it is a large company or a listed small or medium one.
+  const mayReportForParent =
+    input.groupRole === 'subsidiary' &&
+    (employees > CSRD_RULES.italyLarge.employees || turnover > CSRD_RULES.italyLarge.turnoverEur || input.listedEu)
   return {
     framework,
     status: mayReportForParent ? 'conditional' : 'out_of_scope',

@@ -117,6 +117,10 @@ describe('CSRD result', () => {
     const r = result(company({ employees: 900, turnoverEur: 100 * M }), 'CSRD')
     expect(r.status).toBe('conditional')
     expect(r.reasons[0]).toMatch(/dovresti superare insieme 1\.000 dipendenti medi e 450 milioni/)
+    // The same sentence stands when both numbers are close, or equal to the thresholds.
+    for (const both of [company({ employees: 900, turnoverEur: 430 * M }), company({ employees: 1000, turnoverEur: 450 * M })]) {
+      expect(result(both, 'CSRD').reasons[0]).toContain('Non superi nessuna delle due soglie, ma sei a ridosso di almeno una.')
+    }
   })
   it('quotata lontana dalle soglie: fuori, con che cosa dice ancora il decreto italiano', () => {
     const r = result(company({ employees: 120, turnoverEur: 30 * M, listedEu: true }), 'CSRD')
@@ -170,15 +174,27 @@ describe('CSRD result', () => {
     expect(ids(r)).toEqual(
       expect.arrayContaining(['dir-2013-34-40bis-1-ue', 'dir-2013-34-40bis-1-figlia', 'dlgs-125-2024-7-5']),
     )
-    // At EUR 200 million or less, and on a company that belongs to no group, the outcome does not depend on a parent.
-    expect(result(company({ employees: 400, turnoverEur: 200 * M, groupRole: 'subsidiary' }), 'CSRD').status).toBe('out_of_scope')
+    // On a company that belongs to no group the outcome does not depend on a parent.
     expect(result(company({ employees: 400, turnoverEur: 250 * M }), 'CSRD').status).toBe('out_of_scope')
   })
   // Legislative Decree 125/2024, Art. 5(1) and (2): in force until Italy transposes Directive (EU) 2026/470.
   it('figlia di un gruppo extra UE: dice anche le soglie più basse del decreto italiano', () => {
     const r = result(company({ employees: 300, turnoverEur: 60 * M, groupRole: 'subsidiary' }), 'CSRD')
     expect(r.notes.join(' ')).toContain('150 milioni per il gruppo e nessuna per la figlia')
-    expect(ids(r)).toContain('dlgs-125-2024-5-2')
+    expect(ids(r)).toEqual(expect.arrayContaining(['dlgs-125-2024-5-2', 'dlgs-125-2024-1-1-n']))
+  })
+  // Art. 1(1)(n): a large company exceeds two limits out of three, and the balance sheet total is not asked. One limit
+  // exceeded is enough to say that it depends; none, on a company that is not listed, is not.
+  it.each([
+    [300, 200, false, 'conditional'],
+    [251, 10, false, 'conditional'],
+    [120, 51, false, 'conditional'],
+    [250, 50, true, 'conditional'],
+    [250, 50, false, 'out_of_scope'],
+  ] as const)('figlia con %i dipendenti e %i milioni, quotata %s: %s', (employees, millions, listedEu, status) => {
+    const r = result(company({ employees, turnoverEur: millions * M, listedEu, groupRole: 'subsidiary' }), 'CSRD')
+    expect(r.status).toBe(status)
+    expect(r.headline.includes('sede fuori dall’Unione')).toBe(status === 'conditional')
   })
   it('dati mancanti: non valutato', () => {
     const r = result(company({ employees: null, turnoverEur: null }), 'CSRD')

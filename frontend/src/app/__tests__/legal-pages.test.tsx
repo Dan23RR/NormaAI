@@ -57,7 +57,7 @@ describe('legal and method pages', () => {
   it('security: says what is true of the code today', async () => {
     await show(<SecurityPage />)
     const main = screen.getByRole('main')
-    expect(main).toHaveTextContent('Ultimo aggiornamento: 28 dicembre 2026')
+    expect(main).toHaveTextContent('Ultimo aggiornamento: 29 dicembre 2026')
     // one dated status line while no backend is configured, and no promise of days
     expect(main).toHaveTextContent('Gli account sono sospesi. Il sito pubblico, le due verifiche gratuite e la demo con dati di esempio funzionano.')
     expect(main).toHaveTextContent('Ultimo aggiornamento di questo stato: 28 dicembre 2026.')
@@ -93,7 +93,7 @@ describe('legal and method pages', () => {
       expect(main).toHaveTextContent('Accounts are suspended. The public site, the two free checkers and the demo with sample data work.')
       expect(main).toHaveTextContent('This status was last updated on 28 December 2026.')
       if (Page !== MetodoPage) {
-        expect(main).toHaveTextContent('Last updated: 28 December 2026')
+        expect(main).toHaveTextContent('Last updated: 29 December 2026')
         expect(main).toHaveTextContent('No backup is running.')
         expect(main).not.toHaveTextContent('new server')
       }
@@ -116,7 +116,7 @@ describe('legal and method pages', () => {
     expect(main).not.toHaveTextContent('Invio del Codex e ricontatto sullo stesso tema a chi lo ha richiesto: legittimo interesse')
     expect(main).toHaveTextContent('Senza consenso, per il Codex non è registrato nulla che ti identifichi')
     expect(main).not.toHaveTextContent(/scade dopo 30 giorni|EUR-Lex e Normattiva/)
-    expect(main).toHaveTextContent('Ultimo aggiornamento: 28 dicembre 2026')
+    expect(main).toHaveTextContent('Ultimo aggiornamento: 29 dicembre 2026')
     // what the code is designed to do, and nothing said of a server that is not there
     expect(main).toHaveTextContent('lo script di backup è progettato per copiare il database ogni notte')
     expect(main).not.toHaveTextContent(/restano indicizzati|con la loro rotazione|configurazione in uso|non ancora costituito/)
@@ -145,7 +145,7 @@ describe('legal and method pages', () => {
     // who and price: there is no pilot
     expect(main).toHaveTextContent('NormaAI è un prototipo tenuto dalla persona indicata qui sopra')
     expect(main).not.toHaveTextContent(/pilot/i)
-    expect(main).toHaveTextContent('Ultimo aggiornamento: 28 dicembre 2026')
+    expect(main).toHaveTextContent('Ultimo aggiornamento: 29 dicembre 2026')
     expect(main).toHaveTextContent('Non è richiesto né incassato alcun pagamento.')
     expect(main).not.toHaveTextContent('si impegna a mantenere aggiornate')
     // law and court
@@ -168,7 +168,7 @@ describe('legal and method pages', () => {
     expect(main).toHaveTextContent('The operator is liable for damage caused by wilful misconduct or gross negligence')
     expect(main).not.toHaveTextContent(/pilot/i)
     expect(main).toHaveTextContent('No payment is requested or collected.')
-    expect(main).toHaveTextContent('Last updated: 28 December 2026')
+    expect(main).toHaveTextContent('Last updated: 29 December 2026')
     expect(main).toHaveTextContent('These terms are governed by Italian law.')
     expect(main).toHaveTextContent('Art. 66-bis of the Italian Consumer Code')
   })
@@ -184,7 +184,7 @@ describe('legal and method pages', () => {
 
   it('cookie: lists exactly the keys of storage-keys.ts', async () => {
     await show(<CookiePage />)
-    expect(screen.getByRole('main')).toHaveTextContent('Ultimo aggiornamento: 28 dicembre 2026')
+    expect(screen.getByRole('main')).toHaveTextContent('Ultimo aggiornamento: 29 dicembre 2026')
     expect(screen.getByRole('main')).toHaveTextContent('il token scade dopo 15 minuti e viene rinnovato')
     expect(screen.getByRole('main')).toHaveTextContent('Vercel Web Analytics, che non usa cookie e raccoglie')
     const cells = screen.getAllByRole('cell').map((cell) => cell.textContent)

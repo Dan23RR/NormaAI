@@ -248,6 +248,11 @@
     /* The lines of a scheme wrap: on a phone the answer at their end was out of sight. */
     pre{ white-space:pre-wrap; overflow-wrap:anywhere; }
   }
+  /* The widest tables were cut on the right, with nothing to say that they scroll. */
+  @media screen and (max-width:480px){
+    td.nowrap, th.nowrap{ white-space:normal; }
+    thead th, tbody td{ padding:5pt 4pt; hyphens:auto; }
+  }
 
   /* Print refinements */
   @media print{

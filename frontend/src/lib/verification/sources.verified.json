@@ -2005,6 +2005,20 @@
       "fingerprint": "sha256:3863e3811efc24d2439217e0a628aa23ccf075c1d5ca452c1cb66a2a28d3fa16"
     },
     {
+      "id": "dlgs-125-2024-1-1-n",
+      "status": "verified",
+      "verified_on": "2026-12-29",
+      "checked_on": "2026-12-29",
+      "version": "vigente al 2026-12-29",
+      "version_label": "testo vigente al 2026-12-29 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2024-09-25",
+      "official_quote": "imprese di grandi dimensioni»: le società che alla data di chiusura del bilancio abbiano superato, nel primo esercizio di attività o successivamente per due esercizi consecutivi, due dei seguenti limiti:\n1) totale dello stato patrimoniale: euro 25.000.000;\n2) ricavi netti delle vendite e delle prestazioni: euro 50.000.000;\n3) numero medio dei dipendenti occupati durante l'esercizio: 250",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art1",
+      "detail": null,
+      "fingerprint": "sha256:61210b9839e61634a937846a09258678962da8e1bbb99d3dd1c8a1239e1f9ba3"
+    },
+    {
       "id": "dlgs-125-2024-17-1-b",
       "status": "verified",
       "verified_on": "2026-12-28",

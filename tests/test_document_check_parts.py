@@ -219,7 +219,8 @@ def test_what_may_be_a_part_of_a_judgment_is_no_mistake_and_is_said(text, part):
         ("Vale l'art. 5 (Principi applicabili), par. 9, GDPR.", "«par. 9» non controllato"),
         ("Vale l'art. 5 GDPR, in particolare il par. 9.", "«par. 9» non controllato"),
         ("Vale l'art. 6, par. 1, lett. a) e lett. z), GDPR.", "«lett. z)» non controllato"),
-        ("Vale il n. 9 del secondo comma dell'art. 5 GDPR.", "«n. 9» non controllato"),
+        ("Si applica l'art. 640 cpv. c.p.", "«cpv.» non controllato"),
+        ("Si applica il capoverso dell'art. 640 c.p.", "«capoverso» non controllato"),
         (
             "Vale l'art. 5 GDPR (primo e nono paragrafo).",
             "«primo e nono paragrafo» non controllato",
@@ -326,6 +327,54 @@ def test_a_paragraph_with_its_letter_before_the_article(text, outcomes):
 )
 def test_a_paragraph_or_a_letter_that_is_not_there_before_the_article(text, cited):
     assert _outcomes(text) == [(cited, False)]
+
+
+@pytest.mark.parametrize(
+    "of",
+    "dello stesso|del medesimo|del citato|del già citato|del sopra citato|del più volte "
+    "richiamato|del predetto|di tale|del".split("|"),
+)
+def test_the_parts_before_the_same_article(of):
+    """The blind test of 29 December 2026: "comma 5 dello stesso art. 1-bis" lost its comma."""
+    for number, fine in ((1, True), (9, False)):
+        text = f"Vale il comma {number} {of} art. 24 del D.Lgs. 138/2024."
+        assert _outcomes(text) == [(f"art. 24, comma {number}", fine)]
+    assert _outcomes(f"Vale il par. 1, lett. z), {of} art. 6 del GDPR.") == [
+        ("art. 6, par. 1, lett. z)", False)
+    ]
+    assert _outcomes(f"Vale la lett. z) {of} art. 6, par. 1, del GDPR.") == [
+        ("art. 6, par. 1, lett. z)", False)
+    ]
+    assert _outcomes(f"Vale il punto 27 {of} art. 4 del GDPR.") == [("art. 4, punto 27", False)]
+    assert _outcomes(f"Vale il nono comma {of} art. 24 del D.Lgs. 138/2024.") == [
+        ("art. 24, comma 9", False)
+    ]
+
+
+def test_the_point_before_the_paragraph():
+    """The points of Article 5 are not numbered: the outcome says that 9 was not looked for."""
+    text = "Vale il n. 9 del secondo comma dell'art. 5 GDPR."
+    [found] = check_text(text, _Source(), lang="IT", today="2026-12-29").findings
+    assert outcome(found) == "Riferimento valido (punto 9 non controllato)"
+    assert found.provision.cited == "art. 5, comma 2, punto 9"
+
+
+def test_the_act_of_the_article_already_cited():
+    """The words that point back are now in the reference, and no longer before it."""
+    first = "Il GDPR non basta. Vale l'art. 24 del D.Lgs. 138/2024."
+    for number, fine in ((2, True), (9, False)):
+        text = f"{first} Il comma {number} dello stesso art. 24 dice di più."
+        assert _outcomes(text) == [("art. 24", True), (f"art. 24, comma {number}", fine)]
+
+
+@pytest.mark.parametrize("of", ["of the same", "of the said", "of the above-mentioned", "of that"])
+def test_the_parts_before_the_same_article_in_english(of):
+    for number, fine in ((1, True), (9, False)):
+        text = f"Paragraph {number} {of} Article 5 GDPR applies."
+        assert _outcomes(text) == [(f"art. 5, par. {number}", fine)]
+    assert _outcomes(f"Point (z) {of} Article 6(1) GDPR applies.") == [
+        ("art. 6, par. 1, lett. z)", False)
+    ]
 
 
 def test_a_second_paragraph_given_to_another_article():

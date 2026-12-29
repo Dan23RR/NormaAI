@@ -71,6 +71,7 @@ from typing import TYPE_CHECKING
 
 from src.agents.citation_verifier import MIN_QUOTE_CHARS, MIN_QUOTE_WORDS
 from src.crawler.normattiva.urn_validator import URNValidator
+from src.document_check.letters import OF_THE, SAME
 from src.document_check.letters import after as letters_after
 from src.document_check.letters import cited as cited_letters
 from src.document_check.letters import end_of_list as end_of_letters
@@ -1739,7 +1740,7 @@ _PAR_WORD = (
     r"(?:paragrafi|paragrafo|parr\.|par\.|paragraphs|paragraph|paras\b\.?|para\b\.?"
     r"|commi|comma|co\.|cc?\.(?=\s*\d)|§§?)"
 )
-_OF_ARTICLE = r"(?:dell['’]\s*(?:articolo|art\b\.?)|of\s+(?:article|art\b\.?))"
+_OF_ARTICLE = rf"(?:{OF_THE}(?:articolo|article|art\b\.?))"
 # After the word: "1", "1, 2 e 5", "1-3", "da 1 a 3 e 5", "1 to 3".
 _PAR_LIST = (
     rf"(?:(?:da(?:l|ll['’])?|from)\s+{_PAR}\s+(?:al?|all['’]|to)\s*{_PAR}"
@@ -1871,13 +1872,13 @@ _ENDS_WITH_A_LETTER_RE = re.compile(r"(?<![a-z])[a-z]\s?\)?\s*$", re.IGNORECASE)
 # else: "punto 5 dell'allegato III", "point 5 of Annex III", "punto 2 dell'art. 9".
 _OF_SOMETHING_ELSE_RE = re.compile(
     r"\s*(?:,\s*)?(?:(?:del|of|dell['’]anno)\s+\d"
-    r"|(?:dell['’]\s*|del\s+|of\s+)(?:the\s+)?(?:allegat|annex|articol|article|art\b))",
+    rf"|{OF_THE}(?:allegat|annex|articol|article|art\b))",
     re.IGNORECASE,
 )
 # The same before the article: "punto 27 dell'articolo 4", "points (7) and (27) of Article 4".
 _POINT_OF_ARTICLE_RE = re.compile(
     rf"\b(?P<points>(?:point|punto|numero|n\.)\s*{_ONE_POINT}|{_POINT_LIST})"
-    r"\s*(?:,\s*)?(?:dell['’]\s*|of\s+)$",
+    rf"\s*(?:,\s*)?{OF_THE}$",
     re.IGNORECASE,
 )
 # After a letter, one more paragraph of the same article: "art. 30, par. 2, lett. a), e par.
@@ -2536,6 +2537,7 @@ _ANY_PART = (
     rf"|(?:n\.|num\.|numero|no\.)\s*\d{{1,3}}(?:[\s-]?(?:{_LATIN})\b)?"
     rf"(?:\s?\)|{_NOT_OF_AN_ACT}{_AFTER_A_NUMBER})"
     r"|\(\d{1,2}\)\s?\([a-z]{1,2}\)"  # "Article 6 GDPR (1)(h)"
+    r"|capoverso\b|cpv\b\.?"  # "art. 640 cpv. c.p."
 )
 _ONE_PART_RE = re.compile(rf"\b(?P<part>{_ANY_PART})", re.IGNORECASE)
 # One more part after the reference: ", par. 9", "- par. 9", ": par. 9", "e la lett. h)".
@@ -2549,7 +2551,8 @@ _NEXT_PART_RE = re.compile(
 # The parts right before the article: "nono paragrafo dell'art. 33", "paragraph 2 of Articles
 # 13 and 14", "the second sentence of Article 5(3)".
 _PARTS_BEFORE_RE = re.compile(
-    r"(?:\s*(?:,\s*)?(?:dell['’]\s?|de(?:l|lla|llo|gli|i|lle)\s+|of\s+(?:the\s+)?))$",
+    rf"(?:\s*(?:,\s*)?(?:dell['’]\s?|de(?:l|lla|llo|gli|i|lle)\s+{SAME}?|di\s+{SAME}"
+    rf"|of\s+(?:the\s+)?{SAME}?))$",
     re.IGNORECASE,
 )
 _LETTER_NAMED_RE = re.compile(
@@ -2580,7 +2583,7 @@ def _named_by(part: re.Match[str]) -> set[str] | None:
         found = set(_points_listed(part.group()))
     for bracketed, bare in _LETTER_NAMED_RE.findall(part.group()[len(part.group("para") or "") :]):
         found.add(re.sub(r"[\s-]+", "", bracketed or bare).lower())
-    return found
+    return found or None  # "capoverso"
 
 
 def _given_to_an_act(text: str, at: int, acts: Collection[int]) -> bool:
@@ -2632,7 +2635,7 @@ def _parts_not_read(
         for part in chain:
             look_at(part)
 
-    before = _PARTS_BEFORE_RE.search(text, max(line, ref.start - 12), ref.start)
+    before = _PARTS_BEFORE_RE.search(text, max(line, ref.start - 30), ref.start)
     if before:
         # The last part that ends where those words start.
         for m in _ONE_PART_RE.finditer(text, max(line, before.start() - 60), before.start()):
@@ -3651,6 +3654,8 @@ _NEXT_BEFORE_RE = re.compile(
 _PLURAL_ARTICLES_RE = re.compile(r"artt\.|articoli\b|articles\b", re.IGNORECASE)
 # "il medesimo art. 6", "the said Article 6": the article already cited.
 _SAME_BEFORE_RE = re.compile(rf"(?:{_BACK})[^\S\n]+$", re.IGNORECASE)
+# The same words in a reference that starts with its paragraph: "comma 5 dello stesso art. 6".
+_SAME_INSIDE_RE = re.compile(rf"(?:{_BACK})\s+(?:articolo|article|art\b)", re.IGNORECASE)
 # "il Regolamento aziendale, il cui art. 12": the article of what is named just before.
 _WHOSE_RE = re.compile(r"(?:\b(?:il|la|i|le)[^\S\n]+cui|\bwhose)[^\S\n]+$", re.IGNORECASE)
 # "art. 5.3", "Art. 6.1": the numbering of a contract or a policy, never of a law.
@@ -5385,7 +5390,11 @@ def _link_acts(
             previous = said_on.get(line)  # the reference before this one on the line
             words_before = text[max(line_start, ref.start - 40) : ref.start]
             decided = False
-            if _SAME_BEFORE_RE.search(words_before) or _SAME_AFTER_RE.match(text, ref.end):
+            if (
+                _SAME_BEFORE_RE.search(words_before)
+                or _SAME_INSIDE_RE.search(text, ref.start, ref.end)
+                or _SAME_AFTER_RE.match(text, ref.end)
+            ):
                 # "il medesimo art. 6", "ex art. 7 cit.": the article cited last with that
                 # number.
                 again = next(

@@ -51,6 +51,13 @@ _UNIT = (
     r"|(?:first|second|third|fourth)\s+sub-?paragraph)"
 )
 _FROM = r"(?:(?:da|dalla|from)\s+)?"
+# "comma 5 dello stesso art. 1-bis", "paragraph 9 of the said Article 5".
+SAME = (
+    r"(?:(?:(?:(?:già|più\s+volte)\s+)?(?:(?:sopra\s?|soprac|succ?|sum)?"
+    r"(?:citat|menzionat|richiamat|indicat|ricordat)|predett|suddett|anzidett|stess|medesim|dett)"
+    r"[oaie]|tal[ei]|same|(?:afore)?said|afore-?mentioned|above[- ]?mentioned|that)\s+)"
+)
+OF_THE = rf"(?:dell['’]\s*|del\s+{SAME}?|(?:dello|della|di)\s+{SAME}|of\s+(?:the\s+)?{SAME}?)"
 
 # After a reference: ", lett. b) e f)", ", primo comma, lettera a)", ", point (f)".
 _AFTER_RE = re.compile(
@@ -62,13 +69,11 @@ _BRACKETS_RE = re.compile(
     rf"\s*(?P<list>\(\s*[a-z]{{1,2}}\s*\)(?:{_BETWEEN}\(\s*[a-z]{{1,2}}\s*\))*)", re.IGNORECASE
 )
 # "point (c) of Article 24(3)", after another reference: the letter is of the next one.
-_OF_THE_NEXT_RE = re.compile(
-    r"\s*(?:,\s*)?(?:of\s+|dell['’]\s*)(?:article|articolo|art\b)", re.IGNORECASE
-)
+_OF_THE_NEXT_RE = re.compile(rf"\s*(?:,\s*)?{OF_THE}(?:article|articolo|art\b)", re.IGNORECASE)
 # Before a reference: "point (f) of Article 6(1)", "la lettera f) del paragrafo 1".
 _BEFORE_RE = re.compile(
     rf"{_WORD}\s*{_FROM}(?P<list>{_LIST})\s*(?:,\s*)?"
-    rf"(?:(?:del|of)\s+(?:the\s+)?{_UNIT}\s*(?:,\s*)?)?(?:dell['’]|del|of(?:\s+the)?)\s*$",
+    rf"(?:(?:del|of)\s+(?:the\s+)?{_UNIT}\s*(?:,\s*)?)?(?:{OF_THE}|(?:del|of(?:\s+the)?)\s*)$",
     re.IGNORECASE,
 )
 BEFORE = 90  # how far before a reference its letters are looked for

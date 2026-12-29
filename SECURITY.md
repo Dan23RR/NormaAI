@@ -31,7 +31,7 @@ Full details: [ARCHITECTURE.md](ARCHITECTURE.md), "Security Model" and ADR-2 (ro
 | Surface | With `APP_ENV=production` the API serves no `/docs`, `/redoc` or `/openapi.json` |
 | Input | Typed validation and length caps; prompt-injection patterns are logged (`src/agents/sanitization.py`), not removed |
 | Output | Every Q&A citation is checked word for word against the retrieved corpus text (numbers and short words must coincide; a tenant's upload never counts as official text); abstention in code when nothing is retrieved; CoVe only on request. Gap-analysis and monitor answers are not checked. The PDF reports are marked as AI-generated (AI Act art. 50(2)): document information and XMP metadata (`AIGenerated: true`, the generating system and model) and a line on every page |
-| Secrets | `.env` + `*.pem` gitignored; gitleaks in pre-commit and, in CI, on the commits of each push and pull request |
+| Secrets | `.env` + `*.pem` gitignored; gitleaks in pre-commit and, in CI, on the new commits (pushes to `main`, `develop` and `integration/**`, pull requests to `main` and `integration/**`) |
 | Container | Multi-stage build, non-root user, read-only root filesystem, `cap_drop: ALL` |
 | Supply chain | Dependabot, Trivy (fs + image, report-only in CI; blocking on fixable critical/high in `release.yml`), Bandit, CodeQL, CycloneDX SBOM |
 

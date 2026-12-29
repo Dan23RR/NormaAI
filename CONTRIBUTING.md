@@ -106,10 +106,11 @@ Found in the review of 28 December 2026 and left as they are:
 
 - `_link_acts`, in `src/document_check/extract.py`, is one function of more than 700 lines. Its tests
   are many, but it is hard to change for anybody who did not write it.
-- About 1,650 lines of Python are never used by the product: `src/agents/workflow_presets_loader.py`,
-  `src/nlp/chunking/parent_retriever.py`, `src/nlp/processing/` and `src/crawler/scheduler.py`.
-  `normaai_test_framework/` is not used either.
-- `docling` brings 62 packages and about 870 MB, for a function that is closed. The document check
+- About 1,300 lines of Python are never used by the product: `src/agents/workflow_presets_loader.py`,
+  `src/nlp/chunking/parent_retriever.py` and `src/nlp/processing/`. `normaai_test_framework/` is not
+  used either. The scheduler (`src/crawler/scheduler.py`) starts only when
+  `ACQUISITION_SCHEDULER_ENABLED` is on, and then updates nothing.
+- `docling` brings 65 packages and about 850 MB, for a function that is closed. The document check
   alone needs only `requirements-check.txt`.
 - `langchain`, `passlib`, `factory-boy` and `arize-phoenix` are declared and never imported.
 - The type check that can stop the CI covers ten modules, none of them in `src/document_check/`.

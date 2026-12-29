@@ -92,7 +92,7 @@ Ai sensi dell'art. 28, par. 3, GDPR, il Fornitore si impegna a:
 *Ambiente di esecuzione*
 - In produzione l'unico servizio esposto a internet è Caddy (porte 80 e 443); l'applicazione non ha porte pubbliche (`docker-compose.prod.yml`).
 - Il container dell'applicazione gira con un utente senza privilegi di root, con il filesystem in sola lettura, con tutte le capability Linux tolte salvo `NET_BIND_SERVICE` e con l'opzione `no-new-privileges` (`Dockerfile`, `docker-compose.yml`).
-- I file con le chiavi e le password (`.env`, chiavi `.pem`) sono esclusi dal repository; la CI cerca chiavi e segreti nei commit di ogni invio e di ogni pull request.
+- I file con le chiavi e le password (`.env`, chiavi `.pem`) sono esclusi dal repository; la CI cerca chiavi e segreti nei commit che arrivano ai rami principali, con un invio o con una pull request.
 
 *Documenti controllati*
 - Il file sottoposto al controllo dei riferimenti è letto in memoria: non è scritto su disco, non è conservato e il suo testo non finisce nei log (`SECURITY.md`, sezione "What the document check stores").

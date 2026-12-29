@@ -30,8 +30,9 @@ the [demo with sample data](https://normaai.org/demo).
 
 ## Try it on your computer
 
-You need Git, Python 3.11 or later and an internet connection. No account, no database, no API key.
-The installation takes about a minute and 60 MB.
+You need Git, Python 3.11, 3.12 or 3.13, and an internet connection. No account, no database, no API
+key. The installation takes about a minute and 60 MB. (With Python 3.14 it stops: the version of
+`lxml` that the project uses has no package ready for it.)
 
 On Windows, in PowerShell:
 
@@ -66,18 +67,19 @@ Disposizioni citate: examples/note_en.norma-lock.json
 ```
 
 The first line counts the provisions cited. The second one gives the outcome: to correct, to check
-by hand, fine, not covered. The HTML report shows each finding with the official words and a link to
-the text in force. The lock file (`.norma-lock.json`) keeps the provisions that the document cites.
-With it you can ask later what has changed:
+by hand, fine, not covered. The HTML report lists every reference with a link to its text in force,
+and next to a wrong quote it shows the official words. The lock file (`.norma-lock.json`) keeps the
+provisions that the document cites. With it you can ask later what has changed (on Linux and macOS,
+write `.venv/bin/python` and `/`):
 
-```
-python scripts/check_document.py --ricontrolla examples/note_en.norma-lock.json
+```powershell
+.venv\Scripts\python scripts\check_document.py --ricontrolla examples\note_en.norma-lock.json
 ```
 
 And with `--data` the check says what changed after the date of the document:
 
-```
-python scripts/check_document.py policy.docx --data 2026-03-15
+```powershell
+.venv\Scripts\python scripts\check_document.py policy.docx --data 2026-03-15
 ```
 
 It reads `.docx`, `.pdf` (only PDFs with text, not scans), `.html`, `.txt` and `.md` files. All the
@@ -102,14 +104,18 @@ The rule is in `src/agents/citation_verifier.py`: plain functions, no network, n
 2. The quote must be in the official text, word for word. If the quote leaves out some words and
    says so (`[...]`), every piece must be there, in the same order.
 3. A quote of fewer than 20 characters or 4 words is too common to prove anything. If it has a
-   number or a negation ("48 hours"), the report lists it among the passages that it did not compare.
+   number or a negation ("48 hours"), the report lists it among the passages that it did not judge.
 4. These differences are accepted: punctuation, accents, a word split at the end of a line, and one
    missing or extra letter inside a word of six letters or more ("notifca" for "notifica").
 5. A different number, a different short word or a different letter is never accepted. "48 hours" is
    not "72 hours", and "probabile" is not "improbabile". The report shows the words that differ.
 
-A quote can be literal and still mislead, because of what comes before it. When the word just before
-the quote is "not" or "non", the report says it.
+A quote can be literal and still mislead, because of what comes before it. When a "not" ("non") stands
+just before the quote in the law and not in your document, or the other way round, the report says it.
+
+Not everything between quotation marks is a quote of the law. The title of a document, the words of
+an authority or your own words, when they are not in the official text, are listed apart and are not
+called mistakes. The report says why.
 
 ## How well it works
 

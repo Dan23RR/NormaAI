@@ -26,8 +26,9 @@ guardare la [demo con dati di esempio](https://normaai.org/demo).
 
 ## Provalo sul tuo computer
 
-Servono Git, Python 3.11 o successivo e una connessione a internet. Nessun account, nessuna base di
-dati, nessuna chiave API. L'installazione richiede circa un minuto e 60 MB.
+Servono Git, Python 3.11, 3.12 o 3.13 e una connessione a internet. Nessun account, nessuna base di
+dati, nessuna chiave API. L'installazione richiede circa un minuto e 60 MB. (Con Python 3.14 si ferma:
+la versione di `lxml` che il progetto usa non ha un pacchetto pronto.)
 
 Su Windows, in PowerShell:
 
@@ -49,12 +50,13 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_document.py examples/nota_it.txt
 ```
 
-Il comando scrive accanto al documento un report da aprire nel browser, con il testo ufficiale di ogni
-riferimento, e un file con le disposizioni citate (`.norma-lock.json`). Con quel file chiedi più avanti
-che cosa è cambiato:
+Il comando scrive accanto al documento un report da aprire nel browser. Il report elenca ogni
+riferimento con il collegamento al testo in vigore, e accanto a una citazione sbagliata mostra le
+parole ufficiali. Scrive anche un file con le disposizioni citate (`.norma-lock.json`). Con quel file
+chiedi più avanti che cosa è cambiato (su Linux e macOS scrivi `.venv/bin/python` e `/`):
 
-```
-python scripts/check_document.py --ricontrolla examples/nota_it.norma-lock.json
+```powershell
+.venv\Scripts\python scripts\check_document.py --ricontrolla examples\nota_it.norma-lock.json
 ```
 
 Legge file `.docx`, `.pdf` (solo con il testo, non le scansioni), `.html`, `.txt` e `.md`.

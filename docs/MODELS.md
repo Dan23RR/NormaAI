@@ -288,6 +288,10 @@ current checks. Every run above, re-scored (in brackets, the content checks of t
   and at least 43 of the 90 answerable questions have the number of the expected article
   written in them. No other system answered the same questions, so the numbers do not say
   whether NormaAI does better than the same model asked directly.
+- **What another person can check.** Only the reports of three runs are in the repository
+  (`tests/validation/reports/`: the two of 2026-11-03 and the one of 2026-11-09). Those of the other
+  thirteen runs are not, nor are those of the retrieval-only tables. No report says with which model
+  and which commit it was made: this page gives the model, and the commit of the runs of 24 November.
 - **"Precision 0.3187" and "Suite Pass: NO"** in the stored report of 2026-11-09. Precision is
   the share of the citations of an answer that are the expected one: those answers have 407
   citations, about four each, and the key expects one. The threshold of 0.80 comes from the

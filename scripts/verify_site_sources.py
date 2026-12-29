@@ -110,7 +110,7 @@ USER_AGENT = "normaai-site-source-check"
 NORMATTIVA_API = (
     "https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto-urn"
 )
-CELLAR_RESOURCE = "http://publications.europa.eu/resource/celex/{celex}"
+CELLAR_RESOURCE = "https://publications.europa.eu/resource/celex/{celex}"
 ISO639_3 = {"IT": "ita", "EN": "eng"}
 # A "document" entry is read only from the site of the authority that issued it.
 DOCUMENT_HOSTS = frozenset({"www.acn.gov.it"})

@@ -5,7 +5,7 @@
       "description": "Controlla i riferimenti di legge di pareri, informative e policy sul testo vigente: articoli e citazioni confrontati parola per parola con EUR-Lex e Normattiva. Prototipo open source. Il controllo non usa l’IA generativa.",
       "ogDescription": "Articoli e citazioni di un documento confrontati parola per parola con il testo vigente, UE e italiano. Prototipo open source. Il controllo non usa l’IA generativa.",
       "ogImageAlt": "NormaAI. Controlla i riferimenti di legge dei tuoi documenti sul testo vigente. Esempio: nel documento 48 ore, nel testo vigente dell’articolo 33 del GDPR 72 ore.",
-      "appDescription": "Controllo dei riferimenti di legge nei documenti sul testo vigente UE e italiano, con avviso quando una norma citata cambia; domande sul diritto UE con il passaggio di legge citato; verifiche di ambito e calendario delle scadenze."
+      "appDescription": "L’applicazione di NormaAI, aperta con dati di esempio: controllo dei riferimenti di legge di un documento, domande sul diritto UE con il passaggio citato, verifiche di ambito e calendario delle scadenze. Gli account sono sospesi."
     },
     "header": {
       "nav": "Principale",
@@ -245,7 +245,7 @@
         },
         "2": {
           "who": "PMI e titolari d'azienda",
-          "text": "Controlla i riferimenti delle informative e delle policy che usi prima di rivederle con il tuo consulente, e chiedi che cosa dice un articolo e da quando si applica."
+          "text": "Controlla i riferimenti delle informative e delle policy che usi prima di rivederle con il tuo consulente, e guarda con le due verifiche gratuite se la CSRD e l'articolo 50 dell'AI Act ti riguardano."
         },
         "3": {
           "who": "Compliance officer e uffici legali",
@@ -741,6 +741,7 @@
       "non_disponibile": "Testo ufficiale non raggiungibile",
       "lettera_da_controllare": "Lettera da controllare",
       "senza_negazione": "Citazione senza il «non» che la precede",
+      "negazione_del_documento": "Citazione dopo un «non» del documento",
       "altro_paragrafo": "Citazione in un altro paragrafo",
       "altro_comma": "Citazione in un altro comma",
       "paragrafo_da_controllare": "Numero del paragrafo da controllare",
@@ -820,7 +821,7 @@
     },
     "dependencies": {
       "title": "Norme da cui dipende ({count})",
-      "watched": "Vengono ricontrollate ogni settimana sul testo vigente.",
+      "watched": "Quando il server è acceso, vengono ricontrollate ogni settimana sul testo vigente.",
       "notWatched": "Non vengono ricontrollate in automatico: puoi farlo tu con «Ricontrolla le norme citate».",
       "none": "Nessuna norma registrata: il controllo non ha trovato riferimenti a testi che NormaAI può seguire.",
       "checkedOn": "Controllata sul {version}",
@@ -885,6 +886,10 @@
     "empty": {
       "title": "Compila il profilo e premi Verifica l’ambito",
       "description": "Il risultato dice, per IA nei rapporti di lavoro, NIS, regolamento macchine, AI Act (art. 50), CSRD e CSDDD, se l’obbligo si applica, da quando e su quale passaggio di legge si fonda."
+    },
+    "changed": {
+      "title": "Hai cambiato i dati",
+      "description": "Premi Verifica l’ambito per vedere il risultato aggiornato."
     },
     "form": {
       "loadClient": "Carica da un cliente",
@@ -1019,7 +1024,7 @@
       },
       "submit": "Verifica l’ambito",
       "reset": "Azzera il modulo",
-      "numberError": "Scrivi il numero per intero, solo in cifre: per esempio 4.993.000.000."
+      "numberError": "Scrivi il numero per intero, solo in cifre: per esempio {example}."
     },
     "nis": {
       "sectors": {
@@ -1140,8 +1145,10 @@
         "inReason": "Superi entrambe le soglie cumulative: ricavi netti superiori a 450 milioni di euro e più di 1.000 dipendenti in media (direttiva 2013/34/UE, art. 19 bis, par. 1). La relazione sulla gestione deve includere le informazioni di sostenibilità.",
         "inNote1": "In Italia il D.Lgs. 125/2024 si applica dagli esercizi che iniziano dal {date} alle imprese di grandi dimensioni che non rendicontavano già (art. 17, comma 1, lett. b)).",
         "borderHeadline": "Con le nuove soglie sei fuori dall’obbligo CSRD, ma vicino al confine.",
-        "borderEmployees": "Superi la soglia dei dipendenti ma non quella dei ricavi: poiché la regola è cumulativa, con le nuove soglie sei fuori dall’obbligo, ma basta una crescita dei ricavi o un cambio di perimetro per entrarci.",
-        "borderTurnover": "Superi la soglia dei ricavi ma non quella dei dipendenti: poiché la regola è cumulativa, con le nuove soglie sei fuori dall’obbligo, ma un’assunzione netta o un consolidamento può farti entrare.",
+        "borderHeadlineOne": "Con le nuove soglie sei fuori dall’obbligo CSRD: ne superi una sola delle due.",
+        "borderHeadlineMargin": "Con le nuove soglie sei fuori dall’obbligo CSRD, ma vicino a una delle due.",
+        "borderEmployees": "Superi la soglia dei dipendenti ma non quella dei ricavi: poiché la regola è cumulativa, con le nuove soglie sei fuori dall’obbligo. Ci entri se anche i ricavi superano i 450 milioni di euro, per crescita o per un cambio di perimetro.",
+        "borderTurnover": "Superi la soglia dei ricavi ma non quella dei dipendenti: poiché la regola è cumulativa, con le nuove soglie sei fuori dall’obbligo. Ci entri se anche i dipendenti medi superano i 1.000, per assunzioni o per un consolidamento.",
         "borderMargin": "Sei sotto entrambe le soglie, ma a ridosso di una delle due. Per entrare dovresti superare insieme 1.000 dipendenti medi e 450 milioni di euro di ricavi netti.",
         "borderCheck": "È il caso in cui una verifica puntuale sui dati di bilancio vale di più.",
         "borderNote1": "Le soglie si misurano alla data di chiusura del bilancio: con acquisizioni o riassetti in corso conviene rifare il conto a fine esercizio.",
@@ -1151,7 +1158,8 @@
         "outReason": "Non superi le soglie cumulative dell’art. 19 bis della direttiva 2013/34/UE (ricavi netti superiori a 450 milioni di euro e più di 1.000 dipendenti): l’obbligo diretto non scatta.",
         "noteWave1": "Hai indicato una rendicontazione già in corso. Se non superi le soglie, in Italia l’esclusione vale per gli esercizi che iniziano tra il 1 gennaio 2026 e il 31 dicembre 2027 (D.Lgs. 125/2024, art. 17, comma 3-bis): per l’esercizio iniziato nel 2025 l’obbligo resta. La direttiva (UE) 2022/2464 lascia agli Stati membri la facoltà di esentare gli esercizi 2025 e 2026 (art. 5, par. 2): in un altro Stato membro controlla se l’ha usata.",
         "noteParent": "Capogruppo: le soglie si leggono su base consolidata (direttiva 2013/34/UE, art. 29 bis, par. 1).",
-        "noteSubsidiary": "Società controllata: l’ambito può dipendere dal perimetro di consolidamento e dalla rendicontazione della capogruppo. Se la capogruppo ha sede fuori dall’Unione, dagli esercizi che iniziano dal 1 gennaio 2028 la figlia può dover pubblicare la relazione del gruppo anche sotto queste soglie: quando il gruppo ha superato 450 milioni di euro di ricavi nell’Unione in ciascuno degli ultimi due esercizi e la figlia 200 milioni nell’esercizio precedente (direttiva 2013/34/UE, art. 40 bis, par. 1). In Italia, fino al recepimento, una grande società figlia quotata non è esonerata dalla relazione della capogruppo (D.Lgs. 125/2024, art. 7, comma 5). Serve una verifica puntuale sul gruppo.",
+        "subsidiaryHeadline": "Da sola l’impresa non supera le soglie, ma se la capogruppo ha sede fuori dall’Unione può dover pubblicare la relazione del gruppo.",
+        "noteSubsidiary": "Società controllata: l’ambito può dipendere dal perimetro di consolidamento e dalla rendicontazione della capogruppo. Se la capogruppo ha sede fuori dall’Unione, dagli esercizi che iniziano dal 1 gennaio 2028 la figlia può dover pubblicare la relazione del gruppo anche sotto queste soglie: quando il gruppo ha superato 450 milioni di euro di ricavi nell’Unione in ciascuno degli ultimi due esercizi e la figlia 200 milioni nell’esercizio precedente (direttiva 2013/34/UE, art. 40 bis, par. 1). In Italia, fino al recepimento, il decreto indica soglie più basse: 150 milioni per il gruppo e nessuna per la figlia, se è una grande impresa o una PMI quotata (D.Lgs. 125/2024, art. 5, commi 1 e 2); e una grande società figlia quotata non è esonerata dalla relazione della capogruppo (art. 7, comma 5). Serve una verifica puntuale sul gruppo.",
         "nonEuIssuerHeadline": "Come società quotata nell’Unione può rientrare nella rendicontazione CSRD.",
         "nonEuIssuerReason": "L’impresa supera 1.000 dipendenti e 450 milioni di euro di ricavi netti ed è quotata in un mercato regolamentato dell’Unione: per gli emittenti queste due soglie si guardano sull’impresa intera, non sui soli ricavi nell’Unione (direttiva (UE) 2022/2464, art. 5, par. 2, terzo comma, lett. b), punto i)).",
         "nonEuIssuerNote": "L’autorità dello Stato membro d’origine può esentare un emittente di un Paese terzo che ha regole equivalenti (direttiva 2004/109/CE, art. 23, par. 1): serve una verifica puntuale.",
@@ -1164,6 +1172,7 @@
         "nonEuInHeadline": "Come impresa di un Paese terzo superi la soglia del dovere di diligenza (CSDDD).",
         "nonEuInReason": "Ricavi netti nell’Unione: {amount}, oltre la soglia di {threshold} (direttiva (UE) 2024/1760, art. 2, par. 2, lett. a)).",
         "nonEuOutReason": "Ricavi netti nell’Unione: {amount}, non oltre la soglia di {threshold} (direttiva (UE) 2024/1760, art. 2, par. 2, lett. a)).",
+        "nonEuNoteParent": "Rientrano anche la capogruppo di un gruppo che raggiunge questa soglia nell’Unione, pur senza superarla da sola, e alcune reti in franchising o licenza (art. 2, par. 2, lett. b) e c)).",
         "missing": "Indica dipendenti e ricavi netti per valutare la CSDDD.",
         "calendar": "Recepimento negli Stati membri entro il {transposition}, applicazione dal {firstCompliance} (direttiva (UE) 2024/1760, art. 37, par. 1).",
         "inHeadline": "Superi anche le soglie dirette del dovere di diligenza (CSDDD).",
@@ -1183,7 +1192,7 @@
         "noneHeadline": "Dalle risposte, gli obblighi di trasparenza dell’art. 50 non ti toccano direttamente.",
         "noneReason": "Nessuna delle quattro situazioni dell’art. 50 risulta applicabile. Fuori dall’art. 50 non significa fuori dall’AI Act.",
         "noneNote1": "Alfabetizzazione in materia di IA (art. 4, in applicazione dal {date}): chi fornisce o utilizza sistemi di IA adotta misure per sostenere l’alfabetizzazione del proprio personale, senza dover garantire un livello specifico.",
-        "noneNote2": "Pratiche vietate (art. 5): in applicazione dal {date}, per esempio inferire le emozioni delle persone sul luogo di lavoro; dal {added} si aggiungono i divieti delle lettere b bis) e b ter) del paragrafo 1.",
+        "noneNote2": "Pratiche vietate (art. 5): in applicazione dal {date}, per esempio inferire le emozioni delle persone sul luogo di lavoro; dal {added} si aggiungono i divieti delle lettere b bis) e b ter) del paragrafo 1, alle condizioni dei paragrafi 1 bis e 1 ter.",
         "noneNote3": "Modelli di IA per finalità generali: per chi li fornisce gli obblighi del capo V si applicano dal {date}; per i modelli immessi sul mercato prima di quella data il termine per conformarsi è il {legacy} (art. 111, par. 3).",
         "noneNote4": "Sistemi ad alto rischio: le regole si applicano dal {annexIII} per i sistemi dell’allegato III e dal {annexI} per quelli dell’allegato I (art. 113).",
         "inHeadline": "L’art. 50, in applicazione dal {date}, riguarda le situazioni che hai indicato.",
@@ -1203,7 +1212,7 @@
         "gen": {
           "title": "Contenuti generati: marcatura leggibile dalle macchine",
           "requirement": "I fornitori di sistemi che generano contenuti sintetici (audio, immagini, video o testo) devono garantire che gli output siano marcati in un formato leggibile meccanicamente e rilevabili come generati o manipolati artificialmente.",
-          "exception": "Eccezioni: funzioni di assistenza per l’editing standard o che non modificano in modo sostanziale i dati di input. Per i sistemi immessi sul mercato prima del {applies} il termine per conformarsi è il {legacy} (art. 111, par. 4). Dal {added} sono vietati i sistemi che generano o manipolano immagini intime realistiche di una persona riconoscibile senza il suo consenso, o materiale pedopornografico (art. 5, par. 1, lett. b bis) e b ter))."
+          "exception": "Eccezioni: funzioni di assistenza per l’editing standard o che non modificano in modo sostanziale i dati di input. Per i sistemi immessi sul mercato prima del {applies} il termine per conformarsi è il {legacy} (art. 111, par. 4). Dal {added} è vietato immettere sul mercato, mettere in servizio o usare un sistema di IA per generare o manipolare immagini intime realistiche di una persona riconoscibile senza il suo consenso, o materiale pedopornografico. Per chi offre il sistema il divieto vale anche quando quel risultato è prevedibile e mancano misure di sicurezza adeguate (art. 5, par. 1, lett. b bis) e b ter), e par. 1 bis)."
         },
         "emo": {
           "title": "Riconoscimento delle emozioni e categorizzazione biometrica: informare le persone esposte",
@@ -1213,7 +1222,7 @@
         "deep": {
           "title": "Deepfake e testi IA pubblicati: dichiararne l’origine",
           "requirement": "Chi utilizza un sistema che genera o manipola immagini, audio o video costituenti deepfake deve rendere noto che il contenuto è stato generato o manipolato artificialmente. Lo stesso vale per i testi generati dall’IA pubblicati per informare il pubblico su questioni di interesse pubblico.",
-          "exception": "Eccezioni: per opere manifestamente artistiche, creative o satiriche basta rivelare l’esistenza dei contenuti generati senza ostacolare l’opera; per i testi, l’obbligo non si applica se c’è revisione umana o controllo editoriale e una persona fisica o giuridica ha la responsabilità editoriale. Dal {added} sono vietati i sistemi che generano o manipolano immagini intime realistiche di una persona riconoscibile senza il suo consenso, o materiale pedopornografico (art. 5, par. 1, lett. b bis) e b ter))."
+          "exception": "Eccezioni: per opere manifestamente artistiche, creative o satiriche basta rivelare l’esistenza dei contenuti generati senza ostacolare l’opera; per i testi, l’obbligo non si applica se c’è revisione umana o controllo editoriale e una persona fisica o giuridica ha la responsabilità editoriale. Dal {added} è vietato immettere sul mercato, mettere in servizio o usare un sistema di IA per generare o manipolare immagini intime realistiche di una persona riconoscibile senza il suo consenso, o materiale pedopornografico. Per chi offre il sistema il divieto vale anche quando quel risultato è prevedibile e mancano misure di sicurezza adeguate (art. 5, par. 1, lett. b bis) e b ter), e par. 1 bis)."
         }
       },
       "work": {
@@ -2199,7 +2208,7 @@
           "2": "<strong>Vercel Inc.</strong> (USA): hosting del sito e dell’interfaccia, con le funzioni lato server nella regione di Francoforte, compresa la funzione che riceve le richieste del Codex e delle verifiche gratuite. Statistiche di visita senza cookie.",
           "3": "<strong>Anthropic PBC</strong> (USA): Claude, il modello linguistico che scrive le risposte nella configurazione misurata. Riceve la domanda, il profilo aziendale eventualmente inserito e i passaggi normativi recuperati; non riceve i documenti sottoposti al controllo dei riferimenti, che non usa modelli linguistici. Il fornitore si sceglie in configurazione: il codice permette in alternativa Google (API Gemini, USA), Mistral AI (endpoint dell’Unione europea) e OpenRouter (USA). Se cambia, questa pagina lo dice.",
           "4": "<strong>Resend, Inc.</strong> (USA): invio delle email transazionali: la notifica delle nuove richieste alla casella del gestore e, nell’applicazione, la conferma dell’indirizzo email e il riepilogo degli avvisi. Il sito non scrive all’indirizzo inserito nei moduli: il Codex si scarica dalla pagina.",
-          "5": "<strong>Cloudflare, Inc.</strong> (USA): DNS del dominio normaai.org e instradamento della posta in arrivo: i messaggi scritti a info@normaai.org passano dai server di posta di Cloudflare prima di arrivare alla casella di destinazione. Il traffico del sito non passa dal proxy di Cloudflare."
+          "5": "<strong>Cloudflare, Inc.</strong> (USA): DNS del dominio normaai.org e instradamento della posta in arrivo: i messaggi scritti a info@normaai.org passano dai server di posta di Cloudflare prima di arrivare alla casella di destinazione, tenuta da un fornitore di posta elettronica. Il traffico del sito non passa dal proxy di Cloudflare."
         },
         "p": "Per i fornitori con sede negli Stati Uniti i trasferimenti si basano sulle clausole contrattuali standard previste dai loro accordi sul trattamento dei dati."
       },
@@ -2243,7 +2252,7 @@
       "nature": {
         "title": "1. Chi offre il servizio e che cosa fa",
         "p": {
-          "1": "Il servizio è offerto dalla persona indicata qui sopra (di seguito «il gestore»). NormaAI controlla i riferimenti di legge dei documenti sul testo ufficiale, risponde a domande sul diritto dell’Unione con un sistema di intelligenza artificiale e offre verifiche di ambito e un calendario delle scadenze, a scopo informativo e di supporto. Il servizio <strong>non costituisce consulenza legale, fiscale o professionale</strong>.",
+          "1": "NormaAI è un prototipo tenuto dalla persona indicata qui sopra (di seguito «il gestore»). L’applicazione, per chi ha un account, controlla i riferimenti di legge dei documenti sul testo ufficiale e risponde a domande sul diritto dell’Unione con un sistema di intelligenza artificiale: oggi gli account sono sospesi. Il sito offre due verifiche di ambito, la guida Codex e una demo con dati di esempio, a scopo informativo. Il servizio <strong>non costituisce consulenza legale, fiscale o professionale</strong>.",
           "2": "La modalità \"Demo con dati di esempio\" usa dati fittizi, non interroga il corpus reale ed è segnalata in ogni pagina dell’applicazione."
         }
       },
@@ -2398,7 +2407,7 @@
       },
       "manage": {
         "title": "6. Come gestire l’archiviazione",
-        "p": "Puoi cancellare i dati dalle impostazioni del browser (dati dei siti). Il logout cancella i token e il segnale della demo. Se blocchi l’archiviazione locale, l’accesso all’area riservata non funziona, perché i token di sessione sono conservati lì; senza il cookie della lingua il sito torna in italiano."
+        "p": "Puoi cancellare i dati dalle impostazioni del browser (dati dei siti). Il logout cancella i token e il segnale della demo. Se blocchi l’archiviazione locale, l’accesso all’area riservata non funziona, perché i token di sessione sono conservati lì; senza il cookie della lingua il sito si apre nella lingua del browser: in italiano se è l’italiano, altrimenti in inglese."
       },
       "contacts": {
         "title": "7. Contatti",
@@ -2476,7 +2485,7 @@
         "title": "10. Sviluppo e catena di fornitura",
         "items": {
           "1": "Il codice è pubblico su <github>GitHub</github> con licenza MIT.",
-          "2": "La CI esegue ruff (lint e formato), mypy (bloccante sui moduli di autenticazione, database e audit), i test del backend su PostgreSQL, Qdrant e Redis reali, type-check, test e build del frontend, la build dell’immagine Docker con scansione Trivy, Gitleaks sui commit di ogni push e di ogni pull request, Bandit e la generazione di una SBOM CycloneDX.",
+          "2": "La CI, che parte a ogni push sui rami principali e a ogni pull request verso quei rami, esegue ruff (lint e formato), mypy (bloccante sui moduli di autenticazione, database e audit), i test del backend su PostgreSQL, Qdrant e Redis reali, type-check, test e build del frontend, la build dell’immagine Docker con scansione Trivy, Gitleaks sui commit appena arrivati, Bandit e la generazione di una SBOM CycloneDX.",
           "3": "CodeQL analizza Python e JavaScript/TypeScript con le query security-extended a ogni push sul ramo principale e ogni settimana.",
           "4": "Non esiste una release pubblicata. Il workflow di release parte da un tag di versione: costruisce l’immagine, la blocca se Trivy trova vulnerabilità critiche o alte per le quali esiste una correzione, e allega la SBOM alla release. Dependabot propone gli aggiornamenti delle dipendenze.",
           "5": "I file <code>.env</code> e le chiavi <code>.pem</code> sono esclusi dal repository; la CI fallisce se trova chiavi API o chiavi private nei file tracciati."
@@ -2548,7 +2557,7 @@
             "acts": "Reg. (UE) 2024/2847 e Reg. di esecuzione (UE) 2025/2392"
           }
         },
-        "p3": "Il corpus non si aggiorna da solo. Il ciclo periodico di acquisizione esiste nel codice ma è spento per impostazione predefinita: il corpus viene reindicizzato con operazioni esplicite, e la data di riferimento (<code>corpus_as_of</code>) viene scritta quando il corpus è indicizzato, restituita nei metadati di ogni risposta dell’API e stampata a piè di pagina dei report. I testi superati da atti successivi sono esclusi dalla ricerca per impostazione predefinita."
+        "p3": "Il corpus non si aggiorna da solo. Il ciclo periodico scritto nel codice è spento, e anche acceso non aggiorna niente: il corpus viene reindicizzato con operazioni esplicite, e la data di riferimento (<code>corpus_as_of</code>) viene scritta quando il corpus è indicizzato, restituita nei metadati di ogni risposta dell’API e stampata a piè di pagina dei report. I testi superati da atti successivi sono esclusi dalla ricerca per impostazione predefinita."
       },
       "pipeline": {
         "title": "La pipeline, passo per passo",
@@ -2614,7 +2623,7 @@
           },
           "3": {
             "title": "Aggiornamento periodico spento",
-            "body": "Un ciclo di acquisizione periodico esisteva sulla carta ma non girava davvero. Ora è esplicitamente spento per impostazione predefinita, finché un processo dedicato non lo gestisce: meglio una reindicizzazione esplicita e datata che un «aggiornato ogni notte» non vero."
+            "body": "Un ciclo di acquisizione periodico esisteva sulla carta ma non girava davvero, e non gira nemmeno ora se lo si accende. Per questo è spento: meglio una reindicizzazione esplicita e datata che un «aggiornato ogni notte» non vero."
           },
           "4": {
             "title": "Chain-of-Verification opzionale",
@@ -2694,7 +2703,8 @@
     },
     "amounts": {
       "millionsEur": "{value, plural, =1 {1 milione di euro} other {# milioni di euro}}",
-      "billionsEur": "{value, plural, =1 {1 miliardo di euro} other {# miliardi di euro}}"
+      "billionsEur": "{value, plural, =1 {1 miliardo di euro} other {# miliardi di euro}}",
+      "eur": "{value} euro"
     },
     "countries": {
       "AT": "Austria",

@@ -96,6 +96,9 @@ function AmbitoView() {
     }
   }, [])
 
+  // The answers changed after a verdict: it goes, as on the two public checkers, until the check runs again.
+  const stale = assessment != null && inputToQuery(input).toString() !== inputToQuery(assessment.input).toString()
+
   const verify = useCallback(() => {
     if (!canAssess(input)) {
       setFormError(t('formError'))
@@ -175,13 +178,13 @@ function AmbitoView() {
           />
         </div>
         <div className="lg:col-span-7">
-          {assessment ? (
+          {assessment && !stale ? (
             <ScopeResults assessment={assessment} onCopyResult={copyResult} onCopyLink={copyLink} />
           ) : (
             <EmptyState
               icon={<ListChecks className="h-8 w-8" aria-hidden="true" />}
-              title={t('empty.title')}
-              description={t('empty.description')}
+              title={t(stale ? 'changed.title' : 'empty.title')}
+              description={t(stale ? 'changed.description' : 'empty.description')}
             />
           )}
         </div>

@@ -60,6 +60,14 @@ describe('formatting', () => {
     expect(formatMillionsEur(450_000_000, en)).toBe('450 million euro')
     expect(formatMillionsEur(1_500_000_000, en)).toBe('1.5 billion euro')
   })
+  // "450 milioni di euro (oltre 450 milioni di euro)" and "0 milioni di euro" were rounded.
+  it('writes in full an amount that one decimal would round', () => {
+    const it_ = textContextFor('it')
+    expect(formatMillionsEur(450_010_000, it_)).toBe('450.010.000 euro')
+    expect(formatMillionsEur(4_993, it_)).toBe('4.993 euro')
+    expect(formatMillionsEur(4_993_000_000, it_)).toBe('4.993.000.000 euro')
+    expect(formatMillionsEur(4_993_000_000, textContextFor('en'))).toBe('4,993,000,000 euro')
+  })
 })
 
 describe('answer keys', () => {

@@ -125,7 +125,7 @@ describe('CheckDetailPage', () => {
     expect(within(margin).getByText(/Il documento non è conservato/)).toBeInTheDocument()
 
     expect(within(margin).getByRole('heading', { name: 'Norme da cui dipende (5)' })).toBeInTheDocument()
-    expect(within(margin).getByText('Vengono ricontrollate ogni settimana sul testo vigente.')).toBeInTheDocument()
+    expect(within(margin).getByText('Quando il server è acceso, vengono ricontrollate ogni settimana sul testo vigente.')).toBeInTheDocument()
     expect(within(margin).getByText('GDPR, Art. 33')).toBeInTheDocument()
     expect(within(margin).getAllByText('Controllata sul testo consolidato al 4 maggio 2016')).toHaveLength(4)
     expect(within(margin).getAllByText('Invariata')).toHaveLength(5)

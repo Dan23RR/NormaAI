@@ -163,12 +163,22 @@ describe('CSRD result', () => {
   // Directive 2013/34/EU, Art. 40a: 400 employees and EUR 250 million, below the thresholds of Art. 19a.
   it('figlia di un gruppo extra UE: sotto le soglie può comunque dover pubblicare la relazione del gruppo', () => {
     const r = result(company({ employees: 400, turnoverEur: 250 * M, groupRole: 'subsidiary' }), 'CSRD')
-    expect(r.status).toBe('out_of_scope')
+    expect(r.status).toBe('conditional')
+    expect(r.headline).toContain('sede fuori dall’Unione')
     expect(r.notes.join(' ')).toContain('art. 40 bis, par. 1')
     expect(r.notes.join(' ')).toContain('1 gennaio 2028')
     expect(ids(r)).toEqual(
       expect.arrayContaining(['dir-2013-34-40bis-1-ue', 'dir-2013-34-40bis-1-figlia', 'dlgs-125-2024-7-5']),
     )
+    // At EUR 200 million or less, and on a company that belongs to no group, the outcome does not depend on a parent.
+    expect(result(company({ employees: 400, turnoverEur: 200 * M, groupRole: 'subsidiary' }), 'CSRD').status).toBe('out_of_scope')
+    expect(result(company({ employees: 400, turnoverEur: 250 * M }), 'CSRD').status).toBe('out_of_scope')
+  })
+  // Legislative Decree 125/2024, Art. 5(1) and (2): in force until Italy transposes Directive (EU) 2026/470.
+  it('figlia di un gruppo extra UE: dice anche le soglie più basse del decreto italiano', () => {
+    const r = result(company({ employees: 300, turnoverEur: 60 * M, groupRole: 'subsidiary' }), 'CSRD')
+    expect(r.notes.join(' ')).toContain('150 milioni per il gruppo e nessuna per la figlia')
+    expect(ids(r)).toContain('dlgs-125-2024-5-2')
   })
   it('dati mancanti: non valutato', () => {
     const r = result(company({ employees: null, turnoverEur: null }), 'CSRD')
@@ -199,6 +209,20 @@ describe('CSRD result', () => {
     expect(result(company({ ...profile, listedEu: false }), 'CSRD').status).toBe('out_of_scope')
     expect(result(company({ ...profile, listedEu: true, employees: 900 }), 'CSRD').status).toBe('out_of_scope')
     expect(result(company({ ...profile, listedEu: true, turnoverEur: 400 * M }), 'CSRD').status).toBe('out_of_scope')
+  })
+  it('impresa extra UE quotata oltre 450 M€ nell’Unione: dice sia l’obbligo della figlia sia il suo', () => {
+    const profile = { nonEu: true, employees: 3000, turnoverEur: 900 * M, euTurnoverEur: 600 * M }
+    const both = result(company({ ...profile, listedEu: true }), 'CSRD')
+    expect(both.status).toBe('conditional')
+    expect(both.reasons.join(' ')).toContain('L’obbligo ricade sull’impresa figlia')
+    expect(both.reasons.join(' ')).toContain('sull’impresa intera')
+    expect(both.notes[0]).toContain('direttiva 2004/109/CE, art. 23, par. 1')
+    expect(ids(both)).toEqual(
+      expect.arrayContaining(['dir-2013-34-40bis-1-figlia', 'csrd-5-2-emittenti', 'dir-2004-109-23-1']),
+    )
+    const unlisted = result(company({ ...profile, listedEu: false }), 'CSRD')
+    expect(unlisted.reasons.join(' ')).not.toContain('sull’impresa intera')
+    expect(ids(unlisted)).not.toContain('csrd-5-2-emittenti')
   })
 })
 
@@ -242,6 +266,9 @@ describe('CSDDD result', () => {
     const under = result(company({ nonEu: true, euTurnoverEur: 500 * M }), 'CSDDD')
     expect(under.status).toBe('out_of_scope')
     expect(under.reasons[0]).toContain('1,5 miliardi di euro')
+    expect(under.notes[0]).toContain('la capogruppo di un gruppo che raggiunge questa soglia nell’Unione')
+    expect(under.notes[0]).toContain('art. 2, par. 2, lett. b) e c)')
+    expect(ids(under)).toContain('csddd-2-2-b')
     const missing = result(company({ nonEu: true }), 'CSDDD')
     expect(missing.status).toBe('not_assessed')
   })
@@ -293,6 +320,14 @@ describe('AI Act art. 50 result', () => {
     const r = result(company({ ai: keysToAi([key]) }), 'AI_ACT')
     expect(r.obligations?.[0].exception).toContain(words)
     expect(ids(r)).toEqual(expect.arrayContaining([...sources]))
+  })
+  // Art. 5(1a): the two prohibitions of December 2026 depend on the purpose, or on foreseeable output without safeguards.
+  it.each(['gen', 'deep'] as const)('%s: states the limits of the new prohibitions, with their source', (key) => {
+    const r = result(company({ ai: keysToAi([key]) }), 'AI_ACT')
+    expect(r.obligations?.[0].exception).toContain('mancano misure di sicurezza adeguate')
+    expect(r.obligations?.[0].exception).toContain('par. 1 bis')
+    expect(ids(r)).toContain('ai-act-5-1bis')
+    expect(result(company({ ai: NO_AI }), 'AI_ACT').notes.join(' ')).toContain('alle condizioni dei paragrafi 1 bis e 1 ter')
   })
   it('in English the quoted passage stays Italian while the act and the article follow the reader', () => {
     const r = result(company({ ai: keysToAi(['chat']) }), 'AI_ACT', en)
@@ -1279,6 +1314,16 @@ describe('the remaining branches', () => {
     expect(r.status).toBe('conditional')
     expect(r.reasons[0]).toMatch(/dovresti superare insieme 1\.000 dipendenti medi e 450 milioni/)
   })
+  // 1,200 employees and EUR 5 million: one threshold exceeded, and nowhere near the border.
+  it('CSRD: the headline says whether both numbers are close, one is exceeded or one is close', () => {
+    const headline = (employees: number, millions: number) => result(company({ employees, turnoverEur: millions * M }), 'CSRD').headline
+    expect(headline(1200, 380)).toContain('vicino al confine')
+    expect(headline(900, 500)).toContain('vicino al confine')
+    expect(headline(1200, 5)).toContain('ne superi una sola delle due')
+    expect(headline(12, 460)).toContain('ne superi una sola delle due')
+    expect(headline(850, 100)).toContain('vicino a una delle due')
+    expect(result(company({ employees: 1200, turnoverEur: 5 * M }), 'CSRD').reasons.join(' ')).not.toContain('verifica puntuale')
+  })
   it('CSRD: close to the turnover threshold only', () => {
     const r = result(company({ employees: 300, turnoverEur: 400 * M }), 'CSRD')
     expect(r.status).toBe('conditional')
@@ -1410,6 +1455,8 @@ const MATRIX: ScopeInput[] = [
   company({ nonEu: true, euTurnoverEur: 1600 * M }),
   company({ nonEu: true, euTurnoverEur: 300 * M }),
   company({ nonEu: true, euTurnoverEur: 100 * M, employees: 3000, turnoverEur: 900 * M, listedEu: true }),
+  company({ nonEu: true, euTurnoverEur: 600 * M, employees: 3000, turnoverEur: 900 * M, listedEu: true }),
+  company({ employees: 400, turnoverEur: 250 * M, groupRole: 'subsidiary' }),
   company({ employees: 120, turnoverEur: 30 * M, listedEu: true }),
   company({ employees: 60, turnoverEur: 12 * M, groupRole: 'subsidiary', nis: nis('fabbricazione') }),
   company({ employees: 300, turnoverEur: 80 * M, nis: nis('energia') }),

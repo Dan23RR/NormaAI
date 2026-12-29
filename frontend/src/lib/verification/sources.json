@@ -179,6 +179,19 @@
       "excerpt": "l'immissione sul mercato, la messa in servizio o l'uso di un sistema di IA che genera o manipola materiale o spettacoli ai sensi dell'articolo 2, lettere c) ed e), della direttiva 2011/93/UE"
     },
     {
+      "id": "ai-act-5-1bis",
+      "kind": "eurlex",
+      "act": "32024R1689",
+      "article": "Art. 5",
+      "paragraph": "1 bis",
+      "lang": "IT",
+      "label": {
+        "it": "art. 5, par. 1 bis",
+        "en": "Art. 5(1a)"
+      },
+      "excerpt": "è vietata solo se: i) la generazione o la manipolazione costituiscono la finalità prevista del sistema di IA [...] il sistema non dispone di misure tecniche di sicurezza ragionevoli e adeguate [...] è vietato solo se il deployer utilizza il sistema al fine di generare o manipolare tale materiale o tali spettacoli"
+    },
+    {
       "id": "ai-act-26-7",
       "kind": "eurlex",
       "act": "32024R1689",
@@ -671,6 +684,19 @@
         "en": "Art. 2(2)(a)"
       },
       "excerpt": "avere generato un fatturato netto superiore a 1 500 000 000 EUR nell'Unione nell'esercizio precedente l'ultimo esercizio"
+    },
+    {
+      "id": "csddd-2-2-b",
+      "kind": "eurlex",
+      "act": "32024L1760",
+      "article": "Art. 2",
+      "paragraph": "2",
+      "lang": "IT",
+      "label": {
+        "it": "art. 2, par. 2, lett. b)",
+        "en": "Art. 2(2)(b)"
+      },
+      "excerpt": "pur senza raggiungere il limite minimo di cui alla lettera a), essere la società capogruppo di un gruppo che, su base consolidata, ha raggiunto tale limite minimo nell'esercizio precedente l'ultimo esercizio"
     },
     {
       "id": "csddd-2-5",
@@ -1983,6 +2009,18 @@
         "en": "Art. 2(1)"
       },
       "excerpt": "costituite nella forma giuridica della società per azioni, della società in accomandita per azioni, della società a responsabilità limitata"
+    },
+    {
+      "id": "dlgs-125-2024-5-2",
+      "kind": "normattiva",
+      "act": "urn:nir:stato:decreto.legislativo:2024-09-06;125",
+      "article": "Art. 5",
+      "lang": "IT",
+      "label": {
+        "it": "art. 5, commi 1 e 2",
+        "en": "Art. 5(1) and (2)"
+      },
+      "excerpt": "ricavi netti delle vendite e delle prestazioni superiori a 150 milioni di euro. [...] Le società figlie di cui al comma 1, che siano imprese di grandi dimensioni o piccole e medie imprese quotate, pubblicano e rendono accessibile la relazione sulla sostenibilità della società madre extra-europea"
     },
     {
       "id": "dlgs-125-2024-7-5",

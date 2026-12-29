@@ -5,7 +5,7 @@
       "description": "Check the legal references of opinions, privacy notices and policies against the text in force: articles and quotes compared word for word with EUR-Lex and Normattiva. Open-source prototype. The check uses no generative AI.",
       "ogDescription": "The articles and quotes of a document compared word for word with the text in force, EU and Italian. Open-source prototype. The check uses no generative AI.",
       "ogImageAlt": "NormaAI. Check the legal references in your documents against the text in force. Example, in Italian: 48 hours in the document, 72 hours in the text in force of Article 33 GDPR.",
-      "appDescription": "Check of the legal references in documents against the EU and Italian text in force, with a warning when a cited provision changes; questions on EU law with the passage of law cited; scope checks and a calendar of deadlines."
+      "appDescription": "The NormaAI application, open with sample data: check of the legal references in a document, questions on EU law with the passage cited, scope checks and a calendar of deadlines. Accounts are suspended."
     },
     "header": {
       "nav": "Main",
@@ -28,8 +28,8 @@
       "check": "Check a document",
       "watch": "Alerts on cited provisions",
       "ask": "Ask",
-      "scopeCsrd": "CSRD scope check",
-      "scopeAiAct": "AI Act check, Art. 50",
+      "scopeCsrd": "CSRD scope check (in Italian)",
+      "scopeAiAct": "AI Act check, Art. 50 (in Italian)",
       "codex": "Codex Post-Omnibus",
       "howWeWork": "How it works",
       "method": "Method",
@@ -245,7 +245,7 @@
         },
         "2": {
           "who": "SMEs and business owners",
-          "text": "Check the references of the privacy notices and policies you use before you review them with your consultant, and ask what an article says and from when it applies."
+          "text": "Check the references of the privacy notices and policies you use before you review them with your consultant, and use the two free checkers to see whether the CSRD and Article 50 of the AI Act concern you."
         },
         "3": {
           "who": "Compliance officers and legal teams",
@@ -302,7 +302,7 @@
       "email": "Email",
       "submitRequest": "Send the link",
       "requestedTitle": "Check your email",
-      "requestedBody": "If {email} belongs to an active account, an email has left with the link to choose a new password. The link is valid for a short time and only once. If it does not arrive, check the spam folder or write to info@normaai.org.",
+      "requestedBody": "If {email} belongs to an active account, an email with the link to choose a new password has been sent. The link is valid for a short time and only once. If it does not arrive, check the spam folder or write to info@normaai.org.",
       "setTitle": "Choose a new password",
       "setLead": "When you save it, the sessions open on other devices are closed.",
       "newPassword": "New password",
@@ -372,7 +372,7 @@
       "openMenu": "Open the menu",
       "closeMenu": "Close the menu",
       "menu": "Menu",
-      "demoBanner": "Demo with sample data: answers and clients do not come from the real corpus.",
+      "demoBanner": "Demo with sample data: answers and clients do not come from the real corpus. The sample documents and most passages of law are in Italian.",
       "leaveDemo": "Leave the demo",
       "footer": "NormaAI uses an artificial intelligence system to generate the answers (Regulation (EU) 2024/1689, Art. 50). The answers do not replace the advice of a professional. <terms>Terms</terms>, <privacy>Privacy</privacy>.",
       "loading": "Loading"
@@ -741,6 +741,7 @@
       "non_disponibile": "Official text not reachable",
       "lettera_da_controllare": "Letter to check",
       "senza_negazione": "Quote without the “not” before it",
+      "negazione_del_documento": "Quote after a “not” of the document",
       "altro_paragrafo": "Quote in another paragraph",
       "altro_comma": "Quote in another comma",
       "paragrafo_da_controllare": "Paragraph number to check",
@@ -820,7 +821,7 @@
     },
     "dependencies": {
       "title": "Provisions it depends on ({count})",
-      "watched": "They are checked again every week against the text in force.",
+      "watched": "When the server is running, they are checked again every week against the text in force.",
       "notWatched": "They are not checked again automatically: you can do it with \"Re-check the cited provisions\".",
       "none": "No provision recorded: the check found no reference to texts NormaAI can follow.",
       "checkedOn": "Checked on the {version}",
@@ -885,6 +886,10 @@
     "empty": {
       "title": "Fill in the profile and press Check the scope",
       "description": "The result says, for AI in the employment relationship, NIS, the Machinery Regulation, the AI Act (Art. 50), the CSRD and the CSDDD, whether the obligation applies, from when and on which passage of law it rests."
+    },
+    "changed": {
+      "title": "The data has changed",
+      "description": "Press Check the scope to see the updated result."
     },
     "form": {
       "loadClient": "Load from a client",
@@ -1019,7 +1024,7 @@
       },
       "submit": "Check the scope",
       "reset": "Clear the form",
-      "numberError": "Write the whole number, digits only: for example 4,993,000,000."
+      "numberError": "Write the whole number, digits only: for example {example}."
     },
     "nis": {
       "sectors": {
@@ -1140,8 +1145,10 @@
         "inReason": "You exceed both cumulative thresholds: net turnover above 450 million euro and more than 1,000 employees on average (Directive 2013/34/EU, Art. 19a(1)). The management report must include the sustainability information.",
         "inNote1": "In Italy, Legislative Decree 125/2024 applies from the financial years starting from {date} to the large undertakings that were not already reporting (Art. 17(1)(b)).",
         "borderHeadline": "Outside the CSRD obligation under the new thresholds, but close to the border.",
-        "borderEmployees": "You exceed the employee threshold but not the turnover one: since the rule is cumulative, you are outside the obligation under the new thresholds, but a rise in turnover or a change of perimeter is enough to bring you in.",
-        "borderTurnover": "You exceed the turnover threshold but not the employee one: since the rule is cumulative, you are outside the obligation under the new thresholds, but net hiring or a consolidation can bring you in.",
+        "borderHeadlineOne": "Outside the CSRD obligation under the new thresholds: you exceed only one of the two.",
+        "borderHeadlineMargin": "Outside the CSRD obligation under the new thresholds, but close to one of the two.",
+        "borderEmployees": "You exceed the employee threshold but not the turnover one: since the rule is cumulative, you are outside the obligation under the new thresholds. You come in if turnover also exceeds 450 million euro, through growth or a change of perimeter.",
+        "borderTurnover": "You exceed the turnover threshold but not the employee one: since the rule is cumulative, you are outside the obligation under the new thresholds. You come in if the average number of employees also exceeds 1,000, through hiring or a consolidation.",
         "borderMargin": "You are below both thresholds, but close to one of them. To come into scope you would have to exceed both 1,000 employees on average and 450 million euro of net turnover.",
         "borderCheck": "This is the case where a precise check on the accounts is worth the most.",
         "borderNote1": "The thresholds are measured at the balance sheet date: with acquisitions or restructuring under way, redo the count at year end.",
@@ -1151,7 +1158,8 @@
         "outReason": "You do not exceed the cumulative thresholds of Art. 19a of Directive 2013/34/EU (net turnover above 450 million euro and more than 1,000 employees): the direct obligation is not triggered.",
         "noteWave1": "You indicated reporting already under way. If you do not exceed the thresholds, in Italy the exclusion covers the financial years starting between 1 January 2026 and 31 December 2027 (Legislative Decree 125/2024, Art. 17(3-bis)): for the financial year started in 2025 the obligation remains. Directive (EU) 2022/2464 leaves Member States the option to exempt financial years 2025 and 2026 (Art. 5(2)): in another Member State, check whether it used it.",
         "noteParent": "Parent company: the thresholds are read on a consolidated basis (Directive 2013/34/EU, Art. 29a(1)).",
-        "noteSubsidiary": "Subsidiary: scope may depend on the consolidation perimeter and on the parent company’s reporting. If the parent company is established outside the Union, for financial years starting from 1 January 2028 the subsidiary may have to publish the group’s report even below these thresholds: when the group exceeded 450 million euro of turnover in the Union in each of the last two financial years, and the subsidiary 200 million in the preceding one (Directive 2013/34/EU, Art. 40a(1)). In Italy, until transposition, a large listed subsidiary is not exempted by the parent company’s report (Legislative Decree 125/2024, Art. 7(5)). A precise check at group level is needed.",
+        "subsidiaryHeadline": "On its own the company does not exceed the thresholds, but if the parent company is established outside the Union it may have to publish the group’s report.",
+        "noteSubsidiary": "Subsidiary: scope may depend on the consolidation perimeter and on the parent company’s reporting. If the parent company is established outside the Union, for financial years starting from 1 January 2028 the subsidiary may have to publish the group’s report even below these thresholds: when the group exceeded 450 million euro of turnover in the Union in each of the last two financial years, and the subsidiary 200 million in the preceding one (Directive 2013/34/EU, Art. 40a(1)). In Italy, until transposition, the decree sets lower thresholds: 150 million for the group and none for the subsidiary, if it is a large company or a listed SME (Legislative Decree 125/2024, Art. 5(1) and (2)); and a large listed subsidiary is not exempted by the parent company’s report (Art. 7(5)). A precise check at group level is needed.",
         "nonEuIssuerHeadline": "As a company listed in the Union, it may be within the scope of CSRD reporting.",
         "nonEuIssuerReason": "The company exceeds 1,000 employees and 450 million euro of net turnover and is listed on a regulated market of the Union: for issuers these two thresholds are read on the whole company, not only on the turnover in the Union (Directive (EU) 2022/2464, Art. 5(2), third subparagraph, point (b)(i)).",
         "nonEuIssuerNote": "The authority of the home Member State may exempt a third-country issuer whose country has equivalent rules (Directive 2004/109/EC, Art. 23(1)): a precise check is needed.",
@@ -1164,6 +1172,7 @@
         "nonEuInHeadline": "As a third-country company you exceed the threshold of the due diligence duty (CSDDD).",
         "nonEuInReason": "Net turnover in the Union: {amount}, above the {threshold} threshold (Directive (EU) 2024/1760, Art. 2(2)(a)).",
         "nonEuOutReason": "Net turnover in the Union: {amount}, not above the {threshold} threshold (Directive (EU) 2024/1760, Art. 2(2)(a)).",
+        "nonEuNoteParent": "The parent company of a group that reaches this threshold in the Union is also covered, even if it does not exceed it alone, and so are some franchising or licensing networks (Art. 2(2)(b) and (c)).",
         "missing": "Enter employees and net turnover to assess the CSDDD.",
         "calendar": "Transposition in the Member States by {transposition}, application from {firstCompliance} (Directive (EU) 2024/1760, Art. 37(1)).",
         "inHeadline": "You also exceed the direct thresholds of the due diligence duty (CSDDD).",
@@ -1183,7 +1192,7 @@
         "noneHeadline": "From your answers, the transparency obligations of Art. 50 do not concern you directly.",
         "noneReason": "None of the four situations of Art. 50 applies. Outside Art. 50 does not mean outside the AI Act.",
         "noneNote1": "AI literacy (Art. 4, applicable from {date}): anyone who provides or uses AI systems takes measures to support the AI literacy of their staff, without having to guarantee a specific level.",
-        "noneNote2": "Prohibited practices (Art. 5): applicable from {date}, for example inferring people’s emotions in the workplace; from {added} the prohibitions of points (ba) and (bb) of paragraph 1 are added.",
+        "noneNote2": "Prohibited practices (Art. 5): applicable from {date}, for example inferring people’s emotions in the workplace; from {added} the prohibitions of points (ba) and (bb) of paragraph 1 are added, under the conditions of paragraphs 1a and 1b.",
         "noneNote3": "General-purpose AI models: for those who provide them the obligations of Chapter V apply from {date}; for models placed on the market before that date the deadline to comply is {legacy} (Art. 111(3)).",
         "noneNote4": "High-risk systems: the rules apply from {annexIII} for the systems of Annex III and from {annexI} for those of Annex I (Art. 113).",
         "inHeadline": "Art. 50, applicable from {date}, covers the situations you indicated.",
@@ -1203,7 +1212,7 @@
         "gen": {
           "title": "Generated content: machine-readable marking",
           "requirement": "Providers of systems that generate synthetic content (audio, images, video or text) must ensure the outputs are marked in a machine-readable format and detectable as artificially generated or manipulated.",
-          "exception": "Exceptions: standard editing assistance functions or functions that do not substantially alter the input data. For systems placed on the market before {applies} the deadline to comply is {legacy} (Art. 111(4)). From {added} the systems that generate or manipulate realistic intimate images of an identifiable person without consent, or child sexual abuse material, are prohibited (Art. 5(1)(ba) and (bb))."
+          "exception": "Exceptions: standard editing assistance functions or functions that do not substantially alter the input data. For systems placed on the market before {applies} the deadline to comply is {legacy} (Art. 111(4)). From {added} it is prohibited to place on the market, put into service or use an AI system to generate or manipulate realistic intimate images of an identifiable person without their consent, or child sexual abuse material. For whoever offers the system, the prohibition also applies when that result is foreseeable and adequate safety measures are missing (Art. 5(1)(ba) and (bb), and Art. 5(1a))."
         },
         "emo": {
           "title": "Emotion recognition and biometric categorisation: inform the people exposed",
@@ -1213,7 +1222,7 @@
         "deep": {
           "title": "Deepfakes and published AI texts: disclose their origin",
           "requirement": "Whoever uses a system that generates or manipulates image, audio or video content constituting a deepfake must disclose that the content has been artificially generated or manipulated. The same applies to AI-generated texts published to inform the public on matters of public interest.",
-          "exception": "Exceptions: for evidently artistic, creative or satirical works it is enough to disclose the existence of the generated content without hampering the work; for texts, the obligation does not apply where there is human review or editorial control and a natural or legal person holds editorial responsibility. From {added} the systems that generate or manipulate realistic intimate images of an identifiable person without consent, or child sexual abuse material, are prohibited (Art. 5(1)(ba) and (bb))."
+          "exception": "Exceptions: for evidently artistic, creative or satirical works it is enough to disclose the existence of the generated content without hampering the work; for texts, the obligation does not apply where there is human review or editorial control and a natural or legal person holds editorial responsibility. From {added} it is prohibited to place on the market, put into service or use an AI system to generate or manipulate realistic intimate images of an identifiable person without their consent, or child sexual abuse material. For whoever offers the system, the prohibition also applies when that result is foreseeable and adequate safety measures are missing (Art. 5(1)(ba) and (bb), and Art. 5(1a))."
         }
       },
       "work": {
@@ -2199,7 +2208,7 @@
           "2": "<strong>Vercel Inc.</strong> (USA): hosting of the site and the interface, with the server-side functions in the Frankfurt region, including the function that receives the Codex and free-checker requests. Visit statistics without cookies.",
           "3": "<strong>Anthropic PBC</strong> (USA): Claude, the language model that writes the answers in the configuration measured. It receives the question, the company profile if entered and the retrieved passages of law; it does not receive the documents submitted to the reference check, which uses no language model. The provider is a configuration setting: the code also allows Google (Gemini API, USA), Mistral AI (European Union endpoint) and OpenRouter (USA). If it changes, this page says so.",
           "4": "<strong>Resend, Inc.</strong> (USA): sending of transactional emails: the notification of new requests to the operator’s inbox and, in the application, the confirmation of the email address and the digest of alerts. The site does not write to the address entered in its forms: the Codex is downloaded from the page.",
-          "5": "<strong>Cloudflare, Inc.</strong> (USA): DNS of the normaai.org domain and routing of incoming mail: messages written to info@normaai.org pass through Cloudflare’s mail servers before reaching the destination mailbox. Site traffic does not go through Cloudflare’s proxy."
+          "5": "<strong>Cloudflare, Inc.</strong> (USA): DNS of the normaai.org domain and routing of incoming mail: messages written to info@normaai.org pass through Cloudflare’s mail servers before reaching the destination mailbox, which is held by an email provider. Site traffic does not go through Cloudflare’s proxy."
         },
         "p": "For providers based in the United States, transfers rely on the standard contractual clauses included in their data processing agreements."
       },
@@ -2243,7 +2252,7 @@
       "nature": {
         "title": "1. Who provides the service and what it does",
         "p": {
-          "1": "The service is provided by the person named above (the \"operator\"). NormaAI checks the legal references of documents against the official text, answers questions on EU law with an artificial intelligence system and offers scope checks and a calendar of deadlines, for information and support. The service <strong>does not constitute legal, tax or professional advice</strong>.",
+          "1": "NormaAI is a prototype run by the person named above (the \"operator\"). The application, for those who have an account, checks the legal references of documents against the official text and answers questions on EU law with an artificial intelligence system: at present accounts are suspended. The site offers two scope checks, the Codex guide and a demo with sample data, for information. The service <strong>does not constitute legal, tax or professional advice</strong>.",
           "2": "The \"Demo with sample data\" mode uses fictitious data, does not query the real corpus and is flagged on every page of the application."
         }
       },
@@ -2398,7 +2407,7 @@
       },
       "manage": {
         "title": "6. How to manage the storage",
-        "p": "You can delete the data from the browser settings (site data). Signing out deletes the tokens and the demo flag. If you block local storage, access to the reserved area does not work, because the session tokens are kept there; without the language cookie the site goes back to Italian."
+        "p": "You can delete the data from the browser settings (site data). Signing out deletes the tokens and the demo flag. If you block local storage, access to the reserved area does not work, because the session tokens are kept there; without the language cookie the site opens in the language of the browser: in Italian if that is Italian, otherwise in English."
       },
       "contacts": {
         "title": "7. Contact",
@@ -2476,7 +2485,7 @@
         "title": "10. Development and supply chain",
         "items": {
           "1": "The code is public on <github>GitHub</github> under the MIT licence.",
-          "2": "The CI runs ruff (lint and format), mypy (blocking on the authentication, database and audit modules), the backend tests on real PostgreSQL, Qdrant and Redis, type-check, tests and build of the frontend, the Docker image build with a Trivy scan, Gitleaks on the commits of every push and pull request, Bandit and the generation of a CycloneDX SBOM.",
+          "2": "The CI, which starts on every push to the main branches and on every pull request to them, runs ruff (lint and format), mypy (blocking on the authentication, database and audit modules), the backend tests on real PostgreSQL, Qdrant and Redis, type-check, tests and build of the frontend, the Docker image build with a Trivy scan, Gitleaks on the commits just received, Bandit and the generation of a CycloneDX SBOM.",
           "3": "CodeQL analyses Python and JavaScript/TypeScript with the security-extended queries on every push to the main branch and every week.",
           "4": "No release has been published. The release workflow starts from a version tag: it builds the image, blocks it if Trivy finds critical or high vulnerabilities for which a fix exists, and attaches the SBOM to the release. Dependabot proposes dependency updates.",
           "5": "<code>.env</code> files and <code>.pem</code> keys are excluded from the repository; the CI fails if it finds API keys or private keys in tracked files."
@@ -2548,7 +2557,7 @@
             "acts": "Reg. (EU) 2024/2847 and Implementing Reg. (EU) 2025/2392"
           }
         },
-        "p3": "The corpus does not update by itself. The periodic acquisition cycle exists in the code but is off by default: the corpus is re-indexed through explicit operations, and the reference date (<code>corpus_as_of</code>) is written when the corpus is indexed, returned in the metadata of every API answer and printed in the footer of the reports. Texts superseded by later acts are excluded from the search by default."
+        "p3": "The corpus does not update by itself. The periodic cycle written in the code is off, and updates nothing even when it is on: the corpus is re-indexed through explicit operations, and the reference date (<code>corpus_as_of</code>) is written when the corpus is indexed, returned in the metadata of every API answer and printed in the footer of the reports. Texts superseded by later acts are excluded from the search by default."
       },
       "pipeline": {
         "title": "The pipeline, step by step",
@@ -2614,7 +2623,7 @@
           },
           "3": {
             "title": "Periodic update switched off",
-            "body": "A periodic acquisition cycle existed on paper but did not really run. It is now explicitly off by default, until a dedicated process manages it: better an explicit, dated re-indexing than an untrue \"updated every night\"."
+            "body": "A periodic acquisition cycle existed on paper but did not really run, and it does not run now either if you turn it on. That is why it is off: better an explicit, dated re-indexing than an untrue \"updated every night\"."
           },
           "4": {
             "title": "Optional Chain-of-Verification",
@@ -2694,7 +2703,8 @@
     },
     "amounts": {
       "millionsEur": "{value, plural, =1 {1 million euro} other {# million euro}}",
-      "billionsEur": "{value, plural, =1 {1 billion euro} other {# billion euro}}"
+      "billionsEur": "{value, plural, =1 {1 billion euro} other {# billion euro}}",
+      "eur": "{value} euro"
     },
     "countries": {
       "AT": "Austria",

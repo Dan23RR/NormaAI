@@ -69,7 +69,7 @@ describe('legal and method pages', () => {
     expect(main).toHaveTextContent('non è firmato e non scade')
     expect(main).toHaveTextContent('Non esiste una release pubblicata.')
     expect(main).not.toHaveTextContent(/ancora una release|entro 30 giorni|note di rilascio/)
-    expect(main).toHaveTextContent('La CI esegue ruff (lint e formato)')
+    expect(main).toHaveTextContent('La CI, che parte a ogni push sui rami principali e a ogni pull request verso quei rami, esegue ruff')
     expect(main).not.toHaveTextContent('Gemini 2.5')
     expect(main).toHaveTextContent('La configurazione misurata (docs/MODELS.md) è anthropic: Claude di Anthropic')
     expect(main).not.toHaveTextContent('Oggi il valore predefinito è gemini')
@@ -143,7 +143,7 @@ describe('legal and method pages', () => {
     expect(main).toHaveTextContent('Il gestore risponde dei danni causati con dolo o colpa grave: questa responsabilità non è esclusa né limitata.')
     expect(main).toHaveTextContent('né i diritti che ti riconosce il Codice del consumo')
     // who and price: there is no pilot
-    expect(main).toHaveTextContent('Il servizio è offerto dalla persona indicata qui sopra')
+    expect(main).toHaveTextContent('NormaAI è un prototipo tenuto dalla persona indicata qui sopra')
     expect(main).not.toHaveTextContent(/pilot/i)
     expect(main).toHaveTextContent('Ultimo aggiornamento: 28 dicembre 2026')
     expect(main).toHaveTextContent('Non è richiesto né incassato alcun pagamento.')

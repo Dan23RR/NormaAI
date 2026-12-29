@@ -87,6 +87,20 @@
       "fingerprint": "sha256:4a5bbffb2cd85c52c62943e13abf699a35d7fdc7816c85562ac6f5aeaf24c36f"
     },
     {
+      "id": "ai-act-5-1bis",
+      "status": "verified",
+      "verified_on": "2026-12-29",
+      "checked_on": "2026-12-29",
+      "version": "02024R1689-20260727",
+      "version_label": "testo consolidato al 27/07/2026",
+      "consolidated_as_of": "2026-07-27",
+      "in_force_from": null,
+      "official_quote": "è vietata solo se:\ni) la generazione o la manipolazione costituiscono la finalità prevista del sistema di IA [...] il sistema non dispone di misure tecniche di sicurezza ragionevoli e adeguate [...] è vietato solo se il deployer utilizza il sistema al fine di generare o manipolare tale materiale o tali spettacoli",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727",
+      "detail": null,
+      "fingerprint": "sha256:eb28562f51aa7625c030c49066683cc86b2fbc9f9bab1b72af1ee76c5e924bff"
+    },
+    {
       "id": "ai-act-26-7",
       "status": "verified",
       "verified_on": "2026-12-28",
@@ -617,6 +631,20 @@
       "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024L1760-20260318",
       "detail": null,
       "fingerprint": "sha256:51917a09556ea640724ca1d10261e82c1e7f20c4924d460deaf3e37c43acc32d"
+    },
+    {
+      "id": "csddd-2-2-b",
+      "status": "verified",
+      "verified_on": "2026-12-29",
+      "checked_on": "2026-12-29",
+      "version": "02024L1760-20260318",
+      "version_label": "testo consolidato al 18/03/2026",
+      "consolidated_as_of": "2026-03-18",
+      "in_force_from": null,
+      "official_quote": "pur senza raggiungere il limite minimo di cui alla lettera a), essere la società capogruppo di un gruppo che, su base consolidata, ha raggiunto tale limite minimo nell’esercizio precedente l’ultimo esercizio",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024L1760-20260318",
+      "detail": null,
+      "fingerprint": "sha256:2521bde19d43a0fd23541e01dced4fb4788a84b070bdd7a6e9c89dddb59be9e4"
     },
     {
       "id": "csddd-2-5",
@@ -2017,6 +2045,20 @@
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art2",
       "detail": null,
       "fingerprint": "sha256:e8f799cef7a2a4e54cdec7d50fcce43905d2925c7f061af2df69ef69e2910a60"
+    },
+    {
+      "id": "dlgs-125-2024-5-2",
+      "status": "verified",
+      "verified_on": "2026-12-29",
+      "checked_on": "2026-12-29",
+      "version": "vigente al 2026-12-29",
+      "version_label": "testo vigente al 2026-12-29 (Normattiva)",
+      "consolidated_as_of": null,
+      "in_force_from": "2024-09-25",
+      "official_quote": "ricavi netti delle vendite e delle prestazioni superiori a 150 milioni di euro [...] Le società figlie di cui al comma 1, che siano imprese di grandi dimensioni o piccole e medie imprese quotate, pubblicano e rendono accessibile la relazione sulla sostenibilità della società madre extra-europea",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-06;125~art5",
+      "detail": null,
+      "fingerprint": "sha256:e8b57fbcaee8513226919594d86519b96a3562a54a6b5f9601cd39bf972faaf0"
     },
     {
       "id": "dlgs-125-2024-7-5",

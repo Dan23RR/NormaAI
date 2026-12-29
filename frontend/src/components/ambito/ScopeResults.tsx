@@ -120,7 +120,7 @@ export function ScopeResults({
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 id={SCOPE_RESULTS_TITLE} tabIndex={-1} className="scroll-mt-6 text-h3 outline-none">
+          <h2 id={SCOPE_RESULTS_TITLE} tabIndex={-1} className="scroll-mt-20 md:scroll-mt-6 text-h3 outline-none">
             {t('title')}
           </h2>
           <p className="mt-1 text-small text-ink-2">{inputSummary(assessment.input, ctx)}</p>

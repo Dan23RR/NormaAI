@@ -73,6 +73,9 @@ describe('AI Act checker verdicts', () => {
     expect(all('#result ul.notes li')).toHaveLength(4)
     expect(resultText()).toContain('2 dicembre 2027')
     expect(resultText()).toContain('2 agosto 2028')
+    // The prohibitions of December 2026, with the limits of art. 5(1a).
+    expect(resultText()).toContain('lettere b bis) e b ter)')
+    expect(resultText()).toContain('chi lo usa, solo se lo usa a quel fine (art. 5, par. 1 bis)')
   })
 
   it.each([
@@ -244,14 +247,19 @@ describe('CSRD checker verdicts', () => {
   it('asks for the two numbers when they are missing or not numbers', () => {
     submit()
     expect(badge()).toBe('Dati mancanti')
-    check('abc', '10')
+    check('  ', '10')
     expect(badge()).toBe('Dati mancanti')
+    // Letters are not an empty field: the page says which text it cannot read.
+    check('abc', '10')
+    expect(badge()).toBe('Numeri da controllare')
+    expect(resultText()).toContain('non riesco a leggere «abc» come numero')
     expect($('#lead')).toBeNull()
   })
 
   // Both thresholds must be EXCEEDED (more than 1,000 employees and more than
   // EUR 450 million), one alone or a value close to a threshold is the
-  // borderline band.
+  // borderline band. The label says which of the three it is: a company with
+  // 1,200 employees and EUR 5 million was told "close to the border".
   it.each([
     ['600', '120', 'Fuori ambito'],
     ['100', '10', 'Fuori ambito'],
@@ -262,9 +270,11 @@ describe('CSRD checker verdicts', () => {
     ['1001', '450', 'Fuori ambito oggi, vicino al confine'],
     ['1200', '380', 'Fuori ambito oggi, vicino al confine'],
     ['900', '500', 'Fuori ambito oggi, vicino al confine'],
-    ['850', '100', 'Fuori ambito oggi, vicino al confine'],
-    ['100', '380', 'Fuori ambito oggi, vicino al confine'],
-    ['3000', '100', 'Fuori ambito oggi, vicino al confine'],
+    ['850', '100', 'Fuori ambito oggi, vicino a una soglia'],
+    ['100', '380', 'Fuori ambito oggi, vicino a una soglia'],
+    ['3000', '100', 'Fuori ambito oggi, una soglia superata'],
+    ['1200', '5', 'Fuori ambito oggi, una soglia superata'],
+    ['12', '460', 'Fuori ambito oggi, una soglia superata'],
   ])('%s employees and %s million: %s', (employees, revenue, expected) => {
     check(employees, revenue)
     expect(badge()).toBe(expected)
@@ -279,7 +289,7 @@ describe('CSRD checker verdicts', () => {
     check('120', '30')
     expect(resultText()).not.toContain('piccole e medie imprese quotate')
     check('900', '100', { listed: true })
-    expect(badge()).toBe('Fuori ambito oggi, vicino al confine')
+    expect(badge()).toBe('Fuori ambito oggi, vicino a una soglia')
     expect(resultText()).toContain('piccole e medie imprese quotate')
   })
 
@@ -295,23 +305,31 @@ describe('CSRD checker verdicts', () => {
     expect(note?.textContent).toContain('200 milioni')
     expect(note?.textContent).toContain('1° gennaio 2028')
     expect(note?.textContent).toContain('art. 40 bis')
+    expect(note?.textContent).toContain('nessuna per la società figlia, se è una grande impresa o una PMI quotata')
     expect(resultText()).not.toContain('non ti riguarda')
   })
 
   it('says which legal forms the rule covers, next to the form', () => {
     const hint = $('#calc-h').parentElement?.querySelector('.hint')?.textContent
     expect(hint).toContain('Fondazioni, associazioni ed enti pubblici di regola non rientrano')
+    expect(hint).toContain("vale per le imprese con sede nell'Unione")
   })
 
   // The rule is written twice: the page is a file on its own, with no imports.
   it('gives the answer of the scope check of the demo, on both sides of every number', () => {
-    const badges = { in: 'In ambito', filo: 'Fuori ambito oggi, vicino al confine', out: 'Fuori ambito' }
+    const badges = {
+      in: 'In ambito',
+      filo: /^Fuori ambito oggi, (vicino al confine|una soglia superata|vicino a una soglia)$/,
+      out: 'Fuori ambito',
+    }
     for (const employees of [1, 120, 849, 850, 999, 1000, 1001, 1200, 1201, 5000]) {
       for (const millions of [1, 30, 379, 380, 449, 450, 451, 550, 551, 900]) {
         for (const listed of [false, true]) {
           check(String(employees), String(millions), { listed })
           const expected = badges[classifyCsrd(employees, millions * 1_000_000)]
-          expect(badge(), `${employees} employees, ${millions} million, listed: ${listed}`).toBe(expected)
+          const where = `${employees} employees, ${millions} million, listed: ${listed}`
+          if (typeof expected === 'string') expect(badge(), where).toBe(expected)
+          else expect(badge(), where).toMatch(expected)
         }
       }
     }
@@ -392,9 +410,11 @@ describe('CSRD checker verdicts', () => {
   // number to write (customer test of 15/12/2026: "380.000.000" in the field
   // of millions gave "In ambito").
   const NEAR = 'Fuori ambito oggi, vicino al confine'
+  const ONE = 'Fuori ambito oggi, una soglia superata'
+  const CLOSE_TO_ONE = 'Fuori ambito oggi, vicino a una soglia'
 
   describe('reading the numbers', () => {
-    const VERDICTS = ['In ambito', NEAR, 'Fuori ambito']
+    const VERDICTS = ['In ambito', NEAR, ONE, CLOSE_TO_ONE, 'Fuori ambito']
     const lines = () => all('#result .v-body').map((el) => el.textContent ?? '')
     const shown = () => all('#result .axis .val').map((el) => el.textContent?.trim())
     const proposals = () => all('#result .v-body strong').map((el) => el.textContent ?? '')
@@ -572,22 +592,22 @@ describe('CSRD checker verdicts', () => {
       ['1200', '380 m', NEAR, '1.200', '380'],
       ['1500', '620 M€', 'In ambito', '1.500', '620'],
       ['1500', '620 meur', 'In ambito', '1.500', '620'],
-      ['1500', '620k', NEAR, '1.500', '0,62'],
-      ['1500', '620 k€', NEAR, '1.500', '0,62'],
-      ['1500', '0.450', NEAR, '1.500', '0,45'],
-      ['1500', '0.620', NEAR, '1.500', '0,62'],
-      ['1500', '0,450', NEAR, '1.500', '0,45'],
+      ['1500', '620k', ONE, '1.500', '0,62'],
+      ['1500', '620 k€', ONE, '1.500', '0,62'],
+      ['1500', '0.450', ONE, '1.500', '0,45'],
+      ['1500', '0.620', ONE, '1.500', '0,62'],
+      ['1500', '0,450', ONE, '1.500', '0,45'],
       ['1500', "1'200", 'In ambito', '1.500', '1.200'],
       ['1500', '1\u2019200,5', 'In ambito', '1.500', '1.200,5'],
       ['1500', '380.', NEAR, '1.500', '380'],
       ['1500', '9.999', 'In ambito', '1.500', '9.999'],
       ['1500', '5.000', 'In ambito', '1.500', '5.000'],
       ['1500', '450,000000001', 'In ambito', '1.500', '450,000000001'],
-      ['1200', '0,000000001', NEAR, '1.200', '0,000000001'],
-      ['600', '5.000 milioni', NEAR, '600', '5.000'],
+      ['1200', '0,000000001', ONE, '1.200', '0,000000001'],
+      ['600', '5.000 milioni', ONE, '600', '5.000'],
       ['1500', '620.5', 'In ambito', '1.500', '620,5'],
       ['1500', '620.50', 'In ambito', '1.500', '620,5'],
-      ['1500', '1.20', NEAR, '1.500', '1,2'],
+      ['1500', '1.20', ONE, '1.500', '1,2'],
       ['1200', '450,04', 'In ambito', '1.200', '450,04'],
       ['1,5 mila', '620', 'In ambito', '1.500', '620'],
       ['1,500 mila', '620', 'In ambito', '1.500', '620'],
@@ -600,13 +620,13 @@ describe('CSRD checker verdicts', () => {
       ['1.200 ULA', '620', 'In ambito', '1.200', '620'],
       ['1.200 dip.', '620', 'In ambito', '1.200', '620'],
       ["1'200", '620', 'In ambito', '1.200', '620'],
-      ['1.000,4', '300', NEAR, '1.000,4', '300'],
+      ['1.000,4', '300', ONE, '1.000,4', '300'],
       // A unit moves the decimals: «miliardi» takes three off the revenue and «mila» three off the
       // employees. Ten written, seven read: the limit of nine counts them in the unit read.
-      ['1500', '0,1234567891 miliardi', NEAR, '1.500', '123,4567891'],
-      ['0,1234567891 mila', '620', NEAR, '123,4567891', '620'],
+      ['1500', '0,1234567891 miliardi', ONE, '1.500', '123,4567891'],
+      ['0,1234567891 mila', '620', ONE, '123,4567891', '620'],
       // The other sides of the edges of the scale: revenue of 999, and 1,001 employees.
-      ['600', '999', NEAR, '600', '999'],
+      ['600', '999', ONE, '600', '999'],
       ['1001', '5.000', 'In ambito', '1.001', '5.000'],
     ])('reads %s employees and revenue of %s', (employees, revenue, verdict, emp, rev) => {
       check(employees, revenue)
@@ -721,7 +741,7 @@ describe('CSRD checker verdicts', () => {
       $('.chip[data-e="1500"]').click()
       type('emp', '30')
       submit()
-      expect(badge()).toBe(NEAR)
+      expect(badge()).toBe(ONE)
       sendLead()
       expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({ source: 'scope_checker:filo' })
       expect(fetchSpy).toHaveBeenCalledTimes(1)

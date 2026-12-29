@@ -177,6 +177,7 @@ export function ScopeForm({
           onChange={(n) => set('employees', n)}
           placeholder={t('employeesPlaceholder')}
           suffix={t('employeesSuffix')}
+          example={1200}
         />
         <NumberField
           id="scope-turnover"

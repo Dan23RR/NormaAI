@@ -30,7 +30,7 @@ import sys
 import urllib.request
 
 LIB = pathlib.Path(__file__).resolve().parent.parent / "frontend" / "src" / "lib"
-CELLAR = "http://publications.europa.eu/resource/celex/{celex}"
+CELLAR = "https://publications.europa.eu/resource/celex/{celex}"
 
 # (file, CELLAR language) of the demo answers.
 QA_FILES = (("demo/qa-it.ts", "ita"), ("demo/qa-en.ts", "eng"))

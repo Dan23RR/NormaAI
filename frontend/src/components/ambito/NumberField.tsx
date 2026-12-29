@@ -20,6 +20,7 @@ export function NumberField({
   onChange,
   placeholder,
   suffix,
+  example = 4_993_000_000,
   required,
   className,
 }: {
@@ -30,6 +31,8 @@ export function NumberField({
   onChange: (value: number | null) => void
   placeholder?: string
   suffix?: string
+  /** The number shown in the message for a text that is not a number. */
+  example?: number
   required?: boolean
   className?: string
 }) {
@@ -69,7 +72,7 @@ export function NumberField({
             }
             const n = parseNumber(raw, locale)
             if (n == null || n < 0) {
-              setError(t('numberError'))
+              setError(t('numberError', { example: formatInt(example, locale) }))
               onChange(null)
             } else {
               setError(undefined)

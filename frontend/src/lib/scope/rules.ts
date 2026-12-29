@@ -54,10 +54,12 @@ export const RULE_SOURCES = {
   csrdItalyExemption: 'dlgs-125-2024-17-3bis',
   csrdItalyLegalForm: 'dlgs-125-2024-2-1',
   csrdItalyListedSubsidiary: 'dlgs-125-2024-7-5',
+  csrdItalyThirdCountry: 'dlgs-125-2024-5-2',
 
   csdddThresholds: 'csddd-2-1-a',
   csdddParent: 'csddd-2-1-b',
   csdddThirdCountry: 'csddd-2-2-a',
+  csdddThirdCountryParent: 'csddd-2-2-b',
   csdddTwoYears: 'csddd-2-5',
   csdddPartners: 'csddd-8-2bis-a',
   csdddGuidelines: 'csddd-19-3',
@@ -69,6 +71,7 @@ export const RULE_SOURCES = {
   aiLiteracy: 'ai-act-4-1',
   aiIntimateImages: 'ai-act-5-1-bbis',
   aiChildAbuse: 'ai-act-5-1-bter',
+  aiProhibitionLimits: 'ai-act-5-1bis',
   aiEmotionsAtWork: 'ai-act-5-1-f',
   aiSensitiveTraits: 'ai-act-5-1-g',
   aiWorkplaceNotice: 'ai-act-26-7',
@@ -274,6 +277,11 @@ export function classifyCsrd(employees: number, turnoverEur: number): CsrdBand {
   return 'out'
 }
 
+/** Close to the border: each number is above its threshold or within the margin below it. */
+function nearBorder(employees: number, turnoverEur: number): boolean {
+  return employees >= CSRD_RULES.employeesMargin.min && turnoverEur >= CSRD_RULES.turnoverMarginEur.min
+}
+
 function csrdNotes(input: ScopeInput, ctx: TextContext, band?: CsrdBand): { notes: string[]; keys: Keys } {
   const notes: string[] = []
   const keys: Keys = []
@@ -290,7 +298,12 @@ function csrdNotes(input: ScopeInput, ctx: TextContext, band?: CsrdBand): { note
   }
   if (input.groupRole === 'subsidiary') {
     notes.push(ctx.t('ambito.rules.csrd.noteSubsidiary'))
-    keys.push('csrdThirdCountryUnion', 'csrdThirdCountrySubsidiary', 'csrdItalyListedSubsidiary')
+    keys.push(
+      'csrdThirdCountryUnion',
+      'csrdThirdCountrySubsidiary',
+      'csrdItalyThirdCountry',
+      'csrdItalyListedSubsidiary',
+    )
   }
   if (!input.nonEu) {
     notes.push(ctx.t('ambito.rules.csrd.noteLegalForm'))
@@ -313,6 +326,12 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
       amount: formatMillionsEur(input.euTurnoverEur, ctx),
       threshold: formatMillionsEur(CSRD_RULES.nonEuTurnoverEur, ctx),
     }
+    // An issuer on a regulated market of the Union counts its own size, not only the turnover in the Union: a duty of
+    // its own, next to the one of its subsidiary.
+    const issuer =
+      input.listedEu &&
+      (input.employees ?? 0) > CSRD_RULES.employees &&
+      (input.turnoverEur ?? 0) > CSRD_RULES.turnoverEur
     if (input.euTurnoverEur > CSRD_RULES.nonEuTurnoverEur) {
       return {
         framework,
@@ -323,16 +342,15 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
           t('ambito.rules.csrd.nonEuOverReason2', {
             threshold: formatMillionsEur(CSRD_RULES.nonEuSubsidiaryTurnoverEur, ctx),
           }),
+          ...(issuer ? [t('ambito.rules.csrd.nonEuIssuerReason')] : []),
         ],
-        notes: extra.notes,
-        sources: sourcesOf([...keys, ...extra.keys], ctx),
+        notes: [...(issuer ? [t('ambito.rules.csrd.nonEuIssuerNote')] : []), ...extra.notes],
+        sources: sourcesOf(
+          [...keys, ...(issuer ? (['csrdIssuers', 'csrdIssuerExemption'] as Keys) : []), ...extra.keys],
+          ctx,
+        ),
       }
     }
-    // An issuer on a regulated market of the Union counts its own size, not only the turnover in the Union.
-    const issuer =
-      input.listedEu &&
-      (input.employees ?? 0) > CSRD_RULES.employees &&
-      (input.turnoverEur ?? 0) > CSRD_RULES.turnoverEur
     if (issuer) {
       return {
         framework,
@@ -399,11 +417,13 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
         : revOver && !empOver
           ? t('ambito.rules.csrd.borderTurnover')
           : t('ambito.rules.csrd.borderMargin')
+    const near = nearBorder(employees, turnover)
+    const headline = near ? 'borderHeadline' : empOver || revOver ? 'borderHeadlineOne' : 'borderHeadlineMargin'
     return {
       framework,
       status: 'conditional',
-      headline: t('ambito.rules.csrd.borderHeadline'),
-      reasons: [reason, ...axis, t('ambito.rules.csrd.borderCheck')],
+      headline: t(`ambito.rules.csrd.${headline}`),
+      reasons: [reason, ...axis, ...(near ? [t('ambito.rules.csrd.borderCheck')] : [])],
       notes: [t('ambito.rules.csrd.borderNote1'), exemption, ...(empOver ? [] : [supplyChain]), ...extra.notes],
       sources: sourcesOf(
         [
@@ -418,10 +438,13 @@ function assessCsrd(input: ScopeInput, ctx: TextContext): ScopeResult {
     }
   }
 
+  // Below the thresholds on its own, but large enough to publish the report of a parent outside the Union: the seat of
+  // the parent is not among the questions, so the outcome depends on it.
+  const mayReportForParent = input.groupRole === 'subsidiary' && turnover > CSRD_RULES.nonEuSubsidiaryTurnoverEur
   return {
     framework,
-    status: 'out_of_scope',
-    headline: t('ambito.rules.csrd.outHeadline'),
+    status: mayReportForParent ? 'conditional' : 'out_of_scope',
+    headline: t(mayReportForParent ? 'ambito.rules.csrd.subsidiaryHeadline' : 'ambito.rules.csrd.outHeadline'),
     reasons: [t('ambito.rules.csrd.outReason'), ...axis],
     notes: [exemption, supplyChain, ...extra.notes],
     sources: sourcesOf(['csrdThresholds', 'csrdItalyExemption', 'csrdProtected', 'csrdProtectedRight', ...extra.keys], ctx),
@@ -472,8 +495,11 @@ function assessCsddd(input: ScopeInput, ctx: TextContext): ScopeResult {
       status: 'out_of_scope',
       headline: t('ambito.rules.csddd.outHeadline'),
       reasons: [t('ambito.rules.csddd.nonEuOutReason', amounts), calendar],
-      notes: [t('ambito.rules.csddd.outNote', { threshold: formatInt(CSDDD_RULES.employees, locale) })],
-      sources: sourcesOf(['csdddThirdCountry', ...dates, 'csdddPartners'], ctx),
+      notes: [
+        t('ambito.rules.csddd.nonEuNoteParent'),
+        t('ambito.rules.csddd.outNote', { threshold: formatInt(CSDDD_RULES.employees, locale) }),
+      ],
+      sources: sourcesOf(['csdddThirdCountry', 'csdddThirdCountryParent', ...dates, 'csdddPartners'], ctx),
     }
   }
 
@@ -532,9 +558,9 @@ const AI_SOURCE: Record<AiKey, RuleSourceKey> = { chat: 'ai50_1', gen: 'ai50_2',
 /** What each exception text also relies on. */
 const AI_EXTRA: Record<AiKey, Keys> = {
   chat: [],
-  gen: ['aiLegacyMarking', 'aiIntimateImages', 'aiChildAbuse'],
+  gen: ['aiLegacyMarking', 'aiIntimateImages', 'aiChildAbuse', 'aiProhibitionLimits'],
   emo: ['aiEmotionsAtWork', 'aiSensitiveTraits'],
-  deep: ['aiIntimateImages', 'aiChildAbuse'],
+  deep: ['aiIntimateImages', 'aiChildAbuse', 'aiProhibitionLimits'],
 }
 
 /**

@@ -186,6 +186,24 @@ faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.p
   GDPR", "lett. a); z), GDPR"): in "artt. 13, 14; 23. Foro competente" and "lett. f); g) codice etico" it is
   the next item of the document's own list. Each article of a list keeps its own parts: "dell'articolo 6,
   paragrafo 1, lettera a), dell'articolo 9, paragrafo 2, lettera a), del GDPR".
+- **An act that the title of another one names** no longer takes the articles near it. In "Regulation (EU)
+  2016/679, repealing Directive 95/46/EC, Article 33(1)" the article is of the regulation, and so is a bare
+  "art. 33" later in a privacy notice that quotes this title and names no other act. "La direttiva (UE)
+  2022/2555, che abroga la direttiva (UE) 2016/1148, art. 21, par. 2" was looked for in the directive
+  repealed, and "D.Lgs. 138/2024, di recepimento della direttiva (UE) 2022/2555, art. 25" in the directive.
+  An article is of the act that the title names when it says so ("l'art. 21 della direttiva"), and when it is
+  written as only acts of the Union are ("D.Lgs. 138/2024, di recepimento della direttiva (UE) 2022/2555,
+  art. 21, par. 2"). It is of the directive too after another law that repeals it or puts it into effect,
+  when the check knows the word for that law ("legge", "decreto", "normativa", "rules", "framework" and the
+  like): "Oltre al GDPR, la legge che attua la direttiva 2002/58/CE, art. 5, par. 3".
+- **An act of the Union of before 1999 named after another act** ("Il GDPR, a differenza della direttiva
+  95/46/CE, prevede all'art. 20 la portabilità", "Il GDPR ha sostituito la direttiva 95/46/CE. L'art. 33
+  impone la notifica") takes only the articles that say so or that a comma or a bracket ties to it ("l'art. 7
+  della direttiva 95/46/CE", "direttiva 95/46/CE, art. 7"): the others are of the GDPR. So are they when the
+  old act comes first ("Rispetto alla direttiva 95/46/CE, il GDPR introduce all'art. 35 la valutazione"). In
+  "D.P.R. 357/1997 (Regolamento recante attuazione della direttiva 92/43/CEE), art. 5" the article is of the
+  decree. These years, in two digits, are read now, and before the check often did not see such an act at
+  all.
 - **The points of the document's own lists** are not taken for letters of an article: in "(i) act on
   instructions, Article 28(3)(a), (ii) keep the data confidential" the "(ii)" comes after "(i)", and is the
   next point. In "(f) the processor shall: (i) act on instructions, (ii) help, Article 28(3)(a), (g) audits"
@@ -194,7 +212,8 @@ faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.p
   and "(z) GDPR" on the next one. A "(9)" that starts a line after "Article 33" is its paragraph, when no
   line near it starts with "(8)" or "(10)". After a space, or after "e" or "and", a letter or a number that
   comes next may be a part of the article too, and it is named: "g) marketing, GDPR, art. 6, par. 1, lett. f)
-  e h) per finalità di marketing" is "Riferimento valido («e h)» non controllato)". So it is after a comma,
+  e h) per finalità di marketing" is "Riferimento valido («e h)» non controllato)", and the "e 6)" of "5)
+  liceità, GDPR, art. 5 e 6) conservazione dei dati" is named the same way. So it is after a comma,
   when what follows may go on with the reference: the "b)" of "a) avviso, GDPR, art. 33, par. 1, b), ove
   previsto, registro", and the "z)" of "y) marketing, GDPR, art. 6, par. 1, a), z): consenso". A roman
   number, as the "(ii)" of "and (ii) for profiling", is not named. Where there is no doubt the letters are
@@ -298,7 +317,8 @@ is needed; the data are licensed CC BY 4.0. The whole act is never downloaded.
   "legge costituzionale", "Cost.", "Carta costituzionale"; the codes and common names: Codice
   civile (c.c., cod. civ.), Codice penale (c.p.), c.p.c., c.p.p., Codice privacy, Statuto dei
   lavoratori ("Statuto lavoratori", "St. lav.", "Stat. Lav."), Codice del consumo (cod.
-  cons.), CAD, TUIR, TUF, TUB, TUEL, Codice della crisi (CCII), legge fallimentare (l. fall.,
+  cons.), CAD, TUIR, TUF and TUB (also with their official titles, "testo unico delle leggi in
+  materia bancaria e creditizia"), TUEL, Codice della crisi (CCII), legge fallimentare (l. fall.,
   l.f.), Codice della strada (C.d.S.), Testo unico sulla sicurezza, legge sul diritto
   d'autore, legge sul procedimento amministrativo, and acts cited by number (d.lgs. 231/2001,
   d.lgs. 81/2008, l. 241/1990, "DL 127/2021", "D.P.R. n. 445 del 28/12/2000"). The names in
@@ -388,7 +408,9 @@ citato non fa del documento un regolamento).
    cui art. 5», «il GDPR, all'art. 5», «il GDPR nel suo art. 5», «the GDPR, in its Article 5»),
    anche quando è l'ultimo di più atti in fila («del Regolamento (UE) 2016/679 e del d.lgs.
    196/2003, art. 2-ter» è del decreto), ma non quando quell'atto è già scritto per l'articolo
-   che precede («Article 1229 of the Civil Code, Article 3»). Oppure poco dopo nella stessa
+   che precede («Article 1229 of the Civil Code, Article 3»), né quando lo nomina il titolo di un
+   altro («il regolamento (UE) 2016/679, che abroga la direttiva 95/46/CE, art. 33» è del
+   regolamento: vedi `_named_by_titles`). Oppure poco dopo nella stessa
    frase, entro 90 caratteri e senza un altro articolo in mezzo («l'art. 5, come richiesto dal
    GDPR»); in questo caso, se il documento ha un proprio articolo con quel numero, il controllo
    non sceglie. Due articoli uniti da «e», «o» o da una virgola condividono l'atto scritto dopo
@@ -1075,10 +1097,53 @@ changes = recheck(build_lock(check), default_source())
 - An act written short and now read («dir. 2002/21/CE», «Reg. 2016/679/UE», «d.lg. 9 aprile
   2008, n. 81») is read as the act written in full, also by the rules that give a bare article
   the act written after it in the sentence: in "Si applica l'art. 6, e la dir. 2002/21/CE, art.
-  2", and in "la direttiva 89/391/CEE, art. 6, e la Dir. 2002/21/CE, art. 2" (a «direttiva» in
-  small letters with the year in two digits is no act the check knows), art. 6 is checked in
-  directive 2002/21/EC, repealed, as `main` does with "Direttiva 2002/21/CE". On `main`, with
-  the short form, it had no act.
+  2" art. 6 is checked in directive 2002/21/EC, repealed, as `main` does with "Direttiva
+  2002/21/CE". On `main`, with the short form, it had no act.
+- The act that a title names is told by the words before it: "che abroga", "repealing", "recante
+  abrogazione della", and after a law of a State "recante attuazione della", "di recepimento
+  della", "transposing" and the like. The article goes to the act named last, or to none when
+  more than one can be meant:
+  - after the second of two acts repealed, each with its kind ("che abroga la direttiva
+    2006/42/CE e la direttiva 73/361/CEE, art. 10");
+  - after a title that names an act for another reason ("disposizioni per l'adeguamento [...]
+    alle disposizioni del regolamento (UE) 2016/679") or only amends it ("Regulation (EU)
+    2024/2847, amending [...] Directive (EU) 2020/1828, Article 13");
+  - in English after "implementing Directive 93/13/EEC", or when the kind comes last
+    ("transposing the NIS2 Directive, Article 25");
+  - after words that the check does not know: "La NIS2 ha preso il posto della direttiva (UE)
+    2016/1148 e all'art. 23 fissa i termini";
+  - in the sentence after ("La NIS2 ha sostituito la direttiva (UE) 2016/1148. L'art. 23 fissa i
+    termini", "Il D.Lgs. 138/2024 recepisce la direttiva NIS2. L'art. 25 regola le notifiche"),
+    because there the article may be of either: "Per le gare già bandite resta l'art. 80". After
+    "Il D.Lgs. 36/2023, che ha abrogato il D.Lgs. 50/2016, vale dal 1° luglio 2023." that article
+    goes to the new one, and is wrong.
+- After an act of the Union of before 1999 the article goes to the act named before it, and that
+  can be wrong: "Il D.Lgs. 206/2005 segue la direttiva 93/13/CEE, che all'art. 3 dice quali
+  clausole", "Directive 2014/67/EU supports the enforcement of Directive 96/71/EC. Article 3 lists
+  the terms", "Il GDPR riprende l'art. 7 della direttiva 95/46/CE e l'art. 8 sui dati sensibili".
+  It goes to none in "Directive 1996/71/EC was amended by Directive (EU) 2018/957.
+  Article 3 now refers to remuneration".
+- How often: on 29 December 2026 the 852 titles on CELLAR, Italian and English counted apart, of
+  the regulations and directives that name Parliament and Council and repeal or replace an act
+  were each written in "Visto il [...], in particolare l'articolo 5." or "Having regard to [...],
+  and in particular Article 5 thereof.", without the words in brackets at their end. The article
+  got the act with that title in 618 (241 before), no act in 54 (104 before) and another act in
+  180 (507 before). In 3 it had the right act before and has not now: titles that repeal acts of
+  two kinds, or that name an act for another reason. The check does not take the first act of
+  such a sentence, because in "Visto il D.Lgs. 196/2003, si applica il GDPR, in particolare
+  l'art. 9" the last one is right.
+- In a document that quotes the whole title of the GDPR and names Directive 95/46/EC again
+  ("Decisions adopted under Article 25(6) of Directive 95/46/EC"), a bare "Article 33" is left
+  without act, as in every document that names two, and an article right after that directive
+  ("remain in force (Article 45(9))") is looked for in it. Before, the check did not read that
+  directive, and gave both to the GDPR. "L'allegato I della direttiva" is left without act too,
+  where two directives are named, and so is "L'art. 7 della direttiva elencava le basi": the
+  check takes a word that it does not know there for the name of an act.
+- A consolidated text written by its title before its number, and not among the names above
+  ("l'art. 3 del testo unico della giustizia tributaria, di cui al decreto legislativo 14
+  novembre 2024, n. 175"), is named as an act the check does not know.
+- An article between two acts with no sign between them goes to the act after it: "DORA Art.
+  19(4) Data Act", as the text of a slide can come out, is looked for in the Data Act.
 - An article of another contract cited without a name of its own ("l'art. 7 del contratto di
   appalto principale") is listed among the articles of the document.
 - The web page shows less than the HTML report: the API does not store the document's own

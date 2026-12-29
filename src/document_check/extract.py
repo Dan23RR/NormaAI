@@ -489,9 +489,23 @@ _IT_NAMES: tuple[tuple[re.Pattern[str], str, bool], ...] = (
     (re.compile(r"\bCAD\b"), "IT:dlgs:2005:82", True),
     (_name(r"\btesto\s+unico\s+delle\s+imposte\s+sui\s+redditi\b"), "IT:dpr:1986:917", False),
     (re.compile(r"\bT\.?U\.?I\.?R\b\.?|\bTuir\b"), "IT:dpr:1986:917", True),
-    (_name(r"\btesto\s+unico\s+della\s+finanza\b"), "IT:dlgs:1998:58", False),
+    (
+        _name(
+            r"\btesto\s+unico\s+(?:della\s+finanza"
+            r"|delle\s+disposizioni\s+in\s+materia\s+di\s+intermediazione\s+finanziaria)\b"
+        ),
+        "IT:dlgs:1998:58",
+        False,
+    ),
     (re.compile(r"\bT\.?U\.?F\b\.?|\bTuf\b"), "IT:dlgs:1998:58", True),
-    (_name(r"\btesto\s+unico\s+bancario\b"), "IT:dlgs:1993:385", False),
+    (
+        _name(
+            r"\btesto\s+unico\s+(?:bancario"
+            r"|delle\s+leggi\s+in\s+materia\s+bancaria\s+e\s+creditizia)\b"
+        ),
+        "IT:dlgs:1993:385",
+        False,
+    ),
     (re.compile(r"\bT\.?U\.?B\b\.?|\bTub\b"), "IT:dlgs:1993:385", True),
     (_name(r"\btesto\s+unico\s+(?:degli|sugli)\s+enti\s+locali\b"), "IT:dlgs:2000:267", False),
     (re.compile(r"\bT\.?U\.?E\.?L\b\.?|\bTuel\b"), "IT:dlgs:2000:267", True),
@@ -1428,6 +1442,237 @@ def _act_with_the_title(text: str, mentions: list[_Mention], i: int) -> _Mention
         if title and i in title[1]:
             return before
     return None
+
+
+# What stands between "repealing" and the act or its number: "la precedente direttiva", "the 1995
+# Data Protection Directive". Not "alcune norme della direttiva", "parts of Directive".
+_TO_ITS_NUMBER = (
+    r"\s{1,3}(?:(?:la|il|lo|del(?:la|lo)?|the)\s{1,3}|(?:del)?l['’]\s?)?"
+    r"(?:(?!(?:of|in|to|by|with|from|and|or|di|da|con|per|e|ed|o|(?:a|da|de|ne|su)(?:l|llo|lla|i|gli|lle?))\b)"
+    r"[^\W\d_]{2,20}\s{1,3}|\d{4}\s{1,3}){0,4}"
+)
+_ENDED = r"(?:abroga(?:to)?|sostitui(?:sce|to)|repeal(?:s|ed)|replace[sd]|supersede[sd])"
+# "abroga", "ha abrogato e sostituito", "has formally repealed".
+_HAS_ENDED = (
+    rf"(?:(?:ha|has)\s{{1,3}})?(?:[^\W\d_]{{3,20}}(?:mente|ly)\s{{1,3}})?{_ENDED}"
+    rf"(?:\s{{1,3}}(?:e|and)\s{{1,3}}{_ENDED})?"
+)
+_ENDS = rf"(?:modifica\s{{1,3}}e\s{{1,3}})?{_HAS_ENDED}"
+_THAT_ENDED = (
+    rf"(?:che|which|that)\s{{1,3}}{_HAS_ENDED}"
+    r"|(?<!without\s)(?<!not\s)(?:repealing|replacing|superseding)|(?<!non\s)(?:abrogando|sostituendo)"
+    r"|recante\s{1,3}(?:modifica\s{1,3}e\s{1,3}(?:successiva\s{1,3})?)?abrogazione"
+)
+# What can stand right after an act: the bracket it is in, or its name in brackets.
+_ITS_BRACKET = r"\)?(?:\s?\([^()]{1,80}\))?\s{0,3}"
+# Who adopted it and when: "del Parlamento europeo e del Consiglio, del 20 febbraio 2008".
+_ADOPTED = (
+    r"(?:del|della|of\s{1,3}the)\s{1,3}(?:parlamento|consiglio|commissione|european|council"
+    r"|commission)\b[^.;:()]{0,80}?\b\d{4}\s?,?"
+)
+# Words right before an act that another one ends, in its title: "Regulation (EU) 2016/679
+# [...], repealing Directive 95/46/EC", "il GDPR, che ha sostituito la direttiva 95/46/CE".
+_ENDED_BY_A_TITLE_RE = re.compile(rf"\b(?:{_THAT_ENDED}){_TO_ITS_NUMBER}$", re.IGNORECASE)
+# Or all the words between the two: "il GDPR, che disciplina i dati e abroga la direttiva".
+_WHICH_ENDED_IT_RE = re.compile(
+    rf"{_ITS_BRACKET}(?:{_ADOPTED}[^;:]{{1,500}}?|,?\s{{1,3}}(?:che|which|that)\s[^.;:]{{1,200}}?)"
+    rf"\s(?:e|ed|and)\s{{1,3}}(?:{_ENDS}|(?P<effect>attua|recepisce|implements|transposes))"
+    rf"{_TO_ITS_NUMBER}",
+    re.IGNORECASE,
+)
+# The same after an act that the title has already named: "che modifica la direttiva
+# 70/156/CEE e abroga la direttiva 71/127/CEE".
+_AND_ENDS_RE = re.compile(
+    rf"[^.;:]{{0,200}}?\s(?:e|ed|and)\s{{1,3}}{_ENDS}{_TO_ITS_NUMBER}", re.IGNORECASE
+)
+# Right after an act that repeals another one by itself, also at the end of a list: "[...] che
+# modifica la direttiva 2000/31/CE, e il regolamento (UE) 2016/679, che abroga la direttiva
+# 95/46/CE", or "che disciplina i dati e abroga". The title of the first one would say "e che
+# abroga", or have a comma: "la direttiva (UE) 2018/1972, che istituisce il codice, e abroga".
+_THAT_REPEALS_RE = re.compile(
+    rf"{_ITS_BRACKET}(?:,\s{{0,3}})?(?:(?:{_THAT_ENDED})\b|(?:che|which|that)\s[^.;:]{{1,200}}?[^\s,]"
+    rf"\s{{1,3}}(?:e|and)\s{{1,3}}{_HAS_ENDED}\b)",
+    re.IGNORECASE,
+)
+# What says that a law of a State puts an act of the Union into effect: "la legge 52/1996,
+# recante attuazione della direttiva 93/13/CEE", "il D.Lgs. 138/2024 (recepimento della
+# direttiva NIS2)". Only right after that law, or after a clause between commas: "il D.Lgs.
+# 138/2024 fissa le modalità di attuazione della direttiva NIS2, art. 21" is about the
+# directive, and so is "applica il D.Lgs. 138/2024 in attuazione della direttiva".
+_PUTS_INTO_EFFECT = (
+    r"(?:che\s{1,3}(?:ha\s{1,3}(?:recepito|attuato)|recepisce|attua)"
+    r"|(?:which|that)\s{1,3}(?:has\s{1,3})?(?:transpose[sd]|implement(?:s|ed))"
+    r"|transposing|implementing\s{1,3}the|attuativo"
+    r"|(?:(?:di|recante(?:\s[^.,;:()]{1,40}?)?)\s{1,3}(?:l['’])?)?(?:attuazione|recepimento))"
+)
+# The first word of the title of such a law: "Regolamento recante norme di attuazione della".
+_ITS_HEAD = r"(?:regolamento|testo\s{1,3}unico|norme|disposizioni|modalità|misure)"
+_PUT_INTO_EFFECT_RE = re.compile(
+    rf"{_ITS_BRACKET}(?:(?:(?P<clause>,\s[^,;:()]{{1,80}}),|[,(–-])?\s{{0,3}}{_PUTS_INTO_EFFECT}"
+    rf"|[,(–-]\s{{0,3}}{_ITS_HEAD}(?:\s[^.,;:()]{{1,40}}?)?\s{{1,3}}(?:l['’])?{_PUTS_INTO_EFFECT}"
+    r"|[,(]\s{0,3}(?:(?:(?:come\s{1,3})?modificat|emanat|adottat|approvat)[oa]\s{1,3})?in\s{1,3}(?:attuazione|recepimento))"
+    rf"{_TO_ITS_NUMBER}",
+    re.IGNORECASE,
+)
+_THAT_PUTS_INTO_EFFECT_RE = re.compile(rf"\b{_PUTS_INTO_EFFECT}{_TO_ITS_NUMBER}$", re.IGNORECASE)
+# The name of a law before "che abroga": "la legge che abroga", "il decreto in vigore, che
+# abroga", "the ePrivacy Regulation replacing", "the national rules replacing". Not in "... il
+# codice doganale dell'Unione e che abroga": there the title goes on.
+_ITS_ADJECTIVES = (
+    r"(?:(?:nuov[oa]|new|general[ei]?|eu|ue|europe[oa]|european|italian[oa]?)\s{1,3}){0,2}"
+)
+_A_LAW_THAT_RE = re.compile(
+    r"(?P<the>\b(?:(?:il|lo|la|i|gli|le|una?|the|an?|(?:a|da|de|ne|su)(?:l|llo|lla|i|gli|lle))\s{1,3}"
+    rf"|(?:(?:a|da|de|ne|su)ll|l|un)['’]\s?){_ITS_ADJECTIVES}"
+    r"(?P<name>(?:(?!(?:and|dire)\b)[^\W\d_]{2,20}\s{1,3}){0,3}))?"
+    rf"(?:{_SAID_KIND_RE.pattern}|\b(?:normativa|disciplina|provvedimento|norma|atto|testo"
+    r"|strumento|regolamentazione|misura|quadro|riforma|laws|rules|act|statute|text|legislation"
+    r"|framework|instrument|measure|reform)\b)"
+    r"(?(the)(?:[^;:]{0,60}[^\s,;:](?<!\se)(?<!\sand))?|(?:\s{1,3}(?!and\b)[^\W\d_]{2,20}){0,3})"
+    r"\s{0,3}(?P<comma>,)?\s{0,3}$",
+    re.IGNORECASE,
+)
+_PROPOSAL_RE = re.compile(r"\b(?:propost[ae]|proposals?)\b", re.IGNORECASE)
+# That name is the act's own after these words: "il GDPR è la legge che ha sostituito", "il
+# GDPR, cioè il regolamento che", "Regulation (EU) 2023/1230, the Machinery Regulation, which".
+_CALLED_RE = re.compile(
+    r"[\s,(]{0,4}(?P<verb>(?:(?:è|e['’])(?:\s{1,3}(?:diventat[oa]|stat[oa]|ora))?|is|was|became"
+    r"|costituisce|rappresenta|cioè|ossia|vale\s{1,3}a\s{1,3}dire|not[oa]\s{1,3}come"
+    r"|known\s{1,3}as|namely),?\s{1,3})?"
+    rf"{_ITS_ADJECTIVES}",
+    re.IGNORECASE,
+)
+# Not after "oltre" or "visti": "oltre al GDPR, il regolamento ePrivacy che sostituisce".
+_BESIDES_RE = re.compile(
+    r"\b(?:oltre|accanto|insieme|vist[ie]|alongside|besides|in\s{1,3}addition|together\s{1,3}with)\b"
+    r"[^.;,]{0,20}$",
+    re.IGNORECASE,
+)
+# An act that a title amends, or that another law repeals.
+_AMENDED_BY_A_TITLE_RE = re.compile(
+    rf"\b(?:modifica|amending|abroga|sostituisce|repealing|replacing){_TO_ITS_NUMBER}$",
+    re.IGNORECASE,
+)
+# A line break in a title: not an empty line, that ends a paragraph.
+_LINE_BREAK_RE = re.compile(r"(?<!\n)\n(?![^\S\n]*\n)")
+
+
+def _in_the_title_of(text: str, before: _Mention, between: str, *, inside: bool) -> bool:
+    """Whether ``between``, the words from act ``before`` to the next act, say that its title
+    names that one: it repeals it, or it is a law that puts it into effect. ``inside``: a title
+    has already named ``before``.
+
+    Not when they speak of another law: "oltre al GDPR, la legge che attua la direttiva
+    2002/58/CE, art. 5, par. 3", "Implementing Regulation (EU) 2024/2690, implementing the NIS2
+    Directive, Article 21(5)".
+    """
+    of_a_state = before.act.key.startswith("IT:")
+    put = _PUT_INTO_EFFECT_RE.fullmatch(between) if of_a_state else None
+    if put and not _SAID_KIND_RE.search(put.group("clause") or ""):
+        return True
+    last = max(0, len(between) - 80)
+    ended = _ENDED_BY_A_TITLE_RE.search(between, last)
+    tie = ended or (_THAT_PUTS_INTO_EFFECT_RE.search(between, last) if of_a_state else None)
+    if tie is None:
+        also = _WHICH_ENDED_IT_RE.fullmatch(between)
+        if also is None:
+            return inside and bool(_AND_ENDS_RE.fullmatch(between))
+        return of_a_state or not also.group("effect")
+    law = _A_LAW_THAT_RE.search(between, max(0, tie.start() - 100), tie.start())
+    if law is None:
+        return ended is not None and not _PROPOSAL_RE.search(between, 0, tie.start())
+    kinds = next((kinds for name, kinds in _SAID_KINDS.items() if law.group(name)), ())
+    if of_a_state and law.group("regulation"):
+        kinds = ("dpr", "dm", "dpcm")  # "D.P.R. 357/1997, il regolamento che attua"
+    called = _CALLED_RE.fullmatch(between, 0, law.start())
+    if called is None or (kinds and not _is_a(before.act, kinds)):
+        return False
+    if kinds and law.group("name") and not (called.group("verb") or law.group("comma")):
+        return False  # "the GDPR, the ePrivacy Regulation replacing"
+    return not _BESIDES_RE.search(text, max(0, before.start - 40), before.start)
+
+
+def _named_by_titles(text: str, mentions: list[_Mention]) -> dict[_Mention, _Mention]:
+    """The acts that the title of another act names, each with that other act.
+
+    "Il regolamento (UE) 2016/679, che abroga la direttiva 95/46/CE, all'art. 33": the article
+    is of the regulation, and a document that names no other act is about the regulation. An
+    article is of an act that a title names only when it says so ("art. 7 della direttiva
+    95/46/CE"). The acts that a title amends count when it repeals one too: "recante modifica
+    del regolamento (UE) n. 910/2014 [...] e che abroga la direttiva (UE) 2016/1148". Alone they
+    do not: an article after an act that amends is of the act amended (see ``_link_acts``).
+    """
+    named: dict[_Mention, _Mention] = {}
+    amended: dict[_Mention, _Mention] = {}
+    for before, act in pairwise(mentions):
+        between = text[before.end : min(act.start, before.end + _TITLE_CHARS + 1)]
+        between = _LINE_BREAK_RE.sub(" ", between)
+        if len(between) > _TITLE_CHARS or _crosses_sentence(between):
+            amended.clear()
+            continue
+        whole = named.get(before) or amended.get(before) or before
+        if _THAT_REPEALS_RE.match(text, act.end) and _LIST_GAP_RE.fullmatch(between):
+            amended.clear()
+        elif _in_the_title_of(
+            text, before, between, inside=before in named or before in amended
+        ) or (
+            # Its own name after it: "la direttiva (UE) 2022/2555 (NIS2)".
+            before in named
+            and act.act.key == before.act.key
+            and _OWN_NAME_GAP_RE.fullmatch(between)
+        ):
+            named[act] = whole
+            named.update(amended)
+            amended.clear()
+        elif _AMENDED_BY_A_TITLE_RE.search(between, max(0, len(between) - 80)) or (
+            before in amended and _AMENDED_TOO_RE.fullmatch(between)
+        ):
+            amended[act] = whole
+        else:
+            amended.clear()
+    return named
+
+
+def _of_before_1999(act: Act) -> bool:
+    """Whether it is an act of the Union with a year of two digits: "95/46/CE"."""
+    return act.key.startswith("3") and act.key[1:5] < "1999"
+
+
+def _with_another(text: str, mentions: list[_Mention]) -> tuple[set[_Mention], set[_Mention]]:
+    """The acts of the Union of before 1999 that a sentence names with another act: those
+    after it and those before it.
+
+    "Il GDPR, a differenza della direttiva 95/46/CE, prevede all'art. 20 la portabilità",
+    "Rispetto alla direttiva 95/46/CE, il GDPR introduce [...]": they are named, most often, to
+    say something of the other act. Not two acts side by side ("il GDPR e la direttiva
+    95/46/CE"), where nothing says which one an article is of. One in brackets is not at the
+    side of the act before them: "D.Lgs. 206/2005 (direttiva 93/13/CEE)".
+    """
+    groups: list[list[_Mention]] = []
+    for act in mentions:
+        last = groups[-1][-1] if groups else None
+        if (
+            last is not None
+            and _LIST_GAP_RE.fullmatch(text, last.end, act.start)
+            and not _A_BRACKET_RE.search(text, last.end, act.start)
+            and not (_of_before_1999(last.act) and _A_COMMA_RE.fullmatch(text, last.end, act.start))
+        ):
+            groups[-1].append(act)
+        else:
+            groups.append([act])
+    after: set[_Mention] = set()
+    before: set[_Mention] = set()
+    for found, order in ((after, groups), (before, groups[::-1])):
+        other: list[_Mention] | None = None
+        for group in order:
+            if not all(_of_before_1999(m.act) for m in group):
+                other = group
+            elif other is not None:
+                start, end = sorted((other, group), key=lambda acts: acts[0].start)
+                gap = text[start[-1].end : min(end[0].start, start[-1].end + _TITLE_CHARS) + 1]
+                if len(gap) <= _TITLE_CHARS and not _crosses_sentence(_LINE_BREAK_RE.sub(" ", gap)):
+                    found.update(group)
+    return after, before
 
 
 def _defined_for(text: str, mentions: list[_Mention], i: int, name: str) -> Act | None:
@@ -3518,10 +3763,15 @@ _AMENDING_AFTER_RE = re.compile(
     r"|amending\b|amends\b|che\s+(?:ha\s+)?modific|recante\s+modific|di\s+modifica\b)",
     re.IGNORECASE,
 )
-# What stands between acts named side by side: "Regulation (EU) 2016/679 [GDPR],
-# Regulation (EU) 2018/1725, or Directive (EU) 2016/680", "al GDPR e alla Direttiva".
 # Between an act and its own name in brackets: "n. 196 (Codice in materia di ...)".
 _OWN_NAME_GAP_RE = re.compile(r"[^\S\n]*\([^\S\n]*")
+_A_BRACKET_RE = re.compile(r"[(\[]")
+# Between two acts that no word joins: "Rispetto alla direttiva 95/46/CE, il GDPR".
+_A_COMMA_RE = re.compile(
+    r"[^\S\n]*(?:,[^\S\n]*)?(?:(?:the|il|lo|la|i|gli|le|l['’])[^\S\n]*)?", re.IGNORECASE
+)
+# What stands between acts named side by side: "Regulation (EU) 2016/679 [GDPR],
+# Regulation (EU) 2018/1725, or Directive (EU) 2016/680", "al GDPR e alla Direttiva".
 _LIST_GAP_RE = re.compile(
     r"[^\S\n]*(?:[\[\]()][^\S\n]*)*(?:[,;/][^\S\n]*)?"
     r"(?:(?:and/or|e/o|and|or|e|ed|o|od|nonché|as\s+well\s+as)[^\S\n]+)?"
@@ -3536,6 +3786,15 @@ _LIST_GAP_RE = re.compile(
 # too, and for most rules at a semicolon (see ``_crosses_sentence`` and
 # ``_Doc.in_one_sentence``).
 _FULL_STOP_RE = re.compile(r"[.!?]\s+[A-ZÀ-Ý«“\"]")
+# The next act of a list of acts amended: "Council Regulation (EEC) No 3820/85 and Council
+# Directive 91/439/EEC", "la direttiva 91/439/CEE del Consiglio e la direttiva".
+_AMENDED_TOO_RE = re.compile(
+    r"(?:\s{1,3}(?:del|della|of\s{1,3}the)\s{1,3}(?:consiglio|commissione|council|commission"
+    r"|parlamento\s{1,3}europeo\s{1,3}e\s{1,3}del\s{1,3}consiglio"
+    r"|european\s{1,3}parliament\s{1,3}and\s{1,3}of\s{1,3}the\s{1,3}council))?"
+    rf"{_LIST_GAP_RE.pattern}(?:(?:council|commission)\s{{1,3}})?",
+    re.IGNORECASE,
+)
 _SENTENCE_CROSSED_RE = re.compile(rf"[\n;]|{_FULL_STOP_RE.pattern}")
 _SPACES_RE = re.compile(r"\s+")
 _ARTICLE_NUMBER_RE = re.compile(r"art:(\d+)")
@@ -4353,6 +4612,9 @@ _BEFORE_GAP = (
     r"(?:(?:su[oa]|suoi|sue|its|their)[^\S\n]+)?)?"
 )
 _BEFORE_GAP_RE = re.compile(_BEFORE_GAP, re.IGNORECASE)
+# Not a comma, a dash or a bracket that opens: "D.P.R. 357/1997 (Regolamento recante attuazione
+# della direttiva 92/43/CEE), art. 5" has the article after the bracket the directive is in.
+_NOT_TIED_RE = re.compile(r"[:)\]\w]")
 # A kind of act with its capital, right before the article: "Lo Statuto, all'art. 21", "Il
 # Regolamento (art. 5)". Read as "art. 21 dello Statuto" is.
 _KIND_BEFORE_RE = re.compile(
@@ -4463,6 +4725,13 @@ class _Doc:
         for mention in mentions:
             self.first.setdefault(mention.act.key, mention.act)
         self.stands_for = {key: (self.amended(act) or act).key for key, act in self.first.items()}
+        # The acts that the title of another names, each with that one.
+        self.in_titles = _named_by_titles(text, mentions)
+        # With these, the acts that do not take the articles near them, and those that the
+        # document is not about.
+        after, before = _with_another(text, mentions)
+        self.passed_over = self.in_titles.keys() | after
+        self.aside = self.passed_over | before
         # The document's own words: what stands in a quoted passage of law is the law's.
         self.plain = _without_quotes(text, mentions)
         self._kinds: dict[str, frozenset[str]] = {}
@@ -4897,6 +5166,9 @@ class _Doc:
                 _Thing(m.start, m.end, act=m.act)
                 for m in self.mentions
                 if kind in self.kinds_of(m.act)
+                # "La direttiva 2011/83/UE, che abroga la direttiva 97/7/CE": "la direttiva" is
+                # the first of the two.
+                and not (m in self.in_titles and kind in self.kinds_of(self.in_titles[m].act))
             ]
             things.extend(thing for thing in self.names if thing.kind == kind)
             things.sort(key=lambda thing: thing.start)
@@ -5508,6 +5780,10 @@ def _link_acts(
     lines = lines or _Lines(text)
     doc = _Doc(text, mentions, lines, [(ref.start, ref.end) for ref in refs])
     first, amended, stands_for = doc.first, doc.amended, doc.stands_for
+    # The acts that the title of another names ("che abroga la direttiva 95/46/CE") are not
+    # what an article near them is of, when the article does not say so.
+    in_titles, passed_over = doc.in_titles, doc.passed_over
+    outside = [m for m in mentions if m not in doc.aside]
     # Acts the words before them say amend another ("as amended by Regulation (EU)
     # 2026/1744"); with the words after them ("amending") and AMENDS, all acts that amend.
     worded = {
@@ -5524,14 +5800,14 @@ def _link_acts(
     }
     listed = _listed(
         text,
-        mentions,
+        outside,
         stands_for,
         [(thing.start, thing.end, thing.name or "il documento") for thing in doc.names],
     )
     # An article with no act near it belongs to the only act the document names:
     # one act that the check reads, and no other (with two, nothing is guessed).
     # An act that amends others stands for the act it amends.
-    named = {stands_for[m.act.key] for m in mentions if not m.act.not_read}
+    named = {stands_for[m.act.key] for m in outside if not m.act.not_read}
     only_act: Act | None = None
     only_by: Act | None = None  # the amending act that only_act stands in for
     if len(named) == 1:
@@ -5542,7 +5818,10 @@ def _link_acts(
             only_act = amended(only_by)
     # A reference written as only EU acts are ("art. 6, par. 1", "considerando 47") is not
     # an Italian act's: it goes to the only EU act the document names.
-    named_eu = {key for key in named if not key.startswith("IT:")}
+    # "Il D.Lgs. 138/2024, di recepimento della direttiva (UE) 2022/2555": the directive.
+    named_eu = {key for key in named if not key.startswith("IT:")} or {
+        stands_for[m.act.key] for m in doc.aside if m.act.eu and not m.act.not_read
+    }
     only_eu: Act | None = None
     if len(named_eu) == 1:
         key = next(iter(named_eu))
@@ -5551,13 +5830,22 @@ def _link_acts(
     # Walking back from a reference, amending acts are passed over; the walk stops
     # at the first other act, unless an amending act was passed: then it stops
     # only at an act of a list or at one of the acts that one amends.
-    plain = _last_before([m not in amending for m in mentions])
+    plain = _last_before([m not in amending and m not in passed_over for m in mentions])
     stops = {
         key: _last_before(
             [m not in amending and (m in listed or m.act.key in targets) for m in mentions]
         )
         for key, targets in AMENDS.items()
     }
+    last_outside = _last_before([m not in passed_over for m in mentions])
+    # The last act that an article of another sentence can be of: not one of before 1999
+    # ("Il GDPR vale dal 2018. Prima c'era la direttiva 95/46/CE. L'art. 33 [...]").
+    recent = _last_before(
+        [
+            m not in amending and m not in passed_over and not _of_before_1999(m.act)
+            for m in mentions
+        ]
+    )
     count = len(refs)
     headings = _headings(doc, refs)
     approved = _approved(doc, refs)
@@ -5605,6 +5893,9 @@ def _link_acts(
     # The references a bare «Codice» leaves without act where the rule of the introduced
     # code stands back ("stopped", see ``_Doc.meant``), with the ones that share its doubt.
     stopped: set[int] = set()
+    # The references written at an act that does not take the articles near it: the article
+    # after "(prima: direttiva 97/7/CE, art. 6)" is not of that act either.
+    at_passed: set[int] = set()
     raw_end = [ref.end for ref in refs]
     by_of: list[Act | None] = [None] * count
     converted = [False] * count  # by_of is the law that converts the decree-law
@@ -5731,6 +6022,7 @@ def _link_acts(
             # article on its line, an act or something the check does not know. With
             # nothing there, the words point at something else.
             k = bisect_right(ends, ref.start) - 1
+            k = last_outside[k] if k >= 0 else k
             j = bisect_right(doc.name_ends, ref.start) - 1
             thing = doc.names[j] if j >= 0 and doc.name_ends[j] >= line_start else None
             if thing is not None and (k < 0 or ends[k] < thing.end):
@@ -5793,7 +6085,9 @@ def _link_acts(
                 # With the first letter of the act: "GDPR, art. 13. AI Act, art. 50".
                 if _NEW_ROW_RE.match(text, ref.end, starts[k]):
                     break
-                if not _crosses_sentence(as_read[ref.end : starts[k] + 1]):
+                if mentions[k] not in in_titles and not _crosses_sentence(
+                    as_read[ref.end : starts[k] + 1]
+                ):
                     after = mentions[k]
                     break
                 k += 1
@@ -5815,6 +6109,17 @@ def _link_acts(
                         before = mentions[k]
                     break
                 k -= 1
+            # "Regulation (EU) 2016/679, repealing Directive 95/46/EC, Article 33(1)": of the
+            # regulation (see ``_named_by_titles``). "Il D.Lgs. 138/2024, di recepimento della
+            # direttiva (UE) 2022/2555, art. 21, par. 2" is written as the directive's.
+            if before in in_titles:
+                if in_titles[before].act.eu or not union_only[i]:
+                    before = None
+            # "Il GDPR ha sostituito la direttiva 95/46/CE: l'art. 33 [...]", "Il codice civile ha
+            # recepito la direttiva 86/653/CEE all'art. 1751": at such an act only an article
+            # that a comma or a bracket ties to it (see ``_with_another``).
+            elif before in passed_over and _NOT_TIED_RE.search(text, before.end, ref.start):
+                before = None
         # "Article 50(2), as amended by Regulation (EU) 2026/1744": the words say that
         # act amends the one the article belongs to.
         by_mention = next((m for m in (after, before) if m in worded), None)
@@ -5892,6 +6197,8 @@ def _link_acts(
             ):
                 relative[i] = 1 if next_word.group("forward") else -1
                 continue
+        if (after or before) in passed_over:
+            at_passed.add(i)
         if after and not written and eligible(ref) and not possessive[i]:
             # "quanto previsto all'art. 5, il Fornitore tratta i dati secondo il GDPR": the
             # act is in the sentence, not at the article, and the document has an article 5.
@@ -6063,6 +6370,7 @@ def _link_acts(
                 side_by_side = False
                 # The last mention that ends before the reference.
                 last = bisect_right(ends, ref.start) - 1
+                last = last_outside[last] if last >= 0 else last
                 stop = plain[last] if last >= 0 else -1
                 if by is None and last >= 0 and stop < last and ends[last] >= line_start:
                     by = mentions[last].act  # the amending act nearest the reference
@@ -6071,6 +6379,15 @@ def _link_acts(
                     m = mentions[stop]
                     if m not in listed and m.act.key not in AMENDS[by.key]:
                         stop = stops[by.key][stop]
+                if (
+                    stop >= 0
+                    and _of_before_1999(mentions[stop].act)
+                    and (
+                        ref.start - ends[stop] > _SAME_SENTENCE
+                        or _crosses_sentence(text[ends[stop] : ref.start + 1])
+                    )
+                ):
+                    stop = recent[stop]
                 if stop >= 0 and ends[stop] >= line_start:
                     if mentions[stop] in listed:
                         side_by_side = True
@@ -6078,7 +6395,7 @@ def _link_acts(
                         earlier = mentions[stop]
                 # What is named last before the reference on its line: an act, or another
                 # reference that says whose it is.
-                near = "" if previous is None else state[previous]
+                near = "" if previous is None or previous in at_passed else state[previous]
                 at_article = False  # the act named last is written at the article before
                 if previous is not None and stop >= 0 and ends[stop] >= line_start:
                     if refs[previous].start < ends[stop]:
@@ -6190,8 +6507,12 @@ def _link_acts(
                     on_intro: list[_Mention] = []
                     if intro >= 0:
                         intro_start, intro_end = doc.line_span(intro)
-                        on_intro = mentions[
-                            bisect_left(starts, intro_start) : bisect_right(ends, intro_end)
+                        on_intro = [
+                            m
+                            for m in mentions[
+                                bisect_left(starts, intro_start) : bisect_right(ends, intro_end)
+                            ]
+                            if m not in passed_over
                         ]
                     acts_on_intro = len({stands_for[m.act.key] for m in on_intro})
                     if opened is not None and state[opened] == "act":

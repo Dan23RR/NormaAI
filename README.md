@@ -175,17 +175,21 @@ and not what to expect on your document:
 
 This is not legal advice.
 
-## The rest of the repository
+## What is in the folders
 
+- `scripts/check_document.py` is the command above. Most of its code is in `src/document_check/`, and
+  `examples/` has the two notes to try it on.
 - `frontend/`: the website [normaai.org](https://normaai.org), with two short questionnaires (does the
   CSRD apply to us? does Article 50 of the AI Act apply to us?), a guide to the CSRD in PDF and a demo
   with sample data. Next.js and React.
 - A web application that answers questions on 18 acts of the Union and checks the quotes of every
-  answer, with accounts and an API. It needs a server, and no server runs today:
+  answer, with accounts and an API: the rest of `src/` (the check uses some parts of it too),
+  `prompts/`, `alembic/` and `infra/`. It needs a server, and no server runs today:
   [docs/SERVER.md](docs/SERVER.md) says how it is made, how to run it and what does not work. The
   measures of the answers are in [docs/MODELS.md](docs/MODELS.md).
-- [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and
-  [CONTRIBUTING.md](CONTRIBUTING.md).
+- `docs/`: [ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the code is made, and
+  [CONTRIBUTING.md](docs/CONTRIBUTING.md) how to work on it.
+- [SECURITY.md](SECURITY.md) says how to report a security problem.
 
 ## Tests
 

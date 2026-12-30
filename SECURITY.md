@@ -15,7 +15,7 @@ Security fixes go to `main`. No release has been published.
 
 ## Security Architecture (summary)
 
-Full details: [ARCHITECTURE.md](ARCHITECTURE.md), "Security Model" and ADR-2 (row-level security).
+Full details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), "Security Model" and ADR-2 (row-level security).
 
 | Layer | Control |
 |---|---|

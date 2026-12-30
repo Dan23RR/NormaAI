@@ -22,7 +22,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; key: string; 
     links: [
       { href: '/metodo', key: 'method' },
       { href: '/#fonti', key: 'sources' },
-      { href: 'https://github.com/Dan23RR/NormaAI', key: 'github', external: true },
+      { href: 'https://github.com/Dan23RR/NormaAI#readme', key: 'github', external: true },
     ],
   },
   {

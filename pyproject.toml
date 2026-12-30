@@ -17,7 +17,7 @@ fastapi = "^0.141.1"
 uvicorn = {extras = ["standard"], version = "^0.54.0"}
 
 # LLM & Agents
-langchain = "^0.3.12"
+langchain = "^0.3.30"
 langchain-google-genai = "^2.1.0"
 langchain-anthropic = "^0.3.2"
 langchain-ollama = {version = "^0.3.0", optional = true}

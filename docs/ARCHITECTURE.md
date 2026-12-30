@@ -1,7 +1,7 @@
 # NormaAI - Architecture
 
 > Architecture Decision Records and technical deep-dive for contributors.
-> Operations: [docs/RUNBOOK.md](docs/RUNBOOK.md) · [docs/BACKUP_STRATEGY.md](docs/BACKUP_STRATEGY.md) · [SECURITY.md](SECURITY.md)
+> Operations: [RUNBOOK.md](RUNBOOK.md) · [BACKUP_STRATEGY.md](BACKUP_STRATEGY.md) · [SECURITY.md](../SECURITY.md)
 
 ## System Overview
 
@@ -259,7 +259,7 @@ a quote. A literal quote can still leave out context that changes its meaning
 (the "non" just before it, a clause an omission skips): the interface shows the
 official passage in place.
 The runs after this rule, of 18, 19 and 24 November 2026, are in
-[docs/MODELS.md](docs/MODELS.md), sections 2.4 to 2.6. The rule changed again after them.
+[MODELS.md](MODELS.md), sections 2.4 to 2.6. The rule changed again after them.
 
 **Fields.** Every citation gets, on a copy (the model's dicts are never
 modified, and anything the model put in these keys is overwritten):
@@ -385,7 +385,7 @@ it is informational and does not change the pass thresholds.
 
 `src/document_check` checks the legal references of a document a user already has against
 the official texts, with no language model. User guide, outcomes and measurements:
-[docs/DOCUMENT_CHECK.md](docs/DOCUMENT_CHECK.md).
+[DOCUMENT_CHECK.md](DOCUMENT_CHECK.md).
 
 ```
 document (.docx .pdf .html .txt .md, in memory) → extract.py (acts, provisions, quotes; no network)
@@ -551,6 +551,6 @@ python -m pytest tests/test_documents_router.py tests/test_migration_009.py -q
 python -m pytest --collect-only -q | tail -1
 
 # Full suite with the coverage floor CI enforces (84 %, .github/workflows/ci.yml);
-# slow on a laptop: run_tests.ps1 runs it tier by tier
+# slow on a laptop: scripts/run_tests.ps1 runs it tier by tier
 python -m pytest tests/ --cov=src --cov-fail-under=84
 ```

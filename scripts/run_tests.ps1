@@ -1,8 +1,9 @@
 # NormaAI - Test Suite Runner (G1.2)
 # Pre-req: Python 3.11+, Poetry (https://python-poetry.org), Docker Desktop
-# Esegui in PowerShell dalla cartella normaai/
+# Esegui in PowerShell dalla cartella principale del repository: .\scripts\run_tests.ps1
 
 $ErrorActionPreference = 'Continue'  # vogliamo vedere TUTTI i fallimenti
+Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)  # i percorsi partono dalla cartella principale
 
 Write-Host "=== NormaAI Test Run ===" -ForegroundColor Cyan
 Write-Host "Timestamp: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')`n"
@@ -44,7 +45,7 @@ $testTiers = @(
     @{ Name = "TIER 3 - Cache (Redis)";        Files = "tests/test_cache.py tests/test_cache_org_isolation.py" },
     @{ Name = "TIER 4 - Vector/Hybrid (Qdrant)"; Files = "tests/test_hybrid_search.py" },
     @{ Name = "TIER 5 - LLM/Agents (LLM API)"; Files = "tests/test_agents.py tests/test_cove.py tests/test_local_router.py" },
-    @{ Name = "TIER 6 - External APIs";        Files = "tests/test_eurlex_client.py tests/test_normattiva_client.py" },
+    @{ Name = "TIER 6 - External APIs";        Files = "tests/test_eurlex_client.py tests/test_document_check_normattiva.py" },
     @{ Name = "TIER 7 - API integration";      Files = "tests/test_api_integration.py" },
     @{ Name = "TIER 8 - Monte Carlo (slow)";   Files = "tests/test_monte_carlo.py" }
 )
@@ -70,3 +71,4 @@ Write-Host "`n========== FINAL SUMMARY ==========" -ForegroundColor Green
 $results | Format-Table -AutoSize
 Write-Host "`nLog files dettagliati: .pytest_*.log nella root."
 Write-Host "Per kill criteria G1: TIER 1 deve essere 100% pass. TIER 2-4 >= 90%. TIER 5+ con fallimenti accettabili (LLM API drift)."
+Pop-Location

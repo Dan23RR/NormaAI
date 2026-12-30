@@ -58,7 +58,7 @@ export const LEGAL_TAGS = {
   cookie: (chunks: ReactNode) => <a href="/cookie">{chunks}</a>,
   securityPage: (chunks: ReactNode) => <a href="/security">{chunks}</a>,
   github: (chunks: ReactNode) => (
-    <a href="https://github.com/Dan23RR/NormaAI" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/Dan23RR/NormaAI#readme" target="_blank" rel="noopener noreferrer">
       {chunks}
     </a>
   ),

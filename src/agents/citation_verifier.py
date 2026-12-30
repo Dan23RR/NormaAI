@@ -15,7 +15,7 @@ amended act's article (case B of src/agents/quoted_articles.py) also reports
 that amending act and article (``amending_celex``, ``amending_article``): its
 wording was found there, and ``url`` is its page.
 
-The rule (ARCHITECTURE.md, "Verifica deterministica delle citazioni"):
+The rule (docs/ARCHITECTURE.md, "Verifica deterministica delle citazioni"):
 
 1. Quote and chunk text are compared after ``normalize``: NFKC, casefold,
    typographic quotes and apostrophes to ASCII, every dash to ``-``, Unicode

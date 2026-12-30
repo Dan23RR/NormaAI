@@ -90,10 +90,10 @@ ruvector.db
 # ─── Dev scratch artifacts (PowerShell, ad-hoc reports) ───────
 *.ps1
 # Documented operational scripts ARE versioned (referenced by README/docs):
-!run_tests.ps1
+!scripts/run_tests.ps1
 !bootstrap_git.ps1
-!generate_codex_pdf.ps1
-!smoke_codex_flow.ps1
+!scripts/generate_codex_pdf.ps1
+!scripts/smoke_codex_flow.ps1
 !scripts/backup_postgres.ps1
 !scripts/verify_live_site.ps1
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import json
 import re
 import zipfile
 from pathlib import Path
@@ -20,6 +21,7 @@ from pathlib import Path
 import pytest
 from pypdf import PdfReader
 
+from src.document_check import check as checks
 from src.document_check.check import build_lock, check_text
 from src.document_check.pdf import render_pdf
 from src.document_check.report import render_html, summary_lines
@@ -245,3 +247,16 @@ def test_a_spreadsheet_named_as_a_word_file_is_said_in_words(tmp_path, capsys):
     assert stopped.value.code == 2
     error = capsys.readouterr().err
     assert "non sembra un file .docx valido" in error and "is not a Word file" not in error
+
+
+# ─── The site's words for an outcome ─────────────────────────────────
+
+
+@pytest.mark.parametrize("lang", ["it", "en"])
+def test_the_site_has_a_label_for_every_outcome(lang):
+    """Without one, the English page shows the server's Italian label (labels.ts)."""
+    messages = Path(__file__).resolve().parent.parent / "frontend" / "messages" / f"{lang}.json"
+    labels = json.loads(messages.read_text(encoding="utf-8"))["controlla"]["status"]
+    codes = {s.code for s in vars(checks).values() if isinstance(s, checks.Status)}
+    assert len(codes) > 20
+    assert codes <= set(labels)

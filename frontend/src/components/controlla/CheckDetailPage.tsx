@@ -257,7 +257,7 @@ export function CheckDetailPage() {
               const headingId = `${groupAnchor(group)}-titolo`
               const Item = IN_FULL[group] ? FindingCard : FindingRow
               return (
-                <section key={group} id={groupAnchor(group)} aria-labelledby={headingId} className="scroll-mt-6">
+                <section key={group} id={groupAnchor(group)} aria-labelledby={headingId} className="scroll-mt-20 md:scroll-mt-6">
                   <h2 id={headingId} className="text-h3">
                     {t('groups.heading', { label: t(`groups.${group}.label`), count: findings.length })}
                   </h2>

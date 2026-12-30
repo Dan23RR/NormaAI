@@ -14,7 +14,7 @@ export function SettingsSection({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-rule py-8 first:border-t-0 first:pt-0">
-      <div className="grid gap-5 md:grid-cols-[240px_minmax(0,1fr)] md:gap-10">
+      <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10">
         <div>
           <h2 id={`${id}-title`} className="text-h3">
             {title}

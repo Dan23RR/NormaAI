@@ -224,6 +224,20 @@ def test_a_name_in_full_with_its_number_is_one_act():
         ("art. 51 del Tuir", "IT:dpr:1986:917"),
         ("art. 21 Tuf", "IT:dlgs:1998:58"),
         ("art. 10 del Tub", "IT:dlgs:1993:385"),
+        # The titles the two decrees are cited with, before their number or without it.
+        (
+            "art. 21 del testo unico delle disposizioni in materia di intermediazione finanziaria",
+            "IT:dlgs:1998:58",
+        ),
+        (
+            "art. 10 del testo unico delle leggi in materia bancaria e creditizia",
+            "IT:dlgs:1993:385",
+        ),
+        (
+            "art. 146, comma 2, lettera b), numero 2), del testo unico delle leggi in materia "
+            "bancaria e creditizia, di cui al decreto legislativo 1° settembre 1993, n. 385",
+            "IT:dlgs:1993:385",
+        ),
         ("art. 107 Tuel", "IT:dlgs:2000:267"),
         ("art. 2 CCII", "IT:dlgs:2019:14"),
         ("art. 4 St. lav.", "IT:legge:1970:300"),

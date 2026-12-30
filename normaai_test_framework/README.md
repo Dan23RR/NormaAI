@@ -1,7 +1,9 @@
 # NormaAI Validation Framework
 
-Framework di validazione completo per testare l'accuratezza degli agenti NormaAI
-utilizzando dati sintetici con difetti di compliance iniettati intenzionalmente.
+Prova della primavera 2026, **mai completata**: l'unico risultato salvato (`test_results.json`)
+sono sei prove su sei finite in errore per il limite di richieste del fornitore. Non misura niente e
+nessuno la usa. Doveva provare gli agenti di NormaAI su documenti sintetici con difetti inseriti
+apposta. Le misure vere sono in [docs/MODELS.md](../docs/MODELS.md).
 
 ## Struttura
 

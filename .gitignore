@@ -66,6 +66,8 @@ screen.jpeg
 !frontend/public/*.png
 !frontend/public/*.jpg
 !frontend/src/app/**/*.png
+# The picture of the README
+!docs/img/*.png
 
 # ─── Virtual environments ──────────────────────────────────────
 venv/
@@ -135,3 +137,8 @@ scripts/cron_daily_9am.sh
 scripts/cron_friday_4pm.sh
 scripts/cron_imap_poll.sh
 bootstrap_git.ps1
+
+# Written by the document check next to the example documents
+examples/*.controllo.html
+examples/*.ricontrollo.html
+examples/*.norma-lock.json

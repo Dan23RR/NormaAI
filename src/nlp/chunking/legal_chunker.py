@@ -37,6 +37,7 @@ from dataclasses import dataclass, field
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag, XMLParsedAsHTMLWarning
 
 from src.crawler.eurlex import celex as celex_utils
+from src.nlp.article_numbers import AFTER_LATIN, LATIN, TWO_LETTERS
 
 # CELLAR serves XHTML; we parse it with the lxml HTML parser on purpose (it
 # handles both CELLAR XHTML and the legal-content HTML). Silence the noisy
@@ -75,10 +76,13 @@ class LegalChunk:
 
 # ─── Text patterns ─────────────────────────────────────────────────
 
-_ARTICLE_WORDS = r"(?:Article|Articolo|Artikel|Art\.)"
+# "Articoli 28 quater" is a title of directive 2003/87/EC in Italian.
+_ARTICLE_WORDS = r"(?:Article|Articol[oi]|Artikel|Art\.)"
+# "5", "19a", "29ca"; "19 bis", "45 undecies", "29 quater bis".
+_LATIN_SUFFIX = rf"{LATIN}(?:\s{AFTER_LATIN})?"
 _ARTICLE_NUM = (
     r"(?P<num>\d{1,4})"
-    r"(?:\s?(?P<suffix>bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|[a-z]))?"
+    rf"(?:\s?(?P<suffix>(?i:{_LATIN_SUFFIX})|[a-z])|(?P<letters>{TWO_LETTERS}))?"
 )
 _ARTICLE_HEADING_RE = re.compile(
     rf"^{_ARTICLE_WORDS}\s*{_ARTICLE_NUM}\b\s*(?:[-–—:.]\s*)?(?P<title>.*)$"
@@ -97,9 +101,13 @@ _SECTION_RE = re.compile(
     r"|CHAPITRE|TITRE|PARTIE)\s+(?:[IVXLCDM]+|\d+)[A-Za-z]?\b",
     re.IGNORECASE,
 )
+# "ALLEGATO II bis", "ANNEX IIa": inserted between two others. "— ALLEGATO IV" is the title
+# of an annex of directive 2009/65/EC in Italian.
+_ANNEX_NUM = rf"(?P<num>(?:[IVXLCDM]+|\d+)(?:\s?(?i:{_LATIN_SUFFIX})|[a-z])|[IVXLCDM]+|\d+|[A-Z])"
 _ANNEX_RE = re.compile(
-    r"^(?:ANNEX|ALLEGATO|ANHANG|ANNEXE)(?:\s+(?P<num>[IVXLCDM]+|\d+|[A-Z]))?\s*[.:]?$"
+    rf"^(?:[—–-]\s*)?(?:ANNEX|ALLEGATO|ANHANG|ANNEXE)(?:\s+{_ANNEX_NUM})?\s*[.:]?$"
 )
+_ANNEX_TITLE_RE = re.compile(rf"^(?:Annex|Allegato)(?:\s+{_ANNEX_NUM})?\s*$")
 _ANNEX_SECTION_RE = re.compile(
     r"^(?:Section|Part|Sezione|Parte|Chapter|Capo|SECTION|PART|CHAPTER)\s+[A-Z0-9IVXL]{1,4}\b"
 )
@@ -117,10 +125,9 @@ _SENTENCE_PUNCT_RE = re.compile(r"[.;:]")
 _OPENING_QUOTES = "‘“'\"«"
 # An article heading quoted by an amending act: "«Article 2a", "‘Article 29ca",
 # "«Articolo 29 quater bis". The quoted article belongs to the amended act.
-_LATIN_SUFFIX = r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)"
 _QUOTED_ARTICLE_RE = re.compile(
     rf"^[{re.escape(_OPENING_QUOTES)}]\s*{_ARTICLE_WORDS}\s*(?P<num>\d{{1,4}})"
-    rf"(?:(?P<letters>[a-z]{{1,2}})\b|\s(?P<latin>{_LATIN_SUFFIX}(?:\s{_LATIN_SUFFIX})?)\b)?"
+    rf"(?:(?P<letters>[a-z]{{1,2}})\b|\s(?P<latin>{_LATIN_SUFFIX})\b)?"
 )
 # The act an amending article amends, in its title: "Amendments to Directive
 # 2013/34/EU", "Modifiche del regolamento (UE) 2024/1689", "... Regulation (EU)
@@ -499,6 +506,24 @@ class EURLexHTMLChunker:
     # ─── Structure detection ───────────────────────────────────
 
     @staticmethod
+    def _contents_end(lines: list[_Line]) -> int:
+        """Where the act's articles begin: the first line with the class of their titles.
+
+        A long act opens with its table of contents, which names its annexes, and in
+        some acts its articles ("Articolo 1: ... Oggetto ... ALLEGATO I ... TITOLO I"): no
+        line before the first title is an annex or an article. 0 in a text without classes.
+        """
+        return next(
+            (
+                i
+                for i, line in enumerate(lines)
+                if "title-article-norm" in line.classes
+                or ("ti-art" in line.classes and "sti-art" not in line.classes)
+            ),
+            0,
+        )
+
+    @staticmethod
     def _article_heading(line: _Line) -> tuple[str, str | None] | None:
         """(number, inline title) when the line is an article heading, else None."""
         text, classes = line.text, line.classes
@@ -507,8 +532,9 @@ class EURLexHTMLChunker:
         if m is None:
             return ("?", text) if by_class else None
         number = m.group("num")
-        suffix = m.group("suffix") or ""
-        number = f"{number}{suffix}" if len(suffix) == 1 else f"{number} {suffix}".strip()
+        # "Articolo 91 BIS" is a title of directive 2013/36/EU in Italian.
+        suffix = (m.group("suffix") or m.group("letters") or "").lower()
+        number = f"{number}{suffix}" if len(suffix) <= 2 else f"{number} {suffix}"
         title = (m.group("title") or "").strip()
         if not title:
             return number, None
@@ -563,16 +589,16 @@ class EURLexHTMLChunker:
     def _annex_heading(line: _Line) -> str | None:
         """Annex number ("I", "A", "" for an unnumbered annex) or None."""
         text, classes = line.text, line.classes
-        if len(text) > 20:
+        if len(text) > 30:
             return None
         m = _ANNEX_RE.match(text)
-        if m:
-            return m.group("num") or ""
-        if "doc-ti" in classes:
-            m = re.match(r"^(?:Annex|Allegato)(?:\s+([IVXLCDM]+|\d+|[A-Z]))?\s*$", text)
-            if m:
-                return m.group(1) or ""
-        return None
+        if m is None and "doc-ti" in classes:
+            m = _ANNEX_TITLE_RE.match(text)
+        if m is None:
+            return None
+        number = m.group("num") or ""
+        inserted = re.match(rf"([IVXLCDM]+|\d+)\s?({_LATIN_SUFFIX})$", number, re.IGNORECASE)
+        return f"{inserted.group(1)} {inserted.group(2).lower()}" if inserted else number
 
     @staticmethod
     def _looks_like_annex_title(line: _Line) -> bool:
@@ -636,11 +662,13 @@ class EURLexHTMLChunker:
         def annex_heading_lines() -> list[str]:
             return [f"{annex_label} - {annex_title}" if annex_title else annex_label]
 
-        for line in lines:
+        contents_end = self._contents_end(lines)
+        for i, line in enumerate(lines):
             text = line.text
+            in_contents = i < contents_end
 
             # Annex headings start a new annex in every state.
-            annex_num = self._annex_heading(line)
+            annex_num = None if in_contents else self._annex_heading(line)
             if annex_num is not None:
                 close()
                 state = "annexes"
@@ -673,7 +701,7 @@ class EURLexHTMLChunker:
                 current.body.append(text)
                 continue
 
-            art = self._article_heading(line)
+            art = None if in_contents else self._article_heading(line)
             if art is not None:
                 number, inline_title = art
                 quoted = quoted_article_number(text) if number == "?" else None

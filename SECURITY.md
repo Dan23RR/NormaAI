@@ -6,17 +6,12 @@ Email **info@normaai.org** with subject `[SECURITY] NormaAI`.
 Please include reproduction steps and impact assessment. Do not open a
 public GitHub issue for security reports.
 
-- Acknowledgement: within **48 hours**
-- Triage & severity assessment: within **5 business days**
-- Fix or mitigation for confirmed critical/high findings: within **30 days**
-
-No bug bounty is offered at this stage; credit is given in release notes
-unless you prefer otherwise.
+The mailbox is read at least once a month: no time for an answer is promised.
+No bug bounty is offered.
 
 ## Supported Versions
 
-Only the latest `main` branch and the most recent tagged release receive
-security fixes.
+Security fixes go to `main`. No release has been published.
 
 ## Security Architecture (summary)
 
@@ -34,7 +29,7 @@ Full details: [ARCHITECTURE.md](ARCHITECTURE.md), "Security Model" and ADR-2 (ro
 | Surface | With `APP_ENV=production` the API serves no `/docs`, `/redoc` or `/openapi.json` |
 | Input | Typed validation and length caps; prompt-injection patterns are logged (`src/agents/sanitization.py`), not removed |
 | Output | Every Q&A citation is checked word for word against the retrieved corpus text (numbers and short words must coincide; a tenant's upload never counts as official text); abstention in code when nothing is retrieved; CoVe only on request. Gap-analysis and monitor answers are not checked. The PDF reports are marked as AI-generated (AI Act art. 50(2)): document information and XMP metadata (`AIGenerated: true`, the generating system and model) and a line on every page |
-| Secrets | `.env` + `*.pem` gitignored; gitleaks in pre-commit and CI (full history) |
+| Secrets | `.env` + `*.pem` gitignored; gitleaks in pre-commit and, in CI, on the new commits (pushes to `main`, `develop` and `integration/**`, pull requests to `main` and `integration/**`) |
 | Container | Multi-stage build, non-root user, read-only root filesystem, `cap_drop: ALL` |
 | Supply chain | Dependabot, Trivy (fs + image, report-only in CI; blocking on fixable critical/high in `release.yml`), Bandit, CodeQL, CycloneDX SBOM |
 

@@ -6,7 +6,7 @@ import { join } from 'node:path'
  * The two static checkers (public/scope-*.html) are served as they are: no
  * build step, no shared stylesheet. These checks keep what must not drift:
  * the identity (frontend/DESIGN.md), the self-contained page the Content
- * Security Policy allows, the lead contract of /api/leads, and the copy that
+ * Security Policy allows, the absence of any form or request, and the copy that
  * went stale once (a passed deadline sold as upcoming).
  */
 
@@ -51,37 +51,19 @@ describe.each(PAGES)('static checker $name', ({ name, url }) => {
     expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12)
   })
 
-  it('keeps the lead form contract of /api/leads', () => {
-    expect(html).toContain("fetch('/api/leads'")
-    expect(html).toContain('id="contact_time" name="contact_time"')
-    expect(html).toContain('contact_time:hp')
-    expect(html).toMatch(/id="org"/)
-    expect(html).toMatch(/type="email" id="email"/)
+  it('asks for no personal data and sends nothing', () => {
+    expect(html).not.toMatch(/fetch\(|XMLHttpRequest|sendBeacon|type="email"|marketing_consent|\/api\//)
   })
 
-  // Commercial follow-up by email needs consent (art. 130 Codice privacy):
-  // an optional box that starts unticked, sent as a boolean.
-  it('asks for consent with an unticked box and sends the choice', () => {
-    const box = html.match(/<input type="checkbox" id="marketing_consent"[^>]*>/)
-    expect(box).not.toBeNull()
-    expect(box?.[0]).not.toMatch(/checked/)
-    expect(html).toContain("var consent = !!($('marketing_consent') && $('marketing_consent').checked);")
-    expect(html).toContain('contact_time:hp, marketing_consent:consent })')
-    expect(html).toContain('posso ritirare il consenso quando voglio')
-    expect(html).not.toContain('legittimo interesse')
-  })
-
-  it('offers a 30 minute call and uses no dash, ellipsis or curly quote characters', () => {
-    expect(html).toContain('30 minuti')
-    expect(html).not.toContain('20 minuti')
+  it('says how often the mail is read, and uses no dash, ellipsis or curly quote characters', () => {
+    expect(html).toContain('legge la posta almeno una volta al mese')
+    expect(html).not.toMatch(/\d+ minuti|al più presto/)
     expect(html).not.toMatch(/[–—…“”‘]/)
   })
 
   // Saying which exceptions apply to a company, or what it must do, is legal
-  // advice (L. 247/2012, art. 2, c. 6): what a person sends back is the text
-  // in force and the questions for the company's own consultant.
-  it('promises the passages of law in force, not a reading of the case', () => {
-    expect(html).toContain('le domande da fare al tuo consulente')
+  // advice (L. 247/2012, art. 2, c. 6).
+  it('offers no reading of the case', () => {
     for (const advice of [
       'lettura del tuo caso',
       'lettura del caso',
@@ -103,16 +85,11 @@ describe.each(PAGES)('static checker $name', ({ name, url }) => {
 describe('AI Act checker', () => {
   const html = read('scope-aiact.html')
 
-  it('sends the same source values as before', () => {
-    expect(html).toContain("var src = 'aiact_checker:' + band + ((keys && keys.length) ? ':' + keys.join('+') : '');")
-    expect(html).toContain("role:'aiact_checker', source:src, lead_ref:'scope-aiact'")
-  })
-
   it('treats article 50 as law in force and names the next date', () => {
     expect(html).toContain('2 dicembre 2026')
     expect(html).toContain('regolamento (UE) 2026/1744')
     expect(html).toContain('02024R1689-20260727')
-    expect(html).toMatch(/Aggiornato all\\?.11 novembre 2026/)
+    expect(html).toMatch(/Aggiornato al 28 dicembre 2026/)
     for (const stale of ['il 2 agosto ti riguarda', 'scadenza 2 agosto', 'entro agosto', '12 luglio 2026', 'via libera']) {
       expect(html, stale).not.toContain(stale)
     }
@@ -122,8 +99,9 @@ describe('AI Act checker', () => {
 describe('CSRD checker', () => {
   const html = read('scope-csrd.html')
 
-  it('sends the same source values as before', () => {
-    expect(html).toContain("role:'scope_checker', source:'scope_checker:'+band, lead_ref:'scope-csrd'")
+  it('says the Italian decree-law was converted into law', () => {
+    expect(html).toContain('n. 193, convertito dalla legge 21 dicembre 2026, n. 235)')
+    expect(html).not.toContain('non ancora convertito')
   })
 
   it('keeps the thresholds and the classification rule', () => {

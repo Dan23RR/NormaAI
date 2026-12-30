@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, FileText } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/SiteFooter'
-import { CodexForm } from '@/components/site/CodexForm'
 import { EmailCopy } from '@/components/site/EmailCopy'
 import { AnswerExample } from '@/components/landing/AnswerExample'
 import { DocumentCheckExample } from '@/components/landing/DocumentCheckExample'
@@ -12,27 +11,26 @@ import { ButtonLink } from '@/components/ui/Button'
 import { FrameworkBadge } from '@/components/ui/Badge'
 import { Table, THead, TBody, TR, TH, TD } from '@/components/ui/Table'
 import { itemKeys } from '@/components/LegalLayout'
-import { eurlexLang } from '@/i18n/config'
+import { eurlexLang, languageOf } from '@/i18n/config'
 import { CORPUS_ACTS, CORPUS_AREAS, actsOf, corpusActName } from '@/lib/corpus-acts'
 import { BACKEND_CONFIGURED } from '@/lib/service-status'
 import { eurlexUrl } from '@/lib/sources'
 
 // Public landing page. It opens with the document check, the thing NormaAI
 // does that a general assistant does not: checking the legal references of a
-// document against the official text and saying when a cited provision
+// document against the text in force and saying when a cited provision
 // changes. Asking questions and the scope checks follow.
 //
 // Every claim must be true of the code as it ships (DESIGN.md, "stati
 // onesti"). The sections say what each capability checks and on which text;
-// what a visitor cannot reach yet is said once, in the dated status line of
+// what a visitor cannot reach is said once, in the dated status line of
 // the hero (`landing.hero.status`): update that line when it changes. Like
-// the status line of the sign-in, security and method pages, it is shown only
-// while this build has no backend (BACKEND_CONFIGURED), so it goes away by
-// itself when the server is back.
+// the status line of the sign-in, privacy, security and method pages, it is
+// shown only while this build has no backend (BACKEND_CONFIGURED).
 
 /**
- * The two actions that work today: the demo with sample data, and an email
- * for a pilot. The email button is a mailto link, which does nothing without
+ * The two actions that work today: the demo with sample data, and an email.
+ * The email button is a mailto link, which does nothing without
  * a mail client: the address follows in clear, with a button that copies it.
  */
 function Actions({ className }: { className?: string }) {
@@ -102,8 +100,19 @@ function CorpusTable() {
   )
 }
 
+const REPOSITORY = 'https://github.com/Dan23RR/NormaAI'
+
 export default function Home() {
   const t = useTranslations('landing')
+  const readme = languageOf(useLocale()) === 'en' ? `${REPOSITORY}#readme` : `${REPOSITORY}/blob/main/README.it.md`
+  const link = (href: string) =>
+    function StatusLink(chunks: React.ReactNode) {
+      return (
+        <a href={href} className="text-union underline hover:no-underline">
+          {chunks}
+        </a>
+      )
+    }
   const acts = CORPUS_ACTS.length
 
   return (
@@ -115,6 +124,7 @@ export default function Home() {
         <section className="mx-auto max-w-site px-6 pb-16 pt-12 md:pb-20 md:pt-16">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6 lg:pt-4">
+              <p className="mb-3 text-small text-ink-2">{t('hero.eyebrow')}</p>
               <h1 className="text-h1 sm:text-display">{t('hero.title')}</h1>
               <p className="mt-5 max-w-prose text-h4 text-ink md:text-h3">{t('hero.support')}</p>
               <p className="mt-4 max-w-prose text-read text-ink-2">{t('hero.lead')}</p>
@@ -123,6 +133,10 @@ export default function Home() {
                 <p className="mt-6 max-w-prose border-l-2 border-rule-2 pl-3 text-small text-ink-2">
                   {t.rich('hero.status', {
                     b: (chunks) => <span className="font-medium text-ink">{chunks}</span>,
+                    repo: link(readme),
+                    csrd: link('/scope-csrd.html'),
+                    aiact: link('/scope-aiact.html'),
+                    codex: link('/#codex'),
                   })}
                 </p>
               )}
@@ -258,7 +272,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Codex (the words of this block belong to the Codex stream: `landing.codex`, `site.codexForm`) */}
+        {/* Codex (the guide is a public file: no form, nothing to send) */}
         <section id="codex" className="scroll-mt-16 border-t border-rule">
           <div className="mx-auto grid max-w-site gap-12 px-6 py-16 md:py-20 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
@@ -273,18 +287,32 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-body">
+                <a href="/codex.html" className="text-union underline hover:no-underline">
+                  {t('codex.read')}
+                </a>
+              </p>
             </div>
-            <div className="lg:col-span-5">
-              <CodexForm />
+            <div className="min-w-0 rounded-lg border border-rule bg-surface p-6 lg:col-span-5">
+              <ButtonLink
+                href="/codex-post-omnibus-2025-2029.pdf"
+                external
+                size="lg"
+                className="w-full"
+                iconLeft={<FileText className="h-4 w-4" aria-hidden="true" />}
+              >
+                {t('codex.download')}
+              </ButtonLink>
+              <p className="mt-3 text-small text-ink-2">{t('codex.noForm')}</p>
             </div>
           </div>
         </section>
 
-        {/* Demo and pilot: the two actions again */}
+        {/* The two actions again */}
         <section id="demo" className="scroll-mt-16 border-t border-rule bg-surface-2">
           <div className="mx-auto max-w-site px-6 py-16 md:py-20">
             <h2 className="max-w-3xl text-h2 md:text-h1">{t('demo.title')}</h2>
-            <p className="mt-4 max-w-prose text-read text-ink-2">{t('demo.lead')}</p>
+            <p className="mt-4 max-w-prose text-read text-ink-2">{t.rich('demo.lead', { repo: link(readme) })}</p>
             <Actions className="mt-8" />
           </div>
         </section>

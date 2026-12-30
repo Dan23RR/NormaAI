@@ -37,6 +37,7 @@ Configuration measured on golden v2 (101 questions, see
 84 / 101 and 0.83 are the run of 2026-10-24 scored with the article matching fixed in
 commit `c71d5fb` ("Art. 19 bis" equals "Art. 19a"; spaces separate article parts). The
 report the runner wrote before that fix shows 82 / 101 and recall 0.81 for the same answers.
+An earlier run of the same day, the first one that got answers, gave 78 / 101 and recall 0.77.
 The retrieval-only measure got the same fix in commit `49d669b`: 77 / 90 on 2026-10-24,
 80 / 90 for the same collection read the new way (the difference is CSRD, Art. 19a and 29a).
 
@@ -282,6 +283,19 @@ current checks. Every run above, re-scored (in brackets, the content checks of t
 - **What the numbers cannot say.** The retrieval settings were chosen on these same
   questions (§2.1, §3.1), no question is about Italian law, and the LLM does not answer
   twice the same way (§2.2): a difference of a few questions between runs is noise.
+- **What helps the answers.** Every question is sent with a company profile that names the
+  framework of the right answer (`GoldenCase.to_test_case` in `tests/validation/schemas.py`),
+  and at least 43 of the 90 answerable questions have the number of the expected article
+  written in them. No other system answered the same questions, so the numbers do not say
+  whether NormaAI does better than the same model asked directly.
+- **What another person can check.** Only the reports of three runs are in the repository
+  (`tests/validation/reports/`: the two of 2026-11-03 and the one of 2026-11-09). Those of the other
+  thirteen runs are not, nor are those of the retrieval-only tables. No report says with which model
+  and which commit it was made: this page gives the model, and the commit of the runs of 24 November.
+- **"Precision 0.3187" and "Suite Pass: NO"** in the stored report of 2026-11-09. Precision is
+  the share of the citations of an answer that are the expected one: those answers have 407
+  citations, about four each, and the key expects one. The threshold of 0.80 comes from the
+  older suite and says nothing about golden v2.
 - **Relevance threshold.** `QA_MIN_DENSE_SCORE` (off, 0) makes the Q&A abstain without
   calling the model when the best dense score of the passages found is below it. Its
   scale is the embedding model's (e5 gives every passage a high score, §6), so it is set

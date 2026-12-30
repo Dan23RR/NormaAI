@@ -48,8 +48,7 @@ export default async function SecurityPage() {
     <LegalLayout title={t('title')} intro={t('intro')} lastUpdated={format.dateTime(LEGAL_UPDATED_ON, LONG_DATE)}>
       <LegalSection title={t('hosting.title')}>
         <p>{t('hosting.p1')}</p>
-        {/* The dated status line: shown while this build has no backend, so it
-            goes away by itself when the server is back. */}
+        {/* The dated status line: shown while this build has no backend. */}
         {!BACKEND_CONFIGURED && (
           <p className="rounded-md border border-warn/40 bg-warn/5 px-4 py-3 text-ink">
             {tl('status', { date: format.dateTime(SERVICE_STATUS_ON, LONG_DATE) })}
@@ -126,7 +125,7 @@ export default async function SecurityPage() {
 
       <LegalSection title={t('links.title')}>
         <p>{t('links.p')}</p>
-        <InCode paths={['frontend/src/app/api/leads/route.ts', 'src/api/routers/leads.py']} />
+        <InCode paths={['frontend/public/codex-post-omnibus-2025-2029.pdf', 'src/api/routers/leads.py']} />
       </LegalSection>
 
       <LegalSection title={t('audit.title')}>
@@ -140,7 +139,7 @@ export default async function SecurityPage() {
         <p>{t('backup.p2')}</p>
         {/* True only while this build has no backend, like the status line above. */}
         {!BACKEND_CONFIGURED && <p>{tl('backupOff')}</p>}
-        <InCode paths={['scripts/backup_postgres.sh', 'docs/BACKUP_STRATEGY.md']} />
+        <InCode paths={['scripts/backup.sh', 'docs/BACKUP_STRATEGY.md']} />
       </LegalSection>
 
       <LegalSection title={t('supplyChain.title')}>

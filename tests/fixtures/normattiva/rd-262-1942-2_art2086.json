@@ -1,0 +1,36 @@
+{
+  "_source": {
+    "endpoint": "POST https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/atto/dettaglio-atto-urn",
+    "urn": "urn:nir:stato:regio.decreto:1942-03-16;262:2~art2086!vig=2026-12-28",
+    "retrieved": "2026-12-28"
+  },
+  "status": 200,
+  "body": {
+    "code": null,
+    "message": null,
+    "success": true,
+    "data": {
+      "atto": {
+        "titolo": "REGIO DECRETO 16 marzo 1942, n. 262",
+        "sottoTitolo": "Approvazione del testo del Codice civile. (042U0262) \r\n",
+        "articoloHtml": "<div class=\"bodyTesto\">\n        <h2 class=\"preamble-title-akn\"></h2>\n        <h2 class=\"preamble-end-akn\"></h2>\n        <span class=\"attachment-just-text\"><div style=\"text-align:center;\"> Art. 2086. \n            <br>\n             \n            <br>\n             \n            <div class=\"ins-akn\" eId=\"ins_1\">((Gestione dell'impresa))</div>\n             \n            <br>\n             \n            <br>\n             L'imprenditore &egrave; il capo dell'impresa e da lui dipendono gerarchicamente i suoi collaboratori. \n            <br>\n             \n            <br>\n             \n            <div class=\"ins-akn\" eId=\"ins_2\">((L'imprenditore, che operi in forma societaria o collettiva, ha il dovere di istituire un assetto organizzativo, amministrativo e contabile adeguato alla natura e alle dimensioni dell'impresa, anche in funzione della rilevazione tempestiva della crisi dell'impresa e della perdita della continuit&agrave; aziendale, nonch&egrave; di attivarsi senza indugio per l'adozione e l'attuazione di uno degli strumenti previsti dall'ordinamento per il superamento della crisi e il recupero della continuit&agrave; aziendale))</div>\n            . \n            <br>\n            \n        </span>\n    </div><br>\n</div>",
+        "tipoProvvedimentoDescrizione": "REGIO DECRETO",
+        "tipoProvvedimentoCodice": "PRD",
+        "annoProvvedimento": 1942,
+        "meseProvvedimento": 3,
+        "giornoProvvedimento": 16,
+        "numeroProvvedimento": 262,
+        "tipoSupplementoCode": "NO",
+        "numeroSupplemento": 0,
+        "annoGU": 1942,
+        "meseGU": 4,
+        "giornoGU": 4,
+        "numeroGU": 79,
+        "dataPubblicazioneInGazzetta": null,
+        "articoloDataInizioVigenza": "20190316",
+        "articoloDataFineVigenza": "99999999",
+        "testoInVigore": null
+      }
+    }
+  }
+}

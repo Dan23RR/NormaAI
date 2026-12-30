@@ -2513,7 +2513,7 @@
         "edge_case",
         "empty_document"
       ],
-      "validated_by": "legal_team",
+      "validated_by": null,
       "enabled": true
     },
     {
@@ -2556,7 +2556,7 @@
         "perfect_document",
         "false_positive_test"
       ],
-      "validated_by": "legal_team",
+      "validated_by": null,
       "enabled": true
     },
     {
@@ -2616,7 +2616,7 @@
         "outdated",
         "schrems_ii"
       ],
-      "validated_by": "legal_team",
+      "validated_by": null,
       "enabled": true
     },
     {
@@ -2670,7 +2670,7 @@
         "ai_act",
         "gdpr"
       ],
-      "validated_by": "legal_team",
+      "validated_by": null,
       "enabled": true
     },
     {
@@ -2722,7 +2722,7 @@
         "nis2",
         "incident_response"
       ],
-      "validated_by": "legal_team",
+      "validated_by": null,
       "enabled": true
     }
   ],

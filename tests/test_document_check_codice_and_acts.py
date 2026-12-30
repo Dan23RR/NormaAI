@@ -36,8 +36,9 @@ they are:
   amending act is not that of an act named further on ("art. 83 e la Direttiva
   2013/34/UE"), unless that act has an article of its own: then it has no act.
 - "Dir. 2006/43/CE", "dir. 2013/34/UE", "Reg. 2016/679/UE", "d.lg.": acts. With the year in
-  two digits ("Dir. 89/391/CEE") an act the check does not read, as "Direttiva 89/391/CEE"
-  is: the article next to it is its own, not that of an act written after it.
+  two digits ("Dir. 89/391/CEE", "Direttiva 95/46/CE") too, since 28 December 2026: until
+  then they were acts the check did not read, and an article next to one was "Atto non
+  riconosciuto" or that of the act written after it.
 - "ESRS 1", "ESRS E1" after delegated regulation 2026/1563, which replaces the standards
   of annex I of regulation 2023/2772, on the same line: a standard of that regulation.
 - A title in quotes of up to 25 words right after an act the check recognises, beginning
@@ -113,6 +114,7 @@ ESRS_2026 = "32026R1563"
 CSRD = "32022L2464"
 AI_ACT = "32024R1689"
 TELECOMS = "32002L0021"
+SAFETY_DIRECTIVE = "31989L0391"
 TODAY = "2026-12-15"
 
 # The Garante's provision on video surveillance, line 11 of its body.
@@ -591,6 +593,13 @@ FIRST = "L'art. 13 del Codice regola l'informativa.\n"
             [PRIVACY, None],
             id="another code in an earlier sentence too",
         ),
+        # Read as one line since 28 December 2026: the article went to the Codice privacy.
+        pytest.param(
+            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada\n"
+            "l'art. 142 del Codice fissa i limiti di velocità.",
+            [PRIVACY, None],
+            id="a sentence broken over two lines",
+        ),
     ],
 )
 def test_another_code_named_in_the_sentence_before_the_reference_stops_the_rule(text, expected):
@@ -653,12 +662,6 @@ def test_another_code_named_in_the_sentence_before_the_reference_stops_the_rule(
             "vessatorie.\nSi veda l'art. 52 del Codice.",
             [CONSUMER, PRIVACY],
             id="on the line before",
-        ),
-        pytest.param(
-            VISTO + FIRST + "Per le infrazioni previste dal Codice della strada\n"
-            "l'art. 142 del Codice fissa i limiti di velocità.",
-            [PRIVACY, PRIVACY],
-            id="a sentence broken over two lines",
         ),
         # The sentence of the reference opens with a quote, right before it: the full stop
         # ends the sentence before all the same.
@@ -1463,7 +1466,9 @@ def test_acts_written_short_are_read(text, expected):
             id="written in full",
         ),
         pytest.param(
-            "La direttiva 89/391/CEE, art. 6, si applica anche qui.", [None], id="a two-digit year"
+            "La direttiva 89/391/CEE, art. 6, si applica anche qui.",
+            [SAFETY_DIRECTIVE],
+            id="a two-digit year",
         ),
         pytest.param(
             "Il Dir. Rossi ha firmato; si veda l'art. 2 del Reg. Imprese.",
@@ -1484,24 +1489,29 @@ def test_what_looks_like_a_short_act_and_is_not(text, expected):
     [
         pytest.param(
             "Si applicano la Dir. 89/391/CEE, art. 6, e la dir. 2002/21/CE, art. 2.",
-            ["?Dir. 89/391/CEE", TELECOMS],
+            [SAFETY_DIRECTIVE, TELECOMS],
             id="another act written short after it",
         ),
         pytest.param(
             "Si applicano la dir. 89/391/CEE, art. 6, e il D.Lgs. 81/2008, art. 18.",
-            ["?dir. 89/391/CEE", SAFETY],
+            [SAFETY_DIRECTIVE, SAFETY],
             id="in small letters, an Italian act after it",
         ),
         pytest.param(
             "Gli obblighi (Dir. 89/391/CEE, art. 6) e le definizioni (dir. 2002/21/CE, art. 2).",
-            ["?Dir. 89/391/CEE", TELECOMS],
+            [SAFETY_DIRECTIVE, TELECOMS],
             id="in brackets",
+        ),
+        pytest.param(
+            "Si applicano la direttiva 89/391/CEE, art. 6, e la Dir. 2002/21/CE, art. 2.",
+            [SAFETY_DIRECTIVE, TELECOMS],
+            id="in full, before a short one",
         ),
     ],
 )
 def test_a_short_act_with_a_two_digit_year_keeps_its_article(text, expected):
-    """Not read, as "Direttiva 89/391/CEE" is not: on main the first and the third had no act,
-    the second had the d.lgs. 81/2008."""
+    """The article is not that of the act written after it. An act not read until 28 December
+    2026: before 17 December the second case had the d.lgs. 81/2008."""
     assert _whose(text) == expected
 
 
@@ -1510,10 +1520,6 @@ def test_a_short_act_with_a_two_digit_year_keeps_its_article(text, expected):
     [
         pytest.param("Si applica l'art. 6, e la Direttiva 2002/21/CE, art. 2.", id="in full"),
         pytest.param("Si applica l'art. 6, e la dir. 2002/21/CE, art. 2.", id="short"),
-        pytest.param(
-            "Si applicano la direttiva 89/391/CEE, art. 6, e la Dir. 2002/21/CE, art. 2.",
-            id="short, after a directive it does not read",
-        ),
     ],
 )
 def test_a_short_act_is_read_as_in_full_by_the_article_before_it(text):
@@ -1600,7 +1606,7 @@ CRISIS_TITLE_LAW_FIRST = (
 # Titles made up for these tests, that say more than the act's name: the article of the law
 # the consumer code comes from, with the law called "legge delega" or "delega", which the
 # check does not read as an act; directive 95/46/CE, whose year has two digits, in full and
-# cut short, which it does not read either; the title of d.lgs. 14/2019 on Normattiva, with
+# cut short; the title of d.lgs. 14/2019 on Normattiva, with
 # "legge delega" for the law it names, a word that names no act. And the name of regulation
 # (EU) 2024/1689.
 CRISIS_TITLE_DELEGATION = (

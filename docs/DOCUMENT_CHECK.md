@@ -4,7 +4,8 @@
 > policy, contract clause, an assistant's answer) against the texts in force, EU law on
 > CELLAR and Italian law on Normattiva, and records the provisions it cites so a later run
 > says which ones changed. Prototype of "controlla un documento", started on 2026-10-28;
-> Italian law since 2026-11-11.
+> Italian law since 2026-11-11. The sections from «Versioni consolidate con una data futura» to
+> «Limiti di dimensione e di tempo» are in Italian.
 
 ## What it does
 
@@ -51,7 +52,10 @@ AI Act", "artt. 15-17", "considerando 47", "Allegato III", "paragrafo 9 dell'art
    provision, then elsewhere in the act, then in the earlier versions. A quote found only in
    an earlier version is **outdated**, and the report shows the provision then and now.
    Which reference a quote belongs to, and when words between quotation marks are a name
-   and no quote, is told in «Di chi è un articolo».
+   and no quote, is told in «Di chi è un articolo». When the check recognises the title of a
+   document, the words of an authority or the document's own words, and they are not in the
+   official text, it lists them apart and does not call them a mistake: see «Added on 29
+   December 2026».
 4. **Document date** (`--data`). The provision in force on that date is compared with
    today's. When paragraphs are cited, only those paragraphs count.
 5. **Statements.** A sentence that states in its own words a rule an amendment changed
@@ -64,8 +68,10 @@ of the normalised text. For an Italian article `versione` and `consolidato_al` a
 the text in force was read. `--ricontrolla` compares a lock file with the texts in force and
 reports what changed: "which documents to redo". A recital is compared with the act as
 adopted, where recitals are: "Considerando 47 è uguale nel testo originale"; when that text
-cannot be read today the re-check says so, and does not call the recital removed. A lock
-file written before Italian law was read has no `fonte`: its entries are EU provisions.
+cannot be read today the re-check says so, and does not call the recital removed. When the
+official source does not answer, the re-check never says "unchanged" of an older text in the
+cache: the outcome is that the text could not be read today. A lock file written before Italian
+law was read has no `fonte`: its entries are EU provisions.
 
 ## Outcomes
 
@@ -74,21 +80,209 @@ file written before Italian law was read has no `fonte`: its entries are EU prov
 | Citazione superata | da correggere | The quote matches only an earlier wording; the card shows before and after |
 | Affermazione superata | da correggere | A sentence states, in its own words, a rule an amendment changed; the card shows the passage of the provision in force |
 | Cambiato dopo la data del documento | da correggere | The provision in force on `--data` differs from today's (in the cited paragraphs or commi, when cited); for a statement, the rule changed after that date |
-| Non esiste nel testo vigente | da correggere | Article, paragraph or comma not in the text in force: never existed, repealed (the card shows the last wording), or not yet in force |
+| Non esiste nel testo vigente | da correggere | Article, paragraph, comma, letter or point not in the text in force: never existed, repealed (the card shows the last wording), or not yet in force |
 | Citazione diversa dal testo ufficiale | da correggere | The quote almost matches but words differ (a number, a negation, a short word); the card lists the differing words |
 | Citazione non trovata | da correggere | The quote is in no wording of the cited provision |
 | Citazione in un altro paragrafo, Citazione in un altro comma | da correggere | La citazione è nell'articolo citato, parola per parola, ma non nel paragrafo o comma indicato dal riferimento: il messaggio dice in quale è |
 | Citazione in un altro articolo | da controllare | EU law: the quote is in another article of the act |
+| Numero del paragrafo da controllare | da controllare | The quote is in the cited article, but the text read does not allow the number of the paragraph to be checked |
+| Lettera da controllare | da controllare | The article is there, but the text read does not tell whether the letter is. A letter, or a point of an annex, that is surely not there is "Non esiste nel testo vigente" |
+| Citazione senza il «non» che la precede | da controllare | The words quoted are in the text, but a negation stands just before them and the document leaves it out |
+| Citazione dopo un «non» del documento | da controllare | The words quoted are in the text, but the document writes a negation just before them that turns the obligation round, and that the text does not have |
+| Abrogato, con regime transitorio | da controllare | EU law: the act is repealed, and part of it still applies |
 | Testo ufficiale non raggiungibile | da controllare | CELLAR or Normattiva did not answer and nothing is cached |
 | Versione più recente non leggibile | da controllare | EU law: a later consolidated text exists but could not be read; the check used an older one |
 | Affermazione da controllare | da controllare | A sentence states an old rule, but the text in force that was read does not confirm the change (older than the change, or changed again) |
-| Estremi dell'atto da controllare | da controllare | Italian law: Normattiva has no act with this type, year and number, or its date differs from the document's |
+| Estremi dell'atto da controllare | da controllare | The document gives an act a name and the number of another one ("the AI Act, Regulation (EU) 2024/1698", "NIS2 (UE) 2022/2554"); for Italian law also: Normattiva has no act with this type, year and number, or its date differs from the document's |
 | Articolo letto solo in parte | da controllare | Italian law: the API gives only the first 100 commi of a very long article |
 | Modifica pubblicata, non ancora in vigore | da controllare | Italian law: the wording in force already has its last day set (a repeal or an amendment published) |
 | Sentenza della Corte costituzionale in nota | da controllare | Italian law: Normattiva reports a ruling of unconstitutionality under the article; the text is unchanged |
 | Atto non indicato | da controllare | A reference whose act cannot be told: the document names two acts it could belong to, has an article of its own with that number, writes next to it a name the check does not recognise, or says "dello Statuto" where it names the workers' statute and may mean the company's (the message says which, when the words give a reason). Also a provision that is missing from an act the document never wrote for it: the only act it names among those the check reads, the act of the line that opens the list, or the act named earlier on the line for another article or in another sentence (the message says where it was looked for, and what was found there) |
-| Riferimento valido, Citazione verificata | a posto | The provision exists; the quote is in the text in force, word for word. The table says "(atto dedotto dal contesto)" when the act was not written next to the reference |
+| Riferimento valido, Citazione verificata | a posto | The provision exists; the quote is in the text in force, word for word. The table says "(atto dedotto dal contesto)" when the act was not written next to the reference, "(1 passo tra virgolette non giudicato)" when words quoted next to it were listed apart, and "(«nono paragrafo» non controllato)" when a part written with the article was not looked for |
 | Atto che il controllo non legge | fuori copertura | Regional laws, ministerial decrees, d.P.C.M., circulars, annexes of Italian acts; the EU treaties, the Charter of Fundamental Rights and the ECHR; and anything the check does not know, under the name the document gives it (a collective agreement, a company regulation, another contract, a foreign code) |
+
+**What "a posto" means.** The provision exists in the text read, and a quote long enough to be
+compared is there word for word. Dates, thresholds, amounts and what the sentence says are not
+checked, except for the four rules of the next section, and nothing says whether the provision is
+the right one. The report writes this above the table.
+
+## Added on 28 December 2026
+
+Each line was tried on that day with `scripts/check_document.py`, on the texts of EUR-Lex and
+Normattiva.
+
+- **Letters and points** (`letters.py`). "art. 21, par. 2, lett. k), NIS2" is "Non esiste nel testo
+  vigente": the list stops at j). The same for a point of an annex ("allegato III, punto 9, dell'AI
+  Act"). A letter is said to be missing only where the list begins with a) and the letter is written
+  nowhere else in the text.
+- **A name and a number that disagree.** "Article 26 of the AI Act (Regulation (EU) 2024/1698)" is
+  "Estremi dell'atto da controllare": the AI Act is Regulation (EU) 2024/1689.
+- **Articles with two letters.** "Article 29ca" is the Italian "articolo 29 quater bis"
+  (`src/nlp/article_numbers.py`). "Article 29zz" does not exist. Before, both were read as Article 29.
+- **Quotes.** A quote is now compared also when it stands on the line after the colon, when its lines
+  are broken in the middle of a sentence, when the reference is under it, and between „ “, ‘ ’ or
+  doubled apostrophes (''). The passages that are not judged are listed at the end of the report, under
+  «Passi tra virgolette non giudicati»: longer than 1,500 characters, far from any reference, or
+  shorter than 20 characters or four words, beside a reference and with a number or a negation. A
+  quote that begins right after a "non" of the official text is "Citazione senza il «non» che la
+  precede", also when "[...]" stands in its place.
+- **Paragraphs.** Lists and ranges are read in full ("paragrafi 1 e 9", "commi da 1 a 9"; of more
+  than twenty, the two ends), also before the article ("paragraph 9 of Article 33") and in lists of
+  articles ("Articles 13(1) and 14(2)"). Before, only the first one was read, or none.
+- **Codes.** A heading of the civil code written without brackets is no longer counted as the first
+  comma: "art. 2086, terzo comma, c.c." does not exist, and the second one does.
+- **Acts whose articles come after a table of contents or an annex** (REACH, the VAT Directive and
+  others) are read. When no article can be read in a text, the outcome is "Testo ufficiale non
+  raggiungibile", never "Non esiste nel testo vigente".
+- **Repealed acts of the Union** (`validity.py`). An article of an act that CELLAR gives as repealed is
+  "Non esiste nel testo vigente", with the act that repealed it and the date: the first NIS Directive
+  (EU) 2016/1148, repealed from 18 October 2024. The report gives the last wording when CELLAR has it as
+  text (not for Directive 95/46/EC). An act that still applies in part, such as Directive 2006/66/EC on
+  batteries, is "Abrogato, con regime transitorio". When CELLAR does not answer this question, or its data are not
+  clear, the article can still come out as valid, and the report says so next to it ("non so se l'atto è
+  ancora in vigore"), at the top and in the terminal. The outcome is the same when the document says
+  itself that the act is repealed ("l'art. 7 della direttiva 95/46/CE, oggi abrogata"), as it is for a
+  repealed article of an Italian law.
+- The texts of EUR-Lex are downloaded over HTTPS. Texts already in the cache are not downloaded again.
+
+Tried on the same day or on the next, and still missed:
+
+- In these forms a paragraph is not looked for and no note says so; the column «Norma» of the report
+  shows what was read: "GDPR art. 5(1)(f), (9) il titolare risponde" (the "(9)" may be the next item of
+  a list) and "art. 33 Reg. (UE) 2016/679 - GDPR, comma 9". The same for the points of a section of an
+  annex ("allegato XI, sezione 1, punti 1 e 2, dell'AI Act").
+- A paragraph of another text, written right after the act with no word that says whose it is, is taken
+  for the article's: "art. 28 GDPR, paragrafo 14 accordo quadro" and "informativa ex art. 13 GDPR, par.
+  8" are false "Non esiste nel testo vigente".
+- A quote between single straight apostrophes, or set apart without quotation marks (a block quote in
+  Markdown), is not compared, and the report does not list it.
+- Article 33(1) of the GDPR requires notice “72 hours after having become aware of it”: the outcome is
+  "Citazione senza il «non» che la precede" (da controllare), because the law says "not later than 72
+  hours". The check does not know what the sentence means.
+- In a PDF the words of two cells of a table can be read as one line. The guide to the CSRD of the
+  website gives two false "Non esiste nel testo vigente" as a PDF, and none as a web page.
+- Two documents with the same name and another extension, in one folder ("nota.txt", "nota.docx"),
+  write the same report and the same list of provisions: the second one replaces the first.
+
+## Added on 29 December 2026
+
+The reviews, the trials from the command line and the blind test of 28 and 29 December found these
+faults. Each one has a test (`tests/test_document_check_points.py`, `..._parts.py`, `..._lists.py`,
+`..._names_and_numbers.py`, `..._own_words.py`, `..._command.py`).
+
+- **Points of a definition and of an Italian article.** "art. 4, punto 27, del GDPR" does not exist
+  (the definitions are 26), also written "n. 27" or "numero 27", and in a list ("punti 7 e 27",
+  "allegato III, punti 4 e 9, dell'AI Act", "Article 5(1)(h)(i) and (iv)").
+  "art. 640, secondo comma, n. 2-bis, c.p." is repealed. A point under a letter is looked for under that
+  letter ("lett. a), n. 9"), and so are the roman points of the AI Act ("lett. h), punto iv)"). When the
+  check cannot tell whether a point is there, the outcome says so: "(punto 9 non controllato)".
+- **Parts written after the act, before the article or between brackets.** "art. 33 GDPR, par. 9", "art.
+  640 c.p., comma 9", "il comma 9, lett. a), dell'art. 24 del D.Lgs. 138/2024", "il par. 9 dello stesso art.
+  5 del GDPR", "Paragraph 9(a) of Article 6 GDPR", "art. 33 (par. 9) del GDPR" and "Article 33 GDPR
+  (paragraph 9)" do not exist. Before, only the article was read, and the report did not say it. A
+  paragraph that the next words give to another text is left alone ("art. 28 GDPR, paragrafo 14
+  (Subfornitori) dell'accordo"); one that may be of a judgment is not looked for, and is named next to the
+  outcome ("Article 46 GDPR, paragraph 134 (Schrems II)").
+- **A part that no rule reads is named.** "art. 33, nono paragrafo, GDPR", "art. 6, paragrafo 1, nono
+  comma, GDPR", "Article 5(1), second sentence, GDPR" and "paragraph 2 of Articles 13 and 14 GDPR" are
+  "Riferimento valido («nono paragrafo» non controllato)", each with its words: the article is there, and
+  that part is to be looked at by hand. Before, the outcome was "Riferimento valido" and nothing else.
+- **The last item of a list** is read also after "o", "oppure", "e/o", "e anche", "nonché", "or", "as well
+  as", "&" and "/". "Artt. 13 o 140 del GDPR", "art. 33, par. 1, o par. 9, GDPR", "art. 13/140 GDPR", "art.
+  33, par. 1 / 9, GDPR", "art. 24, commi 1° e 9°, del D.Lgs. 138/2024", "allegati III e XV dell'AI Act" and
+  "recitals 47 to 247 of the GDPR" name a provision that does not exist.
+  Before, only the first items were read, and the outcome was "Riferimento valido". After ";" an article
+  or a letter is read only if the act comes right after the list, on the same line ("artt. 13; 140 del
+  GDPR", "lett. a); z), GDPR"): in "artt. 13, 14; 23. Foro competente" and "lett. f); g) codice etico" it is
+  the next item of the document's own list. Each article of a list keeps its own parts: "dell'articolo 6,
+  paragrafo 1, lettera a), dell'articolo 9, paragrafo 2, lettera a), del GDPR".
+- **An act that the title of another one names** no longer takes the articles near it. In "Regulation (EU)
+  2016/679, repealing Directive 95/46/EC, Article 33(1)" the article is of the regulation, and so is a bare
+  "art. 33" later in a privacy notice that quotes this title and names no other act. "La direttiva (UE)
+  2022/2555, che abroga la direttiva (UE) 2016/1148, art. 21, par. 2" was looked for in the directive
+  repealed, and "D.Lgs. 138/2024, di recepimento della direttiva (UE) 2022/2555, art. 25" in the directive.
+  An article is of the act that the title names when it says so ("l'art. 21 della direttiva"), and when it is
+  written as only acts of the Union are ("D.Lgs. 138/2024, di recepimento della direttiva (UE) 2022/2555,
+  art. 21, par. 2"). It is of the directive too after another law that repeals it or puts it into effect,
+  when the check knows the word for that law ("legge", "decreto", "normativa", "rules", "framework" and the
+  like): "Oltre al GDPR, la legge che attua la direttiva 2002/58/CE, art. 5, par. 3".
+- **An act of the Union of before 1999 named after another act** ("Il GDPR, a differenza della direttiva
+  95/46/CE, prevede all'art. 20 la portabilità", "Il GDPR ha sostituito la direttiva 95/46/CE. L'art. 33
+  impone la notifica") takes only the articles that say so or that a comma or a bracket ties to it ("l'art. 7
+  della direttiva 95/46/CE", "direttiva 95/46/CE, art. 7"): the others are of the GDPR. So are they when the
+  old act comes first ("Rispetto alla direttiva 95/46/CE, il GDPR introduce all'art. 35 la valutazione"). In
+  "D.P.R. 357/1997 (Regolamento recante attuazione della direttiva 92/43/CEE), art. 5" the article is of the
+  decree. These years, in two digits, are read now, and before the check often did not see such an act at
+  all.
+- **An act in the brackets after an article** that has its own right before it is not the act of that
+  article: in "GDPR, art. 33 (NIS2, art. 23)" article 33 is of the GDPR and article 23 of NIS2, and in
+  "D.Lgs. 231/2001, art. 25-septies (D.Lgs. 81/2008)" the article is of decree 231. Before, the act in the
+  brackets took the article too. It still does after a colon or a dash, when the brackets hold only an act,
+  and not one of the Union of before 1999: "Reati presupposto del D.Lgs. 231/2001: art. 640-ter (c.p.), art.
+  2621 (c.c.)".
+- **The points of the document's own lists** are not taken for letters of an article: in "(i) act on
+  instructions, Article 28(3)(a), (ii) keep the data confidential" the "(ii)" comes after "(i)", and is the
+  next point. In "(f) the processor shall: (i) act on instructions, (ii) help, Article 28(3)(a), (g) audits"
+  the "(g)" comes after the "(f)" of the list outside. So is a letter or a number at the start of a line a
+  point, unless what follows it goes on with the reference, as when "Article 6(1)" is at the end of a line
+  and "(z) GDPR" on the next one. A "(9)" that starts a line after "Article 33" is its paragraph, when no
+  line near it starts with "(8)" or "(10)". After a space, or after "e" or "and", a letter or a number that
+  comes next may be a part of the article too, and it is named: "g) marketing, GDPR, art. 6, par. 1, lett. f)
+  e h) per finalità di marketing" is "Riferimento valido («e h)» non controllato)", and the "e 6)" of "5)
+  liceità, GDPR, art. 5 e 6) conservazione dei dati" is named the same way. So it is after a comma,
+  when what follows may go on with the reference: the "b)" of "a) avviso, GDPR, art. 33, par. 1, b), ove
+  previsto, registro", and the "z)" of "y) marketing, GDPR, art. 6, par. 1, a), z): consenso". A roman
+  number, as the "(ii)" of "and (ii) for profiling", is not named. Where there is no doubt the letters are
+  read: when the list ends with its act, a full stop or one more article, and when a letter comes right
+  after a plural and another one. "(a) consent, Article 6(1)(a), (b) or (z) of the GDPR" and "y) GDPR, art.
+  6, par. 1, lettere a) e z), compresa la profilazione" name a letter that does not exist.
+- **A letter without its word** is read right after the number, when whose it is comes next ("art. 6, par.
+  1, z) GDPR", "art. 6(1) z) del GDPR", "Article 6, paragraph 1, (z), GDPR", "art. 6, primo comma, z) GDPR"),
+  when a sign, "e" or nothing does ("GDPR, art. 6, par. 1, z).", "GDPR, art. 6, par. 1, z): consenso"), or when a
+  word joins another to it ("GDPR, art. 6, par. 1, a) oppure z)"). All these name a letter that does not
+  exist. Before, the letter was lost and the outcome was "Riferimento valido". "Art. 6.1, lett. z), GDPR" and
+  "art. 6.1.z GDPR" were taken for an article of the document itself, and now are read. After a space, what
+  stands between brackets is a letter only if it is like those of the official texts: "GDPR, art. 32 (IT)",
+  "D.Lgs. 81/2008, art. 17 (DL)" and "GDPR, art. 28, par. 3 (ok)" hold a note of whoever writes. So do "(x)"
+  and a capital letter alone: the "(Z)" of "GDPR, art. 6(1) (Z)" is not read, and nothing says so.
+- **How long and how much are not items**: "par. 1 o 72 ore dopo", "Article 33(1) or 72h after the breach",
+  "o 30 (trenta) giorni", "Article 83(5) or 4 % of the turnover". What may be a quantity is not read and is
+  named: "GDPR, artt. 13 e 14 o 120 interessati" is "Riferimento valido («o 120» non controllato)". So is a
+  number with its own act: "art. 13 GDPR o 140 GDPR" is "Riferimento valido («o 140» non controllato)".
+- **A second paragraph after a letter** ("art. 6, par. 1, lett. f), e par. 9", "Article 6(1)(f) and
+  (4)"), "§ 9", "cc. 1 e 2", "c. 99" and the articles after "ss." or "ff." in a list ("artt. 44 ss. e 49")
+  are read. A number alone after a letter may be a paragraph or an article. After one letter it is read as an
+  article when the list starts with "artt." or "Articles"; and after "art." when it is higher than the article
+  before it, has no letter of its own, is joined by a comma or by a word and not by both, and does not come
+  after "parr." or "commi": the 140 of "GDPR, art. 6, par. 1, lett. f), 5 e 140" does not exist. Elsewhere it
+  is not read and is named, like the 5 there and the 140 of "lett. a) e f), 140" and "lett. f), e 140": "GDPR,
+  art. 13, par. 1, lett. f) e 2, lett. f)" is "Riferimento valido («e 2, lett. f)» non controllato)".
+- **What is not a quote of the law.** The check looks at the words around the quote, and at the quote:
+  - the title of a document: "La procedura «Registro delle attività di trattamento aziendali» attua
+    l'art. 30 del GDPR", "La «Procedura per la gestione dei fornitori» recepisce l'art. 33 del GDPR";
+  - the document's own words: "La clausola «...» viola l'art. 1229 c.c.", "Our terms state "..."";
+  - the words of an authority, only when the sentence says that it speaks: "Il Garante ha scritto che
+    «...»". In "L'art. 33 impone di notificare la violazione all'autorità di controllo «entro 48 ore»" the
+    words are given as the law's, and are a mistake.
+
+  They are looked for in the official text all the same. When they are there, or almost, they are
+  judged as any quote. When they are not, they go to the passages not judged, with the reason, and the
+  outcome of the reference says it: "Riferimento valido (1 passo tra virgolette non giudicato)". A title
+  after the name of something the law has too (a section, a register, a contract) is compared with the
+  law: with one word changed it is "Citazione diversa dal testo ufficiale". A title that the check does
+  not recognise stays "Citazione non trovata".
+- **A "non" of the document right before the quote** is "Citazione dopo un «non» del documento" when it
+  turns the obligation round: "Il titolare non «notifica la violazione all'autorità di controllo»".
+  Not when the document tells a fact ("La società non ha notificato «...»") or says that the law was
+  broken, nor when the law itself prohibits ("È vietato trattare ..." and "Il titolare non può «trattare
+  ...»"). A "non" said of something else in the sentence no longer hides one that the quote leaves out.
+- **A name and another number without a bracket** ("NIS2 (UE) 2022/2554", "GDPR 2018/1725") are to be
+  checked too. The CER Directive, (EU) 2022/2557, is known by its name.
+- **DSA and DMA** are the regulations, unless the document gives the initials to a contract of its own
+  ("Data Sharing Agreement (the "DSA")").
+- **Links.** The link to an act of the Union opens EUR-Lex at the article cited (older acts, whose
+  web text has no such marks, open at the top).
+- **Without a network.** See «Use».
 
 ## Statements about rules that changed
 
@@ -139,7 +333,8 @@ is needed; the data are licensed CC BY 4.0. The whole act is never downloaded.
   "legge costituzionale", "Cost.", "Carta costituzionale"; the codes and common names: Codice
   civile (c.c., cod. civ.), Codice penale (c.p.), c.p.c., c.p.p., Codice privacy, Statuto dei
   lavoratori ("Statuto lavoratori", "St. lav.", "Stat. Lav."), Codice del consumo (cod.
-  cons.), CAD, TUIR, TUF, TUB, TUEL, Codice della crisi (CCII), legge fallimentare (l. fall.,
+  cons.), CAD, TUIR, TUF and TUB (also with their official titles, "testo unico delle leggi in
+  materia bancaria e creditizia"), TUEL, Codice della crisi (CCII), legge fallimentare (l. fall.,
   l.f.), Codice della strada (C.d.S.), Testo unico sulla sicurezza, legge sul diritto
   d'autore, legge sul procedimento amministrativo, and acts cited by number (d.lgs. 231/2001,
   d.lgs. 81/2008, l. 241/1990, "DL 127/2021", "D.P.R. n. 445 del 28/12/2000"). The names in
@@ -229,7 +424,9 @@ citato non fa del documento un regolamento).
    cui art. 5», «il GDPR, all'art. 5», «il GDPR nel suo art. 5», «the GDPR, in its Article 5»),
    anche quando è l'ultimo di più atti in fila («del Regolamento (UE) 2016/679 e del d.lgs.
    196/2003, art. 2-ter» è del decreto), ma non quando quell'atto è già scritto per l'articolo
-   che precede («Article 1229 of the Civil Code, Article 3»). Oppure poco dopo nella stessa
+   che precede («Article 1229 of the Civil Code, Article 3»), né quando lo nomina il titolo di un
+   altro («il regolamento (UE) 2016/679, che abroga la direttiva 95/46/CE, art. 33» è del
+   regolamento: vedi `_named_by_titles`). Oppure poco dopo nella stessa
    frase, entro 90 caratteri e senza un altro articolo in mezzo («l'art. 5, come richiesto dal
    GDPR»); in questo caso, se il documento ha un proprio articolo con quel numero, il controllo
    non sceglie. Due articoli uniti da «e», «o» o da una virgola condividono l'atto scritto dopo
@@ -674,9 +871,9 @@ non si può fermare, quindi è il lavoro stesso a dover finire presto.
   quadrato. Un testo di 400.000 caratteri fatto per essere lento (migliaia di atti con nomi
   definiti, riferimenti, citazioni e atti modificativi sulla stessa riga, oppure lunghe file
   di spazi dopo un riferimento o dopo le virgolette che aprono una citazione) si legge in un
-  tempo da uno a tre secondi (le regole di «Di chi è un articolo» leggono più parole attorno a
-  ogni riferimento: prima di loro bastavano uno o due secondi); prima ancora ne servivano da 40
-  secondi a più di 19 minuti, e 20 KB fatti di spazi bastavano per 55 secondi. Un nome definito
+  tempo da uno a sette secondi (54 testi, misurati il 29 dicembre 2026 su un portatile). Prima di
+  questi limiti ne servivano da 40 secondi a più di 19 minuti, e 20 KB fatti di spazi bastavano
+  per 55 secondi. Un elenco di oltre 600 caratteri si mostra accorciato. Un nome definito
   («di seguito "Regolamento"») indica l'atto della sua ultima definizione che lo precede.
   `tests/test_document_check_scale.py` lo controlla in CI con un limite di 15 secondi per
   testo.
@@ -713,6 +910,9 @@ secondo, dopo averlo letto.
 
 ## Use
 
+With the `.venv` of the [README](../README.md), write `.venv\Scripts\python` on Windows, or
+`.venv/bin/python` on Linux and macOS, in the place of `python`.
+
 ```bash
 python scripts/check_document.py informativa.docx
 python scripts/check_document.py policy_ia.pdf --data 2026-03-15
@@ -746,6 +946,16 @@ of `--report` or `--lock` does not exist, or the file given to `--ricontrolla` i
 file written by this command, or `--data` is not a date. A lock file with no provisions is
 re-checked to "niente da ricontrollare".
 
+When EUR-Lex or Normattiva do not answer, the texts in the cache are used: the outcome says the day of
+the text ("testo letto il 20/11/2026") and a line at the top of the report counts these references.
+What is not in the cache is "Testo ufficiale non raggiungibile". When no text at all could be read, the
+command says to check the connection, or to try again later when the connection works, and writes no lock
+file. A lock file that is already there is not
+written over when it would lose provisions whose texts could not be read today.
+
+The last lines of the report give the command for the re-check, with the Python that made the report:
+its whole path, when `python` would call another one.
+
 From Python (the API and the scheduled re-check use the same objects):
 
 ```python
@@ -774,7 +984,8 @@ changes = recheck(build_lock(check), default_source())
 | `tests/test_document_check_recognition.py` | The ways an act is written that the check reads, and the ones it leaves alone |
 | `tests/test_document_check_linking.py` | Whose article is it: the rules of «Di chi è un articolo», each with its examples |
 | `tests/test_document_check_corpus.py` | The extractor measured on forty sample documents with the act of every reference labelled (`tests/fixtures/document_check/linking/`, with a README on how they were made) |
-| `tests/test_document_check_recitals.py`, `tests/test_document_check_output.py` | Recitals read in the act as adopted; what the report and the command line say |
+| `tests/test_document_check_recitals.py`, `tests/test_document_check_output.py`, `tests/test_document_check_command.py` | Recitals read in the act as adopted; what the report and the command line say, also without a network |
+| `tests/test_document_check_points.py`, `tests/test_document_check_parts.py`, `tests/test_document_check_names_and_numbers.py`, `tests/test_document_check_own_words.py` | Points and paragraphs of an article, also written after its act or before the article; a name and a number of two acts; titles, the document's own words, the "non" before a quote |
 | `tests/test_document_check_docx_parts.py` | The parts of a `.docx` and where each reference is, what is not read, empty and unreadable files, encodings of text files |
 
 ## Known limits
@@ -902,10 +1113,59 @@ changes = recheck(build_lock(check), default_source())
 - An act written short and now read («dir. 2002/21/CE», «Reg. 2016/679/UE», «d.lg. 9 aprile
   2008, n. 81») is read as the act written in full, also by the rules that give a bare article
   the act written after it in the sentence: in "Si applica l'art. 6, e la dir. 2002/21/CE, art.
-  2", and in "la direttiva 89/391/CEE, art. 6, e la Dir. 2002/21/CE, art. 2" (a «direttiva» in
-  small letters with the year in two digits is no act the check knows), art. 6 is checked in
-  directive 2002/21/EC, repealed, as `main` does with "Direttiva 2002/21/CE". On `main`, with
-  the short form, it had no act.
+  2" art. 6 is checked in directive 2002/21/EC, repealed, as `main` does with "Direttiva
+  2002/21/CE". On `main`, with the short form, it had no act.
+- The act that a title names is told by the words before it: "che abroga", "repealing", "recante
+  abrogazione della", and after a law of a State "recante attuazione della", "di recepimento
+  della", "transposing" and the like. The article goes to the act named last, or to none when
+  more than one can be meant:
+  - after the second of two acts repealed, each with its kind ("che abroga la direttiva
+    2006/42/CE e la direttiva 73/361/CEE, art. 10");
+  - after a title that names an act for another reason ("disposizioni per l'adeguamento [...]
+    alle disposizioni del regolamento (UE) 2016/679") or only amends it ("Regulation (EU)
+    2024/2847, amending [...] Directive (EU) 2020/1828, Article 13");
+  - in English after "implementing Directive 93/13/EEC", or when the kind comes last
+    ("transposing the NIS2 Directive, Article 25");
+  - after words that the check does not know: "La NIS2 ha preso il posto della direttiva (UE)
+    2016/1148 e all'art. 23 fissa i termini";
+  - in the sentence after ("La NIS2 ha sostituito la direttiva (UE) 2016/1148. L'art. 23 fissa i
+    termini", "Il D.Lgs. 138/2024 recepisce la direttiva NIS2. L'art. 25 regola le notifiche"),
+    because there the article may be of either: "Per le gare già bandite resta l'art. 80". After
+    "Il D.Lgs. 36/2023, che ha abrogato il D.Lgs. 50/2016, vale dal 1° luglio 2023." that article
+    goes to the new one, and is wrong.
+- After an act of the Union of before 1999 the article goes to the act named before it, and that
+  can be wrong: "Il D.Lgs. 206/2005 segue la direttiva 93/13/CEE, che all'art. 3 dice quali
+  clausole", "Directive 2014/67/EU supports the enforcement of Directive 96/71/EC. Article 3 lists
+  the terms", "Il GDPR riprende l'art. 7 della direttiva 95/46/CE e l'art. 8 sui dati sensibili".
+  It goes to none in "Directive 1996/71/EC was amended by Directive (EU) 2018/957.
+  Article 3 now refers to remuneration".
+- An act named alone and followed by an article takes it, also when the brackets after the article
+  say whose it is: in "Si applicano GDPR, art. 50 (AI Act) e art. 21 (NIS2)" article 50 is looked
+  for in the GDPR. In "Si applicano GDPR, AI Act (art. 50) e NIS2 (art. 21)" each has its own.
+- After another article on the same line, an act followed by its short name in brackets does not keep its
+  article from the act in the next brackets: in "art. 5 dell'AI Act; Regolamento (UE) 2016/679 (GDPR), art. 33
+  (NIS2, art. 23)" article 33 is looked for in NIS2.
+- How often: on 29 December 2026 the 852 titles on CELLAR, Italian and English counted apart, of
+  the regulations and directives that name Parliament and Council and repeal or replace an act
+  were each written in "Visto il [...], in particolare l'articolo 5." or "Having regard to [...],
+  and in particular Article 5 thereof.", without the words in brackets at their end. The article
+  got the act with that title in 618 (241 before), no act in 54 (104 before) and another act in
+  180 (507 before). In 3 it had the right act before and has not now: titles that repeal acts of
+  two kinds, or that name an act for another reason. The check does not take the first act of
+  such a sentence, because in "Visto il D.Lgs. 196/2003, si applica il GDPR, in particolare
+  l'art. 9" the last one is right.
+- In a document that quotes the whole title of the GDPR and names Directive 95/46/EC again
+  ("Decisions adopted under Article 25(6) of Directive 95/46/EC"), a bare "Article 33" is left
+  without act, as in every document that names two, and an article right after that directive
+  ("remain in force (Article 45(9))") is looked for in it. Before, the check did not read that
+  directive, and gave both to the GDPR. "L'allegato I della direttiva" is left without act too,
+  where two directives are named, and so is "L'art. 7 della direttiva elencava le basi": the
+  check takes a word that it does not know there for the name of an act.
+- A consolidated text written by its title before its number, and not among the names above
+  ("l'art. 3 del testo unico della giustizia tributaria, di cui al decreto legislativo 14
+  novembre 2024, n. 175"), is named as an act the check does not know.
+- An article between two acts with no sign between them goes to the act after it: "DORA Art.
+  19(4) Data Act", as the text of a slide can come out, is looked for in the Data Act.
 - An article of another contract cited without a name of its own ("l'art. 7 del contratto di
   appalto principale") is listed among the articles of the document.
 - The web page shows less than the HTML report: the API does not store the document's own
@@ -928,8 +1188,75 @@ changes = recheck(build_lock(check), default_source())
   Omnibus). A rule said in other words is missed, and a sentence that also names Article 50,
   transparency, GPAI, the Omnibus or the new dates is left alone, even when another part of
   it is outdated: the rules prefer missing a statement to flagging a right one.
-- No case law, no authority guidance yet.
+- No case law and no guidance of authorities: a ruling cited in the document is not read, and the
+  report does not list it.
+- An act cited without an article ("il D.Lgs. 231/2001", "Regulation (EU) 2023/2854") is not checked, and
+  the report does not list it: a wrong number is not seen there. The same is true of a reference that
+  points back without a number of its article: "il comma 4 del medesimo articolo", "la lett. d) dello
+  stesso comma", "point (b) of the same paragraph", "Ibidem, par. 11". Written after a reference to a
+  letter, "e la lett. d) dello stesso comma" is named as a part that was not checked.
+- "art. 4, GDPR", with a comma, in a document that has an article 4 of its own: the reference is left
+  without act ("Atto non indicato"). "Allegato III" alone, with no act on the line, is left without act
+  too.
+- **Do not check a PDF from somebody you do not trust.** A file of 1 KB made on purpose can take about
+  620 MB of memory (tried on 28 December 2026 with pypdf 7.2.0). The command has no limit of its own.
+- "direttiva quadro sulle acque", without its number, is not read. A letter is lost, and nothing says so, when
+  it has no space before it ("art. 6(1)z GDPR", "par. 1z) GDPR"), when it has neither its word nor a bracket
+  ("art. 6, par. 1, z, GDPR", "Article 6(1) z GDPR") and right after another one ("Article 6(1)(b)(z) GDPR").
+  In "lett. h), ii)" the roman number, without the word "punto", is taken for a letter and is to be checked.
+  In "artt. 13, par. 1, 33, par. 9, e 34 del GDPR" the 33 is taken for a paragraph of Article 13.
+- Some items of a list are still lost, and nothing says so: after ";", unless they are articles or letters
+  with their act right after the list on the same line (the 14 in "art. 28 GDPR, parr. 3; 14", the 140 in
+  "GDPR, artt. 13; 140", the letter z) in "lett. a); z) GDPR"); after other words ("artt. 13, 14 e, per i
+  trasferimenti, 144 del GDPR"); and in rare forms ("artt. 13, 14 / 140", "primo - nono comma"). So is a
+  letter without its word when other words follow it: "GDPR, art. 6, par. 1, z) consenso", "GDPR, art. 6, par.
+  1, a), z) si applicano". So is a letter at the start of a line, when "(z) is the basis" comes after a line
+  that ends with "Article 6(1)", and a letter or a number that after a comma has the name of the next point
+  of the document's list: the "(h)" in "(g) marketing, GDPR, Article 6(1)(f), (h) for marketing", the "9)" in
+  "8) avviso, GDPR, art. 33, paragrafi 1, 2, 9) per i titolari".
+- On the other side, what is not an item can still be taken for one, and be "Non esiste nel testo vigente":
+  a quantity that the check does not know after a plural, a comma or a dash ("GDPR, artt. 28 o 120
+  interessati", "GDPR, art. 33, par. 1 - 120 interessati"), a letter of the document's own list when the one
+  before it is not in the text ("GDPR, art. 6, par. 1, lett. f), g) codice etico"), when it is an "a-bis)" and
+  a comma or a bracket comes after it ("a) avviso, GDPR, art. 33, par. 1, a-bis), ove previsto, registro"),
+  when a comma and an article do ("a) avviso, GDPR, art. 33, par. 1, b), art. 34, comunicazione") or a word
+  that may be of an article ("a) avviso, GDPR, art. 33, par. 1, b) e primo riscontro"), and the number of its
+  next point before a capital letter in the middle of a line ("8. Registro, GDPR, art. 33, par. 1, 9.
+  Formazione"), or before a number or a dash ("8. Avviso, GDPR, art. 33, par. 1, 9. 72 ore").
+- "Article 113(3), point (a), of the AI Act" is "Non esiste nel testo vigente": Article 113 does not number
+  its paragraphs. Article 111(1) of the act writes it in this way. "Art. 113, terzo comma, lett. a)" is fine.
+- "Il Garante ricorda che «...»" gives the words of the law, and the check compares them with the law. A
+  guideline recalled in this way is "Citazione non trovata". So is the clause of a contract given next to
+  an article: "Ai sensi dell'art. 28 del GDPR il contratto dice: «...»".
+- Art. 117 of the consolidated banking law (d.lgs. 385/1993): Normattiva writes a comma number as
+  "((6))", and the comma is not found. In article 1 of some codes the title of the code is counted as
+  a comma.
 - Scanned PDFs (no text layer) give no text: the command and the API stop and say so.
+
+Measured on 2026-12-29 on six documents that the code had never seen (three in Italian, three in English;
+132 references, 64 of them wrong on purpose), opened only after the corrections of 28 and 29 December: of the
+64, 16 are "da correggere", 15 "da controllare", 26 "a posto" and 7 are not read; of the 68 right ones
+none is "da correggere", 12 are "da controllare", 39 "a posto", 2 not covered and 15 not read. The code
+before those corrections gave 14, 16, 26 and 7 (1 not covered) and, on the right ones, 3 "da correggere",
+12 "da controllare", 35 "a posto", 3 not covered and 15 not read. The 26 are a provision that exists and is not
+the right one (17), a date or an amount in the words of the document (6), a rule that has moved to another
+article (1), and two references written "comma 5 dello stesso art. 1-bis" and "comma 2 dello stesso art. 2-octies",
+whose comma was not read. That was
+corrected after the measure: one of the two is now "da correggere", and the numbers above are those of
+the first reading. Of the 26 errors of the kinds that the check looks for (a provision that does not exist,
+4; one repealed or deleted, 8; a quote with other words, 11; one from an old text, 3) 15 are "da
+correggere", 8 "da controllare", 2 "a posto" and 1 is not read. Those not read are acts cited without an article and references that point back without a
+number. The author of the documents and of their key was an AI agent that had not read the code; no lawyer
+has reviewed them.
+
+Measured on 2026-12-29 on ten documents written for the test (six in Italian, four in English; 215
+references, 102 of them wrong on purpose): 84 of the 102 are "da correggere", 6 "da controllare" and
+12 "a posto"; of the 113 right ones none is "da correggere", 4 are "da controllare" and 109 "a posto".
+The code before the corrections of 28 and 29 December gave 69, 5 and 25 (3 not covered) and, on the
+right ones, 2 "da correggere", 4 "da controllare" and 105 "a posto" (2 not covered). The code was corrected with
+these errors in view, so the second measure is not blind. The 12 are a date or a threshold out of date,
+or an article that exists and is not the right one. The documents and their key were written by AI
+agents; no lawyer has reviewed them.
 
 Measured on 2026-10-28 on a sample AI policy (12 provisions cited, 3 planted errors: an
 outdated quote of AI Act art. 4, a paragraph that does not exist, an invented quote): all

@@ -69,7 +69,7 @@ export default function ReportPage() {
     <div>
       <PageHeader title={t('title')} description={t('description')} />
 
-      <section id="report-generate" aria-labelledby="report-generate-title" className="scroll-mt-6">
+      <section id="report-generate" aria-labelledby="report-generate-title" className="scroll-mt-20 md:scroll-mt-6">
         <h2 id="report-generate-title" className="mb-3 text-h3">
           {t('generate')}
         </h2>

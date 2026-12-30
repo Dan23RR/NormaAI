@@ -205,6 +205,18 @@ describe('the other outcomes', () => {
     expect(screen.queryByText('Che cosa è cambiato')).not.toBeInTheDocument()
   })
 
+  it('the link of an act no longer in force opens its last text, and says so', () => {
+    const repealed: Finding = {
+      ...finding(gdpr, 'inesistente'),
+      version: null,
+      before: { version_label: 'testo originale', text: 'Articolo 14\nTesto di allora.' },
+      after_text: null,
+    }
+    renderWithIntl(<FindingBody finding={repealed} {...setting(gdpr)} />)
+    expect(screen.getByRole('link', { name: /Ultimo testo su EUR-Lex/ })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Testo vigente/ })).not.toBeInTheDocument()
+  })
+
   it('valid reference and uncovered law (valido, non_coperto) are one line that opens', async () => {
     const user = userEvent.setup()
     // What the check gives today for a regional law, which it does not read.

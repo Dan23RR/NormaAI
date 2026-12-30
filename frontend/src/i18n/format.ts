@@ -75,38 +75,39 @@ export function formatEur(n: number, locale: Locale): string {
   return new Intl.NumberFormat(locale, EUR).format(n)
 }
 
-/** "450 milioni di euro", "1,5 miliardi di euro" / "450 million euro", "1.5 billion euro". */
+/**
+ * "450 milioni di euro", "1,5 miliardi di euro" / "450 million euro", "1.5 billion euro". An amount that one decimal
+ * would round is written in full: 450.010.000 euro is above 450 million, 4.993 euro is not "0 million".
+ */
 export function formatMillionsEur(n: number, ctx: TextContext): string {
-  if (n >= 1_000_000_000) {
-    const value = Math.round((n / 1_000_000_000) * 10) / 10
-    return ctx.t('ui.amounts.billionsEur', { value })
-  }
-  const value = Math.round((n / 1_000_000) * 10) / 10
-  return ctx.t('ui.amounts.millionsEur', { value })
+  const [unit, key] = n >= 1_000_000_000 ? [1_000_000_000, 'ui.amounts.billionsEur'] : [1_000_000, 'ui.amounts.millionsEur']
+  if (n < unit || n % (unit / 10) !== 0) return ctx.t('ui.amounts.eur', { value: formatInt(n, ctx.locale) })
+  return ctx.t(key, { value: n / unit })
 }
 
 /**
  * A number typed in the conventions of the locale: "1.200", "450.000.000"
  * and "1,5" in Italian; "1,200", "450,000,000" and "1.5" in English. Plain
- * digits, spaces and euro signs are accepted in both.
+ * digits, spaces and euro signs are accepted in both, and so is the notation
+ * of the other language when it can only be read one way ("4.993.000.000"
+ * typed in English). What can be read in two ways is not a number: "2.000" in
+ * English is not two employees, and "4.993 milioni" is not four thousand euros.
  */
 export function parseNumber(raw: string | number | null | undefined, locale: Locale): number | null {
   if (raw == null) return null
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null
-  let s = String(raw).trim().replace(/\s/g, '').replace(/€/g, '')
-  if (s === '') return null
-  const group = locale.startsWith('en') ? ',' : '.'
-  const decimal = group === ',' ? '.' : ','
-  const groupRe = new RegExp(`\\${group}`, 'g')
-  if (s.includes(decimal)) {
-    s = s.replace(groupRe, '').replace(decimal, '.')
-  } else if (new RegExp(`^\\d{1,3}(\\${group}\\d{3})+$`).test(s)) {
-    s = s.replace(groupRe, '')
-  } else if (group === '.' && /^\d+\.\d{1,2}$/.test(s)) {
-    // decimal point kept: "12.5"
-  } else {
-    s = s.replace(groupRe, '')
+  // A separator at the end is a number being typed: "1," on the way to "1,200".
+  const s = String(raw).trim().replace(/[\s€]/g, '').replace(/[.,]$/, '')
+  if (!/^\d[\d.,]*$/.test(s)) return null
+  const marks = s.replace(/\d/g, '')
+  if (marks === '') return Number(s)
+  // Thousands, then decimals: "1.234,5" or "1,234.5".
+  if (/^\d{1,3}(\.\d{3})+,\d+$/.test(s)) return Number(s.replace(/\./g, '').replace(',', '.'))
+  if (/^\d{1,3}(,\d{3})+\.\d+$/.test(s)) return Number(s.replace(/,/g, ''))
+  if (marks.length > 1) {
+    return /^\d{1,3}(\.\d{3})+$|^\d{1,3}(,\d{3})+$/.test(s) ? Number(s.replace(/[.,]/g, '')) : null
   }
-  const n = parseFloat(s.replace(/[^0-9.]/g, ''))
-  return Number.isFinite(n) ? n : null
+  if (/^\d+[.,]\d{1,2}$/.test(s)) return Number(s.replace(',', '.'))
+  const group = locale.startsWith('en') ? ',' : '.'
+  return marks === group && /^\d{1,3}[.,]\d{3}$/.test(s) ? Number(s.replace(group, '')) : null
 }

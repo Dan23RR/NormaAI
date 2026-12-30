@@ -44,7 +44,7 @@ Each test case (`TestCase`) contains:
 - **SANCTION**: Real enforcement actions from regulatory authorities
 - **SYNTHETIC**: Generated documents with injected flaws
 - **GREENWASHING**: Deceptive sustainability claims
-- **EXPERT_VALIDATED**: Cases validated by legal experts
+- **EXPERT_VALIDATED**: Cases written by hand. No lawyer has reviewed them
 - **ADVERSARIAL**: Designed to trick the system
 
 ### Difficulty Levels

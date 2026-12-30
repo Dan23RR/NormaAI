@@ -4,9 +4,7 @@
 #            -ApiVersion <short SHA>  also requires that build on the backend
 #            -ApiUrl ''               checks the site only
 #
-# Checks are read-only except the lead-form probe, which submits with the
-# honeypot field filled so the serverless route silently drops it (no fake
-# lead reaches the founder inbox).
+# The checks only read.
 
 param(
     [string]$BaseUrl = 'https://normaai-psi.vercel.app',
@@ -72,29 +70,12 @@ Check 'Codex PDF serves 200' {
     (Invoke-WebRequest -Uri "$BaseUrl/codex-post-omnibus-2025-2029.pdf" -Method Head -UseBasicParsing).StatusCode -eq 200
 }
 
-Check '/codex redirect preserves ?lead= tracking param' {
+Check '/codex goes to the section of the Codex' {
     try {
-        Invoke-WebRequest -Uri "$BaseUrl/codex?lead=smoketest" -Method Head -MaximumRedirection 0 -UseBasicParsing | Out-Null
+        Invoke-WebRequest -Uri "$BaseUrl/codex" -Method Head -MaximumRedirection 0 -UseBasicParsing | Out-Null
         $false  # no redirect happened
     } catch {
-        $loc = $_.Exception.Response.Headers.Location
-        "$loc" -match 'lead=smoketest'
-    }
-}
-
-Check 'Lead route alive (honeypot probe - dropped silently, no email)' {
-    $body = @{ email = 'probe@example.com'; website = 'bot-canary'; source = 'smoke_test' } | ConvertTo-Json
-    $r = Invoke-WebRequest -Uri "$BaseUrl/api/leads" -Method Post -Body $body -ContentType 'application/json' -UseBasicParsing
-    $r.StatusCode -eq 200
-}
-
-Check 'Lead route rejects invalid email with 422' {
-    try {
-        $body = @{ email = 'not-an-email' } | ConvertTo-Json
-        Invoke-WebRequest -Uri "$BaseUrl/api/leads" -Method Post -Body $body -ContentType 'application/json' -UseBasicParsing | Out-Null
-        $false
-    } catch {
-        $_.Exception.Response.StatusCode.value__ -eq 422
+        "$($_.Exception.Response.Headers.Location)" -match '/#codex$'
     }
 }
 

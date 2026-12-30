@@ -147,8 +147,7 @@ def sanitize_input(text: str, max_length: int = 5000) -> str:
     """Length-cap user input and emit telemetry on injection patterns.
 
     Returns the (truncated) input UNCHANGED -- detection is observed, not
-    enforced here. The real defenses are structural (system/user separation,
-    output grounding, CoVe). See the module docstring.
+    enforced here. See the module docstring for what defends the answer.
     """
     if not isinstance(text, str):
         return str(text)[:max_length]

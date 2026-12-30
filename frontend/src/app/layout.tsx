@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import { Literata, Public_Sans, Geist_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import './globals.css'
+import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { AuthProvider } from '@/hooks/useAuth'
 import { ToastProvider } from '@/components/ui/Toast'
 import { CookieBanner } from '@/components/CookieBanner'
@@ -107,19 +107,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // scripts; the theme script below is ours.
   const nonce = (await headers()).get('x-nonce') ?? undefined
 
-  // Only what is true and published: no price is published, so there is no
-  // Offer; the logo is the brand mark (src/app/icon.svg), not the share image.
+  // Only what is true and published: no price is published, so there is no Offer.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#org`,
-        name: 'NormaAI',
+        // A person, not a company: the imprint says the same.
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#author`,
+        name: 'Daniel Culotta',
         url: SITE_URL,
-        logo: `${SITE_URL}/icon.svg`,
         email: 'info@normaai.org',
-        description: t('orgDescription'),
       },
       {
         '@type': 'SoftwareApplication',
@@ -128,7 +126,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         operatingSystem: 'Web',
         url: SITE_URL,
         description: t('appDescription'),
-        provider: { '@id': `${SITE_URL}/#org` },
+        author: { '@id': `${SITE_URL}/#author` },
       },
     ],
   }
@@ -153,9 +151,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </AuthProvider>
           <LocaleSync />
         </NextIntlClientProvider>
-        {/* Cookieless, GDPR-friendly (no personal data, no consent needed).
-            Activates once Analytics is enabled on the Vercel project. */}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   )

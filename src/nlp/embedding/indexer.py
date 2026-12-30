@@ -632,8 +632,7 @@ class HybridIndexer:
         Index ContextualChunk objects - embeds contextualized_text, stores original text.
 
         This is the recommended method for enterprise use. The contextual prefix
-        improves retrieval accuracy by ~10-15% while preserving the original text
-        for display to users.
+        is only embedded: the original text is kept for display to users.
 
         Args:
             chunks: List of ContextualChunk objects (with .text and .contextualized_text)

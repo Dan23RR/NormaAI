@@ -18,24 +18,24 @@ poetry install
 # Install frontend dependencies
 cd frontend && npm ci && cd ..
 
-# Start infrastructure (set POSTGRES_PASSWORD in .env first; locally
-# docker-compose.override.yml publishes Postgres on 5433, Redis on 6380 and
-# Qdrant on 6335: align .env with those ports)
+# Configure environment. In .env set at least POSTGRES_PASSWORD (and the same
+# password in DATABASE_URL and DATABASE_URL_SYNC), GRAFANA_PASSWORD, APP_SECRET_KEY.
+# Locally docker-compose.override.yml publishes Postgres on 5433, Redis on 6380
+# and Qdrant on 6335: use those ports in .env.
+cp .env.example .env
+
+# Start infrastructure
 docker compose up -d postgres qdrant redis
 
 # Generate JWT keys
 openssl genrsa -out jwt_private.pem 2048
 openssl rsa -in jwt_private.pem -pubout -out jwt_public.pem
 
-# Configure environment
-cp .env.example .env
-# Edit .env with your values
-
 # Initialize database
-alembic upgrade head
+poetry run alembic upgrade head
 
 # Run the server
-uvicorn src.api.main:app --reload
+poetry run uvicorn src.api.main:app --reload
 ```
 
 ## Code Standards
@@ -99,6 +99,24 @@ We welcome contributions in these areas:
 - **Documentation:** API docs, usage examples, regulatory guides
 - **Localization:** Improving i18n support (currently Italian and English; every key of `frontend/messages/it.json` must exist in `en.json`)
 - **Performance:** Caching, query optimization, batch processing
+
+## Known debts
+
+Found in the review of 28 December 2026 and left as they are:
+
+- `_link_acts`, in `src/document_check/extract.py`, is one function of more than 700 lines. Its tests
+  are many, but it is hard to change for anybody who did not write it.
+- About 620 lines of Python are never used by the product: `src/agents/workflow_presets_loader.py` and
+  `src/nlp/chunking/parent_retriever.py`. Another 650, in `src/nlp/processing/`, read the documents
+  uploaded for the answers, a function that is closed: the pipeline builds their processor when it
+  starts and `GET /processors` says which engines are there, but only the tests give it a document.
+  `normaai_test_framework/` is not used either. The scheduler (`src/crawler/scheduler.py`) starts only when
+  `ACQUISITION_SCHEDULER_ENABLED` is on, and then updates nothing.
+- `docling` brings more than 50 packages and about 850 MB, for that closed function. The document check
+  alone needs only `requirements-check.txt`.
+- `langchain`, `passlib`, `factory-boy` and `arize-phoenix` are declared and never imported.
+- The type check that can stop the CI covers ten modules, none of them in `src/document_check/`.
+- The CI does not check the format of `scripts/` and `alembic/`.
 
 ## Reporting Issues
 

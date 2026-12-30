@@ -29,6 +29,32 @@ export function toLanguage(value: unknown): Language {
   return isLanguage(value) ? value : DEFAULT_LANGUAGE
 }
 
+/**
+ * The language of a visitor who has not chosen one: the first of Italian and
+ * English in the browser's Accept-Language header, by weight. Any other
+ * language reads English. Without a header (most crawlers): Italian.
+ */
+export function browserLanguage(acceptLanguage: string | null | undefined): Language {
+  const wanted = String(acceptLanguage ?? '')
+    .split(',')
+    .map((part, order) => {
+      const [tag, ...params] = part.trim().toLowerCase().split(';')
+      const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='))
+      const weight = q === undefined ? 1 : Number(q.slice(2))
+      return { tag, order, weight: Number.isFinite(weight) ? weight : 0 }
+    })
+    .filter((l) => l.tag !== '' && l.tag !== '*' && l.weight > 0)
+    .sort((a, b) => b.weight - a.weight || a.order - b.order)
+  if (wanted.length === 0) return DEFAULT_LANGUAGE
+  const known = wanted.map((l) => l.tag.split('-')[0]).find(isLanguage)
+  return known ?? 'en'
+}
+
+/** The language of a request: the one chosen (cookie), else the browser's. */
+export function requestLanguage(cookie: unknown, acceptLanguage: string | null | undefined): Language {
+  return isLanguage(cookie) ? cookie : browserLanguage(acceptLanguage)
+}
+
 export function localeOf(language: Language): Locale {
   return LOCALES[language]
 }

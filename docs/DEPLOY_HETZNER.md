@@ -68,7 +68,7 @@ Valori da impostare (gli altri default vanno bene):
 | `SENTRY_DSN`, `OPS_ALERT_EMAIL` | gli allarmi (RUNBOOK §1) |
 | `CORS_ORIGINS` | `https://normaai-psi.vercel.app,https://normaai.org,https://www.normaai.org` |
 | `NORMAAI_PUBLIC_URL` | `https://normaai-psi.vercel.app` (poi `https://normaai.org` quando il dominio è live) |
-| `RESEND_API_KEY` | chiave Resend (email transazionali: consegna del Codex) |
+| `RESEND_API_KEY` | chiave Resend (conferma dell'indirizzo, link per una nuova password, riepilogo degli avvisi, avvisi a `OPS_ALERT_EMAIL`) |
 | `GRAFANA_PASSWORD`, `PROMETHEUS_BEARER_TOKEN` | nuovi |
 | `API_DOMAIN` | `api.normaai.org` |
 | `ACME_EMAIL` | `info@normaai.org` |
@@ -135,8 +135,7 @@ Su Vercel → Project → Settings → Environment Variables:
   presente su Vercel, cancellalo.)
 
 Senza questa variabile la pagina di accesso dice che gli account sono sospesi
-e propone la demo; i form pubblici (Codex, checker) usano sempre la route
-serverless `/api/leads` e non dipendono dal backend.
+e propone la demo. Il sito pubblico non ha moduli e non dipende dal backend.
 
 Primo accesso: la registrazione è solo su invito. Lo script di bootstrap crea
 il primo invito amministratore; a mano:

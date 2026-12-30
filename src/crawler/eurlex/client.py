@@ -14,7 +14,7 @@ Ontology: CDM (Common Data Model) - FRBR-compliant OWL
 import logging
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import httpx
 from SPARQLWrapper import JSON, SPARQLWrapper
@@ -49,7 +49,19 @@ RESOURCE_TYPES = {
 # Content negotiation: the document body is the XHTML manifestation -
 # request it with `Accept: application/xhtml+xml` (text/html 404s) and the
 # language as an ISO 639-3 code via Accept-Language.
-CELLAR_CELEX_BASE = "http://publications.europa.eu/resource/celex"
+CELLAR_CELEX_BASE = "https://publications.europa.eu/resource/celex"
+
+
+def _redirect_over_https(response: httpx.Response) -> None:
+    """Keep to https: CELLAR answers an https request with the http address of the text.
+
+    The words of a document are compared with this text, and whoever stands in between
+    (a public network, a proxy) could change it on the way.
+    """
+    location = response.headers.get("Location", "")
+    if location.startswith("http://publications.europa.eu/"):
+        response.headers["Location"] = f"https{location.removeprefix('http')}"
+
 
 # CELLAR language negotiation uses ISO 639-3 codes, not the 2-letter form.
 LANG_ISO639_3 = {
@@ -312,6 +324,7 @@ class EurLexClient:
         self._http = httpx.Client(
             timeout=30.0,
             follow_redirects=True,
+            event_hooks={"response": [_redirect_over_https]},
             headers={"User-Agent": "NormaAI/0.1 (EU Compliance Monitor)"},
         )
         self._last_request_time = 0.0
@@ -448,9 +461,9 @@ class EurLexClient:
         CELLAR publishes each consolidated version of ``32022L2464`` as its own
         work with CELEX ``02022L2464-YYYYMMDD``; the id suffix is the
         consolidation date, so the lexicographically greatest id is the most
-        recent text. The lookup is a prefix match on ``resource_legal_id_celex``
-        (verified live against the endpoint - the consolidation relation
-        properties do not resolve reliably).
+        recent text. An id with a date after today is left out. The lookup is a
+        prefix match on ``resource_legal_id_celex`` (verified live against the
+        endpoint - the consolidation relation properties do not resolve reliably).
 
         Degrades gracefully: any network/endpoint failure, a malformed answer or
         an act that simply has no consolidated text all yield None (and the
@@ -489,7 +502,12 @@ class EurLexClient:
                     if celex_utils.is_consolidated_celex(b.get("celex", {}).get("value", ""))
                 }
             )
-            latest = candidates[-1] if candidates else None
+            # CELLAR lists consolidated texts ahead of their date (the Accounting
+            # Directive of 30 January 2027 was there in December 2026): such a
+            # text is not in force yet, as the document check already knows.
+            today = date.today().strftime("%Y%m%d")
+            applicable = [c for c in candidates if c.rsplit("-", 1)[-1] <= today]
+            latest = applicable[-1] if applicable else None
         except Exception as e:  # offline / endpoint down / throttled
             logger.warning(
                 f"Consolidated-version lookup failed for {base}: {e}; using the original act"
@@ -561,6 +579,69 @@ class EurLexClient:
                 {"prefix": prefix},
             )
         )
+
+    def fetch_validity(self, celex: str) -> dict[str, list[dict[str, str]]]:
+        """What CELLAR says of the end of an act: the rows ``validity.decide`` reads.
+
+        ``ends``: whether the act is in force, each date of end of validity and the codes
+        written on it. ``acts``: the acts that repeal it and the judgments that declare it
+        void, with their Italian title. Like ``list_consolidated_celex`` it does not
+        degrade: a failure raises.
+        """
+        params = {"celex": celex_utils.base_celex(self._sanitize_celex(celex))}
+
+        def rows(template: str) -> list[dict[str, str]]:
+            found = self._execute_sparql(self._build_sparql_query(template, params))
+            return [
+                {name: str(cell.get("value", "")) for name, cell in binding.items()}
+                for binding in found.get("results", {}).get("bindings", [])
+            ]
+
+        ends = rows(
+            """
+        SELECT DISTINCT ?inForce ?target ?comment WHERE {{
+            ?work cdm:resource_legal_id_celex "{{celex}}"^^xsd:string .
+            OPTIONAL {{ ?work cdm:resource_legal_in-force ?inForce }}
+            OPTIONAL {{
+                ?work cdm:resource_legal_date_end-of-validity ?target .
+                OPTIONAL {{
+                    ?note owl:annotatedSource ?work .
+                    ?note owl:annotatedProperty cdm:resource_legal_date_end-of-validity .
+                    ?note owl:annotatedTarget ?target .
+                    ?note <http://publications.europa.eu/ontology/annotation#comment_on_date>
+                        ?comment .
+                }}
+            }}
+        }}
+        ORDER BY ?target
+        LIMIT 200
+        """
+        )
+        acts = rows(
+            """
+        SELECT DISTINCT ?rel ?otherCelex ?otherInForce ?otherTitle WHERE {{
+            ?work cdm:resource_legal_id_celex "{{celex}}"^^xsd:string .
+            {{
+                ?other cdm:resource_legal_repeals_resource_legal ?work .
+                BIND("repeals" AS ?rel)
+            }} UNION {{
+                ?other cdm:case-law_declares_void_by_preliminary_ruling_resource_legal ?work .
+                BIND("voids" AS ?rel)
+            }}
+            ?other cdm:resource_legal_id_celex ?otherCelex .
+            OPTIONAL {{ ?other cdm:resource_legal_in-force ?otherInForce }}
+            OPTIONAL {{
+                ?text cdm:expression_belongs_to_work ?other .
+                ?text cdm:expression_uses_language
+                    <http://publications.europa.eu/resource/authority/language/ITA> .
+                ?text cdm:expression_title ?otherTitle .
+            }}
+        }}
+        ORDER BY ?rel ?otherCelex
+        LIMIT 200
+        """
+        )
+        return {"ends": ends, "acts": acts}
 
     def resolve_download_celex(self, celex: str, prefer_consolidated: bool = True) -> str:
         """The CELEX to download for an act: its latest consolidated text when

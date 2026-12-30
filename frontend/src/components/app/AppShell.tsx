@@ -267,7 +267,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         {demoMode && (
           <div className="border-b border-warn/30 bg-warn/10 px-4 py-2 text-small text-ink md:px-8">
             {t('shell.demoBanner')}{' '}
-            <button type="button" onClick={logout} className="font-medium underline underline-offset-4">
+            <button
+              type="button"
+              onClick={() => {
+                logout()
+                // The whole page: without a user the application would go to the sign-in.
+                window.location.assign('/')
+              }}
+              className="font-medium underline underline-offset-4"
+            >
               {t('shell.leaveDemo')}
             </button>
           </div>

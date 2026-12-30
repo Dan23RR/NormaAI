@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getFormatter, getTranslations } from 'next-intl/server'
 import { LEGAL_TAGS, LegalLayout, LegalSection } from '@/components/LegalLayout'
 import { LONG_DATE } from '@/i18n/format'
-import { LEGAL_UPDATED_ON } from '@/lib/legal-dates'
+import { COOKIE_UPDATED_ON } from '@/lib/legal-dates'
 import { COOKIES, LOCAL_STORAGE, SESSION_STORAGE, type StorageRow } from './storage-keys'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,7 +39,7 @@ export default async function CookiePage() {
   )
 
   return (
-    <LegalLayout title={t('title')} intro={t('intro')} lastUpdated={format.dateTime(LEGAL_UPDATED_ON, LONG_DATE)}>
+    <LegalLayout title={t('title')} intro={t('intro')} lastUpdated={format.dateTime(COOKIE_UPDATED_ON, LONG_DATE)}>
       <LegalSection title={t('scope.title')}>
         <p>{rich('scope.p')}</p>
       </LegalSection>

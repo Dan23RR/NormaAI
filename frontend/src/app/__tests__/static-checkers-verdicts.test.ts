@@ -1,12 +1,13 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { classifyCsrd } from '@/lib/scope/rules'
 
 /**
  * The two static checkers decide in the browser, with a script inside the
  * page. This suite loads each page into the test DOM, runs that same script
  * and walks every verdict, so the rule logic cannot change unnoticed. The
- * lead form is never submitted: `fetch` is a spy that must stay silent.
+ * pages send nothing: `fetch` is a spy that must stay silent.
  */
 
 const PUBLIC = join(__dirname, '..', '..', '..', 'public')
@@ -33,21 +34,6 @@ function tick(id: string, checked = true): void {
   box.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
-/** The lead form of the verdict on the page, filled in and sent. */
-function sendLead(): void {
-  $<HTMLInputElement>('#lead #email').value = 'ada@example.test'
-  $<HTMLFormElement>('#lead').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-}
-
-const codex = () => new Response(JSON.stringify({ download_url: '/codex-post-omnibus-2025-2029.pdf' }))
-
-/** A request on its way: fetch answers only when the test says so. */
-function holdFetch(): (response: Response) => void {
-  let answer: (response: Response) => void = () => {}
-  fetchSpy.mockReturnValue(new Promise<Response>((resolve) => (answer = resolve)))
-  return (response) => answer(response)
-}
-
 let fetchSpy: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
@@ -55,6 +41,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchSpy)
   Element.prototype.scrollIntoView = vi.fn()
 })
+
+afterEach(() => expect(fetchSpy).not.toHaveBeenCalled())
 
 describe('AI Act checker verdicts', () => {
   beforeEach(() => mount('scope-aiact.html'))
@@ -72,6 +60,9 @@ describe('AI Act checker verdicts', () => {
     expect(all('#result ul.notes li')).toHaveLength(4)
     expect(resultText()).toContain('2 dicembre 2027')
     expect(resultText()).toContain('2 agosto 2028')
+    // The prohibitions of December 2026, with the limits of art. 5(1a).
+    expect(resultText()).toContain('lettere b bis) e b ter)')
+    expect(resultText()).toContain('chi lo usa, solo se lo usa a quel fine (art. 5, par. 1 bis)')
   })
 
   it.each([
@@ -110,6 +101,31 @@ describe('AI Act checker verdicts', () => {
     expect($('#result .later').textContent).toContain('regolamento (UE) 2026/1744')
   })
 
+  // Regulation (EU) 2024/1689, consolidated text of 27 July 2026.
+  it('says who is the provider of a system made to order', () => {
+    tick('q-chat')
+    submit()
+    expect(resultText()).toContain('il fornitore sei tu (art. 3, punto 3)')
+    expect(resultText()).toContain('spunta anche la seconda casella')
+  })
+
+  it.each([
+    ['q-gen', 'lettere b bis) e b ter)'],
+    ['q-deep', 'lettere b bis) e b ter)'],
+    ['q-emo', 'dedurre razza, opinioni politiche'],
+  ])('names the prohibitions next to the situation they concern: %s', (box, words) => {
+    tick(box)
+    submit()
+    expect(resultText()).toContain(words)
+  })
+
+  it('gives the lower ceiling to small mid-caps too, and the Italian decree on sanctions', () => {
+    tick('q-chat')
+    submit()
+    expect(resultText()).toContain('piccole imprese a media capitalizzazione')
+    expect(resultText()).toContain('D.Lgs. 7 ottobre 2026, n. 179')
+  })
+
   it('follows the examples, and an emptied form after an answer is an answer', () => {
     $('.chip[data-set="chat"]').click()
     expect(all('#result .ob')).toHaveLength(1)
@@ -121,56 +137,27 @@ describe('AI Act checker verdicts', () => {
     expect(badge()).toBe("Nessun obbligo dell'articolo 50 individuato")
   })
 
-  it('offers the lead form with a real verdict and sends nothing by itself', () => {
+  it('asks for nothing after a verdict: it gives an address to write to', () => {
     $('.chip[data-set="chat,gen"]').click()
-    expect($('#lead #org')).not.toBeNull()
-    expect($<HTMLInputElement>('#lead #email').type).toBe('email')
-    expect($<HTMLInputElement>('#lead #contact_time').name).toBe('contact_time')
-    expect($<HTMLInputElement>('#lead #marketing_consent').type).toBe('checkbox')
-    expect($<HTMLInputElement>('#lead #marketing_consent').checked).toBe(false)
-    expect(resultText()).toContain('30 minuti')
-    expect(fetchSpy).not.toHaveBeenCalled()
-  })
-
-  it('sends the consent as it is: false unless the box is ticked', async () => {
-    fetchSpy.mockResolvedValue(new Response(JSON.stringify({ download_url: '/codex-post-omnibus-2025-2029.pdf' })))
-    $('.chip[data-set="chat"]').click()
-    const send = () => {
-      $<HTMLInputElement>('#lead #email').value = 'ada@example.test'
-      $<HTMLFormElement>('#lead').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
-    }
-    send()
-    expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({
-      email: 'ada@example.test',
-      source: 'aiact_checker:in:chat',
-      marketing_consent: false,
-    })
-    $('.chip[data-set="chat"]').click()
-    $<HTMLInputElement>('#lead #marketing_consent').checked = true
-    send()
-    expect(JSON.parse(fetchSpy.mock.calls[1][1].body)).toMatchObject({ marketing_consent: true })
+    expect($('#result form, #result input')).toBeNull()
+    expect($('#result .fine a').getAttribute('href')).toBe('mailto:info@normaai.org')
   })
 
   // A verdict answers the boxes ticked when it was given: at the first change
-  // the verdict and its form go, so that the form cannot send old answers
-  // (customer test of 15/12/2026).
+  // the verdict goes (customer test of 15/12/2026).
   describe('answers changed after a verdict', () => {
-    it('takes the verdict and its form away when a box changes, and sends only the new answers', () => {
-      fetchSpy.mockResolvedValue(codex())
+    it('takes the verdict away when a box changes', () => {
       $('.chip[data-set="chat"]').click()
       expect(all('#result .ob')).toHaveLength(1)
       tick('q-chat', false)
       expect(badge()).toBe('Risposte cambiate')
       expect(resultText()).toBe('Risposte cambiateHai cambiato le risposte: premi Verifica gli obblighi per vedere il risultato aggiornato.')
-      expect($('#lead')).toBeNull()
       expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
       tick('q-emo')
       expect($('#q-emo').closest('label')?.className).toBe('chk on')
       expect(badge()).toBe('Risposte cambiate')
       submit()
       expect($('#result .ob .badge').textContent).toBe('Obbligo del deployer')
-      sendLead()
-      expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({ source: 'aiact_checker:in:emo' })
     })
 
     it('reacts to the input event as well', () => {
@@ -183,23 +170,6 @@ describe('AI Act checker verdicts', () => {
       submit()
       tick('q-chat')
       expect(badge()).toBe('Nessuna risposta')
-    })
-
-    it('does not put the old answers in the email when a request on its way fails', async () => {
-      const answer = holdFetch()
-      $('.chip[data-set="chat"]').click()
-      sendLead()
-      tick('q-emo')
-      expect(badge()).toBe('Risposte cambiate')
-      expect($('#result #cta.sending')).not.toBeNull()
-      answer(new Response('', { status: 503 }))
-      await vi.waitFor(() => expect($('#lead-msg').className).toBe('fine err'))
-      expect($('#lead-msg').textContent).toBe(
-        'Invio non riuscito. Scrivimi a info@normaai.org, oppure premi Verifica gli obblighi e invia la richiesta dal risultato aggiornato.',
-      )
-      expect($('#lead-msg a').getAttribute('href')).toBe('mailto:info@normaai.org')
-      expect($<HTMLButtonElement>('#lead button').disabled).toBe(true)
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
     })
   })
 })
@@ -218,15 +188,19 @@ describe('CSRD checker verdicts', () => {
   it('asks for the two numbers when they are missing or not numbers', () => {
     submit()
     expect(badge()).toBe('Dati mancanti')
-    check('abc', '10')
+    check('  ', '10')
     expect(badge()).toBe('Dati mancanti')
+    // Letters are not an empty field: the page says which text it cannot read.
+    check('abc', '10')
+    expect(badge()).toBe('Numeri da controllare')
+    expect(resultText()).toContain('non riesco a leggere «abc» come numero')
     expect($('#lead')).toBeNull()
   })
 
-  // The classification as it has always been: both thresholds must be EXCEEDED
-  // (more than 1,000 employees and more than EUR 450 million), one alone or a
-  // value close to a threshold is the borderline band, a listed company below
-  // both is borderline too.
+  // Both thresholds must be EXCEEDED (more than 1,000 employees and more than
+  // EUR 450 million), one alone or a value close to a threshold is the
+  // borderline band. The label says which of the three it is: a company with
+  // 1,200 employees and EUR 5 million was told "close to the border".
   it.each([
     ['600', '120', 'Fuori ambito'],
     ['100', '10', 'Fuori ambito'],
@@ -237,18 +211,69 @@ describe('CSRD checker verdicts', () => {
     ['1001', '450', 'Fuori ambito oggi, vicino al confine'],
     ['1200', '380', 'Fuori ambito oggi, vicino al confine'],
     ['900', '500', 'Fuori ambito oggi, vicino al confine'],
-    ['850', '100', 'Fuori ambito oggi, vicino al confine'],
-    ['100', '380', 'Fuori ambito oggi, vicino al confine'],
-    ['3000', '100', 'Fuori ambito oggi, vicino al confine'],
+    ['850', '100', 'Fuori ambito oggi, vicino a una soglia'],
+    ['100', '380', 'Fuori ambito oggi, vicino a una soglia'],
+    ['3000', '100', 'Fuori ambito oggi, una soglia superata'],
+    ['1200', '5', 'Fuori ambito oggi, una soglia superata'],
+    ['12', '460', 'Fuori ambito oggi, una soglia superata'],
   ])('%s employees and %s million: %s', (employees, revenue, expected) => {
     check(employees, revenue)
     expect(badge()).toBe(expected)
   })
 
-  it('treats a listed company below both thresholds as borderline, and says why', () => {
-    check('100', '10', { listed: true })
-    expect(badge()).toBe('Fuori ambito oggi, vicino al confine')
-    expect($('#result .v-body').textContent).toContain('piccole e medie imprese quotate')
+  // A listed company with 120 employees and EUR 30 million was told "close to the
+  // border": it is not. What it needs is the note on the text of the Italian decree.
+  it('does not call a small listed company borderline, and tells it what the decree still says', () => {
+    check('120', '30', { listed: true })
+    expect(badge()).toBe('Fuori ambito')
+    expect(resultText()).toContain('piccole e medie imprese quotate')
+    check('120', '30')
+    expect(resultText()).not.toContain('piccole e medie imprese quotate')
+    check('900', '100', { listed: true })
+    expect(badge()).toBe('Fuori ambito oggi, vicino a una soglia')
+    expect(resultText()).toContain('piccole e medie imprese quotate')
+  })
+
+  // Directive 2013/34/EU, art. 40 bis: the subsidiary or branch of a group from outside
+  // the Union may have to publish below the thresholds of art. 19 bis.
+  it.each([
+    ['400', '250'],
+    ['1200', '380'],
+    ['1500', '620'],
+  ])('tells %s employees and %s million about groups from third countries', (employees, revenue) => {
+    check(employees, revenue)
+    const note = all('#result ul.notes li').find((el) => el.textContent?.startsWith('Gruppi di paesi terzi.'))
+    expect(note?.textContent).toContain('200 milioni')
+    expect(note?.textContent).toContain('1° gennaio 2028')
+    expect(note?.textContent).toContain('art. 40 bis')
+    expect(note?.textContent).toContain('nessuna per la società figlia, se è una grande impresa o una PMI quotata')
+    expect(resultText()).not.toContain('non ti riguarda')
+  })
+
+  it('says which legal forms the rule covers, next to the form', () => {
+    const hint = $('#calc-h').parentElement?.querySelector('.hint')?.textContent
+    expect(hint).toContain('Fondazioni, associazioni ed enti pubblici di regola non rientrano')
+    expect(hint).toContain("vale per le imprese con sede nell'Unione")
+  })
+
+  // The rule is written twice: the page is a file on its own, with no imports.
+  it('gives the answer of the scope check of the demo, on both sides of every number', () => {
+    const badges = {
+      in: 'In ambito',
+      filo: /^Fuori ambito oggi, (vicino al confine|una soglia superata|vicino a una soglia)$/,
+      out: 'Fuori ambito',
+    }
+    for (const employees of [1, 120, 849, 850, 999, 1000, 1001, 1200, 1201, 5000]) {
+      for (const millions of [1, 30, 379, 380, 449, 450, 451, 550, 551, 900]) {
+        for (const listed of [false, true]) {
+          check(String(employees), String(millions), { listed })
+          const expected = badges[classifyCsrd(employees, millions * 1_000_000)]
+          const where = `${employees} employees, ${millions} million, listed: ${listed}`
+          if (typeof expected === 'string') expect(badge(), where).toBe(expected)
+          else expect(badge(), where).toMatch(expected)
+        }
+      }
+    }
   })
 
   it('explains which threshold is exceeded', () => {
@@ -259,7 +284,7 @@ describe('CSRD checker verdicts', () => {
     expect($('#result .v-body').textContent).toContain('soglia dei ricavi ma non quella dei dipendenti')
     expect(resultText()).toContain('Richieste dei clienti')
     check('900', '100')
-    expect($('#result .v-body').textContent).toContain('a ridosso di una soglia')
+    expect($('#result .v-body').textContent).toContain('dovresti superare insieme 1.000 dipendenti medi e 450 milioni')
   })
 
   it('reads Italian number formats and shows them grouped', () => {
@@ -285,7 +310,7 @@ describe('CSRD checker verdicts', () => {
     check('600', '120')
     expect(resultText()).toContain('art. 17, comma 3-bis')
     expect(resultText()).toContain('26 luglio 2029')
-    expect($('#asof-line').textContent).toContain("Aggiornato all'11 novembre 2026")
+    expect($('#asof-line').textContent).toContain("Aggiornato al 28 dicembre 2026")
   })
 
   it('has a note for those who already report, different in and out of scope', () => {
@@ -293,8 +318,20 @@ describe('CSRD checker verdicts', () => {
     expect(resultText()).toContain('Continui senza interruzione')
     check('1200', '380', { wave1: true })
     expect(resultText()).toContain('possibilità di esentare')
-    check('600', '120', { wave1: true })
-    expect(all('#result ul.notes li')).toHaveLength(4)
+    // The Italian exclusion covers the financial years that start in 2026 and 2027 only.
+    for (const [employees, revenue] of [['1200', '380'], ['700', '200']]) {
+      check(employees, revenue, { wave1: true })
+      expect(resultText()).toContain("per l'esercizio iniziato nel 2025 l'obbligo di chi rendicontava già resta")
+      expect(resultText()).not.toMatch(/oggi sei fuori dall'obbligo/i)
+      check(employees, revenue)
+      expect(resultText()).not.toContain('esercizio iniziato nel 2025')
+    }
+  })
+
+  it('does not say that the due diligence directive covers large companies only', () => {
+    check('600', '120')
+    expect(resultText()).toContain('la capogruppo di un gruppo che raggiunge queste soglie')
+    expect(resultText()).not.toContain('Si applica direttamente solo')
   })
 
   it('follows the three examples and sends nothing by itself', () => {
@@ -304,9 +341,8 @@ describe('CSRD checker verdicts', () => {
     expect(badge()).toBe('Fuori ambito oggi, vicino al confine')
     $('.chip[data-e="1500"]').click()
     expect(badge()).toBe('In ambito')
-    expect($<HTMLInputElement>('#lead #contact_time').name).toBe('contact_time')
-    expect(resultText()).toContain('30 minuti')
-    expect(fetchSpy).not.toHaveBeenCalled()
+    expect($('#result form, #result input')).toBeNull()
+    expect($('#result .fine a').getAttribute('href')).toBe('mailto:info@normaai.org')
   })
 
   // A number is read only when its form is clear. When it may mean different
@@ -314,9 +350,11 @@ describe('CSRD checker verdicts', () => {
   // number to write (customer test of 15/12/2026: "380.000.000" in the field
   // of millions gave "In ambito").
   const NEAR = 'Fuori ambito oggi, vicino al confine'
+  const ONE = 'Fuori ambito oggi, una soglia superata'
+  const CLOSE_TO_ONE = 'Fuori ambito oggi, vicino a una soglia'
 
   describe('reading the numbers', () => {
-    const VERDICTS = ['In ambito', NEAR, 'Fuori ambito']
+    const VERDICTS = ['In ambito', NEAR, ONE, CLOSE_TO_ONE, 'Fuori ambito']
     const lines = () => all('#result .v-body').map((el) => el.textContent ?? '')
     const shown = () => all('#result .axis .val').map((el) => el.textContent?.trim())
     const proposals = () => all('#result .v-body strong').map((el) => el.textContent ?? '')
@@ -494,22 +532,22 @@ describe('CSRD checker verdicts', () => {
       ['1200', '380 m', NEAR, '1.200', '380'],
       ['1500', '620 M€', 'In ambito', '1.500', '620'],
       ['1500', '620 meur', 'In ambito', '1.500', '620'],
-      ['1500', '620k', NEAR, '1.500', '0,62'],
-      ['1500', '620 k€', NEAR, '1.500', '0,62'],
-      ['1500', '0.450', NEAR, '1.500', '0,45'],
-      ['1500', '0.620', NEAR, '1.500', '0,62'],
-      ['1500', '0,450', NEAR, '1.500', '0,45'],
+      ['1500', '620k', ONE, '1.500', '0,62'],
+      ['1500', '620 k€', ONE, '1.500', '0,62'],
+      ['1500', '0.450', ONE, '1.500', '0,45'],
+      ['1500', '0.620', ONE, '1.500', '0,62'],
+      ['1500', '0,450', ONE, '1.500', '0,45'],
       ['1500', "1'200", 'In ambito', '1.500', '1.200'],
       ['1500', '1\u2019200,5', 'In ambito', '1.500', '1.200,5'],
       ['1500', '380.', NEAR, '1.500', '380'],
       ['1500', '9.999', 'In ambito', '1.500', '9.999'],
       ['1500', '5.000', 'In ambito', '1.500', '5.000'],
       ['1500', '450,000000001', 'In ambito', '1.500', '450,000000001'],
-      ['1200', '0,000000001', NEAR, '1.200', '0,000000001'],
-      ['600', '5.000 milioni', NEAR, '600', '5.000'],
+      ['1200', '0,000000001', ONE, '1.200', '0,000000001'],
+      ['600', '5.000 milioni', ONE, '600', '5.000'],
       ['1500', '620.5', 'In ambito', '1.500', '620,5'],
       ['1500', '620.50', 'In ambito', '1.500', '620,5'],
-      ['1500', '1.20', NEAR, '1.500', '1,2'],
+      ['1500', '1.20', ONE, '1.500', '1,2'],
       ['1200', '450,04', 'In ambito', '1.200', '450,04'],
       ['1,5 mila', '620', 'In ambito', '1.500', '620'],
       ['1,500 mila', '620', 'In ambito', '1.500', '620'],
@@ -522,13 +560,13 @@ describe('CSRD checker verdicts', () => {
       ['1.200 ULA', '620', 'In ambito', '1.200', '620'],
       ['1.200 dip.', '620', 'In ambito', '1.200', '620'],
       ["1'200", '620', 'In ambito', '1.200', '620'],
-      ['1.000,4', '300', NEAR, '1.000,4', '300'],
+      ['1.000,4', '300', ONE, '1.000,4', '300'],
       // A unit moves the decimals: «miliardi» takes three off the revenue and «mila» three off the
       // employees. Ten written, seven read: the limit of nine counts them in the unit read.
-      ['1500', '0,1234567891 miliardi', NEAR, '1.500', '123,4567891'],
-      ['0,1234567891 mila', '620', NEAR, '123,4567891', '620'],
+      ['1500', '0,1234567891 miliardi', ONE, '1.500', '123,4567891'],
+      ['0,1234567891 mila', '620', ONE, '123,4567891', '620'],
       // The other sides of the edges of the scale: revenue of 999, and 1,001 employees.
-      ['600', '999', NEAR, '600', '999'],
+      ['600', '999', ONE, '600', '999'],
       ['1001', '5.000', 'In ambito', '1.001', '5.000'],
     ])('reads %s employees and revenue of %s', (employees, revenue, verdict, emp, rev) => {
       check(employees, revenue)
@@ -604,8 +642,7 @@ describe('CSRD checker verdicts', () => {
   })
 
   // A verdict answers the numbers it was given: at the first change the
-  // verdict and its form go, so that the form cannot send old answers
-  // (customer test of 15/12/2026).
+  // verdict goes (customer test of 15/12/2026).
   describe('answers changed after a verdict', () => {
     function type(id: string, value: string, inputType = 'insertText'): void {
       const field = $<HTMLInputElement>(`#${id}`)
@@ -614,22 +651,18 @@ describe('CSRD checker verdicts', () => {
     }
     const CHANGED = "Risposte cambiateHai cambiato le risposte: premi Verifica l'ambito per vedere il risultato aggiornato."
 
-    it.each(['insertText', 'insertFromPaste', 'historyUndo'])('takes the verdict and its form away at the first change (%s)', (inputType) => {
+    it.each(['insertText', 'insertFromPaste', 'historyUndo'])('takes the verdict away at the first change (%s)', (inputType) => {
       $('.chip[data-e="1500"]').click()
       expect(badge()).toBe('In ambito')
       type('emp', '30', inputType)
       expect(resultText()).toBe(CHANGED)
-      expect($('#lead')).toBeNull()
       expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1)
       type('emp', '300')
       expect(resultText()).toBe(CHANGED)
     })
 
-    it('reacts to the two boxes, not to the email form', () => {
+    it('reacts to the two boxes', () => {
       check('1500', '620')
-      const email = $<HTMLInputElement>('#lead #email')
-      email.value = 'ada'
-      email.dispatchEvent(new Event('input', { bubbles: true }))
       expect(badge()).toBe('In ambito')
       tick('wave1')
       expect(badge()).toBe('Risposte cambiate')
@@ -638,15 +671,11 @@ describe('CSRD checker verdicts', () => {
       expect(badge()).toBe('Risposte cambiate')
     })
 
-    it('gives the new verdict on request, and its form sends the new answers', () => {
-      fetchSpy.mockResolvedValue(codex())
+    it('gives the new verdict on request', () => {
       $('.chip[data-e="1500"]').click()
       type('emp', '30')
       submit()
-      expect(badge()).toBe(NEAR)
-      sendLead()
-      expect(JSON.parse(fetchSpy.mock.calls[0][1].body)).toMatchObject({ source: 'scope_checker:filo' })
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
+      expect(badge()).toBe(ONE)
     })
 
     it('goes back to the same answers only on request', () => {
@@ -667,67 +696,6 @@ describe('CSRD checker verdicts', () => {
       check('', '')
       type('emp', '1')
       expect(badge()).toBe('Dati mancanti')
-    })
-
-    it('drops the form of a request that failed before the change', async () => {
-      fetchSpy.mockResolvedValue(new Response('', { status: 503 }))
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      await vi.waitFor(() => expect($<HTMLButtonElement>('#lead button').disabled).toBe(false))
-      type('emp', '30')
-      expect($('#lead')).toBeNull()
-    })
-
-    it('keeps a request that arrived, with the link to the Codex', async () => {
-      fetchSpy.mockResolvedValue(codex())
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      await vi.waitFor(() => expect($('#cta').classList.contains('done')).toBe(true))
-      type('emp', '30')
-      expect(badge()).toBe('Risposte cambiate')
-      expect($('#result #cta.done #dl')).not.toBeNull()
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
-    })
-
-    it('keeps a request on its way, and shows how it ends', async () => {
-      const answer = holdFetch()
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      type('emp', '30')
-      expect(badge()).toBe('Risposte cambiate')
-      expect($('#result #cta.sending')).not.toBeNull()
-      answer(codex())
-      await vi.waitFor(() => expect($('#result #cta.old.done #dl')).not.toBeNull())
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
-    })
-
-    it('does not send the old answers again when a request on its way fails', async () => {
-      const answer = holdFetch()
-      $('.chip[data-e="1500"]').click()
-      sendLead()
-      type('emp', '30')
-      answer(new Response('', { status: 503 }))
-      await vi.waitFor(() => expect($('#lead-msg').className).toBe('fine err'))
-      expect($('#lead-msg').textContent).toBe(
-        "Invio non riuscito. Scrivimi a info@normaai.org, oppure premi Verifica l'ambito e invia la richiesta dal risultato aggiornato.",
-      )
-      expect($<HTMLButtonElement>('#lead button').disabled).toBe(true)
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
-    })
-
-    it('confirms a request only on the verdict it was sent from', async () => {
-      const answer = holdFetch()
-      $('.chip[data-e="1500"]').click()
-      const first = $('#cta')
-      sendLead()
-      $('.chip[data-e="600"]').click()
-      expect(badge()).toBe('Fuori ambito')
-      answer(codex())
-      await vi.waitFor(() => expect(first.classList.contains('done') || $('#cta').classList.contains('done')).toBe(true))
-      expect(first.classList.contains('done')).toBe(true)
-      expect($('#cta').classList.contains('done')).toBe(false)
-      expect($<HTMLButtonElement>('#lead button').disabled).toBe(false)
-      expect(fetchSpy).toHaveBeenCalledTimes(1)
     })
   })
 })

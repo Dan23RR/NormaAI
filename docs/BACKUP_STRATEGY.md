@@ -82,8 +82,8 @@ everything else, and "Losing your password means that your data is irrecoverably
 ([restic documentation](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html)).
 The bootstrap never generates it: it asks for a file you created.
 
-**Keep the repository and its keys outside the hosting account.** In September 2026 the whole
-hosting account was lost, not only the server: a Storage Box, a bucket or the server's own
+**Keep the repository and its keys outside the hosting account.** In September 2026 the server
+was cancelled together with its hosting account: a Storage Box, a bucket or the server's own
 backups in that account would have gone with it. So:
 
 - the repository lives at another provider, under a login of its own (an S3-compatible

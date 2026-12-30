@@ -18,6 +18,7 @@ Run:
 
 from unittest.mock import MagicMock, patch
 
+import httpx
 import pytest
 
 from src.crawler.eurlex import client as eurlex_module
@@ -84,8 +85,25 @@ class TestModuleConstants:
 
     def test_cellar_base_is_publications_office(self):
         # The known fix: full text comes from CELLAR, not the legal-content frontend.
-        assert CELLAR_CELEX_BASE == "http://publications.europa.eu/resource/celex"
+        assert CELLAR_CELEX_BASE == "https://publications.europa.eu/resource/celex"
         assert "eur-lex.europa.eu" not in CELLAR_CELEX_BASE
+
+    def test_the_text_never_travels_without_encryption(self):
+        """CELLAR sends an https request on to an http address (seen on 28 December 2026)."""
+        asked = []
+
+        def answer(request):
+            asked.append(str(request.url))
+            if "/celex/" in request.url.path:
+                place = "http://publications.europa.eu/resource/cellar/3e485e15.0013.03/DOC_1"
+                return httpx.Response(303, headers={"Location": place})
+            return httpx.Response(200, text="<html>testo</html>")
+
+        with EurLexClient(request_delay=0.0) as client:
+            client._http._transport = httpx.MockTransport(answer)
+            client._http._mounts = {}
+            assert client.download_full_text_html("32016R0679", "IT") == "<html>testo</html>"
+        assert len(asked) == 2 and all(url.startswith("https://") for url in asked)
 
     def test_lang_map_uses_iso639_3_codes(self):
         # Content negotiation uses 3-letter ISO 639-3 codes, not the 2-letter form.
@@ -714,6 +732,16 @@ class TestConsolidatedLookup:
         assert latest == "02022L2464-20260318"
         query = ex.call_args[0][0]
         assert "STRSTARTS" in query and '"02022L2464-"' in query
+
+    def test_leaves_out_a_text_dated_after_today(self, client):
+        # CELLAR lists consolidated texts ahead of their date.
+        rows = _celex_rows("02013L0034-20260318", "02013L0034-29990130")
+        with patch.object(client, "_execute_sparql", return_value=rows):
+            assert client.fetch_latest_consolidated_celex("32013L0034") == "02013L0034-20260318"
+        only_later = _celex_rows("02023R2772-29990101")
+        with patch.object(client, "_execute_sparql", return_value=only_later):
+            assert client.fetch_latest_consolidated_celex("32023R2772") is None
+            assert client.resolve_download_celex("32023R2772") == "32023R2772"
 
     def test_ignores_malformed_ids(self, client):
         rows = _celex_rows("02022L2464-2026", "garbage", "32022L2464", "02022L2464-20250417")

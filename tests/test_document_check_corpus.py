@@ -1,8 +1,8 @@
-"""The extractor measured on sample documents labelled by hand (src/document_check/extract.py).
+"""The extractor measured on labelled sample documents (src/document_check/extract.py).
 
 tests/fixtures/document_check/linking holds forty documents of the kinds the
 check meets (contracts, notices, policies, minutes, opinions, letters), each
-with the act of every reference written by hand: see its README. For each
+with the act of every reference in a label, written with an AI assistant: see its README. For each
 labelled reference the extractor's answer is one of:
 
 - right: what the label says. The same act, the document's own article, something

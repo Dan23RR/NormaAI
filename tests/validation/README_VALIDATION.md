@@ -1,12 +1,15 @@
 # NormaAI Validation Framework
 
-Comprehensive testing framework for regulatory compliance AI, covering **150+ adversarial test cases** across GDPR, DORA, NIS2, AI Act, CSRD, and jurisdictional requirements.
+Test cases written in spring 2026 for the first version of NormaAI, on GDPR, DORA, NIS2, AI Act,
+CSRD and Italian requirements. **No workflow runs them**, and no result is published. The measures
+in use are the golden set v2 ([docs/MODELS.md](../../docs/MODELS.md)) and the tests of the document
+check ([docs/DOCUMENT_CHECK.md](../../docs/DOCUMENT_CHECK.md)).
 
 ## Three Core Components
 
 ### 1. File: `promptfoo_config.yaml` (398 lines, 21 KB)
 
-**Adversarial Red Team Suite** - 150+ test cases across 7 categories.
+**Adversarial Red Team Suite** - 38 test cases.
 
 **Coverage:**
 
@@ -82,7 +85,7 @@ The adversarial suite of section 1 is not run by any workflow: it calls a backen
 
 ### 3. File: `generate_golden_set.py` (338 lines, 15 KB)
 
-**Bootstrap Test Suite Generator** - 50+ curated golden set test cases.
+**Bootstrap Test Suite Generator** - 46 test cases.
 
 **Three Test Sources:**
 
@@ -98,7 +101,7 @@ The adversarial suite of section 1 is not run by any workflow: it calls a backen
    - NIS2: levels 1, 2
    - Callable via `synthetic_generator` module
 
-3. **Expert-Curated Edge Cases** (10 cases)
+3. **Edge Cases** (5 cases, written by hand)
    - **GOLDEN-EDGE-001**: Empty privacy policy (zero compliance)
    - **GOLDEN-EDGE-002**: Perfect privacy policy (false positive test)
    - **GOLDEN-EDGE-003**: Outdated DPA (Privacy Shield reference)
@@ -248,4 +251,4 @@ python -m tests.validation.monte_carlo \
 **Last Updated**: 2026-02-27  
 **Framework**: GDPR, DORA, NIS2, AI Act, CSRD, EU Taxonomy  
 **Coverage**: EU + National (Italian focus)  
-**Test Cases**: 150+ adversarial + 50+ golden set
+**Test Cases**: 38 adversarial + 46 golden set

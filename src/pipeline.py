@@ -5,7 +5,7 @@ This is the main orchestration script that:
 1. Crawls EUR-Lex for all core framework regulations
 2. Downloads full text HTML for each regulation
 3. Chunks HTML into semantically meaningful pieces
-4. Enriches chunks with contextual prefixes (improves retrieval ~10-15%)
+4. Enriches chunks with contextual prefixes
 5. Indexes chunks into Qdrant with hybrid search (dense + sparse)
 
 Usage:

@@ -300,12 +300,9 @@ class TestReport:
     def test_links_to_the_texts_in_force(self):
         read = _Read(render_pdf(_check(), STUDIO))
         links = read.links()
-        assert (
-            "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02024R1689-20260727" in links
-        )
-        assert (
-            "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02016R0679-20160504" in links
-        )
+        eur_lex = "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:"
+        assert f"{eur_lex}02024R1689-20260727#art_4" in links
+        assert any(link.startswith(f"{eur_lex}02016R0679-20160504#art_") for link in links)
         assert (
             "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003;196"
             in links

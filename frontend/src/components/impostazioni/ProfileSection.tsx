@@ -20,13 +20,7 @@ export function ProfileSection({ user }: { user: User }) {
         <SettingsRow label={t('role')}>{ROLES.includes(user.role) ? t(`roles.${user.role}`) : user.role}</SettingsRow>
       </dl>
       <p className="mt-3 max-w-prose text-caption text-ink-3">
-        {t.rich('note', {
-          mail: (chunks) => (
-            <a href="mailto:info@normaai.org" className="text-union underline">
-              {chunks}
-            </a>
-          ),
-        })}
+        {t('note')}
       </p>
     </SettingsSection>
   )

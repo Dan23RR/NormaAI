@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-// The status line ("accounts are suspended")
-// is shown by the security and method pages while BACKEND_CONFIGURED is false
-// and by the sign-in page while API_CONFIGURED is false: the two flags must
-// never disagree, or the pages would contradict each other.
+// The status ("accounts are suspended") is shown by the privacy, security and
+// method pages while BACKEND_CONFIGURED is false and by the sign-in page while
+// API_CONFIGURED is false: the two flags must never disagree, or the pages
+// would contradict each other.
 async function flags() {
   vi.resetModules()
   const status = await import('../service-status')
@@ -32,6 +32,6 @@ describe('service status', () => {
 
   it('dates the status line with a real past day, never with a promise', async () => {
     const { on } = await flags()
-    expect(on.toISOString()).toBe('2026-12-17T00:00:00.000Z')
+    expect(on.toISOString()).toBe('2026-12-28T00:00:00.000Z')
   })
 })

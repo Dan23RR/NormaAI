@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useId, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { ChevronDown, AlertTriangle } from 'lucide-react'
 import type { CompanyProfile } from '@/lib/types'
 import { FRAMEWORKS } from '@/lib/types'
@@ -10,6 +10,7 @@ import { Card } from '@/components/ui/Card'
 import { Field, Input, Textarea, describedBy } from '@/components/ui/Field'
 import { frameworkLabel } from '@/components/ui/Badge'
 import { cn } from '@/lib/cn'
+import { languageOf, type Language } from '@/i18n/config'
 import { formatInt } from '@/i18n/format'
 import type { TextContext, Translate } from '@/i18n/types'
 import { useTextContext } from '@/i18n/useTextContext'
@@ -45,15 +46,15 @@ const defaultProfile: CompanyProfile = {
   existing_documents: '',
 }
 
-const demoProfile: CompanyProfile = {
+const demoProfile = (language: Language): CompanyProfile => ({
   name: 'Acme Srl',
-  sector: 'Manifattura',
+  sector: language === 'en' ? 'Manufacturing' : 'Manifattura',
   employee_count: 2500,
   revenue_eur: 200_000_000,
   jurisdictions: ['IT', 'DE', 'FR'],
   applicable_frameworks: ['CSRD', 'DORA', 'NIS2'],
   existing_documents: '',
-}
+})
 
 const PROFILE_STORAGE_KEY = 'normaai_company_profile'
 
@@ -67,7 +68,8 @@ function loadStoredProfile(): CompanyProfile | null {
 }
 
 export function useCompanyProfile(initial?: Partial<CompanyProfile>) {
-  const base = isDemoMode() ? demoProfile : defaultProfile
+  const language = languageOf(useLocale())
+  const base = isDemoMode() ? demoProfile(language) : defaultProfile
   const [profile, setProfileRaw] = useState<CompanyProfile>(() => {
     const stored = loadStoredProfile()
     return stored ?? { ...base, ...initial }

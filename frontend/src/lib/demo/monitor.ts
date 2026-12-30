@@ -133,15 +133,15 @@ function csrd({ profile, who }: Context): Scenario {
         it:
           'Le soglie sono cumulative: più di 1.000 dipendenti e più di 450 milioni di euro di ricavi netti. ' +
           (isProtected
-            ? "Restano possibili le richieste di dati dei clienti obbligati: un'impresa fino a 1.000 dipendenti può rifiutare ciò che supera i principi volontari del Regolamento delegato (UE) 2026/1560. "
+            ? "Restano possibili le richieste di dati dei clienti obbligati: se servono alla loro rendicontazione, un'impresa fino a 1.000 dipendenti può rifiutare ciò che supera i principi volontari del Regolamento delegato (UE) 2026/1560. "
             : "Con più di 1.000 dipendenti l'impresa non è però tra quelle protette dal limite sulle richieste di dati dei clienti obbligati. ") +
-          'In Italia il D.L. 23 ottobre 2026, n. 193 ha escluso le imprese sotto soglia dal D.Lgs. 125/2024 per gli esercizi che iniziano nel 2026 e nel 2027; il decreto-legge va convertito entro il 22 dicembre 2026.',
+          'In Italia il D.L. 23 ottobre 2026, n. 193, convertito dalla L. 21 dicembre 2026, n. 235, ha escluso le imprese sotto soglia dal D.Lgs. 125/2024 per gli esercizi che iniziano nel 2026 e nel 2027.',
         en:
           'The thresholds are cumulative: more than 1,000 employees and a net turnover above EUR 450 million. ' +
           (isProtected
-            ? 'Data requests from customers that have to report remain possible: an undertaking with up to 1,000 employees may decline what goes beyond the voluntary standards of Delegated Regulation (EU) 2026/1560. '
+            ? 'Data requests from customers that have to report remain possible: when they are for the reporting of those customers, an undertaking with up to 1,000 employees may decline what goes beyond the voluntary standards of Delegated Regulation (EU) 2026/1560. '
             : 'With more than 1,000 employees, however, the company is not among those protected by the limit on data requests from customers that have to report. ') +
-          'In Italy Decree-Law No 193 of 23 October 2026 excluded undertakings below the thresholds from Legislative Decree 125/2024 for financial years starting in 2026 and 2027; the decree-law has to be converted by 22 December 2026.',
+          'In Italy Decree-Law No 193 of 23 October 2026, converted by Law No 235 of 21 December 2026, excluded undertakings below the thresholds from Legislative Decree 125/2024 for financial years starting in 2026 and 2027.',
       },
       actions: {
         it: [
@@ -624,8 +624,8 @@ function cra({ whoInside: who }: Context): Scenario {
       en: `It applies if ${who.en} makes products with digital elements available on the market.`,
     },
     impact: {
-      it: "Il Regolamento (UE) 2024/2847 riguarda i prodotti che si collegano, anche indirettamente, a un dispositivo o a una rete. Dall'11 settembre 2026 i fabbricanti notificano le vulnerabilità attivamente sfruttate e gli incidenti gravi (preallarme entro 24 ore, notifica entro 72 ore); il resto del regolamento si applica dall'11 dicembre 2027.",
-      en: 'Regulation (EU) 2024/2847 covers products that connect, even indirectly, to a device or a network. Since 11 September 2026 manufacturers notify actively exploited vulnerabilities and severe incidents (early warning within 24 hours, notification within 72 hours); the rest of the regulation applies from 11 December 2027.',
+      it: "Il Regolamento (UE) 2024/2847 riguarda i prodotti che si collegano, anche indirettamente, a un dispositivo o a una rete. Dall'11 settembre 2026 i fabbricanti notificano le vulnerabilità attivamente sfruttate e gli incidenti gravi (preallarme entro 24 ore, notifica entro 72 ore); gli altri obblighi dei fabbricanti si applicano dall'11 dicembre 2027.",
+      en: 'Regulation (EU) 2024/2847 covers products that connect, even indirectly, to a device or a network. Since 11 September 2026 manufacturers notify actively exploited vulnerabilities and severe incidents (early warning within 24 hours, notification within 72 hours); the other obligations of manufacturers apply from 11 December 2027.',
     },
     actions: {
       it: [

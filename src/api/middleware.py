@@ -132,13 +132,15 @@ def register_middleware(app: FastAPI) -> None:
     async def add_timing_and_metrics_middleware(request: Request, call_next):
         """Add X-Process-Time header and record metrics (in memory and Prometheus)."""
         start = time.perf_counter()
-        endpoint = f"{request.method} {request.url.path}"
         track_active_request(1)
 
         try:
             response = await call_next(request)
             elapsed = time.perf_counter() - start
             is_error = response.status_code >= 400
+            # The route, not the path: a path holds the identifiers of an organisation's
+            # documents, and the metrics are read by the administrators of all of them.
+            endpoint = f"{request.method} {route_template(request)}"
             metrics.record(endpoint, elapsed, is_error=is_error)
             record_http_request(
                 request.method, route_template(request), response.status_code, elapsed
@@ -147,6 +149,7 @@ def register_middleware(app: FastAPI) -> None:
             return response
         except Exception as e:
             elapsed = time.perf_counter() - start
+            endpoint = f"{request.method} {route_template(request)}"
             metrics.record(endpoint, elapsed, is_error=True)
             record_http_request(request.method, route_template(request), 500, elapsed)
             logger.error("middleware_error", endpoint=endpoint, error=str(e))

@@ -28,7 +28,7 @@ describe('not-found page', () => {
   it('carries the footer with who runs the site', () => {
     renderWithIntl(<NotFound />)
     expect(screen.getByRole('contentinfo')).toHaveTextContent(
-      'NormaAI è un progetto di Daniel Culotta, persona fisica, Inverigo (CO), Italia, non ancora costituito in società.',
+      'NormaAI è un progetto di Daniel Culotta, persona fisica, Inverigo (CO), Italia, non costituito in società.',
     )
   })
 

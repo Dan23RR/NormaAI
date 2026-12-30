@@ -464,8 +464,9 @@ class TestCheckStatements:
         assert f.reference.raw == words and f.reference.context == text
         assert f.act is not None and f.act.key == AI_ACT and f.act_name == "AI Act"
         assert f.version is not None and f.version.celex == CONSOLIDATED
-        assert (
-            f.url == f"https://eur-lex.europa.eu/legal-content/{lang}/TXT/?uri=CELEX:{CONSOLIDATED}"
+        article = {"R1": "art_113", "R2": "art_113", "R3": "art_4", "R4": "art_4a"}[rule]
+        assert f.url == (
+            f"https://eur-lex.europa.eu/legal-content/{lang}/TXT/?uri=CELEX:{CONSOLIDATED}#{article}"
         )
         # The official text is the source's, read at run time.
         assert (CONSOLIDATED, lang) in source.asked
@@ -593,8 +594,8 @@ class TestReport:
         assert escape(RULE["R1"].message) in html
         assert escape("Testo vigente dell'art. 113 (testo consolidato al 27/07/2026)") in html
         assert escape("(i) 2 December 2027 as regards AI systems classified as high-risk") in html
-        link = f'href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{CONSOLIDATED}"'
-        assert link in html
+        page = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{CONSOLIDATED}"
+        assert f'href="{page}#art_113"' in html
         assert "<del>" in html and "<ins>" in html  # art. 113 before and after the change
 
     def test_the_terminal_summary_counts_statements_apart(self):

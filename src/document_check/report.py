@@ -17,13 +17,20 @@ from difflib import SequenceMatcher
 from html import escape
 from typing import TYPE_CHECKING
 
-from src.document_check.check import GROUPS, Change, DocumentCheck, Finding
+from src.document_check.check import (
+    GROUPS,
+    VALIDITY_NOT_SAID,
+    Change,
+    DocumentCheck,
+    Finding,
+    at_provision,
+)
 from src.document_check.extract import Provision
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from src.document_check.extract import Reference
+    from src.document_check.extract import LooseQuote, Reference
     from src.document_check.official import Version
 
 GROUP_TITLES = {
@@ -32,6 +39,12 @@ GROUP_TITLES = {
     "a_posto": "A posto",
     "non_coperto": "Atti che il controllo non legge",
 }
+FINE_INTRO = (
+    "«Riferimento valido» vuol dire solo che la disposizione esiste nel testo ufficiale letto. "
+    "«Citazione verificata» vuol dire che anche le parole citate sono quelle del testo. Date, "
+    "soglie, importi e contenuto non sono controllati: un articolo che esiste può dire altro da "
+    "ciò che il documento gli fa dire."
+)
 _SUMMARY_LABELS = {
     "correggere": "da correggere",
     "controllare": "da controllare",
@@ -62,6 +75,7 @@ h3 { font-size: 1rem; margin: 0; }
 .unread { margin: 16px 0 0; padding: 10px 12px; border-radius: 8px; background: #f2f4f7;
   color: #344054; }
 mark { background: #fff1b8; padding: 0 2px; border-radius: 2px; }
+code { overflow-wrap: anywhere; }
 blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid #d0d5dd; color: #374151; }
 .card ul { margin: 8px 0; padding-left: 20px; }
 .official { color: #374151; }
@@ -75,6 +89,7 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid #e4e7ec;
   overflow-wrap: anywhere; }
 th { overflow-wrap: normal; white-space: nowrap; }
+td:last-child { overflow-wrap: normal; }
 footer { margin-top: 48px; color: #4b5563; font-size: .9rem; }
 .correggere { border-color: #b42318; } .correggere .pill, .tile.correggere { background: #fef3f2;
   color: #912018; }
@@ -92,7 +107,7 @@ _FOOTER = (
     "Il controllo confronta il documento con i testi consolidati di EUR-Lex, che sono "
     "documentazione: fanno fede solo i testi pubblicati nella Gazzetta ufficiale dell'Unione "
     "europea. I riferimenti sono trovati in automatico e uno scritto in modo insolito può sfuggire. "
-    "Non è un parere legale."
+    "Sentenze e linee guida delle autorità non sono lette. Non è un parere legale."
 )
 # What Normattiva says of its own texts (dati.normattiva.it, "Avviso legale") and
 # the licence of its open data since 1 January 2026 ("Dati disponibili").
@@ -152,7 +167,7 @@ def _highlight(context: str, raw: str) -> str:
 
 
 def _title(finding: Finding) -> str:
-    provision = finding.provision.label if finding.provision else finding.reference.raw
+    provision = finding.provision.cited if finding.provision else finding.reference.raw
     return f"{finding.act_name}, {provision}"
 
 
@@ -196,12 +211,81 @@ def where_column(findings: Sequence[Finding]) -> tuple[str, list[str]]:
     return "Riga", [str(f.reference.line) for f in findings]
 
 
+LOOSE_QUOTES_TITLE = "Passi tra virgolette non giudicati"
+LOOSE_QUOTES_INTRO = (
+    "Il controllo confronta una citazione di almeno 20 caratteri e quattro parole, vicina al suo "
+    "riferimento. Questi passi non sono stati confrontati con un testo ufficiale, oppure non ci "
+    "sono e non sembrano parole di una norma: il motivo è accanto a ciascuno. Se sono parole di "
+    "una norma, vanno controllati a mano."
+)
+
+
+def loose_quote_line(quote: LooseQuote) -> str:
+    """ "Riga 12 (nessun riferimento accanto): «...»", the first words of a long quote."""
+    place = quote.part.label if quote.part is not None else f"riga {quote.line}"
+    words = quote.text if len(quote.text) <= 160 else quote.text[:160].rsplit(" ", 1)[0] + " [...]"
+    return f"{place[:1].upper()}{place[1:]} ({quote.why}): «{words}»"
+
+
+def loose_quotes_line(quotes: Sequence[LooseQuote]) -> str:
+    """How many quotes were not judged, in one sentence ("" when all were)."""
+    if not quotes:
+        return ""
+    one = len(quotes) == 1
+    return (
+        f"{len(quotes)} {'passo' if one else 'passi'} tra virgolette non "
+        f"{'giudicato' if one else 'giudicati'}: {'il motivo è' if one else 'i motivi sono'} nel "
+        "rapporto."
+    )
+
+
 def unread_line(unread: Sequence[str]) -> str:
     """What the check did not read, in one sentence ("" when it read everything)."""
     return f"Non ho letto: {', '.join(unread)}." if unread else ""
 
 
 UNREAD_ADVICE = "I riferimenti di legge scritti lì non sono controllati."
+
+
+def older_answers_line(findings: Sequence[Finding]) -> str:
+    """That some references were checked on an older answer of the official source, because it
+    did not answer today ("" when it answered)."""
+    days = [f.read_on for f in findings if f.read_on]
+    if not days:
+        return ""
+    how_many = (
+        "1 riferimento è controllato"
+        if len(days) == 1
+        else (f"{len(days)} riferimenti sono controllati")
+    )
+    oldest = _italian_date(min(days))
+    return (
+        f"Oggi EUR-Lex o Normattiva non hanno risposto: {how_many} su testi letti prima "
+        f"({'il' if len(set(days)) == 1 else 'i più vecchi il'} {oldest}). Una modifica più "
+        "recente non si vede: rilancia il controllo."
+    )
+
+
+def validity_not_said_line(findings: Sequence[Finding]) -> str:
+    """That CELLAR did not say whether the act of some references called fine is still in force
+    ("" when it did)."""
+    found = [f for f in findings if f.status.group == "a_posto" and VALIDITY_NOT_SAID in f.notes]
+    if not found:
+        return ""
+    one = len(found) == 1
+    return (
+        f"Per {len(found)} {'riferimento' if one else 'riferimenti'} a posto EUR-Lex non ha detto se "
+        "l'atto è ancora in vigore: l'articolo di un atto abrogato può sembrare valido. Rilancia "
+        "il controllo, oppure guarda l'atto su EUR-Lex."
+    )
+
+
+def link_text(finding: Finding) -> str:
+    """The words of the link to the official text. Of an act of the Union no longer in force,
+    or of an article that is gone, it opens the last text that has the provision."""
+    if finding.act and not finding.act.eu:
+        return "Testo vigente su Normattiva"
+    return f"{'Testo vigente' if finding.version else 'Ultimo testo'} su EUR-Lex"
 
 
 def _card(finding: Finding) -> str:
@@ -244,8 +328,7 @@ def _card(finding: Finding) -> str:
             f"<p>{lines}</p></div>"
         )
     if finding.url:
-        where = "su Normattiva" if finding.act and not finding.act.eu else "su EUR-Lex"
-        parts.append(f'<p><a href="{escape(finding.url)}">Testo vigente {where}</a></p>')
+        parts.append(f'<p><a href="{escape(finding.url)}">{link_text(finding)}</a></p>')
     parts.append("</article>")
     return "".join(parts)
 
@@ -262,9 +345,12 @@ def outcome(finding: Finding) -> str:
     "Riferimento valido" says the provision exists in the act: when the document does not
     write that act next to the reference, the reader has to see that it was deduced.
     """
+    notes = list(finding.notes)
     if finding.reference.act_inferred and finding.act is not None:
-        return f"{finding.status.label} (atto dedotto dal contesto)"
-    return finding.status.label
+        notes.insert(0, "atto dedotto dal contesto")
+    if finding.read_on:
+        notes.append(f"testo letto il {_italian_date(finding.read_on)}")
+    return f"{finding.status.label} ({'; '.join(notes)})" if notes else finding.status.label
 
 
 def _fine_table(findings: list[Finding]) -> str:
@@ -315,7 +401,9 @@ def _sources(check: DocumentCheck) -> str:
     """The texts a check was made on: "sui testi consolidati di EUR-Lex e ..."."""
     italian = any(f.act and not f.act.eu and f.version for f in check.findings)
     # ``read_in``: the act read for a reference that ended up without act.
-    eu = any((f.act and f.act.eu) or (f.read_in and f.read_in.eu) for f in check.findings)
+    eu = any(
+        (f.act and f.act.eu and f.version) or (f.read_in and f.read_in.eu) for f in check.findings
+    )
     italian = italian or any(f.read_in and not f.read_in.eu for f in check.findings)
     if not eu and not italian:
         # No reference with an act the check reads: no text was read, and none is named,
@@ -334,8 +422,14 @@ def checked_line(check: DocumentCheck) -> str:
     return f"Controllato il {_italian_date(check.checked_on)}{f' {sources}' if sources else ''}."
 
 
-def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
-    """The report of a document check."""
+def render_html(
+    check: DocumentCheck, lock_name: str | None = None, recheck_command: str | None = None
+) -> str:
+    """The report of a document check.
+
+    ``lock_name``: the file with the provisions cited, and ``recheck_command`` the command
+    that checks it again, as the reader has to write it.
+    """
     groups = {name: check.group(name) for name in GROUPS}
     tiles = "".join(
         f'<div class="tile {name}"><strong>{len(groups[name])}</strong>'
@@ -349,8 +443,16 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
         f"Data del documento: {_italian_date(check.document_date)}.</p></header>",
         f'<section class="summary" aria-label="Riepilogo">{tiles}</section>',
     ]
+    for line in (older_answers_line(check.findings), validity_not_said_line(check.findings)):
+        if line:
+            body.append(f'<p class="unread">{escape(line)}</p>')
     if check.unread:
         body.append(f'<p class="unread">{escape(unread_line(check.unread))} {UNREAD_ADVICE}</p>')
+    if check.loose_quotes:
+        body.append(
+            f'<p class="unread">{escape(loose_quotes_line(check.loose_quotes))} '
+            '<a href="#non-confrontati">Quali sono</a></p>'
+        )
     if not check.findings:
         body.append("<p>Nel documento non ho trovato riferimenti ad articoli di legge.</p>")
     for name in ("correggere", "controllare"):
@@ -359,14 +461,22 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
             body.extend(_card(f) for f in groups[name])
             body.append("</section>")
     if groups["a_posto"]:
-        body.append(f"<section><h2>{GROUP_TITLES['a_posto']}</h2>{_fine_table(groups['a_posto'])}")
-        body.append("</section>")
+        body.append(
+            f"<section><h2>{GROUP_TITLES['a_posto']}</h2><p>{escape(FINE_INTRO)}</p>"
+            f"{_fine_table(groups['a_posto'])}</section>"
+        )
     if groups["non_coperto"]:
         body.append(
             f"<section><h2>{GROUP_TITLES['non_coperto']}</h2>"
             "<p>Il controllo legge le norme UE e, su Normattiva, leggi, decreti legislativi, "
             "decreti-legge, d.P.R., codici e Costituzione: questi riferimenti vanno controllati a "
             f"mano.</p>{_not_read_table(groups['non_coperto'])}</section>"
+        )
+    if check.loose_quotes:
+        items = "".join(f"<li>{escape(loose_quote_line(q))}</li>" for q in check.loose_quotes)
+        body.append(
+            f'<section id="non-confrontati"><h2>{LOOSE_QUOTES_TITLE}</h2>'
+            f"<p>{escape(LOOSE_QUOTES_INTRO)}</p><ul>{items}</ul></section>"
         )
     if check.own_articles:
         items = "".join(
@@ -383,11 +493,14 @@ def render_html(check: DocumentCheck, lock_name: str | None = None) -> str:
         registered = (
             "1 disposizione registrata" if watched == 1 else f"{watched} disposizioni registrate"
         )
+        command = recheck_command or f"python scripts/check_document.py --ricontrolla {lock_name}"
+        older = older_answers_line(check.findings)
         body.append(
             "<section><h2>Sorveglianza</h2>"
-            f"<p>{registered} nel file <code>{escape(lock_name)}</code>, con il "
-            "testo di oggi. Per sapere più avanti quali sono cambiate: "
-            f"<code>python scripts/check_document.py --ricontrolla {escape(lock_name)}</code>.</p>"
+            f"<p>{registered} nel file <code>{escape(lock_name)}</code>, con il testo "
+            f"{'che il controllo ha letto' if older else 'di oggi'}. Per sapere più avanti quali "
+            "sono cambiate: "
+            f"<code>{escape(command)}</code>.</p>"
             "</section>"
         )
     return _page(f"Controllo: {check.document}", "".join(body))
@@ -420,8 +533,8 @@ def render_recheck_html(lock: dict[str, object], changes: list[Change], today: s
     body = [
         '<header><p class="kicker">NormaAI, ricontrollo delle disposizioni citate</p>',
         f"<h1>{escape(document)}</h1>",
-        f'<p class="meta">Primo controllo il {first_check}; ricontrollo il {_italian_date(today)}.'
-        "</p></header>",
+        f'<p class="meta">Primo controllo il {escape(first_check)}; ricontrollo il '
+        f"{_italian_date(today)}.</p></header>",
         f'<section class="summary" aria-label="Riepilogo">{tiles}</section>',
     ]
     for change in changes:
@@ -444,11 +557,11 @@ def render_recheck_html(lock: dict[str, object], changes: list[Change], today: s
                 f"<p>{diff_html(change.before, change.after)}</p></div>"
             )
         if change.version:
-            where = "su Normattiva" if entry.get("fonte") == "normattiva" else "su EUR-Lex"
-            parts.append(
-                f'<p><a href="{escape(change.version.url(str(entry.get("lingua") or "IT")))}">'
-                f"Testo vigente {where}</a></p>"
-            )
+            italian = entry.get("fonte") == "normattiva"
+            url = change.version.url(str(entry.get("lingua") or "IT"))
+            url = url if italian else at_provision(url, str(entry.get("chiave") or ""))
+            where = "su Normattiva" if italian else "su EUR-Lex"
+            parts.append(f'<p><a href="{escape(url)}">Testo vigente {where}</a></p>')
         parts.append("</article>")
         body.append("".join(parts))
     return _page(f"Ricontrollo: {document}", "".join(body))
@@ -476,6 +589,11 @@ def summary_lines(check: DocumentCheck) -> list[str]:
         if f.status.group in ("correggere", "controllare"):
             words = f" («{f.reference.raw}»)" if f.rule else ""
             lines.append(f"- {where(f.reference)}, {_title(f)}: {f.status.label}{words}")
+    for line in (older_answers_line(check.findings), validity_not_said_line(check.findings)):
+        if line:
+            lines.append(line)
     if check.unread:
         lines.append(unread_line(check.unread))
+    if check.loose_quotes:
+        lines.append(loose_quotes_line(check.loose_quotes))
     return lines

@@ -83,6 +83,7 @@ from src.agents.citation_verifier import (
     MIN_QUOTE_WORDS,
     Numbering,
     VerificationResult,
+    canonical_article,
     normalize,
     parse_article,
     read_numbering,
@@ -90,15 +91,19 @@ from src.agents.citation_verifier import (
     same_part,
     verify_citation,
 )
+from src.document_check import letters
 from src.document_check.extract import (
     ACT_NAMES,
+    OWN_TITLE,
     Act,
+    LooseQuote,
     Part,
     Provision,
     Reference,
     body_text,
     detect_language,
     eu_act,
+    loose_quotes,
     paragraph_label,
     part_at,
     part_references,
@@ -124,6 +129,8 @@ from src.document_check.official import (
     find_article,
 )
 from src.document_check.stale_facts import Rule, Statement, find_statements, official_passage
+from src.document_check.validity import ABSENT, UNREACHABLE, VOID, Validity
+from src.nlp.article_numbers import LATIN
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -153,6 +160,17 @@ ELSEWHERE = Status("altro_articolo", "Citazione in un altro articolo", "controll
 PARAGRAPH_UNCHECKED = Status(
     "paragrafo_da_controllare", "Numero del paragrafo da controllare", "controllare"
 )
+# The article and the paragraph are there, but the text read does not tell whether the
+# letter cited is (letters.Official.has).
+LETTER_UNCHECKED = Status("lettera_da_controllare", "Lettera da controllare", "controllare")
+# The words quoted are there, and the word before them, left out, is a "non".
+NEGATION = Status("senza_negazione", "Citazione senza il «non» che la precede", "controllare")
+# The words quoted are there, and the document puts a "non" of its own before them.
+NEGATION_ADDED = Status(
+    "negazione_del_documento", "Citazione dopo un «non» del documento", "controllare"
+)
+# The act is repealed, and some of it still applies (validity.Validity.limited).
+TRANSITIONAL = Status("abrogato_transitorio", "Abrogato, con regime transitorio", "controllare")
 UNAVAILABLE = Status("non_disponibile", "Testo ufficiale non raggiungibile", "controllare")
 UNREAD = Status("versione_non_letta", "Versione più recente non leggibile", "controllare")
 NO_ACT = Status("atto_mancante", "Atto non indicato", "controllare")
@@ -185,6 +203,10 @@ _ORDER = (
     OTHER_COMMA,
     ELSEWHERE,
     PARAGRAPH_UNCHECKED,
+    LETTER_UNCHECKED,
+    NEGATION,
+    NEGATION_ADDED,
+    TRANSITIONAL,
     UNAVAILABLE,
     UNREAD,
     STALE_UNCONFIRMED,
@@ -206,6 +228,20 @@ def _worse(a: Status, b: Status) -> Status:
 
 
 # ─── Results ─────────────────────────────────────────────────────────
+
+
+# How EUR-Lex names the articles, the annexes and the recitals of a text in its pages.
+_ANCHORS = {"art": "art", "annex": "anx", "recital": "rct"}
+
+
+def at_provision(url: str, key: str | None) -> str:
+    """``url``, of a text on EUR-Lex, at one of its provisions ("...#art_33", "...#art_19a").
+
+    A text whose page does not name its articles opens at the start, as without it.
+    """
+    kind, _, number = canonical_article(key or "").partition(":")
+    anchor = _ANCHORS.get(kind)
+    return f"{url}#{anchor}_{number}" if anchor and number.isalnum() and number != "0" else url
 
 
 @dataclass
@@ -241,6 +277,14 @@ class Finding:
     # The official source has no article with this number in the act: not one it gives as
     # repealed or not yet in force (an Italian act, on Normattiva).
     not_in_act: bool = False
+    # The provision was law and is not any more: its act, its article or a comma cited is
+    # repealed.
+    ended: bool = False
+    # What a reader of "Riferimento valido" has to know next to it: a part of the reference
+    # that was not looked at ("punto 7 non controllato").
+    notes: list[str] = field(default_factory=list)
+    # The official source did not answer today: ISO day of the older answer used in its place.
+    read_on: str | None = None
 
     @property
     def act_name(self) -> str:
@@ -258,7 +302,12 @@ class Finding:
             return None
         if not self.act.eu and self.version is None:
             return self.act.normattiva_url
-        return self.version.url(self.lang) if self.version else None
+        # Of an act no longer in force, the last text that has the provision.
+        read = self.version or self.before_version
+        if read is None:
+            return None
+        key = self.provision.key if self.provision else None
+        return at_provision(read.url(self.lang), key) if self.act.eu else read.url(self.lang)
 
     @property
     def after_text(self) -> str | None:
@@ -286,6 +335,8 @@ class DocumentCheck:
     own_articles: list[Reference] = field(default_factory=list)
     # What the check did not read in the document ("2 immagini", "1 commento").
     unread: list[str] = field(default_factory=list)
+    # Words between quotation marks that no reference took: compared with no text.
+    loose_quotes: list[LooseQuote] = field(default_factory=list)
 
     def group(self, name: str) -> list[Finding]:
         return [f for f in self.findings if f.status.group == name]
@@ -419,10 +470,12 @@ WIDE_SEARCHES = 60
 
 @dataclass
 class _Searches:
-    """The searches in whole versions of acts left to a check, and those already made."""
+    """What a check asks once: the searches in whole versions of acts, and how many are
+    left, and whether each act is still in force."""
 
     left: int = field(default_factory=lambda: WIDE_SEARCHES)
-    done: dict[tuple[str, str, str, str, str], VerificationResult] = field(default_factory=dict)
+    done: dict[tuple[str, ...], VerificationResult] = field(default_factory=dict)
+    validity: dict[str, Validity] = field(default_factory=dict)
 
     def run(
         self,
@@ -434,7 +487,9 @@ class _Searches:
         lang: str,
     ) -> VerificationResult | None:
         """The verifier on a whole version; None when the check has no searches left."""
-        key = (quote, provision.label, act.key, version.celex, lang)
+        # One version is read in two parts, its recitals and its articles.
+        part = "recitals" if articles and _is_recital(articles[-1].key) else "articles"
+        key = (quote, provision.label, act.key, version.celex, lang, part)
         if key not in self.done:
             if self.left <= 0:
                 return None
@@ -533,6 +588,23 @@ def _with_recitals(
     return articles, None
 
 
+def _not_read(
+    in_force: list[ArticleText], source: TextSource, version: Version, lang: str, key: str
+) -> str | None:
+    """Why an article that is not in ``in_force`` cannot be called missing; None when it can.
+
+    The official text has its title and the reader did not take it, or the reader found no
+    article at all: until 28 December 2026 an article of the VAT directive, of REACH or of the
+    customs code was "Non esiste", because their texts open with a table of contents.
+    """
+    ask = getattr(source, "not_read", None)
+    if ask is not None and any(same_article(key, k) for k in ask(version, lang)):
+        return f"Il {version.label} ha questo titolo, ma il controllo non ne legge il testo"
+    if key.startswith("art:") and not any(a.key.startswith("art:") for a in in_force):
+        return f"Il controllo non trova articoli nel {version.label}"
+    return None
+
+
 def _check_provision(
     ref: Reference,
     provision: Provision,
@@ -573,6 +645,10 @@ def _check_provision(
                 f"{act.label} non è leggibile su CELLAR: da controllare su EUR-Lex."
             )
             return finding
+    if article is None and (not_read := _not_read(in_force, source, current, lang, provision.key)):
+        finding.status = UNAVAILABLE
+        finding.messages.append(f"{not_read}: {name} è da controllare su EUR-Lex.")
+        return finding
     if article is None:
         finding.status = MISSING
         for version in reversed(versions[:-1]):
@@ -592,6 +668,9 @@ def _check_provision(
         return finding
 
     finding.article = article
+    if provision.point and provision.key.startswith("annex:"):
+        _check_annex_point(finding, provision, article.text, f"nel {current.label}")
+        return finding
     read = numbering(article)
     has = tuple(dict.fromkeys(label for label, _ in read.parts))
     missing = [p for p in provision.paragraphs if not any(same_part(p, q) for q in has)]
@@ -606,7 +685,21 @@ def _check_provision(
     # number that is neither 1 nor one of its points is not there either way.
     problem = read.problem
     unsure: list[str] = []
-    if problem == "points":
+    beyond: list[str] = []  # counted by whoever cites them, and more than the text has
+    if missing and provision.commi and not has and problem in (None, "unnumbered"):
+        # "art. 113, terzo comma, del regolamento (UE) 2024/1689": where the paragraphs have
+        # no number, whoever cites one counts them.
+        whole, lines = _unnumbered_paragraphs(article.text)
+        counted = [p for p in missing if p.isdigit() and int(p) <= lines]
+        missing = [p for p in missing if p not in counted]
+        beyond = [p for p in counted if int(p) > whole]
+        if beyond:
+            finding.status = _worse(finding.status, PARAGRAPH_UNCHECKED)
+            finding.messages.append(
+                f"L'{Provision(provision.key).label} non ha commi numerati e il controllo ne conta "
+                f"{whole}: controlla il numero a mano sul testo ufficiale."
+            )
+    elif problem == "points":
         unsure = [p for p in missing if _listed(read, p)]
         missing = [p for p in missing if not _listed(read, p)]
     elif problem in _NOT_ITS_PARAGRAPHS:
@@ -638,11 +731,180 @@ def _check_provision(
             "ufficiale."
         )
     if not missing and not unsure:
-        finding.messages.append(f"{_capitalized(provision.label)} esiste nel {current.label}.")
+        parts = [_part_text(article.text, read, p) for p in provision.paragraphs]
+        cited = "\n".join(part for part in parts if part) or article.text
+        # Of a paragraph the text may not have, only the article is said to be there.
+        there = tuple(p for p in provision.paragraphs if p not in beyond)
+        said = replace(provision, paragraphs=there)
+        _check_letters(finding, said, cited, f"nel {current.label}")
+        # Definitions are the points of the whole article, whatever paragraph is cited.
+        _check_point(
+            finding, provision, article.text if read.points else cited, f"nel {current.label}"
+        )
 
     if document_date and not missing:
         _compare_with_date(finding, provision, article, versions, source, lang, document_date)
     return finding
+
+
+def _check_annex_point(finding: Finding, provision: Provision, text: str, where: str) -> None:
+    """Say whether an annex has the point cited ("allegato III, punto 9"), and its letters.
+
+    A point is said to be missing only where the annex numbers its points 1, 2, 3 to the
+    end, once: an annex in parts, each with a point 1, is to be looked at by hand.
+    """
+    label = Provision(provision.key).label
+    starts = list(re.finditer(r"(?m)^\s*\(?(\d{1,2})[.)](?=\s|$)", text))
+    numbers = [str(int(m.group(1))) for m in starts]
+    if provision.point in numbers:
+        if numbers.count(provision.point) == 1:
+            i = numbers.index(provision.point)
+            end = starts[i + 1].start() if i + 1 < len(starts) else len(text)
+            _check_letters(finding, provision, text[starts[i].start() : end], where)
+        else:
+            _check_letters(finding, replace(provision, letters=()), text, where)
+    elif len(numbers) > 1 and numbers == [str(n) for n in range(1, len(numbers) + 1)]:
+        finding.status = MISSING
+        finding.messages.append(
+            f"Il punto {provision.point} non esiste {where}: l'{label} ha i punti da 1 a "
+            f"{numbers[-1]}."
+        )
+    else:
+        finding.status = _worse(finding.status, PARAGRAPH_UNCHECKED)
+        finding.messages.append(
+            f"Il punto {provision.point} non si può controllare {where}: guarda l'{label} a mano "
+            "sul testo ufficiale."
+        )
+
+
+def _unnumbered_paragraphs(text: str) -> tuple[int, int]:
+    """How many paragraphs an article has that numbers none, and how many lines in all.
+
+    The items of a list are lines of its paragraph; the title of the article is neither.
+    """
+    lines = [line.strip() for line in text.split("\n") if line.strip()]
+    if lines and re.match(r"(?:articolo|article)\s+\d", lines[0], re.IGNORECASE):
+        lines = lines[1:]
+        if len(lines) > 1 and not re.search(r"[.:;]$", lines[0]):
+            lines = lines[1:]  # its heading
+    items = sum(1 for x in lines if re.match(r"\(?(?:[a-z]{1,4}|\d{1,2})[).]\s|[-–—•]", x))
+    return len(lines) - items, len(lines)
+
+
+def _check_letters(finding: Finding, provision: Provision, text: str, where: str) -> None:
+    """Say that the provision is there, and whether the letters cited are in ``text``.
+
+    ``text`` is the part cited (its paragraphs, or the whole article); ``where`` names
+    the official text read: "nel testo consolidato al 27/07/2026".
+    """
+    read = letters.official(text)
+    found = [x for x in provision.letters if read.has(x)]
+    missing = [x for x in provision.letters if read.has(x) is False]
+    unsure = [x for x in provision.letters if read.has(x) is None]
+    gone = {x: note for x in found if (note := read.repeal_note(x))}
+    held = ", ".join(letters.label(x) for x in found if x not in gone)
+    what = provision.label + (f", lett. {held}" if held else "")
+    finding.messages.append(f"{_capitalized(what)} esiste {where}.")
+    if missing:
+        finding.status = _worse(finding.status, MISSING)
+        one = len(missing) == 1
+        finding.messages.append(
+            f"{_the_letters(missing)} {'non esiste' if one else 'non esistono'} {where}: "
+            f"l'{provision.label} {read.it_has(missing)}."
+        )
+    for letter, note in gone.items():
+        finding.status = _worse(finding.status, MISSING)
+        finding.messages.append(
+            f"{_the_letters([letter])} dell'{provision.label} risulta abrogata. Normattiva "
+            f"riporta: «{note}»."
+        )
+    if unsure:
+        finding.status = _worse(finding.status, LETTER_UNCHECKED)
+        verb = "non si può controllare" if len(unsure) == 1 else "non si possono controllare"
+        finding.messages.append(
+            f"{_the_letters(unsure)} {verb} {where}: guarda l'elenco a mano sul testo ufficiale."
+        )
+
+
+# A numbered point of a list, at the start of its line: "27) ...", "(27) ...", "1° ..." of
+# the codes, "2-bis) ...", "11-bis. ...", "(14a) ..." of an act of the Union.
+_NUMBERED_POINT_RE = re.compile(
+    rf"(?m)^[ \t]*\(?(\d{{1,3}})(?:[ \t]?[)°]|[ \t-]?((?i:{LATIN}))[ \t]?[).]|([a-z])[ \t]?\))"
+    r"(?=\s|$)"
+)
+# The points of an inner list with roman numbers: "ii) ...", "(ii) ...".
+_ROMAN_POINT_RE = re.compile(r"(?m)^[ \t]*\(?([ivx]{1,5})\)(?=\s|$)")
+_ROMAN = "i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx".split()
+# What Normattiva writes in the place of a repealed point.
+_POINT_REPEALED_RE = re.compile(r"\s*NUMERO\s+(?:ABROGAT|SOPPRESS)O\b")
+
+
+def _check_point(finding: Finding, provision: Provision, text: str, where: str) -> None:
+    """Whether the numbered point cited ("punto 27", "n. 2-bis)") is in ``text``.
+
+    Said to be missing only where the text numbers its points 1, 2, 3 to the end, once, and
+    the number is past the last one. Where it cannot be told, the outcome says so.
+    """
+    if not provision.point:
+        return
+    label = Provision(provision.key).label
+    named = f"punto {paragraph_label(provision.point)}"
+    # The points under the letter cited, where it can be found: "lett. a), n. 3)".
+    under = letters.official(text).part(provision.letters[0]) if len(provision.letters) == 1 else ""
+    if under:
+        text, label = under, f"{provision.label}, lett. {letters.label(provision.letters[0])}"
+    if provision.point in _ROMAN:
+        _check_roman_point(finding, provision.point, text if under else "", label, where)
+        return
+    points = [
+        (m.group(1).lstrip("0") + (m.group(2) or m.group(3) or "").lower(), m.end())
+        for m in _NUMBERED_POINT_RE.finditer(text)
+    ]
+    plain = [int(number) for number, _ in points if number.isdigit()]
+    ends = [end for number, end in points if same_part(number, provision.point)]
+    in_order = len(plain) > 1 and plain == list(range(1, len(plain) + 1))
+    if len(ends) == 1 and _POINT_REPEALED_RE.match(text, ends[0]):
+        finding.status = _worse(finding.status, MISSING)
+        finding.messages.append(f"Il {named} dell'{label} risulta abrogato {where}.")
+    elif len(ends) == 1:
+        finding.messages.append(f"Il {named} è nell'elenco dell'{label}.")
+    elif not ends and in_order and provision.point.isdigit() and int(provision.point) > plain[-1]:
+        finding.status = _worse(finding.status, MISSING)
+        finding.messages.append(
+            f"Il {named} non esiste {where}: l'elenco dell'{label} arriva al punto "
+            f"{paragraph_label(points[-1][0])}."
+        )
+    else:
+        finding.notes.append(f"{named} non controllato")
+        finding.messages.append(
+            f"Il {named} non è stato controllato: guarda l'elenco a mano sul testo ufficiale."
+        )
+
+
+def _check_roman_point(finding: Finding, point: str, text: str, label: str, where: str) -> None:
+    """Whether the inner list of a letter has the point cited: "lett. h), punto iii)".
+
+    ``text`` is the text of that letter, empty when it was not found. Missing only where
+    the list goes i, ii, iii to its end and stops before it.
+    """
+    points = _ROMAN_POINT_RE.findall(text)
+    if point in points:
+        finding.messages.append(f"Il punto {point} è nell'elenco dell'{label}.")
+    elif len(points) > 1 and points == _ROMAN[: len(points)]:
+        finding.status = _worse(finding.status, MISSING)
+        finding.messages.append(
+            f"Il punto {point} non esiste {where}: l'elenco dell'{label} arriva al punto {points[-1]}."
+        )
+    else:
+        finding.notes.append(f"punto {point} non controllato")
+        finding.messages.append(
+            f"Il punto {point} non è stato controllato: guarda l'elenco a mano sul testo ufficiale."
+        )
+
+
+def _the_letters(cited: Sequence[str]) -> str:
+    word = "La lettera" if len(cited) == 1 else "Le lettere"
+    return f"{word} {', '.join(letters.label(x) for x in cited)}"
 
 
 def _compare_with_date(
@@ -720,6 +982,7 @@ class _Placement:
     kind: str
     result: VerificationResult | None = None
     finding: Finding | None = None  # verified: the finding of the provision that has it
+    text: str = ""  # verified: that provision, in the language of the quote
     version: Version | None = None  # outdated: the version that has it
     then: ArticleText | None = None  # outdated: the provision in that version
     now: ArticleText | None = None  # outdated: the provision in force
@@ -751,7 +1014,7 @@ def _place(
             continue
         r = _verify(quote, f.provision, act, current, cited)
         if r.verified:
-            return _Placement("verified", r, finding=f)
+            return _Placement("verified", r, finding=f, text="\n".join(a.text for a in cited))
         if r.differences and near_cited is None:
             near_cited = r
     provision = first.provision or Provision("art:0")
@@ -810,6 +1073,100 @@ def _place(
     return _Placement("altered", near) if near is not None else _Placement("absent")
 
 
+_NEGATION = r"(?:non|né|mai|not|nor|never|cannot)"
+# A negation, and at most two words between it and the quote: "non [possono essere] trattati".
+_NEGATION_BEFORE_RE = re.compile(rf"\b{_NEGATION}(?:\s+[^\W\d_]+){{0,2}}\s*$", re.IGNORECASE)
+# The document says it in its own words before the quote.
+_DENIES_RE = re.compile(
+    rf"\b(?:{_NEGATION}|no|senza|without|nessun\w*|viet\w+|divieto|proibi\w+|esclu\w+|prohibit\w*"
+    r"|exclud\w+|oppo(?:rsi|ne|ngono|sizione)|rifiut\w+|oppose|object|refus\w+)\b",
+    re.IGNORECASE,
+)
+# Words between two commas say nothing of the quote: "prevede, senza eccezioni, che «...»".
+_ASIDE_RE = re.compile(r",[^,«»“”\"]{1,80},")
+# Where another clause of the sentence begins: "non si applica alle PMI, e l'art. 34 prevede".
+_CLAUSE_RE = re.compile(
+    r"[.;:]\s|\b(?:e|ed|ma|però|mentre|and|but|while|whereas)\b(?=[^.;:]*\b(?:dispon|preved|stabil"
+    r"|recit|sanc|afferm|dic|impon|richied|chied|states?|provides?|requires?|says?|reads?))",
+    re.IGNORECASE,
+)
+# The words that turn an obligation round, right before its words: "il titolare non «notifica
+# ...»", "non deve «notificare ...»". Not a fact: "la società non ha adottato «misure ...»", "i
+# dati non erano «adeguati ...»", "the company did not notify "without undue delay ..."".
+_TURNS_ROUND_RE = re.compile(
+    rf"(?<!\bwas )(?<!\bwere )(?<!\bis )(?<!\bare )(?<!\bhas )(?<!\bhave )(?<!\bhad )(?<!\bdid )"
+    rf"\b({_NEGATION})\s+(?:(?:deve|devono|dovrà|dovranno|può|possono|è\s+tenut[oa]\s+a|sono\s+tenut[ie]\s+a"
+    r"|shall|must|may|can|should|need|needs\s+to|has\s+to|have\s+to|be)\s+)?$",
+    re.IGNORECASE,
+)
+# Who says that the law was broken says "non" and quotes it right: "in violazione dell'art.
+# 33". Not the breach the law speaks of ("notifica la violazione dei dati").
+_BREACH_RE = re.compile(
+    r"\b(?:in\s+violazione\s+d|violazione\s+dell['’]\s*art|viola(?:to|ta|ti|te|no|ndo|va|vano)?\s+(?:l['’]|gli?\s|il\s|le\s|la\s)"
+    r"|contrariamente|in\s+contrasto|inadempi\w+|contesta\w*|sanziona\w*"
+    r"|(?:in\s+)?(?:breach|violation|infringement)\s+of\s+(?:article|the\s+(?:gdpr|regulation|directive|act|law))"
+    r"|breache[sd]\s+article|infringe[sd]?\s|contrary\s+to)",
+    re.IGNORECASE,
+)
+_PROHIBITED_RE = re.compile(
+    r"\b(?:viet\w+|divieto|proibi\w+|prohibit\w*|forbid\w*)\b", re.IGNORECASE
+)
+# The document's own "non" that denies nothing: "se il titolare non «...»", "chi non «...»",
+# "il titolare che non «...»", "non solo «...»".
+_NO_DENIAL_RE = re.compile(
+    r"\b(?:se|qualora|quando|ove|laddove|chi|chiunque|if|when|where|unless|whoever)\b[^,.;:]*$"
+    r"|\b(?:che|who|which|that)\s+(?:(?:does|do|did|has|have|is|are)\s+)?(?:non|not)\b[^,.;:]*$"
+    r"|\b(?:non|not)\s+(?:solo|soltanto|solamente|only|just|merely)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _denied(lead: str) -> bool:
+    """Whether the words before a quote deny it, in the clause that introduces it."""
+    clause = _CLAUSE_RE.split(_ASIDE_RE.sub(" ", lead))[-1]
+    return bool(_DENIES_RE.search(clause))
+
+
+def _note_cut_negation(finding: Finding, quote: str, official: str) -> None:
+    """A quote that leaves out a "non" of the ``official`` text, right before it or under its
+    "[...]", or that follows a "non" of the document that the official text does not have:
+    word for word, and the opposite of what the provision says."""
+    words = finding.official_quote
+    if not words or finding.status.group != "a_posto":
+        return
+    text, end, cut = " ".join(official.split()), 0, None
+    lead = finding.reference.leads.get(quote, "")
+    denied = _denied(lead)
+    negated = False  # the official text has a negation right before the quote
+    for n, part in enumerate(" ".join(words.split()).split(" [...] ")):
+        at = text.find(part, end)
+        if at < 0:
+            return
+        left = text[end:at] if n else text[max(0, at - 120) : at]
+        before = re.split(r"[.;]\s", left)[-1]
+        cut = _NEGATION_BEFORE_RE.search(re.split(r":\s", before)[-1])
+        # "È vietato «trattare dati ...»": who says "non si può" says the same.
+        negated = negated or (not n and bool(cut or _PROHIBITED_RE.search(before)))
+        if cut is not None and (n or not denied):
+            break
+        cut, end = None, at + len(part)
+    if cut is not None:
+        finding.status = NEGATION
+        finding.messages.append(
+            f"Nel testo ufficiale, prima delle parole citate c'è «{cut.group().strip()}»: controlla "
+            "che il documento non dica il contrario."
+        )
+        return
+    added = _TURNS_ROUND_RE.search(f"{lead} ")
+    breach = _BREACH_RE.search(finding.reference.context.replace(quote, " "))
+    if added is not None and not negated and not breach and not _NO_DENIAL_RE.search(lead):
+        finding.status = NEGATION_ADDED
+        finding.messages.append(
+            f"Nel documento, prima delle parole citate c'è «{added.group().strip()}», che nel testo "
+            "ufficiale non c'è: controlla che il documento non dica il contrario."
+        )
+
+
 def _apply(
     placement: _Placement,
     first: Finding,
@@ -844,6 +1201,7 @@ def _apply(
                 # which paragraph cited it does not have, not "in par. 1".
                 other = None
             _mark_verified(found, result, other, name, points=read is not None and read.points)
+            _note_cut_negation(found, quote, placement.text)
     elif placement.kind == "elsewhere" and result is not None:
         first.status = _worse(first.status, ELSEWHERE)
         first.official_quote = result.official_quote
@@ -882,6 +1240,22 @@ def _apply(
         _not_placed(first, quote, result, provision, f"{where}.", placement.unsearched, name)
 
 
+_NOT_JUDGED = "tra virgolette non giudicato"
+
+
+def _set_aside(finding: Finding, quote: str) -> None:
+    """A quote that is not in the text, and that the document does not give as its words: it
+    is listed apart, with the reason, and is no mistake. The outcome says so."""
+    ref = finding.reference
+    ref.set_aside[quote] = ref.own_words[quote]
+    ref.quotes.remove(quote)
+    short = quote if len(quote) <= 80 else quote[:80].rsplit(" ", 1)[0] + " [...]"
+    finding.messages.append(f"«{short}» {ref.own_words[quote]}: non è stato giudicato.")
+    aside = len(ref.set_aside)
+    finding.notes = [n for n in finding.notes if not n.endswith(_NOT_JUDGED)]
+    finding.notes.append(f"{aside} pass{'o' if aside == 1 else 'i'} {_NOT_JUDGED}")
+
+
 def _check_quotes(
     ref: Reference,
     findings: list[Finding],
@@ -903,7 +1277,7 @@ def _check_quotes(
     current = versions[-1]
     first = findings[0]
     provision = first.provision or Provision("art:0")
-    for quote in ref.quotes:
+    for quote in list(ref.quotes):
         if not _specific_enough(quote):
             first.messages.append("Citazione troppo breve per una verifica parola per parola.")
             continue
@@ -926,6 +1300,9 @@ def _check_quotes(
                 if any(f.provision and _is_recital(f.provision.key) for f in findings):
                     texts, _ = _with_recitals(texts, versions, source, language)
             placement = _place(quote, findings, act, versions, texts, source, language, searches)
+            if ref.own_words.get(quote) == OWN_TITLE and placement.kind != "verified":
+                # The title of a document may be close to the words of an article.
+                placement = _Placement("absent")
             if placement.kind == "absent":
                 absent.append(language)
                 continue
@@ -937,6 +1314,9 @@ def _check_quotes(
             placed = True
             break
         if placed:
+            continue
+        if absent and quote in ref.own_words:
+            _set_aside(first, quote)
             continue
         if absent:
             first.status = _worse(first.status, NOT_FOUND)
@@ -1210,6 +1590,16 @@ def _doubt_the_deduced_act(ref: Reference, findings: list[Finding]) -> list[Find
     code's. An article the code had and repealed stays to be corrected: the Garante cites
     articles of the Codice privacy repealed in 2018.
     """
+    if ref.two_acts is not None:
+        name, number = ref.two_acts
+        for finding in findings:
+            finding.status = _worse(finding.status, ACT_UNCLEAR)
+            finding.messages.insert(
+                0,
+                f"Il documento scrive «{name}» e, accanto, «{number}», che non è il suo numero. "
+                f"Il controllo ha letto {name}: uno dei due è sbagliato.",
+            )
+        return findings
     if ref.inferred_by not in ("only", "list", "after", "introduced"):
         return findings
     for finding in findings:
@@ -1225,15 +1615,43 @@ def _doubt_the_deduced_act(ref: Reference, findings: list[Finding]) -> list[Find
             "introduced": "nel codice che il documento ha introdotto",
         }[ref.inferred_by]
         kind = "codice" if ref.inferred_by == "introduced" else "atto"
+        outcome = (
+            f"e lì non è più in vigore: può essere di un altro {kind}."
+            if finding.ended
+            else f"e lì non c'è: può essere di un altro {kind}, oppure il numero è sbagliato."
+        )
         finding.messages = [
             f"Il documento non scrive di quale {kind} è questo riferimento. Il controllo l'ha "
-            f"cercato {where} ({finding.act_name}), e lì non c'è: può essere di un altro "
-            f"{kind}, oppure il numero è sbagliato.",
+            f"cercato {where} ({finding.act_name}), {outcome}",
             *found,
         ]
         finding.read_in, finding.status, finding.act = finding.act, NO_ACT, None
         finding.version = finding.article = finding.before = finding.before_version = None
     return findings
+
+
+_SEVERAL_PARTS_RE = re.compile(
+    r"(?:parr\.|paragrafi|paragraphs|commi|lettere|letters|punti|points|nn\.)", re.IGNORECASE
+)
+
+
+def _note_parts_not_read(ref: Reference, findings: Sequence[Finding]) -> None:
+    """Name next to the outcome the parts written with ``ref`` that no rule has read.
+
+    "art. 33, nono paragrafo, GDPR": the article is there, and nobody looked at the paragraph.
+    """
+    if not ref.unread:
+        return
+    quoted = [f"«{part}»" for part in ref.unread]
+    parts = " e ".join(filter(None, [", ".join(quoted[:-1]), quoted[-1]]))
+    many = len(quoted) > 1 or bool(_SEVERAL_PARTS_RE.match(ref.unread[0]))
+    for finding in findings:
+        if finding.status in (NO_ACT, NOT_COVERED, UNAVAILABLE, ACT_UNCLEAR):
+            continue  # no text was read: the whole reference is to be looked at by hand
+        finding.notes.append(f"{parts} non controllat{'i' if many else 'o'}")
+        finding.messages.append(
+            f"Il controllo non ha letto {parts}: da guardare a mano sul testo ufficiale."
+        )
 
 
 def _check_reference(
@@ -1293,12 +1711,19 @@ def _check_reference(
         findings[0].shows_quotes = True
         return findings
 
+    searches = searches or _Searches()
+    validity = _validity(source, act.key, today, searches.validity)
+    if validity.ended:
+        return _check_ended(ref, act, validity, source, lang, today)
+
     def unavailable(reason: str) -> list[Finding]:
+        status = ACT_UNCLEAR if validity.state == ABSENT else UNAVAILABLE
         out = [
-            Finding(ref, provision, act, UNAVAILABLE, [f"{reason}."], lang=lang)
+            Finding(ref, provision, act, status, [f"{reason}."], lang=lang)
             for provision in ref.provisions
         ]
         out[0].shows_quotes = True
+        _note_validity(out, validity)
         return out
 
     try:
@@ -1330,6 +1755,12 @@ def _check_reference(
             findings[0].messages.append(
                 "La citazione non è stata cercata: i considerando non sono leggibili."
             )
+    elif ref.quotes and any(f.status == UNAVAILABLE for f in findings):
+        # Nor is a quote of an article that the reader did not take.
+        findings[0].status = _worse(findings[0].status, UNAVAILABLE)
+        findings[0].messages.append(
+            "La citazione non è stata cercata: il testo di un articolo citato non è leggibile."
+        )
     else:
         _check_quotes(ref, findings, act, versions, in_force, source, lang, searches)
     if unread:
@@ -1340,6 +1771,7 @@ def _check_reference(
     stale = getattr(source, "stale", {}).get(act.key)
     if stale:
         for finding in findings:
+            finding.read_on = stale
             finding.messages.append(
                 "Oggi CELLAR non ha dato l'elenco delle versioni: usato quello del "
                 f"{_italian_date(stale)}."
@@ -1347,7 +1779,103 @@ def _check_reference(
     if ref.act_inferred:
         for finding in findings:
             finding.messages.append(_inferred_note(ref, act))
+    if validity.state == ABSENT:  # its text was read: the empty answer says nothing
+        validity = Validity(UNREACHABLE)
+    _note_validity(findings, validity)
     return findings
+
+
+def _validity(source: TextSource, celex: str, today: str, known: dict[str, Validity]) -> Validity:
+    """Whether the act is still in force, asked once per act (``known``).
+
+    A source that cannot tell (the one of a test) says nothing.
+    """
+    if celex not in known:
+        ask = getattr(source, "validity", None)
+        known[celex] = ask(celex, today) if ask is not None else Validity()
+    return known[celex]
+
+
+# Next to the outcome when CELLAR did not say whether the act still is law: the last text of
+# a repealed act is there, and its articles look valid.
+VALIDITY_NOT_SAID = "non so se l'atto è ancora in vigore"
+
+
+def _note_validity(findings: list[Finding], validity: Validity) -> None:
+    """What CELLAR says of an act that is not, or not wholly, out of force: before the rest."""
+    for finding in findings:
+        if validity.not_said:
+            finding.notes.append(VALIDITY_NOT_SAID)
+        if validity.limited:
+            finding.status = _worse(finding.status, TRANSITIONAL)
+        if validity.message:
+            finding.messages.insert(0, validity.message)
+
+
+def _check_ended(
+    ref: Reference, act: Act, validity: Validity, source: TextSource, lang: str, today: str
+) -> list[Finding]:
+    """The findings of a reference to an act repealed, expired or declared void.
+
+    Nothing of it is in the text in force, whatever its last consolidated text, which
+    CELLAR keeps, still says: that text is given as the wording before.
+    """
+    findings = [
+        Finding(ref, provision, act, MISSING, [validity.message], lang=lang, ended=True)
+        for provision in ref.provisions
+    ]
+    findings[0].shows_quotes = True
+    last: list[tuple[Finding, ArticleText]] = []
+    if validity.state != VOID:  # a void act has no last wording: it never was law
+        try:
+            versions, _ = _applicable(source.versions(act.key), today)
+        except TextUnavailableError:
+            versions = []
+        for finding in findings:
+            found = _last_with(finding, versions, source, lang)
+            if found is not None:
+                last.append((finding, found))
+    for quote in ref.quotes:
+        findings[0].messages.append(_quote_of_ended(quote, act, last))
+    if ref.act_inferred:
+        for finding in findings:
+            finding.messages.append(_inferred_note(ref, act))
+    return findings
+
+
+# The newest texts of an ended act that are looked at for an article: the last one may be
+# a page that says only by what the act was repealed.
+_LAST_TEXTS = 3
+
+
+def _last_with(
+    finding: Finding, versions: list[Version], source: TextSource, lang: str
+) -> ArticleText | None:
+    """The provision in the newest text that has it, kept as the wording before."""
+    if finding.provision is None:
+        return None
+    for version in list(reversed(versions))[:_LAST_TEXTS]:
+        try:
+            article = find_article(source.articles(version, lang), finding.provision.key)
+        except TextUnavailableError:
+            continue
+        if article is not None:
+            finding.before, finding.before_version = article.text, version
+            return article
+    return None
+
+
+def _quote_of_ended(quote: str, act: Act, last: list[tuple[Finding, ArticleText]]) -> str:
+    if not _specific_enough(quote):
+        return "Citazione troppo breve per una verifica parola per parola."
+    if not last:
+        return "Citazione non controllata: l'ultimo testo dell'atto non è stato letto."
+    for finding, article in last:
+        if finding.before_version and _verify_in(quote, act, article).verified:
+            return (
+                f"La citazione corrisponde al {finding.before_version.label}, l'ultimo in vigore."
+            )
+    return "La citazione non corrisponde all'ultimo testo in vigore dell'atto."
 
 
 # ─── Italian law (Normattiva) ────────────────────────────────────────
@@ -1661,7 +2189,7 @@ def _note_repealed_commi(
     label = Provision(provision.key).label
     notes = now.repealed_commi
     lasts = _last_wordings_with(italian, now, gone)
-    finding.status = _worse(finding.status, MISSING)
+    finding.status, finding.ended = _worse(finding.status, MISSING), True
     for comma in gone:
         last = lasts.get(comma)
         since = f" dal {_italian_date(_day_after(last.end))}" if last and last.end else ""
@@ -1714,9 +2242,10 @@ def _check_commi(finding: Finding, provision: Provision, now: ItalianArticle) ->
             f"{_capitalized(_commi(missing))} {verb} nel {current}: l'{label} {have}."
         )
     elif not unread and not _repealed(provision, now):
-        finding.messages.append(
-            f"{_capitalized(provision.label)} esiste nel {current} su Normattiva."
-        )
+        parts = [now.comma_texts.get(comma, "") for comma in provision.paragraphs]
+        cited = "\n".join(part for part in parts if part) or now.text
+        _check_letters(finding, provision, cited, f"nel {current} su Normattiva")
+        _check_point(finding, provision, cited, f"nel {current} su Normattiva")
 
 
 def _note_scheduled(
@@ -1846,6 +2375,7 @@ def _read_italian(
 
     finding.version = now.version(current=True)
     if now.stale:
+        finding.read_on = now.asked
         finding.messages.append(
             f"Oggi Normattiva non ha risposto: usato il testo letto il {_italian_date(now.asked)}."
         )
@@ -1858,7 +2388,7 @@ def _read_italian(
 
     if now.state == REPEALED:
         since = f" dal {_italian_date(now.start)}" if now.start else ""
-        finding.status = MISSING
+        finding.status, finding.ended = MISSING, True
         finding.messages.append(
             f"{name}, {act.label}, risulta abrogato{since}. Normattiva riporta: "
             f"«{now.repeal_note}»."
@@ -1903,7 +2433,7 @@ def _check_italian_quotes(
     read = [(f, r) for f, r in zip(findings, readings, strict=True) if r is not None]
     in_force = [(f, r) for f, r in read if f.article is not None]
     first = findings[0]
-    for quote in ref.quotes:
+    for quote in list(ref.quotes):
         if not _specific_enough(quote):
             first.messages.append("Citazione troppo breve per una verifica parola per parola.")
             continue
@@ -1920,6 +2450,7 @@ def _check_italian_quotes(
                     _mark_in_repealed(finding, result)
                 else:
                     _mark_verified(finding, result, other)
+                    _note_cut_negation(finding, quote, now.article.text)
                 done = True
                 break
             if result.differences and near is None:
@@ -1961,6 +2492,11 @@ def _check_italian_quotes(
             if done:
                 break
         if done:
+            continue
+        if ref.own_words.get(quote) == OWN_TITLE:
+            near = None
+        if near is None and quote in ref.own_words:
+            _set_aside(first, quote)
             continue
         if near is not None:
             finding, result = near
@@ -2131,6 +2667,7 @@ def _check_statement(
         _note_unread([finding], current, unread)
     stale = getattr(source, "stale", {}).get(rule.act)
     if stale:
+        finding.read_on = stale
         finding.messages.append(
             "Oggi CELLAR non ha dato l'elenco delle versioni: usato quello del "
             f"{_italian_date(stale)}."
@@ -2185,6 +2722,7 @@ def check_text(
     in_parts, own_in_parts = part_references(text, parts, references)
     for ref in references + in_parts:
         checked = _check_reference(ref, source, lang, document_date, today, searches)
+        _note_parts_not_read(ref, checked)
         findings.extend(_doubt_the_deduced_act(ref, checked))
     findings.extend(_check_statements(body, references, source, lang, document_date, today))
     if parts:
@@ -2210,6 +2748,7 @@ def check_text(
         findings=findings,
         own_articles=own + own_in_parts,
         unread=list(unread),
+        loose_quotes=loose_quotes(text, references + in_parts, parts),
     )
 
 
@@ -2360,12 +2899,42 @@ def recheck(lock: dict[str, Any], source: TextSource, today: str | None = None) 
     neither a change nor a reason to read the provision again.
     """
     today = today or date.today().isoformat()
+    return [_not_asked_today(change, source) for change in _recheck(lock, source, today)]
+
+
+def _not_asked_today(change: Change, source: TextSource) -> Change:
+    """``change`` as it is, unless it says "invariato" on a list of versions that is not
+    today's: CELLAR did not answer, and a newer text would not be in it."""
+    act = str(change.entry.get("atto") or "")
+    stale = getattr(source, "stale", {}).get(act)
+    if not stale or change.code != "invariato":
+        return change
+    message = (
+        "Oggi CELLAR non ha dato l'elenco delle versioni: l'ultimo letto è del "
+        f"{_italian_date(stale)}."
+    )
+    return Change(change.entry, "non_disponibile", message)
+
+
+def _recheck(lock: dict[str, Any], source: TextSource, today: str) -> list[Change]:
     changes: list[Change] = []
+    # What to add to a change: its act is repealed and still applied in part, or CELLAR did
+    # not say whether it is in force.
+    limited: dict[int, str] = {}
+    known: dict[str, Validity] = {}
     for entry in lock.get("dipendenze", []):
         if entry.get("fonte") == "normattiva":
             changes.append(_recheck_italian(entry, getattr(source, "italian", None)))
             continue
         lang = str(entry.get("lingua") or "IT")
+        validity = _validity(source, str(entry["atto"]), today, known)
+        if validity.ended:
+            changes.append(Change(entry, "soppresso", validity.message, before=entry.get("testo")))
+            continue
+        if validity.state == ABSENT:  # it was read for the check: the empty answer says nothing
+            validity = Validity(UNREACHABLE)
+        if validity.limited or validity.not_said:
+            limited[len(changes)] = validity.message
         try:
             versions, later = _applicable(source.versions(entry["atto"]), today)
             if not versions:
@@ -2436,4 +3005,6 @@ def recheck(lock: dict[str, Any], source: TextSource, today: str | None = None) 
                     current,
                 )
             )
+    for index, message in limited.items():
+        changes[index] = replace(changes[index], message=f"{changes[index].message} {message}")
     return changes

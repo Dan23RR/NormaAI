@@ -64,6 +64,7 @@ from src.document_check.normattiva import (
     ItalianVersion,
     NormattivaClient,
     NormattivaTextSource,
+    _is_bare_heading,
     article_tokens,
     article_url,
     parse_article_html,
@@ -492,6 +493,13 @@ class TestParsing:
         early = parse_article_html(_html("dlgs-196-2003_art2ter_not-yet.json"))
         assert early.state == NOT_IN_FORCE and early.label == "Art. 2-ter"
 
+    def test_an_article_no_longer_there_is_not_in_force(self):
+        """ "ARTICOLO NON PIÙ PREVISTO A SEGUITO DELLA SOSTITUZIONE DEL TITOLO IV ...": until
+        28 December 2026 article 467 of the code of civil procedure had one comma."""
+        gone = parse_article_html(_html("rd-1443-1940-1_art467.json"))
+        assert gone.state == REPEALED and gone.commi == ()
+        assert gone.lines[0].startswith("ARTICOLO NON PIÙ PREVISTO A SEGUITO DELLA SOSTITUZIONE")
+
     def test_a_label_in_another_latin_form_is_the_same_article(self):
         parsed = parse_article_html(_html("dlgs-196-2003_art2quinquiesdecies_repealed.json"))
         assert parsed.label == "Art. 2-quindecies" and parsed.state == REPEALED
@@ -500,6 +508,36 @@ class TestParsing:
         assert same_article_number("art:2quinquiesdecies", parsed.label)
         assert not same_article_number("art:2quaterdecies", parsed.label)
         assert not same_article_number("art:2", parsed.label)
+
+    @pytest.mark.parametrize(
+        ("name", "heading", "commi", "second"),
+        [
+            ("rd-262-1942-2_art2086.json", "Gestione dell'impresa", 2, "L'imprenditore, che operi"),
+            ("rd-262-1942-2_art316.json", "Responsabilità genitoriale.", 5, "In caso di contrasto"),
+        ],
+    )
+    def test_a_heading_without_brackets_is_no_comma(self, name, heading, commi, second):
+        """Until 28 December 2026 it was comma 1: "art. 2086, terzo comma" was there."""
+        parsed = parse_article_html(_html(name))
+        assert parsed.lines[0] == heading
+        assert parsed.commi == tuple(str(n) for n in range(1, commi + 1))
+        assert parsed.comma_texts["2"].startswith(second)
+
+    @pytest.mark.parametrize(
+        ("line", "heading"),
+        [
+            ("Provvedimenti riguardo ai figli", True),
+            ("Ordine degli altri privilegi sui mobili", True),
+            ("Cognome dell'adottato.", True),
+            ("La libertà personale è inviolabile.", False),
+            ("Sono beni le cose che possono formare oggetto di diritti.", False),
+            ("Spetta al giudice; il termine è di legge.", False),
+            ("Salvo patto contrario:", False),
+            ("Separazione giudiziale. La separazione può essere chiesta quando", False),
+        ],
+    )
+    def test_a_line_that_is_a_sentence_is_a_comma(self, line, heading):
+        assert _is_bare_heading(line) is heading
 
     def test_a_code_article_has_its_commi_counted(self):
         parsed = parse_article_html(_html("rd-262-1942-2_art1341.json"))
@@ -735,7 +773,10 @@ class TestSource:
         NormattivaTextSource(tmp_path, api).article(AI_LAW, "art:13", TODAY)
         path = tmp_path / "stato_legge_2025_132_art_13.json"
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["answers"][0]["fetched_at"] = "2026-11-01T08:00:00+00:00"
+        # 25 hours before the test runs: with a fixed day the test passed also with a wording
+        # kept for a month, which would show a text of the law that is no longer in force.
+        fetched = datetime.now(UTC) - timedelta(hours=25)
+        data["answers"][0]["fetched_at"] = fetched.isoformat()
         path.write_text(json.dumps(data), encoding="utf-8")
         NormattivaTextSource(tmp_path, api).article(AI_LAW, "art:13", TODAY)
         assert len(api.asked) == 2

@@ -40,13 +40,7 @@ function ResetPassword({ token }: { token: string }) {
       <div className="w-full max-w-md rounded-lg border border-rule bg-surface p-8" role="status">
         <h1 className="text-h3">{t('requestTitle')}</h1>
         <p className="mt-2 text-body text-ink-2">
-          {t.rich('unavailableBody', {
-            mail: (chunks) => (
-              <a href="mailto:info@normaai.org" className="text-union underline hover:no-underline">
-                {chunks}
-              </a>
-            ),
-          })}
+          {t('unavailableBody')}
         </p>
         <ButtonLink href="/login" variant="secondary" className="mt-6 w-full">
           {t('backToLogin')}

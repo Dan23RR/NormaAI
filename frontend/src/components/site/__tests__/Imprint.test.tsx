@@ -21,7 +21,7 @@ describe('Imprint', () => {
     await renderImprint()
     expect(
       screen.getByText(
-        'NormaAI è un progetto di Daniel Culotta, persona fisica, Inverigo (CO), Italia, non ancora costituito in società.',
+        'NormaAI è un progetto di Daniel Culotta, persona fisica, Inverigo (CO), Italia, non costituito in società.',
       ),
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'info@normaai.org' })).toHaveAttribute('href', 'mailto:info@normaai.org')
@@ -43,7 +43,7 @@ describe('Imprint', () => {
     vi.stubEnv('NEXT_PUBLIC_VAT_NUMBER', 'IT00000000000')
     await renderImprint('en')
     expect(
-      screen.getByText('NormaAI is a project of Daniel Culotta, natural person, Inverigo (CO), Italy, not yet incorporated.'),
+      screen.getByText('NormaAI is a personal project by Daniel Culotta, Inverigo (CO), Italy. It is not a company.'),
     ).toBeInTheDocument()
     expect(screen.getByText('VAT number: IT00000000000')).toBeInTheDocument()
   })

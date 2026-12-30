@@ -143,10 +143,13 @@ def test_words_also_mark_acts_the_check_does_not_know_as_amending():
     assert ref.act is not None and ref.act.key == "32013L0034"
     assert ref.amended_by is not None and ref.amended_by.key == "32022L2464"
     # The amended act is not named: the article stays without act, not with the amending act.
-    alone = _one(
+    alone = _one("Directive (EU) 2022/2464, amending four other acts, inserted Article 19a.")
+    assert alone.act is None
+    # Named without its number: known by name since 28 December 2026.
+    by_name = _one(
         "Directive (EU) 2022/2464, amending the Accounting Directive, inserted Article 19a."
     )
-    assert alone.act is None
+    assert by_name.act is not None and by_name.act.key == "32013L0034"
     italian = _one(
         "Il d.lgs. 196/2003, come modificato dal d.lgs. 101/2018, all'art. 2-ter prevede una base "
         "giuridica."

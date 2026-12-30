@@ -47,11 +47,11 @@ describe('reset password page', () => {
     vi.clearAllMocks()
   })
 
-  it('without a backend says to write, and shows no form', async () => {
+  it('without a backend says that sign-in is not active, and shows no form', async () => {
     await renderPage({ apiConfigured: false })
     const status = await screen.findByRole('status')
-    expect(status).toHaveTextContent('per reimpostare la password scrivi a info@normaai.org')
-    expect(screen.getByRole('link', { name: 'info@normaai.org' })).toHaveAttribute('href', 'mailto:info@normaai.org')
+    expect(status).toHaveTextContent('Su questo sito l’accesso agli account non è attivo.')
+    expect(status).not.toHaveTextContent(/scrivi a|info@normaai\.org/)
     expect(screen.queryByLabelText(/Email/)).not.toBeInTheDocument()
   })
 

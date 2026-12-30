@@ -24,9 +24,9 @@ const indexEntries = Array.from(
 
 describe('Codex', () => {
   it('is the version the cover says, with a dated verification', () => {
-    expect(html).toContain('v1.1, novembre 2026')
-    expect(html).toContain("Fonti verificate l'11 novembre 2026")
-    expect(html).not.toMatch(/v1\.0|28 aprile 2026/)
+    expect(html).toContain('v1.2, dicembre 2026')
+    expect(html).toContain("Fonti verificate l'11 novembre 2026 su EUR-Lex e Normattiva; D.L. 193/2026 il 28 dicembre 2026")
+    expect(html).not.toMatch(/v1\.[01]|28 aprile 2026/)
   })
 
   it('has an index that points to chapters that exist, on pages that exist', () => {
@@ -38,6 +38,14 @@ describe('Codex', () => {
       expect(page, target).toBeLessThanOrEqual(pdfPages)
       previous = page
     }
+  })
+
+  it('has an index to click, and a way back to the site that the PDF does not print', () => {
+    for (const { target } of indexEntries) {
+      expect(html, target).toContain(`<a class="title" href="#${target}">`)
+    }
+    expect(html).toContain('<nav class="back" aria-label="Sito"><a href="/">')
+    expect(html).toMatch(/\.back\{ display:none; \}\s+@media screen\{/)
   })
 
   it('has as many pages as the landing page says, in both languages', () => {
@@ -64,6 +72,12 @@ describe('Codex', () => {
     // CSDDD: transposition by 26 July 2028, application from 26 July 2029.
     expect(html).toContain('26 luglio 2028')
     expect(html).toContain('26 luglio 2029')
+    // Decree-law 193/2026 (CSRD in Italy) was converted by law 235/2026.
+    expect(html).toContain('convertito dalla legge 21 dicembre 2026, n. 235')
+    expect(html).not.toMatch(/va convertito|senza conversione/i)
+    // Groups in Italy until transposition (D.Lgs. 125/2024): third-country thresholds, large listed subsidiary.
+    expect(html).toContain("nessuna per l'impresa figlia, se è grande o quotata")
+    expect(html).toContain('D.Lgs. 125/2024, art. 7, comma 5')
     // The electronic format is Delegated Regulation (EU) 2019/815.
     expect(html).not.toContain('2018/815')
     // Statistics and wording the guide could not support.

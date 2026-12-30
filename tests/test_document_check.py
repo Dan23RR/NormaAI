@@ -51,7 +51,13 @@ from src.document_check.official import (
     assemble_articles,
     find_article,
 )
-from src.document_check.report import diff_html, render_html, render_recheck_html, summary_lines
+from src.document_check.report import (
+    _highlight,
+    diff_html,
+    render_html,
+    render_recheck_html,
+    summary_lines,
+)
 from src.nlp.chunking.legal_chunker import LegalChunk
 
 OLD_ART4 = (
@@ -490,6 +496,21 @@ class TestReport:
         assert "<script>alert(1)</script>" not in html
         assert "doc.norma-lock.json" in html
         assert "decreto.legislativo:2003;196" in html
+
+    @pytest.mark.parametrize(
+        ("context", "raw"),
+        [
+            ("Vedi <script>alert(1)</script> l'art. 13 del GDPR.", "l'art. 13 del GDPR"),
+            ("Vedi l'art. 13 <script>alert(1)</script> del GDPR.", "<script>alert(1)</script>"),
+            ("Vedi <script>alert(1)</script>.", "parole che nel passo non ci sono"),
+            ("Vedi <script>alert(1)</script>.", ""),
+        ],
+    )
+    def test_the_words_of_the_document_are_never_markup(self, context, raw):
+        """Also where the reference is not found in its passage (the last two)."""
+        shown = _highlight(context, raw)
+        assert "<script" not in shown
+        assert "&lt;script&gt;alert(1)&lt;/script&gt;" in shown
 
     def test_recheck_report(self):
         lock = build_lock(check_text("L'art. 4 dell'AI Act.", FakeSource(ai_versions=2)))

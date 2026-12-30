@@ -28,7 +28,8 @@ export default function AppHome() {
   const ask = (q: string) => {
     const trimmed = q.trim()
     if (!trimmed) return
-    router.push(`/app/chiedi?q=${encodeURIComponent(trimmed)}`)
+    // After the "#", the part of an address that a browser does not send to the server.
+    router.push(`/app/chiedi#q=${encodeURIComponent(trimmed)}`)
   }
 
   const firstName = user?.name?.trim().split(/\s+/)[0]

@@ -60,7 +60,7 @@ def _from_header(cfg: dict) -> str:
 
 def _codex_email_html(recipient_name: str, download_url: str) -> str:
     """Inbound Codex download - brand-consistent dark template."""
-    name = recipient_name or "ciao"
+    name = escape(recipient_name or "ciao")
     return f"""\
 <!doctype html>
 <html><body style="margin:0;padding:0;background:#0a0d12;color:#e6ebf2;font-family:Arial,sans-serif;">
@@ -74,7 +74,7 @@ def _codex_email_html(recipient_name: str, download_url: str) -> str:
       <tr><td style="padding:20px 0 0;">
         <h1 style="font-size:22px;color:#e6ebf2;margin:0 0 12px;font-weight:700;">Ecco il Codex Post-Omnibus.</h1>
         <p style="color:#aab3c0;font-size:14px;line-height:1.5;margin:0 0 16px;">
-          Ciao {name}, grazie per la richiesta. Trovi qui il PDF (17 pagine, fonti EU/IT verificate al 28 aprile 2026).
+          Ciao {name}, grazie per la richiesta. Trovi qui il PDF.
         </p>
         <p style="margin:24px 0 8px;">
           <a href="{download_url}"
@@ -93,12 +93,11 @@ def _codex_email_html(recipient_name: str, download_url: str) -> str:
         <ul style="color:#aab3c0;font-size:13px;line-height:1.6;margin:0 0 16px 18px;padding:0;">
           <li>Soglie CSRD post-Omnibus verificate (1.000 dip + €450M turnover, AND cumulativa)</li>
           <li>Calendario CSDDD post-delay (transposition lug 2028, compliance lug 2029)</li>
-          <li>I 10 errori più comuni nelle prime disclosure CSRD (con fix)</li>
-          <li>Glossario operativo 30 termini con riferimenti normativi</li>
+          <li>Dieci errori da evitare</li>
+          <li>Glossario con riferimenti normativi</li>
         </ul>
         <p style="color:#aab3c0;font-size:13px;line-height:1.6;margin:16px 0 0;">
-          Se vuoi 30 minuti per parlare di un caso reale, rispondi a questa email.
-          La call è gratuita e niente seguito se NormaAI non vi serve davvero.
+          Se trovi un errore nella guida, rispondi a questa email.
         </p>
       </td></tr>
       <tr><td style="padding:24px 0 0;color:#6f7a8a;font-size:11px;">
@@ -116,8 +115,7 @@ def _codex_email_text(recipient_name: str, download_url: str) -> str:
     name = recipient_name or "ciao"
     return f"""Ciao {name},
 
-Grazie per la richiesta. Ecco il Codex Post-Omnibus 2025-2029
-(PDF 17 pagine, fonti EU/IT verificate al 28 aprile 2026).
+Grazie per la richiesta. Ecco il Codex Post-Omnibus 2025-2029 (PDF).
 
 Scarica qui (link valido 30 giorni):
 {download_url}
@@ -125,11 +123,10 @@ Scarica qui (link valido 30 giorni):
 Cosa trovi nel Codex:
 - Soglie CSRD post-Omnibus verificate (1.000 dip + €450M turnover)
 - Calendario CSDDD post-delay
-- I 10 errori più comuni nelle prime disclosure CSRD
-- Glossario operativo 30 termini con riferimenti normativi
+- Dieci errori da evitare
+- Glossario con riferimenti normativi
 
-Se vuoi 30 minuti per parlare di un caso reale, rispondi a questa email.
-La call è gratuita.
+Se trovi un errore nella guida, rispondi a questa email.
 
 Daniel Culotta
 NormaAI · info@normaai.org
@@ -204,7 +201,7 @@ def send_codex_email(
 
 
 def _verification_email_html(recipient_name: str, verify_url: str, ttl_hours: int) -> str:
-    name = recipient_name or "ciao"
+    name = escape(recipient_name or "ciao")
     return f"""\
 <!doctype html>
 <html><body style="margin:0;padding:0;background:#0a0d12;color:#e6ebf2;font-family:Arial,sans-serif;">

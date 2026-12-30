@@ -95,6 +95,17 @@ describe('ChiediPage (demo mode)', () => {
     mocks.token = 'demo.jwt.token'
   })
 
+  it('sends the question that the home page leaves after the "#", once', async () => {
+    mocks.post.mockResolvedValue(ANSWER)
+    window.location.hash = `#q=${encodeURIComponent('Quando si applica l’art. 50, par. 1?')}`
+    renderPage()
+    await screen.findByText(/Sì\. L'articolo 50, paragrafo 1/)
+    window.location.hash = ''
+    expect(mocks.post).toHaveBeenCalledTimes(1)
+    expect((mocks.post.mock.calls[0] as [string, { question: string }])[1].question).toBe('Quando si applica l’art. 50, par. 1?')
+    expect(mocks.replace).toHaveBeenCalledWith('/app/chiedi', { scroll: false })
+  })
+
   it('sends a question and shows the answer with its sources in the margin', async () => {
     mocks.post.mockResolvedValue(ANSWER)
     const user = userEvent.setup()
@@ -139,8 +150,8 @@ describe('ChiediPage (demo mode)', () => {
     expect(screen.queryByText('0.94')).not.toBeInTheDocument()
     expect(screen.getByText('Per le PMI si applica il minore dei due importi.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Chiedi di GDPR' })).toBeInTheDocument()
-    expect(screen.getAllByText(/Risposta generata da un sistema di IA\./).length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText(/Corpus al 28 febbraio 2026/).length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText(/Risposta di esempio, scritta in anticipo\./).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/Corpus al 28 febbraio 2026/).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByRole('button', { name: 'Copia con fonti' })).toBeInTheDocument()
 
     // Under lg the same sources sit under the answer, collapsed.
@@ -189,7 +200,7 @@ describe('ChiediPage (demo mode)', () => {
     )
     expect(screen.getByRole('note')).toHaveTextContent('Sample answer. The demo does not really read your question: it looks at a few words only and shows an answer prepared in advance, which may not answer what you asked.')
     expect(screen.queryByText('High reliability')).not.toBeInTheDocument()
-    expect(screen.getAllByText(/Corpus as of 28 February 2026/).length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText(/Corpus as of 28 February 2026/).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByRole('button', { name: 'Copy with sources' })).toBeInTheDocument()
   })
 

@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "normaai"
 version = "0.3.0"
-description = "EU Regulatory Intelligence Monitor - Multi-framework compliance AI"
+description = "Open-source prototype that checks the legal references in a document against EU and Italian law"
 authors = ["Daniel <info@normaai.org>"]
 readme = "README.md"
 license = "MIT"
@@ -97,7 +97,7 @@ factory-boy = "^3.3.1"
 # Marketing PDF generator (G6.12): reportlab for native PDF construction.
 # Installed in dev group because the PDF is a build artifact, not a runtime asset.
 reportlab = "^5.0.0"
-pypdf = "^6.14.0"
+pypdf = "^7.2.0"
 
 [build-system]
 requires = ["poetry-core"]

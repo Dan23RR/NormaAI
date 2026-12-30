@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import sitemap from '../sitemap'
-import { LEGAL_UPDATED_ON } from '@/lib/legal-dates'
+import { COOKIE_UPDATED_ON, LEGAL_UPDATED_ON, TERMS_UPDATED_ON } from '@/lib/legal-dates'
 
 describe('sitemap', () => {
   const entries = sitemap()
@@ -28,8 +28,10 @@ describe('sitemap', () => {
       expect(modified, entry.url).toBeLessThanOrEqual(now)
       expect(modified, entry.url).toBeGreaterThanOrEqual(Date.UTC(2026, 10, 11))
     }
-    for (const path of ['/security', '/privacy', '/terms', '/cookie']) {
+    for (const path of ['/security', '/privacy']) {
       expect(byPath.get(path)?.lastModified).toEqual(LEGAL_UPDATED_ON)
     }
+    expect(byPath.get('/terms')?.lastModified).toEqual(TERMS_UPDATED_ON)
+    expect(byPath.get('/cookie')?.lastModified).toEqual(COOKIE_UPDATED_ON)
   })
 })

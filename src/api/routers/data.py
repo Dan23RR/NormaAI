@@ -42,7 +42,7 @@ async def trigger_crawl(
     """
     **Trigger a EUR-Lex regulatory crawl.**
 
-    - `full_crawl`: Re-download and re-index all 9 core regulations
+    - `full_crawl`: Re-download and re-index all the tracked acts
     - `amendment_check`: Check for new amendments to tracked regulations (default)
 
     Staff only (``require_staff``: users.is_staff on a verified email): the

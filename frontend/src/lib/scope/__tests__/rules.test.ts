@@ -11,7 +11,7 @@ import {
 } from '../rules'
 import { EMPTY_INPUT, NO_AI, NO_MACHINERY, NO_NIS, NO_WORK_AI, keysToAi, keysToMachinery, keysToWork, queryToInput } from '../query'
 import { dateWithArticle, verificationLabel } from '../sources'
-import { assessmentCheckedOn, assessmentToText, byRelevance } from '../text'
+import { assessmentCheckedOn, assessmentToText, byRelevance, inputSummary } from '../text'
 import type { NisSector, ScopeInput, ScopeResult, WorkKey } from '../types'
 import { NIS_ANNEX_I, NIS_ANNEX_II } from '../types'
 import { formatDate } from '@/i18n/format'
@@ -44,36 +44,43 @@ function nis(sector: NisSector, flags: { anySize?: boolean; linked?: boolean } =
   return { ...NO_NIS, sector, ...flags }
 }
 
+describe('inputSummary', () => {
+  it('«Altro Paese» si legge come la casella: sede fuori dall’UE e ricavi nell’Unione', () => {
+    const profile = { employees: 2000, turnoverEur: 2000 * M, euTurnoverEur: 500 * M }
+    const line = inputSummary(company({ ...profile, country: 'ALTRO' }), it_)
+    expect(line).toContain('sede fuori dall’UE')
+    expect(line).toBe(inputSummary(company({ ...profile, country: '', nonEu: true }), it_))
+    expect(inputSummary(company({ ...profile, country: 'DE' }), it_)).toMatch(/, DE$/)
+  })
+})
+
 describe('classifyCsrd', () => {
   it('600 dipendenti e 120 M€: fuori', () => {
-    expect(classifyCsrd(600, 120 * M, false)).toBe('out')
+    expect(classifyCsrd(600, 120 * M)).toBe('out')
   })
   it('1.200 dipendenti e 380 M€: una sola soglia superata, sul filo', () => {
-    expect(classifyCsrd(1200, 380 * M, false)).toBe('filo')
+    expect(classifyCsrd(1200, 380 * M)).toBe('filo')
   })
   it('1.500 dipendenti e 620 M€: in ambito', () => {
-    expect(classifyCsrd(1500, 620 * M, false)).toBe('in')
+    expect(classifyCsrd(1500, 620 * M)).toBe('in')
   })
   it('esattamente 1.000 e 450 M€: le soglie sono strette (più di), quindi non superate ma a ridosso', () => {
-    expect(classifyCsrd(1000, 450 * M, false)).toBe('filo')
+    expect(classifyCsrd(1000, 450 * M)).toBe('filo')
   })
   it('1.001 dipendenti e 450,1 M€: appena sopra entrambe, in ambito', () => {
-    expect(classifyCsrd(1001, 450.1 * M, false)).toBe('in')
+    expect(classifyCsrd(1001, 450.1 * M)).toBe('in')
   })
   it('900 dipendenti e 100 M€: fascia 850-1.200 dipendenti, sul filo', () => {
-    expect(classifyCsrd(900, 100 * M, false)).toBe('filo')
+    expect(classifyCsrd(900, 100 * M)).toBe('filo')
   })
   it('300 dipendenti e 400 M€: fascia 380-550 M€, sul filo', () => {
-    expect(classifyCsrd(300, 400 * M, false)).toBe('filo')
+    expect(classifyCsrd(300, 400 * M)).toBe('filo')
   })
-  it('500 dipendenti e 100 M€ quotata: caso di confine', () => {
-    expect(classifyCsrd(500, 100 * M, true)).toBe('filo')
-  })
-  it('500 dipendenti e 100 M€ non quotata: fuori', () => {
-    expect(classifyCsrd(500, 100 * M, false)).toBe('out')
+  it('500 dipendenti e 100 M€: fuori, lontana da tutte e due le soglie', () => {
+    expect(classifyCsrd(500, 100 * M)).toBe('out')
   })
   it('solo ricavi oltre soglia: sul filo', () => {
-    expect(classifyCsrd(200, 900 * M, false)).toBe('filo')
+    expect(classifyCsrd(200, 900 * M)).toBe('filo')
   })
 })
 
@@ -85,7 +92,8 @@ describe('CSRD result', () => {
     expect(r.fromLabel).toContain('1 gennaio 2027')
     expect(r.reasons.join(' ')).toContain('1.500')
     expect(r.reasons[0]).toContain('art. 19 bis')
-    expect(ids(r)).toEqual(['dir-2013-34-19bis-1', 'csrd-5-2-b', 'dlgs-125-2024-17-1-b'])
+    expect(ids(r)).toEqual(['dir-2013-34-19bis-1', 'csrd-5-2-b', 'dlgs-125-2024-17-1-b', 'dlgs-125-2024-2-1'])
+    expect(r.notes.join(' ')).toContain('Fondazioni, associazioni ed enti pubblici di regola non rientrano')
     expect(r.sources[0].celex).toBe('32013L0034')
     expect(r.sources[0].url).toContain('02013L0034-')
   })
@@ -118,12 +126,18 @@ describe('CSRD result', () => {
   it('a ridosso di una soglia: condizionale con la ragione del margine', () => {
     const r = result(company({ employees: 900, turnoverEur: 100 * M }), 'CSRD')
     expect(r.status).toBe('conditional')
-    expect(r.reasons[0]).toMatch(/a ridosso di una soglia/)
+    expect(r.reasons[0]).toMatch(/dovresti superare insieme 1\.000 dipendenti medi e 450 milioni/)
+    // The same sentence stands when both numbers are close, or equal to the thresholds.
+    for (const both of [company({ employees: 900, turnoverEur: 430 * M }), company({ employees: 1000, turnoverEur: 450 * M })]) {
+      expect(result(both, 'CSRD').reasons[0]).toContain('Non superi nessuna delle due soglie, ma sei a ridosso di almeno una.')
+    }
   })
-  it('quotata sotto soglia: condizionale con la ragione della quotata', () => {
-    const r = result(company({ employees: 500, turnoverEur: 100 * M, listedEu: true }), 'CSRD')
-    expect(r.status).toBe('conditional')
-    expect(r.reasons[0]).toMatch(/società quotata/)
+  it('quotata lontana dalle soglie: fuori, con che cosa dice ancora il decreto italiano', () => {
+    const r = result(company({ employees: 120, turnoverEur: 30 * M, listedEu: true }), 'CSRD')
+    expect(r.status).toBe('out_of_scope')
+    expect(r.notes.join(' ')).toMatch(/piccole e medie imprese quotate/)
+    const unlisted = result(company({ employees: 120, turnoverEur: 30 * M }), 'CSRD')
+    expect(unlisted.notes.join(' ')).not.toMatch(/quotate/)
   })
   it('fuori: nessuna data, esclusione italiana 2026-2027 e diritto delle imprese protette', () => {
     const r = result(company({ employees: 600, turnoverEur: 120 * M }), 'CSRD')
@@ -136,12 +150,21 @@ describe('CSRD result', () => {
       'dlgs-125-2024-17-3bis',
       'dir-2013-34-19bis-3-protetta',
       'dir-2013-34-19bis-3-rifiuto',
+      'dlgs-125-2024-2-1',
     ])
+    expect(r.notes.join(' ')).toContain('ai fini della rendicontazione di sostenibilità, non per quelle fatte per altri scopi')
   })
   it('già in rendicontazione: la nota cita la norma italiana e la facoltà degli Stati membri', () => {
     const r = result(company({ employees: 700, turnoverEur: 200 * M, wave1Reporter: true }), 'CSRD')
     expect(r.notes.join(' ')).toMatch(/facoltà di esentare gli esercizi 2025 e 2026/)
+    expect(r.notes.join(' ')).toContain('per l’esercizio iniziato nel 2025 l’obbligo resta')
     expect(ids(r)).toEqual(expect.arrayContaining(['csrd-5-2-a', 'csrd-5-2-esenzione', 'dlgs-125-2024-17-3bis']))
+  })
+  it('già in rendicontazione e sopra le soglie: continua senza interruzione', () => {
+    const r = result(company({ employees: 1500, turnoverEur: 620 * M, wave1Reporter: true }), 'CSRD')
+    expect(r.status).toBe('in_scope')
+    expect(r.notes.join(' ')).toContain('continua senza interruzione')
+    expect(r.notes.join(' ')).not.toContain('per l’esercizio iniziato nel 2025')
   })
   it('capogruppo: soglie su base consolidata (art. 29 bis); controllata: verifica sul gruppo', () => {
     const parent = result(company({ employees: 1500, turnoverEur: 620 * M, groupRole: 'parent' }), 'CSRD')
@@ -150,6 +173,103 @@ describe('CSRD result', () => {
     const subsidiary = result(company({ employees: 1500, turnoverEur: 620 * M, groupRole: 'subsidiary' }), 'CSRD')
     expect(subsidiary.notes.join(' ')).toMatch(/capogruppo/)
     expect(ids(subsidiary)).not.toContain('dir-2013-34-29bis-1')
+  })
+  // Directive 2013/34/EU, Art. 40a: 400 employees and EUR 250 million, below the thresholds of Art. 19a.
+  it('figlia di un gruppo extra UE: sotto le soglie può comunque dover pubblicare la relazione del gruppo', () => {
+    const r = result(company({ employees: 400, turnoverEur: 250 * M, groupRole: 'subsidiary' }), 'CSRD')
+    expect(r.status).toBe('conditional')
+    expect(r.headline).toContain('sede fuori dall’Unione')
+    expect(r.notes.join(' ')).toContain('art. 40 bis, par. 1')
+    expect(r.notes.join(' ')).toContain('1 gennaio 2028')
+    expect(ids(r)).toEqual(
+      expect.arrayContaining(['dir-2013-34-40bis-1-ue', 'dir-2013-34-40bis-1-figlia', 'dlgs-125-2024-7-5']),
+    )
+    // On a company that belongs to no group the outcome does not depend on a parent.
+    expect(result(company({ employees: 400, turnoverEur: 250 * M }), 'CSRD').status).toBe('out_of_scope')
+  })
+  // Legislative Decree 125/2024, Art. 5(1) and (2): in force until Italy transposes Directive (EU) 2026/470.
+  it('figlia di un gruppo extra UE: dice anche le soglie più basse del decreto italiano', () => {
+    const r = result(company({ employees: 300, turnoverEur: 60 * M, groupRole: 'subsidiary' }), 'CSRD')
+    expect(r.notes.join(' ')).toContain('150 milioni per il gruppo e nessuna per la figlia')
+    expect(ids(r)).toEqual(expect.arrayContaining(['dlgs-125-2024-5-2', 'dlgs-125-2024-1-1-n']))
+  })
+  // Art. 1(1)(n): a large company exceeds two limits out of three. Without the balance sheet total, which is optional,
+  // one limit exceeded is enough to say that it depends; none, on a company that is not listed, is not.
+  it.each([
+    [300, 200, false, 'conditional'],
+    [251, 10, false, 'conditional'],
+    [120, 51, false, 'conditional'],
+    [250, 50, true, 'conditional'],
+    [250, 50, false, 'out_of_scope'],
+  ] as const)('figlia con %i dipendenti e %i milioni, quotata %s: %s', (employees, millions, listedEu, status) => {
+    const r = result(company({ employees, turnoverEur: millions * M, listedEu, groupRole: 'subsidiary' }), 'CSRD')
+    expect(r.status).toBe(status)
+    expect(r.headline.includes('sede fuori dall’Unione')).toBe(status === 'conditional')
+  })
+  // A large company exceeds two limits for two consecutive years: the figures of one year do not exclude it.
+  it('figlia sopra un limite solo, col totale di bilancio di un anno: dipende lo stesso', () => {
+    const r = result(
+      company({ employees: 300, turnoverEur: 40 * M, balanceSheetEur: 24 * M, groupRole: 'subsidiary' }),
+      'CSRD',
+    )
+    expect(r.status).toBe('conditional')
+    expect(r.headline).toContain('secondo i limiti scritti più sotto')
+    expect(r.notes.join(' ')).toContain('di norma per due esercizi di seguito')
+  })
+  it.each([
+    [300, 500],
+    [1200, 100],
+    [900, 100],
+    [900, 460],
+    [1200, 400],
+  ] as const)('figlia con %i dipendenti e %i milioni: il titolo non la rassicura', (employees, millions) => {
+    const r = result(company({ employees, turnoverEur: millions * M, groupRole: 'subsidiary' }), 'CSRD')
+    const alone = result(company({ employees, turnoverEur: millions * M }), 'CSRD')
+    expect(r.status).toBe('conditional')
+    expect(r.headline).toContain('sede fuori dall’Unione')
+    expect(r.headline).not.toBe(alone.headline)
+  })
+  it('figlia in un altro Stato: dice che le soglie nazionali non sono nella pagina', () => {
+    const r = result(company({ country: 'DE', employees: 300, turnoverEur: 60 * M, groupRole: 'subsidiary' }), 'CSRD')
+    expect(r.notes.join(' ')).toContain('Le soglie in vigore negli altri Stati membri non sono in questa pagina.')
+  })
+  it('«Altro Paese» è un Paese terzo anche senza la casella: servono i ricavi nell’Unione', () => {
+    const profile = { country: 'ALTRO', employees: 6000, turnoverEur: 2000 * M }
+    for (const framework of ['CSRD', 'CSDDD'] as const) {
+      expect(result(company(profile), framework).status).toBe('not_assessed')
+      expect(result(company({ ...profile, euTurnoverEur: 100 * M }), framework).status).toBe('out_of_scope')
+      expect(result(company({ ...profile, euTurnoverEur: 1600 * M }), framework)).toEqual(
+        result(company({ ...profile, nonEu: true, euTurnoverEur: 1600 * M }), framework),
+      )
+      expect(result(company({ ...profile, country: 'DE' }), framework).status).not.toBe('not_assessed')
+      const small = { country: 'ALTRO', employees: 500, turnoverEur: 100 * M, euTurnoverEur: 50 * M, listedEu: true }
+      expect(result(company(small), framework)).toEqual(result(company({ ...small, country: 'IT', nonEu: true }), framework))
+    }
+  })
+  it('quotata di un Paese terzo senza dipendenti o ricavi: non valutata, non «fuori»', () => {
+    const profile = { nonEu: true, listedEu: true, euTurnoverEur: 100 * M }
+    const missing = result(company({ ...profile, turnoverEur: 2000 * M }), 'CSRD')
+    expect(missing.status).toBe('not_assessed')
+    expect(ids(missing)).toContain('csrd-5-2-emittenti')
+    expect(result(company({ ...profile, employees: 6000 }), 'CSRD').status).toBe('not_assessed')
+    expect(result(company({ ...profile, employees: 500, turnoverEur: 2000 * M }), 'CSRD').status).toBe('out_of_scope')
+    expect(result(company({ ...profile, listedEu: false }), 'CSRD').status).toBe('out_of_scope')
+  })
+  it('impresa di un Paese terzo: dice che le regole dello Spazio economico europeo non sono nella pagina', () => {
+    for (const framework of ['CSRD', 'CSDDD'] as const) {
+      for (const euTurnoverEur of [100 * M, 1600 * M]) {
+        const r = result(company({ nonEu: true, euTurnoverEur }), framework)
+        expect(r.notes.join(' ')).toContain('Norvegia, Islanda o Liechtenstein')
+      }
+      const union = result(company({ employees: 6000, turnoverEur: 2000 * M }), framework)
+      expect(union.notes.join(' ')).not.toContain('Norvegia')
+    }
+  })
+  it('impresa di un Paese terzo sotto 450 milioni: dice la soglia più bassa del decreto per la figlia e la succursale', () => {
+    const r = result(company({ nonEu: true, euTurnoverEur: 300 * M }), 'CSRD')
+    expect(r.reasons.join(' ')).toContain('150 milioni di euro di ricavi nell’Unione')
+    expect(r.reasons.join(' ')).toContain('alla succursale')
+    expect(ids(r)).toContain('dlgs-125-2024-5-2')
   })
   it('dati mancanti: non valutato', () => {
     const r = result(company({ employees: null, turnoverEur: null }), 'CSRD')
@@ -164,8 +284,36 @@ describe('CSRD result', () => {
     expect(ids(over)).toEqual(['dir-2013-34-40bis-1-ue', 'dir-2013-34-40bis-1-figlia'])
     const under = result(company({ nonEu: true, euTurnoverEur: 300 * M }), 'CSRD')
     expect(under.status).toBe('out_of_scope')
+    expect(under.notes.join(' ')).not.toContain('Fondazioni')
     const missing = result(company({ nonEu: true, euTurnoverEur: null }), 'CSRD')
     expect(missing.status).toBe('not_assessed')
+  })
+  // Directive (EU) 2022/2464, Art. 5(2), third subparagraph, point (b)(i): 3,000 employees and EUR 900 million in the
+  // world, EUR 100 million in the Union.
+  it('impresa extra UE quotata nell’Unione: contano i suoi numeri interi, quindi dipende', () => {
+    const profile = { nonEu: true, employees: 3000, turnoverEur: 900 * M, euTurnoverEur: 100 * M }
+    const issuer = result(company({ ...profile, listedEu: true }), 'CSRD')
+    expect(issuer.status).toBe('conditional')
+    expect(issuer.reasons[0]).toContain('sull’impresa intera')
+    expect(issuer.notes[0]).toContain('direttiva 2004/109/CE, art. 23, par. 1')
+    expect(ids(issuer)).toEqual(expect.arrayContaining(['csrd-5-2-emittenti', 'dir-2004-109-23-1']))
+    expect(result(company({ ...profile, listedEu: false }), 'CSRD').status).toBe('out_of_scope')
+    expect(result(company({ ...profile, listedEu: true, employees: 900 }), 'CSRD').status).toBe('out_of_scope')
+    expect(result(company({ ...profile, listedEu: true, turnoverEur: 400 * M }), 'CSRD').status).toBe('out_of_scope')
+  })
+  it('impresa extra UE quotata oltre 450 M€ nell’Unione: dice sia l’obbligo della figlia sia il suo', () => {
+    const profile = { nonEu: true, employees: 3000, turnoverEur: 900 * M, euTurnoverEur: 600 * M }
+    const both = result(company({ ...profile, listedEu: true }), 'CSRD')
+    expect(both.status).toBe('conditional')
+    expect(both.reasons.join(' ')).toContain('L’obbligo ricade sull’impresa figlia')
+    expect(both.reasons.join(' ')).toContain('sull’impresa intera')
+    expect(both.notes[0]).toContain('direttiva 2004/109/CE, art. 23, par. 1')
+    expect(ids(both)).toEqual(
+      expect.arrayContaining(['dir-2013-34-40bis-1-figlia', 'csrd-5-2-emittenti', 'dir-2004-109-23-1']),
+    )
+    const unlisted = result(company({ ...profile, listedEu: false }), 'CSRD')
+    expect(unlisted.reasons.join(' ')).not.toContain('sull’impresa intera')
+    expect(ids(unlisted)).not.toContain('csrd-5-2-emittenti')
   })
 })
 
@@ -197,8 +345,9 @@ describe('CSDDD result', () => {
     const r = result(company({ employees: 1500, turnoverEur: 620 * M }), 'CSDDD')
     expect(r.status).toBe('out_of_scope')
     expect(r.reasons[0]).toMatch(/Non superi le soglie cumulative/)
-    expect(r.notes[0]).toContain('meno di 5.000 dipendenti')
-    expect(ids(r)).toContain('csddd-8-2bis-a')
+    expect(r.notes[0]).toContain('la capogruppo di un gruppo che raggiunge queste soglie')
+    expect(r.notes[1]).toContain('meno di 5.000 dipendenti')
+    expect(ids(r)).toEqual(expect.arrayContaining(['csddd-2-1-b', 'csddd-8-2bis-a']))
   })
   it('impresa extra-UE: soglia di 1,5 mld€ di fatturato nell’Unione', () => {
     const over = result(company({ nonEu: true, euTurnoverEur: 1600 * M }), 'CSDDD')
@@ -208,6 +357,9 @@ describe('CSDDD result', () => {
     const under = result(company({ nonEu: true, euTurnoverEur: 500 * M }), 'CSDDD')
     expect(under.status).toBe('out_of_scope')
     expect(under.reasons[0]).toContain('1,5 miliardi di euro')
+    expect(under.notes[0]).toContain('la capogruppo di un gruppo che raggiunge questa soglia nell’Unione')
+    expect(under.notes[0]).toContain('art. 2, par. 2, lett. b) e c)')
+    expect(ids(under)).toContain('csddd-2-2-b')
     const missing = result(company({ nonEu: true }), 'CSDDD')
     expect(missing.status).toBe('not_assessed')
   })
@@ -243,7 +395,30 @@ describe('AI Act art. 50 result', () => {
     expect(r.sources[0].quote).toContain('siano informate del fatto di stare interagendo con un sistema di IA')
     expect(r.sources.some((s) => s.article?.startsWith('art. 113'))).toBe(true)
     expect(r.notes.join(' ')).toContain('15 milioni di euro')
+    expect(r.notes.join(' ')).toContain('piccole imprese a media capitalizzazione')
     expect(r.notes.join(' ')).toContain('AgID e ACN')
+    expect(r.notes.join(' ')).toContain('D.Lgs. 179/2026')
+    expect(r.reasons.join(' ')).toContain('il fornitore sei tu (art. 3, punto 3)')
+    expect(ids(r)).toEqual(
+      expect.arrayContaining(['ai-act-3-3', 'ai-act-99-6bis', 'dlgs-179-2026-5-1', 'dlgs-179-2026-23-2']),
+    )
+  })
+  it.each([
+    ['gen', 'lett. b bis) e b ter)', ['ai-act-5-1-bbis', 'ai-act-5-1-bter']],
+    ['deep', 'lett. b bis) e b ter)', ['ai-act-5-1-bbis', 'ai-act-5-1-bter']],
+    ['emo', 'dedurre razza, opinioni politiche', ['ai-act-5-1-f', 'ai-act-5-1-g']],
+  ] as const)('%s: names the prohibitions of Art. 5 next to the duty', (key, words, sources) => {
+    const r = result(company({ ai: keysToAi([key]) }), 'AI_ACT')
+    expect(r.obligations?.[0].exception).toContain(words)
+    expect(ids(r)).toEqual(expect.arrayContaining([...sources]))
+  })
+  // Art. 5(1a): the two prohibitions of December 2026 depend on the purpose, or on foreseeable output without safeguards.
+  it.each(['gen', 'deep'] as const)('%s: states the limits of the new prohibitions, with their source', (key) => {
+    const r = result(company({ ai: keysToAi([key]) }), 'AI_ACT')
+    expect(r.obligations?.[0].exception).toContain('mancano misure di sicurezza adeguate')
+    expect(r.obligations?.[0].exception).toContain('par. 1 bis')
+    expect(ids(r)).toContain('ai-act-5-1bis')
+    expect(result(company({ ai: NO_AI }), 'AI_ACT').notes.join(' ')).toContain('alle condizioni dei paragrafi 1 bis e 1 ter')
   })
   it('in English the quoted passage stays Italian while the act and the article follow the reader', () => {
     const r = result(company({ ai: keysToAi(['chat']) }), 'AI_ACT', en)
@@ -1099,6 +1274,11 @@ describe('NIS result (D.Lgs. 138/2024)', () => {
     expect(r.reasons[0]).toContain('art. 3, comma 6')
     expect(r.notes.join(' ')).toContain('art. 7, comma 3')
     expect(ids(r)).toEqual(expect.arrayContaining(['dlgs-138-2024-3-6', 'dlgs-138-2024-allegato-3']))
+    // D.Lgs. 138/2024, art. 38, comma 9: the fines of points a) and b) leave public administrations out.
+    expect(r.notes.join(' ')).toContain('da 25.000 a 125.000 euro')
+    expect(r.notes.join(' ')).not.toContain('10 milioni')
+    expect(ids(r)).toContain('dlgs-138-2024-38-9-pa')
+    expect(ids(r)).not.toContain('dlgs-138-2024-38-9')
   })
   it('tipologie dell’allegato IV: solo se ACN individua il soggetto', () => {
     const r = result(company({ employees: 500, turnoverEur: 90 * M, nis: nis('altri') }), 'NIS2')
@@ -1223,18 +1403,33 @@ describe('the remaining branches', () => {
   it('CSRD: listed and close to a threshold reads as close to a threshold', () => {
     const r = result(company({ employees: 900, turnoverEur: 100 * M, listedEu: true }), 'CSRD')
     expect(r.status).toBe('conditional')
-    expect(r.reasons[0]).toMatch(/a ridosso di una soglia/)
+    expect(r.reasons[0]).toMatch(/dovresti superare insieme 1\.000 dipendenti medi e 450 milioni/)
+  })
+  // 1,200 employees and EUR 5 million: one threshold exceeded, and nowhere near the border.
+  it('CSRD: the headline says whether both numbers are close, one is exceeded or one is close', () => {
+    const headline = (employees: number, millions: number) => result(company({ employees, turnoverEur: millions * M }), 'CSRD').headline
+    expect(headline(1200, 380)).toContain('vicino al confine')
+    expect(headline(900, 500)).toContain('vicino al confine')
+    expect(headline(1200, 5)).toContain('ne superi una sola delle due')
+    expect(headline(12, 460)).toContain('ne superi una sola delle due')
+    expect(headline(850, 100)).toContain('vicino a una delle due')
+    expect(result(company({ employees: 1200, turnoverEur: 5 * M }), 'CSRD').reasons.join(' ')).not.toContain('verifica puntuale')
   })
   it('CSRD: close to the turnover threshold only', () => {
     const r = result(company({ employees: 300, turnoverEur: 400 * M }), 'CSRD')
     expect(r.status).toBe('conditional')
-    expect(r.reasons[0]).toMatch(/a ridosso di una soglia/)
+    expect(r.reasons[0]).toMatch(/dovresti superare insieme 1\.000 dipendenti medi e 450 milioni/)
     expect(ids(r)).toContain('dir-2013-34-19bis-3-protetta')
   })
   it('CSRD: a third-country company under the Union threshold cites the thresholds for its Italian subsidiaries', () => {
     const r = result(company({ nonEu: true, euTurnoverEur: 300 * M }), 'CSRD')
     expect(r.reasons[1]).toContain('art. 19 bis')
-    expect(ids(r)).toEqual(['dir-2013-34-40bis-1-ue', 'dir-2013-34-40bis-1-figlia', 'dir-2013-34-19bis-1'])
+    expect(ids(r)).toEqual([
+      'dir-2013-34-40bis-1-ue',
+      'dir-2013-34-40bis-1-figlia',
+      'dir-2013-34-19bis-1',
+      'dlgs-125-2024-5-2',
+    ])
   })
   it('CSRD: without the Union turnover a third-country company is not assessed, with what to enter', () => {
     const r = result(company({ nonEu: true }), 'CSRD')
@@ -1243,7 +1438,8 @@ describe('the remaining branches', () => {
   })
   it('CSRD: the notes on reporting and on the group follow a third-country company too', () => {
     const r = result(company({ nonEu: true, euTurnoverEur: 500 * M, wave1Reporter: true, groupRole: 'parent' }), 'CSRD')
-    expect(r.notes).toHaveLength(2)
+    expect(r.notes).toHaveLength(3)
+    expect(r.notes[2]).toContain('Norvegia, Islanda o Liechtenstein')
     expect(ids(r)).toEqual(expect.arrayContaining(['csrd-5-2-a', 'dir-2013-34-29bis-1']))
   })
   it('CSDDD: without employees or turnover, not assessed on the thresholds of Art. 2(1)', () => {
@@ -1355,6 +1551,10 @@ const MATRIX: ScopeInput[] = [
   company({ employees: 6000, turnoverEur: 2000 * M, work: keysToWork(['dec', 'org', 'mon', 'uso', 'prof', 'emo']) }),
   company({ nonEu: true, euTurnoverEur: 1600 * M }),
   company({ nonEu: true, euTurnoverEur: 300 * M }),
+  company({ nonEu: true, euTurnoverEur: 100 * M, employees: 3000, turnoverEur: 900 * M, listedEu: true }),
+  company({ nonEu: true, euTurnoverEur: 600 * M, employees: 3000, turnoverEur: 900 * M, listedEu: true }),
+  company({ employees: 400, turnoverEur: 250 * M, groupRole: 'subsidiary' }),
+  company({ employees: 120, turnoverEur: 30 * M, listedEu: true }),
   company({ employees: 60, turnoverEur: 12 * M, groupRole: 'subsidiary', nis: nis('fabbricazione') }),
   company({ employees: 300, turnoverEur: 80 * M, nis: nis('energia') }),
   company({ employees: 30, turnoverEur: 5 * M, nis: nis('alimenti') }),

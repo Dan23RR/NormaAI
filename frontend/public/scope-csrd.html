@@ -144,21 +144,8 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   ul.notes li{ margin-top:10px; font-size:15px; line-height:1.5; }
   .asof{ margin-top:20px; padding-top:16px; border-top:1px solid var(--rule); font-size:13px; line-height:1.45; color:var(--ink-2); }
 
-  .lead{ margin-top:24px; border:1px solid var(--rule); border-radius:10px; padding:24px; background:var(--surface); }
-  .lead h3{ font-size:20px; line-height:1.3; }
-  .lead .why{ margin-top:8px; font-size:15px; line-height:1.5; color:var(--ink-2); }
-  .fields{ margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:560px){ .grid,.fields,.axes{ grid-template-columns:1fr; } .verdict,.lead{ padding:16px; } }
-  .lead .btn{ margin-top:16px; }
-  .fine{ margin-top:14px; font-size:12px; line-height:1.4; color:var(--ink-2); }
-  .fine.err{ color:var(--bad); }
-  .hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
-  .consent{ margin-top:16px; display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45; color:var(--ink-2); cursor:pointer; }
-  .consent input{ flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--union); }
-  .lead-ok{ display:none; }
-  .lead.done .lead-form{ display:none; }
-  .lead.done .lead-ok{ display:block; }
-  .lead-ok p{ margin-top:8px; font-size:15px; line-height:1.5; color:var(--ink-2); }
+  @media (max-width:560px){ .grid,.axes{ grid-template-columns:1fr; } .verdict{ padding:16px; } }
+  .fine{ margin-top:16px; font-size:13px; line-height:1.4; color:var(--ink-2); }
 
   .disclaimer{ margin:24px 0 0; font-size:13px; line-height:1.45; color:var(--ink-2); }
 
@@ -193,12 +180,12 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   <section class="hero">
     <h1>CSRD dopo l'Omnibus I: la tua impresa è ancora in ambito?</h1>
     <p class="lede">La direttiva (UE) 2026/470 (Omnibus I), in vigore dal <strong>18 marzo 2026</strong>, ha riscritto l'ambito della rendicontazione di sostenibilità: l'obbligo riguarda le imprese che superano <strong>sia</strong> i 1.000 dipendenti medi <strong>sia</strong> i 450 milioni di euro di ricavi netti. Le due soglie valgono insieme: superarne una sola non basta. Inserisci i due numeri e leggi dove ti trovi, con la norma che lo stabilisce.</p>
-    <p class="basis">Base normativa: direttiva 2013/34/UE, art. 19 bis (imprese) e art. 29 bis (gruppi), come modificati dalla direttiva (UE) 2026/470. Testo consolidato al 18 marzo 2026, letto su <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02013L0034-20260318" target="_blank" rel="noopener noreferrer">EUR-Lex</a> l'11 novembre 2026.</p>
+    <p class="basis">Base normativa: direttiva 2013/34/UE, art. 19 bis (imprese) e art. 29 bis (gruppi), come modificati dalla direttiva (UE) 2026/470. Testo consolidato al 18 marzo 2026, letto su <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02013L0034-20260318" target="_blank" rel="noopener noreferrer">EUR-Lex</a> il 28 dicembre 2026.</p>
   </section>
 
   <section class="block" aria-labelledby="calc-h">
     <h2 id="calc-h">La tua impresa</h2>
-    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. Le risposte restano nel tuo browser finché non decidi di inviarle.</p>
+    <p class="hint">Inserisci i numeri della singola impresa oppure, per una capogruppo, quelli del gruppo su base consolidata. L'obbligo riguarda le società di capitali e le società di persone i cui soci hanno tutti responsabilità limitata; banche e assicurazioni in qualunque forma. Fondazioni, associazioni ed enti pubblici di regola non rientrano. La verifica vale per le imprese con sede nell'Unione. Per quelle di paesi terzi contano i ricavi fatti nell'Unione (direttiva 2013/34/UE, art. 40 bis) e, se sono quotate nell'Unione, anche queste due soglie (direttiva (UE) 2022/2464, art. 5, par. 2). Le risposte restano nel tuo browser.</p>
 
     <form id="calc" novalidate>
       <div class="grid">
@@ -246,7 +233,7 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       <a href="/cookie">Cookie</a>
       <a href="/terms">Termini</a>
     </nav>
-    <p class="imprint">NormaAI è un progetto di Daniel Culotta, persona fisica, Inverigo (CO), Italia, non ancora costituito in società. Contatti: <a href="mailto:info@normaai.org">info@normaai.org</a>.</p>
+    <p class="imprint">NormaAI è un progetto di Daniel Culotta, persona fisica, Inverigo (CO), Italia, non costituito in società. Contatti: <a href="mailto:info@normaai.org">info@normaai.org</a>.</p>
   </div>
 </footer>
 
@@ -306,12 +293,13 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
     return null;
   }
 
-  // { missing } when there is no digit at all, { unreadable }, or the numbers
+  // { missing } when the field is empty, { unreadable }, or the numbers
   // with the factor of the words around them.
   function parse(raw, field){
     var s = String(raw == null ? '' : raw).toLowerCase()
       .replace(/[\u00a0\u2007\u2009\u202f\t]/g, ' ').replace(/\u2019/g, "'").replace(/\u20ac/g, ' eur ');
-    if (!/\d/.test(s)) return { missing: true };
+    if (!s.trim()) return { missing: true };
+    if (!/\d/.test(s)) return { unreadable: true };
     var words = WORDS[field], factor = 1, mult = 0, euro = false, bad = false;
     s = s.replace(/[a-z\u00e0-\u00fa]+\.?/g, function(w){
       var k = w.replace(/\.$/, '');
@@ -407,7 +395,6 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
     var empMargin = emp >= 850 && emp <= 1200;        // close to 1,000
     var revMargin = rev >= 380 && rev <= 550;         // close to EUR 450 million
     if (empMargin || revMargin) return 'filo';
-    if (listed) return 'filo';                        // listed below the thresholds: borderline
     return 'out';
   }
 
@@ -423,10 +410,21 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   };
 
   // Italian transitional rule: art. 17, comma 3-bis, of D.Lgs. 125/2024, added
-  // by art. 10 of decree-law 193/2026 (text in force on Normattiva, 2026-11-11).
-  var ITALY = "<li><strong>In Italia.</strong> Per gli esercizi che iniziano tra il 1° gennaio 2026 e il 31 dicembre 2027 il D.Lgs. 125/2024 non si applica alle imprese con ricavi netti non superiori a 450 milioni di euro oppure con un numero medio di dipendenti non superiore a 1.000 (art. 17, comma 3-bis, introdotto dal decreto-legge 23 ottobre 2026, n. 193, in vigore dal 24 ottobre 2026 e, all'11 novembre 2026, non ancora convertito in legge).</li>";
+  // by art. 10 of decree-law 193/2026, converted by law 235/2026 (text in force on
+  // Normattiva, 2026-12-28).
+  var ITALY = "<li><strong>In Italia.</strong> Per gli esercizi che iniziano tra il 1° gennaio 2026 e il 31 dicembre 2027 il D.Lgs. 125/2024 non si applica alle imprese con ricavi netti non superiori a 450 milioni di euro oppure con un numero medio di dipendenti non superiore a 1.000 (art. 17, comma 3-bis, introdotto dal decreto-legge 23 ottobre 2026, n. 193, convertito dalla legge 21 dicembre 2026, n. 235). La deroga copre solo questi due esercizi.</li>";
 
-  var CHAIN = "<li><strong>Richieste dei clienti.</strong> Per le imprese fino a 1.000 dipendenti che stanno nella catena del valore di un'impresa obbligata, la direttiva prevede il diritto di rifiutare le informazioni che vanno oltre i principi di rendicontazione volontari e vieta all'impresa obbligata di imporle per contratto (direttiva 2013/34/UE, art. 19 bis, par. 3; gli Stati membri devono recepirla entro il 19 marzo 2027).</li>";
+  // Listed companies below both thresholds: the decree still names the small and medium ones.
+  var LISTED = "<li><strong>Società quotate.</strong> Nella direttiva l'obbligo dipende ormai solo dalle due soglie, anche per le società quotate (art. 19 bis, par. 1). Il D.Lgs. 125/2024 nomina però ancora le piccole e medie imprese quotate (art. 3, comma 1, e art. 17, comma 1, lettera c): finché l'Italia non recepisce la direttiva, su questo punto il decreto e la direttiva non dicono la stessa cosa.</li>";
+
+  var CHAIN = "<li><strong>Richieste dei clienti.</strong> Per le imprese fino a 1.000 dipendenti che stanno nella catena del valore di un'impresa obbligata, la direttiva prevede il diritto di rifiutare le informazioni che vanno oltre i principi di rendicontazione volontari e vieta all'impresa obbligata di imporle per contratto (direttiva 2013/34/UE, art. 19 bis, par. 3; gli Stati membri devono recepirla entro il 19 marzo 2027). Vale per le richieste fatte ai fini della rendicontazione di sostenibilità, non per quelle fatte per altri scopi, come la dovuta diligenza, e si applica dagli esercizi che iniziano dal 1° gennaio 2027.</li>";
+
+  // Art. 40 bis of directive 2013/34/EU as amended by directive (EU) 2026/470, and art. 5
+  // of D.Lgs. 125/2024, not yet amended (Normattiva, 2026-12-28).
+  var THIRD = "<li><strong>Gruppi di paesi terzi.</strong> Se la tua società o succursale fa capo a un'impresa con sede fuori dall'Unione, l'obbligo può nascere anche sotto queste soglie: quando il gruppo ha superato 450 milioni di euro di ricavi nell'Unione in ciascuno degli ultimi due esercizi, e la società o la succursale 200 milioni nell'esercizio precedente. La succursale è obbligata solo se il gruppo non ha una società figlia nell'Unione. Vale dagli esercizi che iniziano dal 1° gennaio 2028 (direttiva 2013/34/UE, art. 40 bis). Finché l'Italia non recepisce la direttiva (UE) 2026/470, il D.Lgs. 125/2024, art. 5, indica soglie più basse: 150 milioni per il gruppo, 40 per la succursale e nessuna per la società figlia, se è una grande impresa o una PMI quotata.</li>";
+
+  // Who already reported: the Italian exclusion starts with the financial years of 2026.
+  var WAVE1 = "<li><strong>Rendiconti già dall'esercizio 2024.</strong> La direttiva lascia agli Stati membri la possibilità di esentare, per gli esercizi che iniziano tra il 1° gennaio 2025 e il 31 dicembre 2026, chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma). In Italia l'esclusione parte dagli esercizi iniziati dal 1° gennaio 2026: per l'esercizio iniziato nel 2025 l'obbligo di chi rendicontava già resta.</li>";
 
   function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]; }); }
 
@@ -449,35 +447,44 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
       title = "Con questi numeri la tua impresa supera entrambe le soglie della CSRD.";
       body = "Superi sia i 1.000 dipendenti medi sia i 450 milioni di euro di ricavi netti: salvo esenzioni, la relazione sulla gestione deve contenere la rendicontazione di sostenibilità, redatta secondo i principi europei di rendicontazione (art. 19 bis, par. 1 e 4). Le nuove soglie si applicano agli esercizi che iniziano dal 1° gennaio 2027 (direttiva (UE) 2022/2464, art. 5, par. 2, come modificato).";
       notes = '<ul class="notes">'
-        + "<li><strong>Gruppi.</strong> Un'impresa figlia è esentata se è inclusa nella relazione consolidata sulla gestione della capogruppo, alle condizioni dell'art. 19 bis, par. 9. Per una capogruppo le due soglie si misurano su base consolidata (art. 29 bis, par. 1).</li>"
+        + "<li><strong>Gruppi.</strong> Un'impresa figlia è esentata se è inclusa nella relazione consolidata sulla gestione della capogruppo, alle condizioni dell'art. 19 bis, par. 9. In Italia, fino al recepimento, l'esonero non vale per le grandi società figlie quotate (D.Lgs. 125/2024, art. 7, comma 5). Per una capogruppo le due soglie si misurano su base consolidata (art. 29 bis, par. 1).</li>"
         + (wave1 ? "<li><strong>Rendiconti già dall'esercizio 2024.</strong> Continui senza interruzione: la possibilità di esenzione per gli esercizi 2025 e 2026 riguarda solo chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma).</li>" : '')
+        + THIRD
         + '</ul>';
     } else if (band === 'filo'){
       tone = 'warn';
-      tag = "Fuori ambito oggi, vicino al confine";
+      // Close to the border: each number is above its threshold or within the margin below it.
+      var near = emp >= 850 && rev >= 380, over = empOver || revOver;
+      tag = (wave1 ? "Fuori dalle nuove soglie, " : "Fuori ambito oggi, ")
+        + (near ? "vicino al confine" : over ? "una soglia superata" : "vicino a una soglia");
+      var outNow = wave1 ? "con le nuove soglie sei fuori dall'obbligo" : "oggi sei fuori dall'obbligo";
       var reason;
-      if (empOver && !revOver) reason = "Superi la soglia dei dipendenti ma non quella dei ricavi. Le due soglie valgono insieme, quindi oggi sei fuori dall'obbligo: basta però una crescita dei ricavi o un cambio di perimetro per entrarci.";
-      else if (revOver && !empOver) reason = "Superi la soglia dei ricavi ma non quella dei dipendenti. Le due soglie valgono insieme, quindi oggi sei fuori dall'obbligo: un aumento dell'organico o un consolidamento può farti entrare.";
-      else if (listed && !(emp>=850||rev>=380)) reason = "Sei sotto entrambe le soglie. Nella direttiva l'obbligo dipende ormai solo da quelle, anche per le società quotate (art. 19 bis, par. 1). Il D.Lgs. 125/2024 nomina però ancora le piccole e medie imprese quotate (art. 3, comma 1, e art. 17, comma 1, lettera c): finché l'Italia non recepisce la direttiva, su questo punto il decreto e la direttiva non dicono la stessa cosa.";
-      else reason = "Oggi sei fuori dall'obbligo, ma a ridosso di una soglia: piccole variazioni di organico, ricavi o perimetro di consolidamento possono farti entrare o uscire da un esercizio all'altro.";
-      title = "Oggi sei fuori dall'obbligo CSRD, ma vicino al confine.";
+      if (empOver && !revOver) reason = "Superi la soglia dei dipendenti ma non quella dei ricavi. Le due soglie valgono insieme, quindi " + outNow + ". Ci entri se anche i ricavi superano i 450 milioni di euro, per crescita o per un cambio di perimetro.";
+      else if (revOver && !empOver) reason = "Superi la soglia dei ricavi ma non quella dei dipendenti. Le due soglie valgono insieme, quindi " + outNow + ". Ci entri se anche i dipendenti medi superano i 1.000, per assunzioni o per un consolidamento.";
+      else reason = "Non superi nessuna delle due soglie, quindi " + outNow + ", ma sei a ridosso di almeno una. Per entrare dovresti superare insieme 1.000 dipendenti medi e 450 milioni di euro di ricavi netti.";
+      title = (wave1 ? "Con le nuove soglie" : "Oggi") + " sei fuori dall'obbligo CSRD"
+        + (near ? ", ma vicino al confine." : over ? ": superi una sola delle due soglie." : ", ma vicino a una delle due soglie.");
       body = reason;
       notes = '<ul class="notes">'
         + "<li><strong>Quando si misura.</strong> Le soglie si verificano alla data di chiusura del bilancio; per una capogruppo, su base consolidata (art. 19 bis, par. 1, e art. 29 bis, par. 1).</li>"
         + ITALY
+        + (listed ? LISTED : '')
         + (empOver ? '' : CHAIN)
-        + (wave1 ? "<li><strong>Rendiconti già dall'esercizio 2024.</strong> La direttiva lascia agli Stati membri la possibilità di esentare, per gli esercizi che iniziano tra il 1° gennaio 2025 e il 31 dicembre 2026, chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma).</li>" : '')
+        + THIRD
+        + (wave1 ? WAVE1 : '')
         + '</ul>';
     } else {
       tone = 'ok';
       tag = "Fuori ambito";
-      title = "Con questi numeri sei fuori dall'obbligo di rendicontazione CSRD.";
-      body = "Non superi né i 1.000 dipendenti medi né i 450 milioni di euro di ricavi netti: l'obbligo diretto non ti riguarda. Restano alcune cose da sapere:";
+      title = wave1 ? "Con le nuove soglie sei fuori dall'obbligo di rendicontazione CSRD." : "Con questi numeri sei fuori dall'obbligo di rendicontazione CSRD.";
+      body = "Non superi né i 1.000 dipendenti medi né i 450 milioni di euro di ricavi netti: l'obbligo dell'art. 19 bis non scatta. Restano alcune cose da sapere:";
       notes = '<ul class="notes">'
         + ITALY
+        + (listed ? LISTED : '')
         + CHAIN
-        + "<li><strong>Dovere di diligenza (CSDDD).</strong> Si applica direttamente solo alle società con più di 5.000 dipendenti e un fatturato netto mondiale superiore a 1,5 miliardi di euro (direttiva (UE) 2024/1760, art. 2, par. 1); gli Stati membri la applicano dal 26 luglio 2029 (art. 37).</li>"
-        + (wave1 ? "<li><strong>Rendiconti già dall'esercizio 2024.</strong> La direttiva lascia agli Stati membri la possibilità di esentare, per gli esercizi che iniziano tra il 1° gennaio 2025 e il 31 dicembre 2026, chi resta sotto una delle due soglie (direttiva (UE) 2022/2464, art. 5, par. 2, ultimo comma).</li>" : '')
+        + THIRD
+        + "<li><strong>Dovere di diligenza (CSDDD).</strong> Si applica alle società con più di 5.000 dipendenti e un fatturato netto mondiale superiore a 1,5 miliardi di euro. Rientrano anche la capogruppo di un gruppo che raggiunge queste soglie, alcune reti in franchising o licenza e le società di paesi terzi con più di 1,5 miliardi di fatturato nell'Unione (direttiva (UE) 2024/1760, art. 2, par. 1 e 2). Gli Stati membri la applicano dal 26 luglio 2029 (art. 37).</li>"
+        + (wave1 ? WAVE1 : '')
         + '</ul>';
     }
 
@@ -490,14 +497,6 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
     var axisRev = '<div class="axis"><div class="k">Ricavi netti</div><div class="val">' + fmtNum(rev) + ' milioni di euro</div>'
       + '<div class="cmp' + (revOver?' over':'') + '">' + (revOver?'Oltre la soglia di 450 milioni':'Entro la soglia di 450 milioni') + '</div></div>';
 
-    // What a person writes back is the text in force, never an analysis of
-    // the case: saying whether a company is in scope or what it must do is
-    // legal advice (L. 247/2012, art. 2, c. 6), the consultant's job.
-    var ctaH, ctaP;
-    if (band === 'in'){ ctaH = "Vuoi i passaggi di legge sulle soglie e sulle date?"; ctaP = "Ti mando i passaggi della direttiva e del decreto italiano su soglie, gruppi e date di applicazione, nel testo vigente, e le domande da fare al tuo consulente o al revisore. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus (PDF)."; }
-    else if (band === 'filo'){ ctaH = "Vuoi i passaggi di legge per valutare il confine?"; ctaP = "Il confine si valuta sui dati di bilancio, con il tuo consulente. Ti mando i passaggi di legge che servono, nel testo vigente (soglie, consolidamento, regime transitorio italiano), e le domande da fargli. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus (PDF)."; }
-    else { ctaH = "Vuoi il testo su che cosa possono chiederti i clienti?"; ctaP = "Ti mando i passaggi di legge su che cosa un'impresa obbligata può chiedere alle imprese della sua catena del valore, nel testo vigente, e le domande da fare al tuo consulente. Se vuoi, ti mostro NormaAI in una chiamata di 30 minuti. Ricevi anche il Codex Post-Omnibus (PDF)."; }
-
     var html =
       '<div class="verdict">'
         + '<span class="badge ' + tone + '">' + tag + '</span>'
@@ -509,79 +508,20 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
           + '<figcaption><b>Direttiva 2013/34/UE</b>, art. 19 bis, par. 1. <a href="' + EURLEX + '" target="_blank" rel="noopener noreferrer">Testo su EUR-Lex</a></figcaption>'
         + '</figure>'
         + notes + csdddNote
-        + '<p class="asof" id="asof-line">Aggiornato all\'11 novembre 2026. Direttiva 2013/34/UE nel testo consolidato al 18 marzo 2026 (CELEX 02013L0034-20260318); D.Lgs. 125/2024 nel testo vigente su Normattiva all\'11 novembre 2026.</p>'
+        + '<p class="asof" id="asof-line">Aggiornato al 28 dicembre 2026. Direttiva 2013/34/UE nel testo consolidato al 18 marzo 2026 (CELEX 02013L0034-20260318); D.Lgs. 125/2024 nel testo vigente su Normattiva al 28 dicembre 2026.</p>'
       + '</div>'
-      + '<div class="lead" id="cta">'
-        + '<div class="lead-form">'
-          + '<h3>' + ctaH + '</h3><p class="why">' + ctaP + '</p>'
-          + '<form id="lead" novalidate>'
-            + '<div class="fields">'
-              + '<div class="field"><label for="org">Nome dell\'impresa</label><input type="text" id="org" autocomplete="organization"></div>'
-              + '<div class="field"><label for="email">Email di lavoro</label><input type="email" id="email" autocomplete="email" placeholder="nome@impresa.it" required></div>'
-            + '</div>'
-            + '<input class="hp" type="text" id="contact_time" name="contact_time" tabindex="-1" autocomplete="off" aria-hidden="true">'
-            // Consent to be written to about NormaAI (art. 130 Codice privacy):
-            // unticked, optional, and the reply asked for comes either way.
-            + '<label class="consent" for="marketing_consent"><input type="checkbox" id="marketing_consent" name="marketing_consent">'
-            + '<span>Potete scrivermi anche su NormaAI, oltre alla risposta che ho chiesto: un messaggio scritto a mano da Daniel Culotta, niente newsletter. Facoltativo; posso ritirare il consenso quando voglio scrivendo a info@normaai.org.</span></label>'
-            + '<button class="btn btn-primary" type="submit">Invia la richiesta</button>'
-            + '<p class="fine" id="lead-msg">Ti scrivo io, Daniel Culotta, con i passaggi di legge che hai chiesto. Niente newsletter e nessuna cessione a terzi: su NormaAI ti scrivo solo se spunti la casella. Vedi la <a href="/privacy">privacy policy</a>.</p>'
-          + '</form>'
-        + '</div>'
-        + '<div class="lead-ok"><h3>Richiesta inviata</h3>'
-          + '<p>Ti scrivo al più presto con i passaggi di legge. Intanto puoi <a id="dl" href="/codex-post-omnibus-2025-2029.pdf" target="_blank" rel="noopener">scaricare il Codex Post-Omnibus (PDF)</a>.</p></div>'
-      + '</div>';
+      + '<p class="fine">Hai trovato un errore in questa verifica? Scrivi a <a href="mailto:info@normaai.org">info@normaai.org</a>: Daniel Culotta legge la posta almeno una volta al mese. Chi resta in ambito e da quando è spiegato anche nel <a href="/codex-post-omnibus-2025-2029.pdf" target="_blank" rel="noopener">Codex Post-Omnibus (PDF)</a>.</p>';
 
     resultEl.innerHTML = html;
-    wireLead(band);
     shown = true;
     reveal();
   }
 
-  function wireLead(band){
-    var form = $('lead'); if (!form) return;
-    // This verdict's box and link, kept here: the outcome of a request lands
-    // on them even when the page shows something else by then.
-    var cta = $('cta'), dl = $('dl');
-    form.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var email = ($('email').value||'').trim();
-      var org = ($('org').value||'').trim();
-      var hp = ($('contact_time').value||'').trim();
-      var consent = !!($('marketing_consent') && $('marketing_consent').checked);
-      var msg = $('lead-msg');
-      var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (!re.test(email)){ msg.textContent = 'Inserisci un indirizzo email valido.'; msg.className = 'fine err'; return; }
-      var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Invio in corso';
-      cta.classList.add('sending');
-      fetch('/api/leads', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email:email, org_name:org, role:'scope_checker', source:'scope_checker:'+band, lead_ref:'scope-csrd', contact_time:hp, marketing_consent:consent })
-      }).then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-      .then(function(data){
-        cta.classList.remove('sending'); cta.classList.add('done');
-        if (dl && data && data.download_url){ dl.setAttribute('href', data.download_url); }
-      })
-      .catch(function(){
-        cta.classList.remove('sending');
-        // Never lose the request: fall back to a direct email. When the
-        // answers changed meanwhile, the old ones are not sent again.
-        if (cta.classList.contains('old')){
-          msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>, oppure premi <strong>Verifica l\'ambito</strong> e invia la richiesta dal risultato aggiornato.';
-          msg.className = 'fine err'; btn.textContent = 'Invia la richiesta';
-          return;
-        }
-        msg.innerHTML = 'Invio non riuscito. Scrivimi a <a href="mailto:info@normaai.org">info@normaai.org</a>.';
-        msg.className = 'fine err'; btn.disabled = false; btn.textContent = 'Riprova a inviare';
-      });
-    });
-  }
-
-  // shown: a verdict is on the page, with the form that sends its answers.
+  // shown: a verdict is on the page.
   var shown = false;
   var MISSING = 'Inserisci il numero di dipendenti e i ricavi netti (in milioni di euro) per calcolare l\'ambito.';
 
-  // A box with no verdict and no form: nothing in it can be sent.
+  // A box with no verdict.
   function box(tag, lines){
     var html = '<div class="verdict"><span class="badge">' + tag + '</span>';
     for (var i = 0; i < lines.length; i++) html += '<p class="v-body">' + lines[i] + '</p>';
@@ -591,15 +531,10 @@ try{var t=localStorage.getItem('normaai.theme');if(t==='dark'||(t==='system'&&wi
   }
 
   // The answers changed after a verdict (customer test of 15/12/2026): the
-  // verdict and its form go at the first change, so that the form cannot send
-  // old answers. A request already on its way, or arrived, stays under the
-  // notice with its own outcome.
+  // verdict goes at the first change.
   function stale(){
     if (!shown) return;
-    var cta = $('cta');
-    var keep = cta && (cta.classList.contains('sending') || cta.classList.contains('done'));
     box('Risposte cambiate', ['Hai cambiato le risposte: premi <strong>Verifica l\'ambito</strong> per vedere il risultato aggiornato.']);
-    if (keep){ cta.classList.add('old'); resultEl.appendChild(cta); }
   }
 
   function run(){

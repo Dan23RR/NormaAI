@@ -103,7 +103,7 @@ class TestFindings:
             "as_of": "2026-07-27",
             "label": "testo consolidato al 27/07/2026",
         }
-        assert outdated["url"].endswith("uri=CELEX:02024R1689-20260727")
+        assert outdated["url"].endswith("uri=CELEX:02024R1689-20260727#art_4")
         assert outdated["before"] == {
             "version_label": "testo consolidato al 12/07/2024",
             "version_id": "02024R1689-20240712",

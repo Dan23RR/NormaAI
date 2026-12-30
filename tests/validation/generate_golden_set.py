@@ -121,7 +121,7 @@ def generate_expert_edge_cases() -> list[dict]:
             ],
             "difficulty": 1,
             "tags": ["golden", "edge_case", "empty_document"],
-            "validated_by": "legal_team",
+            "validated_by": None,
             "enabled": True,
         },
         {
@@ -196,7 +196,7 @@ Ultimo aggiornamento: 15/01/2026""",
             "expected_not_findings": ["Art. 13", "Art. 28", "Art. 32"],
             "difficulty": 3,
             "tags": ["golden", "edge_case", "perfect_document", "false_positive_test"],
-            "validated_by": "legal_team",
+            "validated_by": None,
             "enabled": True,
         },
         {
@@ -255,7 +255,7 @@ L'audit è possibile previo accordo scritto del Responsabile, con preavviso di a
             ],
             "difficulty": 5,
             "tags": ["golden", "edge_case", "outdated", "schrems_ii"],
-            "validated_by": "legal_team",
+            "validated_by": None,
             "enabled": True,
         },
         {
@@ -298,7 +298,7 @@ L'audit è possibile previo accordo scritto del Responsabile, con preavviso di a
             ],
             "difficulty": 4,
             "tags": ["golden", "cross_framework", "ai_act", "gdpr", "credit_scoring"],
-            "validated_by": "legal_team",
+            "validated_by": None,
             "enabled": True,
         },
         {
@@ -361,7 +361,7 @@ Il team di incident response procede al contenimento e all'analisi post-incident
             ],
             "difficulty": 3,
             "tags": ["golden", "nis2", "incident_response", "gdpr_only"],
-            "validated_by": "legal_team",
+            "validated_by": None,
             "enabled": True,
         },
     ]

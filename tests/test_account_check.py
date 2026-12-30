@@ -23,7 +23,12 @@ from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
 
 from src.auth import dependencies as deps
-from src.auth.security import create_access_token, create_token_pair, decode_token
+from src.auth.security import (
+    create_access_token,
+    create_refresh_token,
+    create_token_pair,
+    decode_token,
+)
 from src.db.models import User
 from tests.documents_support import Database
 
@@ -85,6 +90,13 @@ class TestTheDatabaseDecides:
         assert user.email == "anna@studio.it"  # the account, not the claim
         assert user.email_verified is False
         assert user.is_staff is False
+
+    async def test_a_refresh_token_does_not_open_the_api(self, db):
+        """It lasts for days: used as an access token it would make a stolen one last as long."""
+        org = db.add_org()
+        user_id = db.add_user(org, "anna@studio.it", role="member")
+        assert await _status(create_access_token(user_id, org, "member")) == 200
+        assert await _status(create_refresh_token(user_id, org, "member")) == 401
 
     async def test_a_removed_member_is_refused(self, db):
         org = db.add_org()

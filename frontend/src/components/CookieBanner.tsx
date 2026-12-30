@@ -59,9 +59,9 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label={t('label')}
-      className="border-t border-rule bg-surface sm:pointer-events-none sm:sticky sm:bottom-0 sm:z-40 sm:border-t-0 sm:bg-transparent sm:px-6 sm:pb-4 sm:pt-2"
+      className="border-t border-rule bg-surface"
     >
-      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:pointer-events-auto sm:flex-row sm:items-center sm:gap-5 sm:rounded-lg sm:border sm:border-rule sm:bg-surface sm:p-4 sm:shadow-pop">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-5">
         <p className="text-small text-ink-2">
           {t.rich('text', {
             link: (chunks) => (

@@ -110,8 +110,8 @@ Found in the review of 28 December 2026 and left as they are:
   `src/nlp/chunking/parent_retriever.py`. Another 650, in `src/nlp/processing/`, read the documents
   uploaded for the answers, a function that is closed: the pipeline builds their processor when it
   starts and `GET /processors` says which engines are there, but only the tests give it a document.
-  `normaai_test_framework/` is not used either. The scheduler (`src/crawler/scheduler.py`) starts only when
-  `ACQUISITION_SCHEDULER_ENABLED` is on, and then updates nothing.
+  The scheduler (`src/crawler/scheduler.py`) starts only when `ACQUISITION_SCHEDULER_ENABLED` is on, and
+  then updates nothing.
 - `docling` brings more than 50 packages and about 850 MB, for that closed function. The document check
   alone needs only `requirements-check.txt`.
 - `langchain`, `passlib`, `factory-boy` and `arize-phoenix` are declared and never imported.
